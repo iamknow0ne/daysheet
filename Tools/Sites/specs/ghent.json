@@ -1,0 +1,59 @@
+{
+ "id": "ghent",
+ "venue": "Chinastraat",
+ "city": "Ghent",
+ "cap": 450,
+ "country": "Belgium",
+ "building": [
+  {
+   "r": [
+    -4,
+    13,
+    8,
+    42
+   ],
+   "h": 8.5
+  }
+ ],
+ "yard": [
+  13,
+  30,
+  0,
+  34
+ ],
+ "doors": {
+  "public": [
+   2,
+   8,
+   "-z"
+  ],
+  "load": [
+   13,
+   36,
+   "+x"
+  ],
+  "backstage": [
+   13,
+   40,
+   "+x"
+  ]
+ },
+ "hall": {
+  "r": [
+   -3.7,
+   12.7,
+   13,
+   42
+  ],
+  "h": 7.6
+ },
+ "stage": {
+  "w": 9.4,
+  "d": 6,
+  "h": 1.0
+ },
+ "floor": 0,
+ "rooms": "an old dock warehouse: the hall is one bay, the other rooms are plywood boxes built inside it along the left wall on two levels with a gallery in front; foyer and hall bar in the first bay behind a roller door; catering is a long table on the gallery level looking down on the stage",
+ "look": "concrete floor with old rails in it, steel trusses, corrugated roof with rooflights, plywood, shipping lamps, a swan painted on the sliding door",
+ "street": "the docks: a canal along the yard with one real swan, cranes, stacked containers, forty bicycles, cobbles, wind"
+}

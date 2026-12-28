@@ -1,0 +1,1 @@
+EditorSettings.enterPlayModeOptionsEnabled = false; EditorApplication.isPlaying = true; return "play";

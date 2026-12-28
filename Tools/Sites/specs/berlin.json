@@ -1,0 +1,82 @@
+{
+ "id": "berlin",
+ "venue": "SO36",
+ "city": "Berlin",
+ "cap": 650,
+ "country": "Germany",
+ "building": [
+  {
+   "r": [
+    -6,
+    6,
+    0,
+    46
+   ],
+   "h": 6.2
+  },
+  {
+   "r": [
+    6,
+    14,
+    30,
+    46
+   ],
+   "h": 4
+  }
+ ],
+ "yard": [
+  6,
+  14,
+  0,
+  30
+ ],
+ "doors": {
+  "public": [
+   -1,
+   0,
+   "-z"
+  ],
+  "load": [
+   6,
+   38,
+   "-z"
+  ],
+  "backstage": [
+   10,
+   30,
+   "-z"
+  ]
+ },
+ "hall": {
+  "r": [
+   -5.7,
+   5.7,
+   10,
+   46
+  ],
+  "h": 5.4
+ },
+ "stage": {
+  "w": 9,
+  "d": 6.2,
+  "h": 1.1
+ },
+ "floor": 0,
+ "front_house": {
+  "r": [
+   -14,
+   14,
+   0,
+   10
+  ],
+  "h": 19
+ },
+ "rooms": "a street house of five floors with the entrance and the passage to the yard under it; behind it the long, narrow, low hall; bars along both side walls; backstage in the annex at the end of the yard; catering is what the kebab shop brings, in a room with a long table",
+ "true": {
+  "address": "Oranienstrasse 190, 10999 Berlin",
+  "origin": "late 19th-century beer garden hall, later a cinema, club since 1978",
+  "nearby": "a kebab shop at the same street number"
+ },
+ "look": "long, black, scarred, thirty layers of paint and posters, chrome bar, a floor that has seen everything; not one straight line; more history on one toilet door than in a museum",
+ "street": "Kreuzberg: five-storey stucco houses covered in tags, a kebab shop open at eight in the morning, the elevated yellow underground on its green steel legs at the end of the road, plane trees"
+}

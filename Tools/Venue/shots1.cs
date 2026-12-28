@@ -1,0 +1,11 @@
+string s = "";
+DS.Ed.VenueEye.Sky(690); var S = new System.Func<string, string, Vector3, Vector3, float, string>((n, st, a, b, f) => DS.Ed.VenueEye.Shot(n, st, a, b, f) + "\n");
+s += S("1_hall_work", "work", new Vector3(5.6f, -1.35f, 21.9f), new Vector3(0, -3.1f, 33), 78);
+DS.Ed.VenueEye.Sky(900); s += S("1_hall_check", "soundcheck", new Vector3(1, -1.65f, 21.0f), new Vector3(1, -2.7f, 34), 78);
+s += S("1_bar_doors", "doors", new Vector3(-1.5f, -1.35f, 24.6f), new Vector3(-7.2f, -2.2f, 21.6f), 74);
+s += S("1_stage_out", "show", new Vector3(1, -1.95f, 37.2f), new Vector3(1, -2.9f, 26), 80);
+DS.Ed.VenueEye.Sky(690); s += S("1_corridor", "work", new Vector3(12.0f, -1.95f, 34.9f), new Vector3(20, -2.3f, 34.75f), 74);
+s += S("1_dressing", "work", new Vector3(16.7f, -1.95f, 36.3f), new Vector3(12.6f, -2.75f, 39), 78);
+s += S("1_resto", "work", new Vector3(9.2f, 1.65f, 10), new Vector3(16.5f, 1.15f, 6), 78);
+s += S("1_court", "work", new Vector3(2.2f, 1.65f, 4.9f), new Vector3(1.4f, 2.1f, 15), 80);
+ var hd = (UnityEngine.Rendering.HighDefinition.HDRenderPipelineAsset)UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline; s += "light layers " + hd.currentPlatformRenderPipelineSettings.supportLightLayers; return s;

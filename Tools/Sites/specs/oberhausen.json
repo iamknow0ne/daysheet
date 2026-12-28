@@ -1,0 +1,68 @@
+{
+ "id": "oberhausen",
+ "venue": "Kulttempel",
+ "city": "Oberhausen",
+ "cap": 600,
+ "country": "Germany",
+ "building": [
+  {
+   "r": [
+    -7,
+    11,
+    7,
+    40
+   ],
+   "h": 9
+  },
+  {
+   "r": [
+    11,
+    19,
+    26,
+    40
+   ],
+   "h": 5
+  }
+ ],
+ "yard": [
+  11,
+  30,
+  0,
+  26
+ ],
+ "doors": {
+  "public": [
+   -3,
+   7,
+   "-z"
+  ],
+  "load": [
+   11,
+   32,
+   "+x"
+  ],
+  "backstage": [
+   15,
+   26,
+   "-z"
+  ]
+ },
+ "hall": {
+  "r": [
+   -6.6,
+   10.6,
+   12,
+   40
+  ],
+  "h": 8.2
+ },
+ "stage": {
+  "w": 10,
+  "d": 6.5,
+  "h": 1.1
+ },
+ "floor": 0,
+ "rooms": "no kitchen of its own: catering is a buy-out, so resto and bar are the public front room with a counter; backstage in the lower annex: a tiled former washroom for miners is the shower room, dressing rooms with lockers",
+ "look": "a hall of a former works: riveted columns, oxblood paint, black drapes, a neon cross that is only a lamp, coal dust in the brick for ever",
+ "street": "the Ruhr: pipes on legs, two chimneys, a motorway bridge, a gas tank on the horizon, a kiosk selling beer at ten in the morning"
+}

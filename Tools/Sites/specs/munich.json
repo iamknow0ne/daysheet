@@ -1,0 +1,78 @@
+{
+ "id": "munich",
+ "venue": "Halle at Backstage",
+ "city": "Munich",
+ "cap": 750,
+ "country": "Germany",
+ "building": [
+  {
+   "r": [
+    -8,
+    9,
+    14,
+    44
+   ],
+   "h": 8
+  },
+  {
+   "r": [
+    9,
+    19,
+    32,
+    44
+   ],
+   "h": 5.4
+  }
+ ],
+ "yard": [
+  -26,
+  30,
+  0,
+  14
+ ],
+ "yard2": [
+  9,
+  30,
+  14,
+  32
+ ],
+ "doors": {
+  "public": [
+   -3,
+   14,
+   "-z"
+  ],
+  "load": [
+   9,
+   36,
+   "-z"
+  ],
+  "backstage": [
+   14,
+   32,
+   "-z"
+  ]
+ },
+ "hall": {
+  "r": [
+   -7.6,
+   8.6,
+   18,
+   44
+  ],
+  "h": 7
+ },
+ "stage": {
+  "w": 8.6,
+  "d": 5.8,
+  "h": 1.0
+ },
+ "floor": 0,
+ "rooms": "a timber and steel hall; the backstage wing is stacked site containers with outside stairs, a covered terrace and three showers; catering in a wooden hut with a stove",
+ "true": {
+  "stage": "7.0 x 5.0 x 1.0 m in the real room",
+  "place": "one of three rooms of the Backstage in Munich"
+ },
+ "look": "wood, steel, fairy lights, scrap sculptures, a stage carpenter's idea of a village; beer crates as furniture that nobody ever replaced",
+ "street": "railway land: tracks and overhead wires behind a fence, containers, gravel, chestnut trees and beer garden tables in the yard, far away the Alps, very white"
+}

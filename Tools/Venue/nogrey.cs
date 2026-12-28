@@ -1,0 +1,1 @@
+return DS.Ed.Greybox.Go(GameObject.Find("Bus") == null || GameObject.Find("Bus").transform.childCount == 0, GameObject.Find("Street") == null || GameObject.Find("Street").transform.childCount == 0, false);

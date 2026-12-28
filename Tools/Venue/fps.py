@@ -1,0 +1,11 @@
+"""Frame time of the running game from a few places, with the venue and without it. Needs the editor to be ours."""
+import sys, time; sys.dont_write_bytecode = True; sys.path.insert(0, __file__.rsplit('/', 2)[0]); import ds
+G = 'var v = GameObject.Find("fpscam"); '
+ds.cs('QualitySettings.vSyncCount = 0; Application.targetFrameRate = -1; var c = new GameObject("fpscam").AddComponent<Camera>(); c.depth = 50; c.fieldOfView = 52; c.nearClipPlane = .04f; c.farClipPlane = 300; var h = c.gameObject.AddComponent<UnityEngine.Rendering.HighDefinition.HDAdditionalCameraData>(); h.antialiasing = UnityEngine.Rendering.HighDefinition.HDAdditionalCameraData.AntialiasingMode.TemporalAntialiasing; if (Camera.main != null) Camera.main.enabled = false; return "ok";')
+print(ds.cs('return "game view " + Screen.width + " x " + Screen.height + ", venue " + (DS.VenueLights.It != null);'))
+def rate(): a = ds.cs('return Time.frameCount + " " + Time.realtimeSinceStartup.ToString("F3", System.Globalization.CultureInfo.InvariantCulture);').split(); time.sleep(4); b = ds.cs('return Time.frameCount + " " + Time.realtimeSinceStartup.ToString("F3", System.Globalization.CultureInfo.InvariantCulture);').split(); return 1000 * (float(b[1]) - float(a[1])) / max(1, int(b[0]) - int(a[0]))
+P = [('hall, work light', 'work', (5.6, -1.35, 21.9), (0, -3.1, 33)), ('hall, doors', 'doors', (4.6, -2.0, 27.5), (-6, -2.2, 21.6)), ('restaurant', 'doors', (19.6, 1.65, 6.8), (9.5, 1.2, 10.5)), ('courtyard', 'doors', (2.2, 1.65, 4.9), (1.4, 2.1, 15))]
+for n, s, a, b in P:
+    ds.cs('DS.House.Set("%s"); var g = GameObject.Find("fpscam"); g.transform.position = new Vector3(%ff, %ff, %ff); g.transform.LookAt(new Vector3(%ff, %ff, %ff)); return 1;' % (s, *a, *b)); time.sleep(2.5); r = [rate()]
+    ds.cs('foreach (var l in DS.VenueLights.It.GetComponentsInChildren<Light>()) l.gameObject.SetActive(false); foreach (var m in DS.VenueLights.It.GetComponentsInChildren<MeshRenderer>()) m.forceRenderingOff = true; return 1;'); time.sleep(1); r.append(rate())
+    ds.cs('foreach (var l in DS.VenueLights.It.GetComponentsInChildren<Light>(true)) l.gameObject.SetActive(true); foreach (var m in DS.VenueLights.It.GetComponentsInChildren<MeshRenderer>()) m.forceRenderingOff = false; return 1;'); print('%s: %.1f ms a frame, %.1f without the venue' % (n, *r), flush=True)

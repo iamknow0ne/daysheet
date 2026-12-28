@@ -1,0 +1,68 @@
+{
+ "id": "arnhem",
+ "venue": "Willemeen",
+ "city": "Arnhem",
+ "cap": 400,
+ "country": "Netherlands",
+ "building": [
+  {
+   "r": [
+    -6,
+    8,
+    5,
+    34
+   ],
+   "h": 7.2
+  },
+  {
+   "r": [
+    8,
+    18,
+    14,
+    34
+   ],
+   "h": 4.2
+  }
+ ],
+ "yard": [
+  8,
+  24,
+  0,
+  14
+ ],
+ "doors": {
+  "public": [
+   -1,
+   5,
+   "-z"
+  ],
+  "load": [
+   8,
+   16,
+   "-z"
+  ],
+  "backstage": [
+   14,
+   14,
+   "-z"
+  ]
+ },
+ "hall": {
+  "r": [
+   -5.7,
+   7.7,
+   11,
+   34
+  ],
+  "h": 6.6
+ },
+ "stage": {
+  "w": 9,
+  "d": 6,
+  "h": 0.9
+ },
+ "floor": 0,
+ "rooms": "foyer with cloakroom at the front, balcony over the back third of the hall with its own bar, backstage is the low wing at the right: a big shared kitchen-living room (resto, bar) in the middle, dressing rooms and two showers off it",
+ "look": "a Dutch youth venue: everything works, everything is labelled, bright doors in primary colours, a balcony, a professional rig, a wall of thirty years of posters, a cat",
+ "street": "brick town houses with big windows, bicycles everywhere, a bus stop, woods at the end"
+}

@@ -1,0 +1,5 @@
+# Gemma 4 12B from the owner's LM Studio folder, shared with Ollama by a file clone (no extra space).   sh Tools/Mind/use12b.sh
+FROM MODELFILE_PATH
+TEMPLATE {{ .Prompt }}
+RENDERER gemma4
+PARSER gemma4

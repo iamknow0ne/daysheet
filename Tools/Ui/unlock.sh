@@ -1,0 +1,2 @@
+python3 Tools/ds.py cs 'var m=typeof(EditorApplication).GetMethod("CanReloadAssemblies",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Public); int n=0; while(m!=null&&!(bool)m.Invoke(null,null)&&n<20){EditorApplication.UnlockReloadAssemblies();n++;} return "reload check "+(m!=null)+", locks undone "+n+", playing "+EditorApplication.isPlaying;'
+python3 Tools/ds.py release

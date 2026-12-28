@@ -1,0 +1,11 @@
+string s = ""; var S = new System.Func<string, string, Vector3, Vector3, float, string>((n, st, a, b, f) => DS.Ed.VenueEye.Shot(n, st, a, b, f) + "\n"); DS.Ed.VenueEye.Sky(690);
+s += S("2_hall_work", "work", new Vector3(5.6f, -1.35f, 21.9f), new Vector3(0, -3.1f, 33), 78);
+s += S("2_dressing", "work", new Vector3(14.6f, -1.95f, 36.6f), new Vector3(13.2f, -2.55f, 39.6f), 80);
+s += S("2_resto", "work", new Vector3(19.6f, 1.65f, 6.8f), new Vector3(9.5f, 1.2f, 10.5f), 78);
+s += S("2_court", "work", new Vector3(2.2f, 1.65f, 4.9f), new Vector3(1.4f, 2.1f, 15), 80);
+DS.Ed.VenueEye.Sky(1150);
+s += S("2_hall_doors", "doors", new Vector3(4.6f, -2.0f, 27.5f), new Vector3(-6, -2.2f, 21.6f), 80);
+s += S("2_show", "show", new Vector3(-6.2f, -1.7f, 24.4f), new Vector3(2, -2.7f, 34), 80);
+s += S("2_wc", "doors", new Vector3(4.0f, -1.35f, 15.3f), new Vector3(8.6f, -2.1f, 12.4f), 80);
+s += S("2_check", "soundcheck", new Vector3(1, -1.65f, 21.0f), new Vector3(1, -2.7f, 34), 78);
+return s;

@@ -1,0 +1,72 @@
+{
+ "id": "solothurn",
+ "venue": "Kulturfabrik Kofmehl",
+ "city": "Solothurn",
+ "cap": 900,
+ "country": "Switzerland",
+ "building": [
+  {
+   "r": [
+    -10,
+    12,
+    10,
+    46
+   ],
+   "h": 11
+  },
+  {
+   "r": [
+    12,
+    22,
+    30,
+    46
+   ],
+   "h": 6
+  }
+ ],
+ "yard": [
+  12,
+  32,
+  0,
+  30
+ ],
+ "doors": {
+  "public": [
+   -4,
+   10,
+   "-z"
+  ],
+  "load": [
+   12,
+   38,
+   "-z"
+  ],
+  "backstage": [
+   17,
+   30,
+   "-z"
+  ]
+ },
+ "hall": {
+  "r": [
+   -9.6,
+   11.6,
+   16,
+   46
+  ],
+  "h": 9.6
+ },
+ "stage": {
+  "w": 10,
+  "d": 6.4,
+  "h": 1.0
+ },
+ "floor": 0,
+ "rooms": "a gallery on three sides with a second bar, a foyer with a long bar, backstage on two floors with three showers, a laundry and a real kitchen with a cook who has a printed menu",
+ "true": {
+  "stage": "10.0 x 5.0 x 1.0 m",
+  "cap": "900"
+ },
+ "look": "a new, spotless concert house in a coat of rust-coloured steel plates; inside black and exact, cables coiled like in a manual, a clean towel for everyone, with a number on it",
+ "street": "edge of a tidy small town: a river, a blue line of hills, a football field, perfectly sorted bins, a church tower that strikes eleven"
+}

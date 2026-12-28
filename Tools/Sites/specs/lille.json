@@ -1,0 +1,74 @@
+{
+ "id": "lille",
+ "venue": "La Bulle Café",
+ "city": "Lille",
+ "cap": 300,
+ "country": "France",
+ "building": [
+  {
+   "r": [
+    -3,
+    9,
+    9,
+    31
+   ],
+   "h": 5.2
+  },
+  {
+   "r": [
+    9,
+    17,
+    4,
+    24
+   ],
+   "h": 7.5
+  }
+ ],
+ "yard": [
+  -3,
+  9,
+  0,
+  9
+ ],
+ "doors": {
+  "public": [
+   3,
+   9,
+   "-z"
+  ],
+  "load": [
+   -3,
+   27,
+   "-x"
+  ],
+  "backstage": [
+   9,
+   6,
+   "-x"
+  ]
+ },
+ "lane": [
+  -7,
+  -3,
+  0,
+  31
+ ],
+ "hall": {
+  "r": [
+   -2.7,
+   8.7,
+   14,
+   31
+  ],
+  "h": 4.3
+ },
+ "stage": {
+  "w": 8.4,
+  "d": 5.6,
+  "h": 0.6
+ },
+ "floor": 0,
+ "rooms": "foyer and bar at the front of the hall (z 9..14); dressing, office, shower and kitchen in the taller brick house at the right; dressing2 is upstairs there, under the roof",
+ "look": "a community centre with a stage: red brick, painted breeze block, a climbing wall mural, folding tables, children's drawings in the corridor, the best coffee machine of the tour. Low ceiling, no barrier, you can smell the front row.",
+ "street": "north of France: narrow red brick terraced houses with white lintels, a bakery that is open, drizzle"
+}
