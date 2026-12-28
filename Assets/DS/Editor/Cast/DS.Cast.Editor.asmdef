@@ -1,0 +1,1 @@
+{ "name": "DS.Cast.Editor", "rootNamespace": "DS.Ed", "references": ["DS.Sim","DS.Core","DS.Cast","Unity.RenderPipelines.Core.Runtime","Unity.RenderPipelines.HighDefinition.Runtime","Unity.RenderPipelines.HighDefinition.Editor","Unity.Burst","Unity.Mathematics","Unity.Collections"], "autoReferenced": true, "allowUnsafeCode": true, "includePlatforms": ["Editor"] }
