@@ -1,0 +1,636 @@
+// Entendu au passage, français. A parle, puis B, puis A. Une ligne vide termine l'échange. {a|b} selon la personne à qui on parle, [a|b] celle qui parle, <a|b> celle dont on parle.
+
+# small
+T'as mangé ?
+Deux fois.
+Pareil.
+
+Il pleut toujours ?
+Il a arrêté, un jour ?
+
+On est quel jour ?
+Jour de concert.
+Pas faux.
+
+T'as du feu ?
+J'ai arrêté.
+Moi aussi. T'as du feu ?
+
+T'as dormi ?
+Par petits bouts.
+Gros petits bouts ?
+Non.
+
+T'as pas vu mon chargeur ?
+Un blanc ?
+Ils sont tous blancs.
+Alors si.
+
+Y a combien de marches, tu crois ?
+J'ai arrêté de compter à quarante.
+
+Il est bon, le café, là-haut.
+Bon, ou bon pour une tournée ?
+Bon.
+J'y vais.
+
+# small morning
+Bonjour.
+Si tu veux.
+
+C'est qui qui ronflait ?
+Tout le monde. À tour de rôle.
+
+# small morning bus
+C'est ma tasse, ça ?
+Elle était dans l'évier.
+C'est toujours ma tasse.
+
+# small evening
+Ça donne quoi, dehors ?
+Y a du monde. Des vrais gens.
+
+T'as le trac ?
+Non. Si. Non.
+
+# small after
+C'était bien.
+C'était speed.
+Speed et bien.
+
+Y a de la pizza ?
+Y avait de la pizza.
+
+# small night bus
+Tu dors ?
+Oui.
+OK.
+
+On est où ?
+Autoroute.
+Laquelle ?
+La longue.
+
+# small a:frontofhouse b:housesound
+La ronflette, c'est toi ou c'est moi ?
+C'est le frigo.
+Quel frigo ?
+Voilà.
+
+# small a:housesound b:frontofhouse
+Ça bourdonne un peu en bas, tant qu'y a personne.
+Comme nous tous, mate.
+
+# small a:tourmanager
+T'as cinq minutes ?
+Non.
+Parfait. Il m'en faut dix.
+
+C'est qui qui a la caisse ?
+Quelle caisse ?
+Me fais pas ça.
+
+# small b:tourmanager
+C'est à quelle heure, le truc ?
+Quel truc ?
+Le truc.
+C'est sur la feuille.
+
+# small a:monitors b:vocals
+Plus de toi ?
+Moins des autres.
+OK.
+
+# small a:backline b:drums
+T'as bougé la grosse caisse ?
+D'un centimètre.
+Je vais le retrouver, ce centimètre.
+
+# small a:merch
+Y a plus de L.
+Déjà ?
+J'ai du S et du XXL. Choisis ta vie.
+
+# small a:stagehand b:stagehand
+On est quatre ?
+Trois. C'est surtout de l'air.
+T'as dit ça pour l'orgue.
+
+# small a:cook
+Tu soulèves encore ce couvercle, je te coupe la main.
+Ça sentait bon.
+Ça sentira bon au dîner.
+
+# small a:lights b:houselight
+C'est lequel qui meurt ?
+Le sept. Il meurt depuis mars.
+Laisse. Je ferai comme si c'était exprès.
+
+# small a:driver
+Les chaussures.
+Elles sont propres.
+Les chaussures.
+
+# small a:door
+C'est calme, pour l'instant.
+Dis pas ça.
+Pardon. C'est l'horreur. C'est affreux.
+
+# small a:localmusician b:localmusician
+On a un rider. On a un RIDER.
+C'est deux bières et une banane.
+C'est NOTRE banane.
+
+# small a:supportmusician b:supportmusician
+On a vendu combien, hier ?
+Trois. Et un tote bag.
+On est riches.
+
+# introduce
+Je crois qu'on s'est pas présentés. {a}.
+{b}. T'es avec le bus ?
+Dans le bus, sous le bus. Ça dépend des jours.
+
+{a}. Salut.
+{b}. Première fois ici ?
+Première fois [réveillé|réveillée] ici.
+
+Pardon, c'est quoi ton prénom ?
+{b}. Et toi ?
+{a}. Je vais l'oublier, le prends pas mal.
+Pareil.
+
+# introduce b:house
+Salut, {a}. C'est nous qui mettons le bazar sur ton plateau.
+{b}. J'ai vu pire. J'ai balayé pire.
+
+# introduce a:house
+{a}, je bosse ici. T'as besoin d'un truc ?
+{b}. Un plan de l'escalier.
+
+# introduce b:localmusician
+C'est vous qui ouvrez, ce soir ?
+Oui ! {b}. Et... on y va, comme ça ?
+{a}. Tu respires. Et après vous y allez, comme ça.
+
+# joke yes
+C'est un batteur qui entre dans un bar.
+En avance ?
+En retard. Puis en avance.
+
+Tu sais ce que j'aime chez toi ?
+Quoi ?
+Rien, je demandais.
+
+Il est bien, ton tee-shirt.
+C'est le tien.
+Je sais que c'est le mien.
+
+C'est quoi la différence avec des vacances ?
+Les vacances, ça finit.
+
+# joke yes a:frontofhouse
+Alors, on est à Bratislava...
+Non.
+Tu sais même pas laquelle c'est.
+Je les connais toutes. Non.
+
+# joke yes b:drums
+Comment on sait que la scène est droite ?
+Vas-y.
+Le batteur bave des deux côtés.
+Je suis là, hein.
+
+# joke yes a:lights
+Le son. C'est toujours la faute de la salle.
+Et vous, vous avez jamais vu un lever de soleil.
+J'en ai programmé plein.
+
+# joke yes a:drums
+J'étais pas speed. Vous étiez à la bourre.
+Tous les quatre ?
+C'est quand même troublant.
+
+# joke yes b:merch
+T'as pas un truc gratuit ?
+Un conseil.
+
+# joke yes bandmates
+Tu te rappelles, quand t'arrivais à la jouer ?
+Tu te rappelles, quand t'avais des cheveux ?
+OK. Bonjour à toi aussi.
+
+# joke no
+Et là il dit : "c'est pas ma cymbale."
+...
+Fallait être là.
+J'étais là.
+
+Toc toc.
+Non.
+
+# joke no low
+Allez, souris.
+Pas aujourd'hui, OK ?
+
+# row
+Tu peux arrêter ?
+Arrêter quoi ?
+Ça. Tout ça.
+
+Dis-le-moi en face, alors.
+Mais je te le dis en face, là.
+
+Tu fais toujours ça.
+Je fais quoi ?
+Ça.
+
+# row ?loadin
+T'étais où, ce matin ?
+Je dormais.
+Ouais. On a vu.
+
+On était quatre. Dans cet escalier. Quatre.
+Personne m'a demandé.
+Ben voilà.
+
+# row ?schedule
+C'était marqué dix heures.
+Dix heures pour toi.
+Y a une feuille. C'est la même feuille.
+
+# row ?lounge
+Elles sont à qui, ces nouilles ?
+Pas à moi.
+Ça fait trois jours qu'elles sont "pas à moi".
+
+C'est un salon, pas une poubelle.
+Alors sors de dedans.
+
+# row ?noise
+Deux heures du mat. Les portes qui claquent.
+C'était une porte.
+Onze fois.
+
+# row ?turn
+Je l'ai fait hier.
+Je l'ai fait à Cologne. Et à Hambourg.
+Tu veux une médaille ?
+Je veux que tu le fasses.
+
+# row ?stairs
+T'avais le côté léger.
+Y a pas de côté léger.
+Si, et c'est toi qui l'avais.
+
+# row ?door
+C'est qui qui l'a laissée ouverte ?
+Pourquoi tu me regardes ?
+Parce que c'est toi qui as la clé.
+
+# row ?sleep
+J'ai pas dormi, OK ?
+Personne a dormi.
+Alors que personne me parle.
+
+# row ?money
+Je repaye pas ça.
+C'était six euros.
+C'est toujours six euros.
+
+# row ?home
+Commence pas.
+J'ai juste demandé si t'avais appelé.
+Et j'ai dit commence pas.
+
+# row ?partner
+T'es sur ton téléphone depuis ce matin.
+Et ?
+Et on bosse.
+Et moi j'essaie d'avoir une vie.
+
+# row ?person
+Demande à {who}, vu que vous vous dites tout.
+Ça veut dire quoi, ça ?
+Rien. Ça veut rien dire.
+
+# row a:backline
+Qui a touché aux pédales ?
+Déplacé. Pas touché.
+Y a pas "déplacé". Y a touché.
+
+# makeup
+Hé. Tout à l'heure.
+Ouais.
+J'ai été [con|conne].
+Un peu. Moi aussi.
+
+Je t'ai pris un café.
+C'est un café d'excuses ?
+C'est un café.
+Merci.
+
+C'est bon, nous deux ?
+C'est bon.
+Sûr ?
+Pousse pas.
+
+# makeup night
+Tu dors pas ?
+Non. Écoute, je suis [désolé|désolée].
+Dors. C'est rien.
+
+# makeup bandmates
+On refait pareil demain ?
+L'engueulade ou le concert ?
+Le concert.
+Alors ouais.
+
+# confide
+Ça va ?
+Ouais.
+...
+Non. Mais plus tard, OK ?
+
+Je peux te dire un truc, et tu fais rien ?
+Vas-y.
+C'est tout. Je voulais juste pouvoir.
+
+Je sais pas si je suis [fait|faite] pour ça.
+Qui l'est ?
+
+# confide ?partner
+C'est pas la joie, chez toi. Si ?
+C'est calme. Et c'est pire.
+T'as appelé ?
+J'ai le pouce dessus.
+
+# confide ?sleep
+Je suis tellement [fatigué|fatiguée] que ça me fait peur.
+Va t'allonger. Je te couvre.
+T'es {sûr|sûre} ?
+Vingt minutes. File.
+
+# confide ?home
+Ce matin je savais plus la couleur de ma cuisine.
+La mienne est bleue. Je crois qu'elle est bleue.
+Tu pourrais demander à quelqu'un.
+Ouais. C'est ça le truc.
+
+# confide ?money
+Tu viens manger ?
+Non, j'ai pas faim.
+T'as dit ça hier. C'est pour moi, {idiot|idiote}.
+
+# confide ?person
+J'ai fait un truc à {who} ?
+<Il|Elle> m'a rien dit.
+C'est pas un non, ça.
+Va lui demander. <Il|Elle> mord pas.
+
+# confide ?loadin|?schedule|?lounge|?noise|?turn
+C'est pas ça, le problème. Si ?
+Non.
+Bon. Assieds-toi là. C'est moi qui parle.
+
+# gossip
+C'est pas moi qui te l'ai dit.
+C'est jamais toi.
+C'est sur {who}.
+C'est toujours sur {who}.
+
+# gossip ?snap
+{who} a mordu quelqu'un, ce matin.
+Qui ?
+Peu importe. Le plus proche.
+
+Fais gaffe à {who}, aujourd'hui.
+À ce point ?
+Oh oui.
+
+# gossip ?snap ofplayer
+{who} m'a parlé, mais d'une façon.
+<Il|Elle> a pas dormi.
+Moi non plus j'ai pas dormi.
+
+# gossip ?ignored ofplayer
+Votre guitare, là, <il|elle> m'est <passé|passée> devant sans un mot.
+<Il|Elle> dormait.
+Les yeux ouverts, alors.
+
+# gossip ?ignored noname
+C'est qui, avec les cheveux, là ?
+<Lequel|Laquelle> ?
+Qui passe et qui dit pas bonjour.
+Ah. Ouais. <Lui|Elle>.
+
+# gossip ?help ofplayer
+{who} a porté une caisse.
+Notre {who} ?
+Sur ses deux jambes.
+Note la date.
+
+# gossip ?help noname
+Du groupe, là. <Il|Elle> a proposé un coup de main.
+Sérieux ?
+Et c'était pas pour rire.
+
+# gossip ?help
+{who} en a monté la moitié, ce matin.
+J'ai vu. Tu lui dis merci ?
+C'est fait. Ça lui a fait tout drôle.
+
+# gossip ?intro
+{who} est <venu|venue> se présenter. Avec un prénom et tout.
+Bien <élevé, celui-là|élevée, celle-là>.
+
+# gossip ?intro noname
+Y a quelqu'un du groupe qui m'a serré la main.
+Qui ça ?
+<Le poli|La polie>.
+Y en a <un|une> ?
+
+# gossip ?thanks
+{who} a dit merci. À voix haute.
+<Il|Elle> est malade ?
+
+# gossip ?badjoke
+{who} refait des blagues.
+Pendant que tu portes ?
+Pendant que je porte.
+
+# gossip ?funny
+{who} m'a [tué|tuée], tout à l'heure.
+Raconte.
+Quand c'est moi qui raconte, c'est pas drôle.
+
+# gossip ?complain
+{who} se plaint de l'escalier.
+<Il|Elle> a porté quoi ?
+Devine.
+
+# gossip ?secret
+Ça va, {who} ?
+Pourquoi ?
+Fais un peu attention à <lui|elle>, aujourd'hui.
+
+# gossip ?sorry
+{who} est <venu|venue> s'excuser.
+Pour de vrai ?
+Pour de vrai.
+Ben alors.
+
+# gossip ?other
+<Il|Elle> va comment, {who} ?
+Dur à dire. Calme.
+Calme bien ?
+Calme.
+
+# small
+Elle est à quelqu'un, cette chaise ?
+À personne. Elle est cassée.
+Parfait.
+
+T'as du gaff dans le dos.
+Depuis quand ?
+Mardi.
+
+C'est quoi, cette odeur ?
+C'est nous.
+
+Mon téléphone dit neuf heures.
+Il est resté au Danemark, ton téléphone.
+
+Il a rétréci, ce couloir ?
+C'est toi, c'est le catering.
+
+T'as un stylo ?
+J'avais un stylo.
+Tout le monde avait un stylo.
+
+J'ai trouvé une chaussette.
+Elle est sèche ?
+C'est une chaussette, je lui ai pas demandé.
+
+Tu fais quoi, au day off ?
+Une machine.
+La grande vie.
+
+Et ton dos ?
+Quelle partie ?
+
+J'ai rêvé d'un lit.
+Il se passait quoi ?
+Rien. C'était juste un lit.
+
+T'entends ?
+Quoi ?
+Rien. Pas de ventilo, pas de frigo, rien.
+T'habitue pas.
+
+Y a quoi dans le sandwich ?
+De l'espoir, surtout.
+
+On se les gèle.
+À vingt et une heures il fera quarante.
+Là aussi je râlerai.
+
+On connaît quelqu'un, ici ?
+Ben, moi, maintenant.
+
+Qui a dessiné sur la setlist ?
+C'est un cheval.
+Il a l'air triste, ton cheval.
+
+Tu boites.
+Je marche avec du caractère.
+
+# small afternoon
+Il est pas seize heures ?
+Il est seize heures depuis une heure.
+
+# small outside
+Ça se gare comment, un truc pareil ?
+Doucement.
+
+# joke yes
+Dis-moi un truc positif.
+Y a de la soupe.
+Mieux que ça.
+Y a du rab de soupe.
+
+T'es dans ma lumière.
+Elle est éteinte.
+Alors t'es dans mon noir.
+
+J'ai décidé d'arrêter.
+Quand ?
+Après manger.
+
+T'as l'air {reposé|reposée}.
+Retire ça tout de suite.
+
+Si je meurs, laisse pas le label choisir la photo.
+Quelle photo ?
+Tu sais très bien quelle photo.
+
+T'as fait quoi, comme études ?
+Ça.
+Et tu l'as eu ?
+
+J'aurais pu être dentiste.
+T'aurais été en retard aux dents.
+
+C'est pas comme ça qu'on roule un câble.
+Moi je roule comme ça.
+C'est un nid, ça.
+
+# joke yes a:backline
+Les guitaristes, hein.
+Sept cordes, et il trouve toujours pas la note.
+
+# joke yes a:stagehand
+Ils disent toujours que c'est la dernière caisse.
+C'est jamais la dernière.
+C'est de la philosophie, en fait.
+
+# joke yes a:bass
+Vous avez remarqué que je jouais pas, au deuxième couplet ?
+Tu jouais pas ?
+Parfait.
+
+# joke yes a:tourmanager
+Je vous aime tous pareil.
+C'est vrai ?
+Non.
+
+# joke yes a:cook
+La petite assiette ou la grande ?
+C'est quoi la différence ?
+La grande, tu dis merci deux fois.
+
+# joke no
+T'as compris ?
+J'ai compris. Je te la rends.
+
+# row
+Dis s'il te plaît.
+T'es {sérieux|sérieuse} ?
+Essaie. C'est gratuit.
+
+Pousse-toi.
+Pardon ?
+Pousse-toi, s'il te plaît. C'est mieux ?
+Pas tellement.
+
+# makeup
+T'es encore {fâché|fâchée} ?
+Un peu.
+Un peu comment ?
+Une demi-bière.
+
+# confide
+Ça va, en vrai ?
+En vrai de vrai ?
+Ouais.
+Redemande-moi dehors.

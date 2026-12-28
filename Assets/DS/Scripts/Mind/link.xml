@@ -1,0 +1,5 @@
+<linker>
+  <!-- mind.json and the answers of the model are read through reflection -->
+  <assembly fullname="Newtonsoft.Json" preserve="all"/>
+  <assembly fullname="DS.Mind"><type fullname="DS.MindSettings" preserve="all"/></assembly>
+</linker>

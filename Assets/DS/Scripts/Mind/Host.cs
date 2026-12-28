@@ -1,0 +1,33 @@
+using DS.Brain;
+using System.IO;
+using Newtonsoft.Json;
+using UnityEngine;
+
+namespace DS
+{
+    public class MindSettings { public bool minds = true, voices = true, modelSaysEverything; public string model = "auto", url = "http://127.0.0.1:11434", file = ""; public bool ownEngine = true; /* file: a model file (gguf) for our own server; empty: look for the one we know */ public int voiceSteps = 5, voiceThreads = 2; public float voiceVolume = 1; }
+
+    // Starts the minds and the voices with the game and gives them a moment of every frame. Settings live in mind.json beside the saves.
+    public class Host : MonoBehaviour
+    {
+        public static Host It; public static MindSettings set = new MindSettings(); public Living living;
+        static string FilePath => Path.Combine(Application.persistentDataPath, "mind.json");
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        static void Go() { Load(); var g = new GameObject("Mind"); DontDestroyOnLoad(g); It = g.AddComponent<Host>(); g.AddComponent<VoiceBox>(); }
+
+        static void Load() { try { if (File.Exists(FilePath)) set = JsonConvert.DeserializeObject<MindSettings>(File.ReadAllText(FilePath)) ?? new MindSettings(); else Save(); } catch (System.Exception e) { Debug.LogWarning("mind.json: " + e.Message); set = new MindSettings(); } }
+        public static void Save() { try { File.WriteAllText(FilePath, JsonConvert.SerializeObject(set, Formatting.Indented)); } catch (IOException e) { Debug.LogWarning("mind.json: " + e.Message); } }
+
+        // For the options menu.
+        public static bool Minds { get => set.minds; set { set.minds = value; if (It != null) It.living.on = value; Save(); } }
+        public static bool Speech { get => set.voices; set { set.voices = value; Voices.on = value; if (value && It != null) Voices.Begin(It.living.main); Save(); } }
+        public static string State => It == null ? "" : (set.minds ? It.living.state : "off") + " / voices: " + (set.voices ? Voices.state : "off");
+
+        public static string File_(string name) => Resources.Load<TextAsset>("Mind/" + name)?.text;
+        void Awake() { if (!Application.isEditor && set.minds && set.ownEngine && set.model == "auto") Engine.Start(Engine.File_(set.file), Application.persistentDataPath); living = new Living(File_, set.url) { on = set.minds, wanted = set.model, always = set.modelSaysEverything }; Mind.It = living; Voices.on = set.voices; Voices.steps = set.voiceSteps; Voices.threads = set.voiceThreads; VoiceBox.volume = set.voiceVolume; Voices.Begin(living.main); }
+        void Update() => living.Tick(Time.realtimeSinceStartupAsDouble);
+        void OnApplicationQuit() { if (!Application.isEditor) living.Sleep(); }
+        void OnDestroy() { Voices.End(); living.Dispose(); if (ReferenceEquals(Mind.It, living)) Mind.It = null; if (It == this) It = null; }
+    }
+}

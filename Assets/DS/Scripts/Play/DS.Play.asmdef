@@ -1,0 +1,1 @@
+{"name": "DS.Play", "rootNamespace": "DS", "references": ["DS.Sim", "DS.Core", "Unity.InputSystem", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.HighDefinition.Runtime", "UnityEngine.UI", "DS.Set", "DS.Cast", "DS.Mind", "DS.Ui", "DS.Show", "Unity.TextMeshPro"], "autoReferenced": true, "noEngineReferences": false, "includePlatforms": []}

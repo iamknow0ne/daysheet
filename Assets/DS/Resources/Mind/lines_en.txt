@@ -1,0 +1,1476 @@
+// Written lines, English. Heads: # Kind tag tag !tag. See Bank.cs. {a|b} player man|woman, [a|b] speaker, <a|b> person talked about.
+
+# Greet
+Hey.
+Alright?
+Hi.
+Morning. Or whatever this is.
+# Greet morning
+Morning.
+Morning. Is it?
+Coffee first. Then hello.
+You're up, then.
+Don't talk yet. I'm still loading.
+Morning. What city are you in?
+# Greet midday
+Afternoon.
+Hey. Eaten?
+Oh, you're vertical.
+# Greet afternoon
+Hey, you.
+There you are.
+# Greet evening
+Evening.
+Hey. Ready-ish?
+Doors are open, so act normal.
+# Greet after
+Hey. Good one.
+Still standing?
+# Greet night
+Can't sleep either?
+Shh. People are pretending to sleep.
+# Greet busy
+Hey. Mind the cable.
+Hi. Watch your feet.
+Yep. One sec.
+Hey. Not there. There's good.
+# Greet low
+Hey.
+Mm. Hi.
+Hi. Don't mind me.
+# Greet new house|promoter|local
+Hello.
+Hi there. You with the band?
+Hey. Headliner, right?
+Hi. You found the stairs, then.
+# Greet new busy house act:load|act:build
+Hi. Careful, it's heavy.
+Hello. One second, hands full.
+# Greet cold
+Oh. Hi.
+Hi.
+Mm.
+Morning.
+# Greet cold missed
+Morning. We managed.
+Oh, look. It's the band.
+Afternoon, more like.
+# Greet missed crew
+There's the talent. Sleep well?
+Load-in's done. You're welcome.
+Perfect timing. It's all in.
+Morning. You just missed all the stairs.
+# Greet close
+Oh no. It's you.
+It walks.
+You look terrible. Good morning.
+Look what the bus dragged in.
+There's my least favourite guitarist.
+# Greet close bus
+Get out of my light. Morning.
+Morning, neighbour.
+# Greet again
+Well, well. You came back.
+I know that face. It's got older.
+Hey! You survived, then.
+# Greet tired
+Hey. What day is it?
+Hi. I'm here in body.
+# Greet rush
+Did you hear them? Did you hear that?
+That was stupid. That was so good.
+# Greet @gareth
+Morning. So we're in Bratislava. No. Where are we?
+Ah. The noise from stage left.
+Hello, trouble. Turn it down.
+# Greet @nadia
+You're awake. Write that down, somebody.
+Morning. Next thing is {next}, {nexttime}. Say it back.
+Good. That's one I don't have to look for.
+# Greet @theo !low
+Hey. Not talking much today.
+Hey. Whispering today.
+Hm. Morning.
+# Greet @theo low
+Hey.
+Saving it.
+# Greet @malik
+Heyyy, sleeping beauty. Minus the second part.
+There {he|she} is! Did you practise? You didn't practise.
+Bro. Your hair. What happened to your hair.
+# Greet @sacha
+Morning. You owe the kitty six euros.
+Hey. You slept through your alarm, by the way. We all heard it.
+# Greet @ruben
+My friend! Is there bread?
+Ayyy. Have you eaten? Did you see any food?
+Heeey. Best day of the week. What day is it?
+# Greet @kevin morning|midday
+No.
+Not before coffee.
+Is it over yet?
+# Greet @kevin !morning
+Hey. I'm fine. It's fine.
+Ah, a guitarist. My condolences.
+# Greet @ilse
+Morning. Did you sleep with your ears in?
+Hello. Your pack's charged.
+# Greet @tomasz
+Is that daylight? Close it.
+Hey. Don't open that curtain.
+# Greet @dylan
+Morning, morning! Jaysus, the stairs in this place.
+Howya. Your guitars are up, tuned, don't touch 'em.
+How's it going? Grand. Don't stand there.
+# Greet @clea
+Hiii. If you've come for a hoodie, no.
+Hey you! Don't put your coffee on my shirts.
+# Greet @horst
+Good morning. Shoes.
+Good morning. You slept? Good. I drove gently.
+# Greet @ffion
+Oh hello. The headliner speaks.
+Hiya. We nicked two of your waters. Confessing early.
+# Greet @callum
+Oh. Hi. Hey.
+Hey. Uh. Morning.
+# Greet @priya
+Morning! I've done eight K. You?
+Hey. There's a park. You'd hate it.
+# Greet @reece
+Morning, {big man|boss}. Easy.
+Hey, hey. No rush.
+# Greet @bastien
+Hello. Welcome. Smoke in the courtyard, not on the stairs.
+Hi. You're from the bus? The coffee is upstairs.
+# Greet @ines
+Hi! Hi. Sorry, phone. Hi.
+Hello! You need anything? Say no.
+# Greet @momo
+Welcome to the best room in Paris. I'm not biased.
+Hello my friend. First time down here?
+# Greet @lucile
+Hi. Up here. No, higher.
+Hello from the ladder.
+# Greet @yanis
+Hello! Uh. Welcome.
+Salut. Hello. Sorry, my English.
+# Greet @franck
+Bonjour.
+Bonjour. Attention, the step.
+# Greet @fatou
+Bonjour mon grand. Wipe the shoes.
+Ah, bonjour. You eat? You don't eat. Look at you.
+# Greet @enzo
+Hi! Hello! Do you need anything? I can go. I'll go.
+Hey! Yes! Sorry. Hi.
+# Greet @solene
+Evening. Let me guess. Water, and then not water.
+Hi there. Bar's not open. For you it's a bit open.
+# Greet @moussa
+Good evening. Pass? I'm joking. Pass, though.
+Good evening, {sir|madam}. In you go.
+# Greet @diane
+Hey. Stay like that. No. Lost it.
+Hi. Ignore me, please.
+# Greet @arthur
+Hi! Hey! Big fan. I mean, hi. We're Kiosque. We open. Hi.
+Hello! Is it always this hot down here? I'm not nervous.
+# Greet @lena
+Hi. Is that your pedalboard down there?
+Hey.
+
+# Introduce yes
+Nice one. I'm {self}.
+{self}. Good to meet you.
+Hey. {self}. Welcome.
+{self}. I'll forget your name twice, sorry in advance.
+# Introduce yes busy act:load|act:build|act:check_rig|act:sweep
+{self}. I'd shake, but, gloves.
+{self}. Elbow'll do.
+Hi. {self}. Back in a sec, this is heavy.
+# Introduce yes house
+{self}. Thanks for coming over. Not everybody does.
+Ah, one with a name. {self}.
+{self}, I work here. Any question about the room, ask me.
+# Introduce yes missed house
+{self}. We've met your crew. Good people.
+# Introduce no
+Yeah. We've met.
+We did this already. Twice, now.
+Yeah. You said.
+That's nice. Still {self}.
+# Introduce no crew|band|support
+I know who you are. We share a toilet.
+The bunk above you. That's me. Hi.
+# Introduce no low
+We've met.
+# Introduce @franck
+Franck. Bonjour.
+Franck. You have good shoes? For the stairs. Good.
+# Introduce @yanis
+Yanis. Enchanté. You play guitar? Cool. I... no, nothing. Cool.
+# Introduce @fatou
+Fatou. The kitchen, it's me. You're hungry, you say Fatou.
+# Introduce @momo
+Momo. This is my desk, that's my room, and that hum isn't mine.
+# Introduce @moussa
+Moussa. If I don't know your face at midnight, show me the pass.
+# Introduce @bastien
+Bastien. I run the place. Or it runs me.
+# Introduce @lucile
+Lucile. Lights. I'm the voice from the ceiling.
+# Introduce @enzo
+Enzo! I'm the runner. It's my first week. Is it that obvious?
+# Introduce @ines
+Inès, promoter's side. If something's missing it's my fault, tell me before you tell Nadia.
+# Introduce @diane
+Diane. Three songs, no flash, you won't see me.
+# Introduce @arthur
+Arthur! I know. I mean, I know who you are. Wow. Okay.
+# Introduce @lena
+Léna. Guitar, in the first band. The quiet one.
+# Introduce @solene
+Solène. You drink, I remember. That's the deal.
+# Introduce @callum
+Callum. Hi. I know your stuff. Some of it. All of it.
+# Introduce @ffion
+Ffion. Two F's, one of them's decorative.
+# Introduce @horst
+Kellner, Horst. Horst is fine. Shoes off upstairs.
+
+# HowAreYou
+Yeah, fine. You?
+Can't complain. Nobody'd listen.
+Alright, yeah.
+I've been worse.
+Standing. That counts.
+# HowAreYou good
+Good, actually. Weird, right?
+Really good. Don't tell anyone.
+Great. I had a wall to sleep against.
+# HowAreYou busy
+Busy. Good. Busy.
+Fine. Hold that. Thanks. Fine.
+# HowAreYou busy morning|midday|afternoon
+Ask me at six.
+# HowAreYou low
+Yeah. Fine.
+Tired. It's just tired.
+Bit of a day. It'll go.
+I'm alright. Thanks for asking, though.
+Ask me something else.
+# HowAreYou low close
+Honestly? Meh. Don't make a thing of it.
+Not great. Later, maybe.
+You've got eyes. Leave it for now.
+# HowAreYou tired
+Slept in instalments.
+Two hours, then a bump, then two more.
+I'm done. I'm fine. I'm done.
+What's the word. Horizontal. I want to be horizontal.
+# HowAreYou hungry
+Hungry. Everything else is fine.
+Ask me after food.
+# HowAreYou drunk
+Excellent. Why, who's asking?
+I'm wonderful. Everyone's wonderful.
+# HowAreYou rush
+My hands are still shaking. Look.
+I could do it again. Right now. Again.
+# HowAreYou cold
+Fine.
+Working. Why?
+Since when do you ask?
+# HowAreYou new
+Fine, thanks. You?
+Good. Long day, but good.
+# HowAreYou after
+Wrecked. Good wrecked.
+Feet hurt. Ears hurt. Good show.
+# HowAreYou night
+Quiet's nice.
+Can't switch off yet.
+# HowAreYou @gareth
+Left ear's asleep, right ear's lying. Same as ever.
+Marvellous. I've had half a sandwich.
+# HowAreYou @nadia
+I've been up since six and I've answered forty messages. Thirty were the same question.
+I'll tell you when the last case is in the truck.
+# HowAreYou @kevin
+It's fine.
+Fine. It's fine. Why does everyone ask that?
+# HowAreYou @ruben
+Me? Always good. Is that a croissant?
+# HowAreYou @malik !low
+Handsome and underpaid.
+# HowAreYou @malik low
+Good, good. No, good.
+# HowAreYou @theo
+Voice is... let's not.
+Fine. Whispering's worse than talking, did you know that? Anyway.
+# HowAreYou @sacha
+Okay. I'm doing receipts, so, you know. Okay.
+# HowAreYou @ilse
+Good. Nobody has shouted at me today.
+# HowAreYou @tomasz
+I slept through three countries. Very good.
+# HowAreYou @dylan
+Grand! Grand, yeah. Bit stiff. Grand.
+# HowAreYou @clea
+Amazing. I sold a tote bag to a man who hates bags.
+# HowAreYou @horst
+Thank you, good. The road was dry.
+# HowAreYou @fatou
+Me, I'm good. You, you're thin.
+# HowAreYou @franck
+Ça va. The knees, no. Me, yes.
+# HowAreYou @yanis
+Good, good. Tired. Good.
+# HowAreYou @enzo
+Good! I only got lost once. So far.
+# HowAreYou @momo
+Room's happy, I'm happy.
+# HowAreYou @lucile
+I can see dust on everything from up there. Otherwise good.
+# HowAreYou @arthur
+I'm fine. I'm totally fine. How do you make your hands stop?
+# HowAreYou @callum
+Fine. Yeah. Bit cold. Fine.
+# HowAreYou @priya
+Good. Slept, ran, ate. In that order, for once.
+# HowAreYou @reece
+Can't lie, I miss my boy. But good. You?
+# HowAreYou @moussa
+Good. It is a calm street. I like a calm street.
+# HowAreYou @bastien
+The neighbours haven't called yet. So, good.
+# HowAreYou @solene
+Good. Ask me when there are two hundred of you.
+
+# HowAreYou|Confide opens @theo
+It's been going since Hamburg. The voice. Don't tell them. The label's here tonight.
+# HowAreYou|Confide opens @malik
+I got a call last week. Another band. Bigger. I don't know how to say it, so. I'm not saying it.
+# HowAreYou|Confide opens @sacha
+We're four grand down. I do the accounts, I see it every night. I haven't told them yet.
+# HowAreYou|Confide opens @ruben
+I'm never not hungry, you know that. It's just... three months of rent. So I say I'm not hungry.
+# HowAreYou|Confide opens @kevin
+She turned four yesterday. I called too late. She was asleep already.
+# HowAreYou|Confide opens @nadia
+Eleven months out, this year. There's an office job on the table. I haven't answered. That's all.
+# HowAreYou|Confide opens @gareth
+The left one's louder this year. The ringing. Above eight K I'm mixing from memory. Keep that to yourself.
+# HowAreYou|Confide opens @ilse
+There's a house. Me and Bram. They tell us tomorrow. I keep looking at my phone like an idiot.
+# HowAreYou|Confide opens @tomasz
+I haven't been home in five months. Yesterday I noticed I don't miss it. That scared me a bit.
+# HowAreYou|Confide opens @dylan
+It's my back. Since Cologne, the stairs. If I say it they'll get somebody else, so. I'm not saying it.
+# HowAreYou|Confide opens @clea
+I love this. I love it. And I cry in my bunk like once a week. Is that normal? Don't answer.
+# HowAreYou|Confide opens @horst
+This is my last season. Only Nadia knows. After that, tomatoes.
+# HowAreYou|Confide opens @ffion
+We lose money every day out here. It's on my card. The others think there's a budget.
+# HowAreYou|Confide opens @callum
+I learned guitar off your first record. All of it. There. I've said it. Oh god.
+# HowAreYou|Confide opens @priya
+I'm a nurse. On leave. I've got till Friday to say if I'm going back. I keep running instead.
+# HowAreYou|Confide opens @reece
+I film everything for my son. He's eight months. He'll think I was having a laugh the whole time.
+# HowAreYou|Confide opens @bastien
+Town hall tomorrow. The neighbours again. One day they'll win, and it'll be flats.
+# HowAreYou|Confide opens @ines
+We're forty tickets short. My boss texts me every ten minutes, like I'm hiding them.
+# HowAreYou|Confide opens @momo
+I was in a band once. We nearly... you know. Nearly. I still play the parts, driving.
+# HowAreYou|Confide opens @lucile
+Five more days of work before New Year or I lose my status. Five. It's nothing. It's everything.
+# HowAreYou|Confide opens @yanis
+I play bass. At home. I have a demo. Nobody heard it. Voilà. Now you know.
+# HowAreYou|Confide opens @franck
+The knees, it's finished. Two more years. I count the stairs.
+# HowAreYou|Confide opens @fatou
+My eldest, engineering school! This week! I told everybody. I'm telling you again.
+# HowAreYou|Confide opens @enzo
+You can't tell anyone. The van. I said I had a licence. I don't have a licence.
+# HowAreYou|Confide opens @solene
+I'm writing a book. About people who only meet once. You're probably in it.
+# HowAreYou|Confide opens @moussa
+I taught history, in Bamako. Now I check bags. People tell me more here, to be honest.
+# HowAreYou|Confide opens @diane
+I'm trying to find out if I still like this. Tonight's the test. Don't tell the pictures.
+# HowAreYou|Confide opens @arthur
+My dad's coming. He's never seen me play. He thinks it's a phase. I'm twenty-one.
+# HowAreYou|Confide opens @lena
+I've got an exam at eight tomorrow. In the morning. Nobody in the band knows.
+
+# OfferHelp busy !act:load !act:build !act:check_rig !act:sweep !act:count_merch
+I've got it. Nice of you, though.
+You could bring me a coffee. That'd be help.
+Just keep people off me for ten minutes.
+# OfferHelp busy act:load|act:build|act:check_rig|act:sweep|act:count_merch
+Other end. Mind the wheels.
+Yeah. Hold this. Don't let go.
+That case, that wall. Cheers.
+Take the light one. The one that looks light.
+On three. You're walking backwards.
+You can get the door.
+# OfferHelp busy crew act:load|act:build
+Really? Okay. Those stands. All of them.
+Who are you and what did you do with the guitarist?
+Knees, not back. Go.
+# OfferHelp busy house act:load|act:build
+Ah, thank you. Slowly on the stairs.
+You don't have to. But yes.
+# OfferHelp busy cold
+Bit late. But fine. That one.
+If you want.
+# OfferHelp busy close
+Your hands are worth more than mine. Take the towels.
+Don't you dare lift that. Play guitar tonight. Get the door.
+# OfferHelp free
+Nah, I'm good. Thanks, though.
+Sit down. You're making me nervous.
+# OfferHelp free !show !after !night
+All done. Ask me at load-out.
+Not right now. Half eleven tonight, I'll hold you to it.
+# OfferHelp free cold
+We're fine.
+No. All good.
+# OfferHelp @theo
+Tea. If you're going up anyway. If not, no.
+Honey. That's the whole rider, tonight. Honey.
+# OfferHelp @dylan busy
+Ah, you're a saint. Grab the pedal case. Not that one. Yeah that one.
+Go on so. That amp and me aren't friends today.
+# OfferHelp @franck busy
+You take there. No. There. Good. Doucement.
+Like this, the legs. Voilà. You learn.
+# OfferHelp @yanis busy
+Yes! Thanks. The other side. Heavy, uh? Yes.
+# OfferHelp @nadia
+Yes. Be on time for {next}. That's the help.
+Find me Ruben. Dead or alive.
+# OfferHelp @clea
+Can you fold? Not like that. Can you carry?
+Count the mediums. If you say fourteen I'll cry.
+# OfferHelp @gareth
+You can turn your amp down. No? Then take this end.
+# OfferHelp @tomasz
+Can you see tape on the floor? No? Perfect, neither can I. Look anyway.
+# OfferHelp @ilse
+Coil this. Over, under. No. Over. Under.
+# OfferHelp @fatou
+You can eat. That's helping.
+Bring back your plate. Nobody ever brings back the plate.
+# OfferHelp @momo
+Just don't put a drink on the desk. That's all I ask of humanity.
+# OfferHelp @lucile busy
+Hold the ladder. Don't look up. Well, look up a bit.
+# OfferHelp @enzo
+Oh. No, I'm supposed to help you. Is this a test?
+# OfferHelp @solene
+You can bring glasses back. I'll name a drink after you.
+# OfferHelp @horst
+Thank you, no. You sleep, I drive. It's a good system.
+# OfferHelp @kevin
+Carry a cymbal. One. See how it feels.
+
+# Thank
+No worries.
+Any time.
+S'alright.
+That's the job.
+Don't get used to it.
+# Thank busy
+Yep. Go on.
+Cheers. Mind out.
+# Thank house
+You're welcome. Nice to hear it.
+Pleasure. Most don't say it.
+# Thank cold
+Right. Okay.
+Sure.
+# Thank close
+Ew. Feelings.
+Who are you?
+Buy me a beer and shut up.
+# Thank low
+Yeah. Okay. Thanks.
+That's... yeah. Cheers.
+# Thank after
+Team effort. Mostly me.
+Good night, that. Thanks.
+# Thank @gareth
+You were in tune. That helped.
+Careful, I'll start expecting it.
+# Thank @nadia
+Thank me by being on that bus at {buscall}.
+Noted. I'll frame it.
+# Thank @dylan
+Ah stop. It's only a string.
+# Thank @ilse
+Thank you. Nobody notices monitors until they're bad.
+# Thank @tomasz
+You looked good. I made you look good.
+# Thank @clea
+Aww. Still no free hoodie.
+# Thank @fatou
+There's more. There's always more. Take.
+Good, no? It's my mother's. With less salt.
+# Thank @franck
+De rien. It's normal.
+# Thank @yanis
+Oh. Thank you. I mean, you're welcome.
+# Thank @momo
+My pleasure. The room likes you.
+# Thank @lucile
+Ha. You saw it? The blue? Nobody sees the blue.
+# Thank @horst
+Of course. You arrive alive, I am happy.
+# Thank @enzo
+Really? Nobody... okay! Great! Do you need anything else?
+# Thank @bastien
+Come back next year. And bring that crew.
+# Thank @moussa
+You are polite. It's noted. Good evening.
+# Thank @solene
+See, that's why yours are fuller.
+# Thank @reece
+Love that. Love you. Move.
+
+# Joke yes
+Ha. Okay. That's one.
+Shut up. That's good.
+Write that down. No, don't.
+I hate that I laughed.
+Hah! Get out.
+# Joke yes busy
+Ha. Don't, I'll drop it.
+Stop. I'm holding forty kilos.
+# Joke yes close
+You've been saving that since breakfast.
+That's the third time. Still funny. Damn it.
+You're the reason we can't have nice things.
+# Joke yes low
+Hm. Alright. I needed that.
+# Joke yes house
+Ha! You're allowed to stay.
+# Joke yes drunk
+Say it again. Say it again, slower.
+# Joke no
+Mm.
+Right.
+Is that the joke?
+Okay.
+You tell that one in every city?
+# Joke no busy
+Not now.
+Later, yeah?
+Mate. Hands full.
+# Joke no low
+Not today.
+Yeah. Funny.
+# Joke no cold
+Hilarious.
+You done?
+# Joke yes @gareth
+So we're in Bratislava, and a man says exactly that. He's a dentist now.
+Good. Put it through a compressor, though.
+# Joke yes @malik
+Nooo. Okay, okay, I've got a better one. No I don't.
+You're funny for a rhythm section.
+# Joke yes @kevin
+Heh. I'm still in a bad mood, though.
+# Joke yes @nadia
+I'll laugh at settlement.
+# Joke yes @clea
+I'm putting that on a shirt. Twenty-five euros.
+# Joke yes @dylan
+Ah that's desperate. That's desperate. Tell it to Gaz.
+# Joke yes @horst
+Ha. In Kassel this would be a very good joke.
+# Joke yes @tomasz
+In Polish this is a tragedy. But good.
+# Joke yes @franck
+Hah. I understood nothing. It's good.
+# Joke yes @fatou
+Oh la la. Sit down, you.
+# Joke yes @ffion
+Oh, that's awful. I'm stealing it for between songs.
+# Joke yes @callum
+Haha. Yeah. Sorry. Ha.
+# Joke yes @lucile busy
+I'm on a ladder, idiot. Don't make me laugh.
+# Joke yes @lucile free
+That's so bad I'm keeping it.
+# Joke yes @moussa
+Ha. You may go in for free. You're already in.
+# Joke no @sacha
+I get it. I'm just not laughing.
+# Joke no @nadia
+Good. Is that on the day sheet?
+
+# Compliment
+Ah. Thanks.
+That's nice of you.
+Yeah? Okay. Good.
+Careful, I'll want a raise.
+# Compliment busy
+Cheers. Tell me again when it's working.
+Thanks. Don't jinx it.
+# Compliment low
+Yeah? Didn't feel like it.
+Thanks. I'll take it.
+# Compliment cold
+What do you want?
+Sure. Thanks.
+# Compliment close
+Are you dying?
+Stop it, I'll cry in the truck.
+What did you break?
+# Compliment again
+You said that last time too. I remembered it.
+# Compliment @gareth
+It's the room. And me. Mostly me.
+Two dB off your guitar. That was the whole secret.
+# Compliment @ilse
+You look at me when something's wrong. That's half of it. Most singers look at the ceiling.
+# Compliment @tomasz
+The strobe on the second drop? I waited nine days for that one.
+# Compliment @dylan
+Go 'way. It's gaffer and prayer, that rig.
+# Compliment @momo
+She's a good room. You just have to not fight her.
+# Compliment @lucile
+Eleven lamps and one of them's dying. But thank you.
+# Compliment @franck
+It's thirty years. It's only that.
+# Compliment @fatou
+I know. Take the sauce too.
+# Compliment @kevin
+I was fast. Was I fast? You were slow.
+# Compliment @malik
+I know. No, go on. Which part.
+# Compliment @ruben
+Nobody heard the second verse, right? Good. Then thanks.
+# Compliment @theo
+Thanks. I was hiding behind the reverb.
+# Compliment @sacha
+Thanks. You came in early on the bridge. But thanks.
+# Compliment @clea
+I know what people want before they do. It's always the black one.
+# Compliment @nadia
+Say that to my face when the bus leaves on time.
+# Compliment @horst
+The brake, you don't feel it. That is the art.
+# Compliment @callum
+Really? No. Really? From you?
+# Compliment @ffion
+We'll put that on the poster. Can we put that on the poster?
+# Compliment @arthur
+Oh my god. Can you say that again near my dad?
+# Compliment @lena
+Oh. The solo? I changed it at the last second.
+# Compliment @yanis
+I only carry. But, thank you.
+# Compliment @diane
+Wait till you see it. Then say it.
+
+# Ask !tourmanager
+No idea, sorry.
+Ask Nadia.
+It's on the day sheet. Probably.
+Not my department.
+You're asking me?
+# Ask house
+Hm. Ask Bastien, he'd know.
+I'd have to check.
+# Ask busy !tourmanager
+Not now. Ask Nadia.
+Don't know. Hands full.
+# Ask busy low
+No idea.
+Later.
+# Ask @nadia
+Day sheet.
+It's on the sheet. Everything's on the sheet. I write it for me, apparently.
+# Ask @enzo
+I don't know, but I can find out! Give me ten minutes. Twenty.
+# Ask @bastien
+Now that's one I can't answer.
+# Ask @horst
+This I don't know. Ask me about the road.
+# Ask @franck|@yanis
+Hm. Bastien, he knows.
+# Ask ?toilet
+Backstage, off the corridor. There's one. For everyone.
+The one upstairs by the restaurant is cleaner. You didn't hear it from me.
+Off the corridor. Knock. Then knock again.
+# Ask ?toilet bus
+Not on the bus. Number one only. Venue, through the courtyard.
+In the venue. Courtyard, by the stairs. Run.
+# Ask ?toilet bus @horst
+In my bus, only the small business. The big business is in the building.
+# Ask ?toilet house|promoter
+Upstairs, by the restaurant. The backstage one, bring courage.
+# Ask ?toilet @ruben
+Upstairs one. Clean. The lock works. Tell no one.
+# Ask ?shower
+One shower. Off the corridor. Go now, nobody's in it.
+Backstage. One. Fourteen people. Do the maths.
+Off the corridor. Take a towel, count it as a win.
+# Ask ?shower @nadia
+Off the corridor. Hot water's not infinite, so don't write an album in there.
+# Ask ?coffee
+Upstairs bar. It's proper coffee, too.
+# Ask ?coffee morning|midday|afternoon
+Upstairs. Or the bakery, if you want to see daylight.
+# Ask ?coffee @fatou
+Sit. I make you one.
+# Ask ?food
+Upstairs, the restaurant. Lunch from {lunch}, dinner {dinner}.
+Restaurant upstairs. Go before the support band finds it.
+Dinner's at {dinner}. Upstairs. It smells good already.
+# Ask ?food @fatou
+You're hungry? Why you ask and don't sit? Sit.
+# Ask ?city
+Paris. You're in Paris.
+Paris, love. Big tower, small coffee.
+Seriously? {city}. {venue}.
+# Ask ?city close
+You're in {city}. It's a Thursday or something. Hold my hand.
+# Ask ?wifi
+Code's on the office door.
+Office door. It barely works, so enjoy.
+# Ask ?bus !tourmanager
+Bus call's {buscall}. That's wheels, not shoes.
+{buscall}. Be early, she's not joking.
+# Ask ?bus @nadia
+{buscall}. Wheels at {buscall}. Not "I'm just saying goodbye" at {buscall}.
+# Ask ?bus @horst
+{buscall}, I turn the key. Then I drive. With you or without you, but better with.
+# Ask ?guest !tourmanager
+Nadia does the list. Get it in before doors, {doors}.
+List goes through Nadia. Bring chocolate.
+# Ask ?guest @nadia
+Name, spelling, how many. Now. Not at five to doors.
+I've got one spot left and it's not yours. Fine. Who?
+# Ask ?sold
+{sold} out of {cap}. Could be worse. Has been worse.
+{sold} presale. They'll do some on the door.
+# Ask ?sold @ines
+{sold}. {cap} capacity. I'm smiling, look at me smiling.
+# Ask ?help
+Be at {next}, {nexttime}. That'd do.
+Load-out. Come find me at load-out.
+# Ask ?time
+You've got {next} at {nexttime}.
+{nexttime}, {next}. It's on the sheet.
+Next is {next}. {nexttime}. Breathe.
+# Ask ?time @nadia
+{next}, {nexttime}. You have the sheet. I sent the sheet. I love that sheet.
+# Ask ?time @kevin
+{nexttime}? I just go when people start running.
+# Ask ?person found there
+{who}? {where}, last I saw.
+Try {where}.
+{where}. Probably.
+# Ask ?person found walking
+Just missed <him|her>. Headed for somewhere <he|she> won't tell you.
+Walked past two seconds ago. Fast.
+# Ask ?person gone
+{who}'s not here.
+Haven't seen <him|her> since this morning.
+# Ask ?person self
+You're looking at [him|her].
+That's me. What have I done?
+
+# Confide yes
+Mm.
+Yeah. I get that one.
+Shit. Okay.
+Sit down a minute.
+That's a lot to carry around in a bus.
+I'm not going to say anything clever. But I heard you.
+# Confide yes close
+Come here. Idiot.
+You should've said. No, I know. I wouldn't have either.
+Okay. We're going for a walk. Ten minutes. Come on.
+# Confide yes close !tourmanager
+Does Nadia know? You could tell Nadia. She's good at this, actually.
+# Confide yes night
+Everything's bigger at this hour. Doesn't mean it's not real.
+Stay up a bit. I'm not tired. I'm lying, but stay.
+# Confide yes busy
+Hang on. Let me put this down. Go on.
+# Confide yes @gareth
+I did a whole tour like that once. I should've told somebody. So. Good that you did.
+# Confide yes @nadia
+Right. Do you want me to do something, or do you want me to know? Both's fine.
+# Confide yes @kevin
+It's not fine, then. Okay. Good. I thought it was only me.
+# Confide yes @malik
+Hey. No joke. I'm here. That's not a joke either.
+# Confide yes @ruben
+You want half of this? It's not a solution. It's a sandwich.
+# Confide yes @sacha
+Thanks for telling me. I mean it. I don't have an answer.
+# Confide yes @reece
+Nah, that's real. That's real. Take your time.
+# Confide yes @fatou
+Oh, mon petit. Sit. You don't have to talk. You eat, I'm here.
+# Confide yes @horst
+On the road at night one thinks a lot. It's good to say it in daylight.
+# Confide yes @clea
+Okay, hug. No? Okay, no hug. Chair next to mine, then.
+# Confide no
+Oh. Uh. Right.
+I'm... sorry. That's rough.
+You should maybe talk to someone who knows you.
+Hey. I don't really know what to say. But okay.
+# Confide no busy
+Sorry, I can't, right this second. Is someone from your lot around?
+# Confide no house
+Ah. That's hard. You have friends here, with you? Go find them.
+
+# Complain yes
+Tell me about it.
+Every. Single. Day.
+I know. I KNOW.
+And the stairs. Don't get me started on the stairs.
+Preach.
+# Complain yes low
+Yeah. Same.
+# Complain yes @kevin
+Finally, somebody honest.
+# Complain yes @gareth
+You should've seen the nineties. No, you shouldn't.
+# Complain yes @ruben
+Yeah, and lunch was small.
+# Complain no !tourmanager
+Mm-hm.
+Okay.
+Somebody has it worse, probably.
+Tell Nadia. She loves that.
+# Complain no busy
+I've been up since eight. Try me.
+You want to swap?
+You slept. I lifted. Go on, though.
+# Complain no house
+Mm. The stairs were here before all of us.
+# Complain no cold
+Poor you.
+Write it down. Put it in the box. There's no box.
+# Complain no @nadia
+Is it on fire? Is somebody bleeding? Then after {next}.
+# Complain no @franck
+Hm. You carry the bass cabinet, after we talk.
+# Complain no @dylan
+Ah here. I've been on them stairs since ten.
+
+# Snap
+Wow. Okay.
+Say that again, slower.
+Right. I'll pretend I didn't hear it.
+Nice. Really nice.
+Get out of my way, then.
+# Snap busy
+I'm working. You could try it.
+Not now. Actually, not ever, like that.
+# Snap close
+Okay. Ouch.
+That's not you. Go eat something.
+Don't. Not with me.
+# Snap low
+...Okay.
+Yeah. Thanks for that.
+# Snap house
+We don't talk like that here.
+This is my house. Try again.
+# Snap cold
+There it is.
+Everybody told me. I said no, give {him|her} a chance.
+# Snap @nadia
+I'm going to walk away, and when I come back you'll be a different person.
+# Snap @gareth
+Thirty years, son. You're not even in the top fifty.
+# Snap @dylan
+Jaysus. Alright. Tune your own guitar so.
+# Snap @kevin
+Oh, we're doing this? No. I'm not doing this.
+# Snap @fatou
+In my kitchen? No. Out.
+# Snap @moussa
+Take a breath, my friend. We both have a long night.
+# Snap @franck
+Hm. Okay. Okay.
+# Snap @callum
+Oh. Sorry. I'll... yeah.
+# Snap @horst
+In my bus, we are polite.
+# Snap @clea
+Excuse me? Try that with somebody who doesn't handle your money.
+
+# Apologise yes
+Yeah. Alright. We're good.
+Forget it.
+Takes guts. Okay.
+Fine. You're buying.
+Done. It's done.
+# Apologise yes busy
+Yeah, okay. Grab that end and we're even.
+# Apologise yes close
+You're an idiot. Come here.
+I was going to stay angry till Cologne. Fine.
+# Apologise yes crew !backline
+Alright. Say it to Dylan too, he did your half.
+# Apologise yes house
+It's nothing. Thank you for saying it.
+# Apologise yes @nadia
+Good. Apology accepted, alarm clock required.
+# Apologise yes @kevin
+I was a dick too. A bit. Less than you.
+# Apologise yes @gareth
+Accepted. I've had worse from better.
+# Apologise yes @dylan
+Ah you're grand. Don't be going soft on me.
+# Apologise yes @franck
+Bon. It's good. It's forgotten.
+# Apologise no sore
+Not yet.
+Give it an hour.
+Mm. I'm still in it.
+You're sorry now. Ask me tonight.
+# Apologise no !sore
+For what?
+What did you do?
+You're fine. Weird, but fine.
+Should I be worried?
+# Apologise no !sore missed
+For load-in? Nobody expected you. Bring coffees, though.
+Ah, we'd have been slower with you.
+# Apologise no !sore missed busy
+It's done now. Load-out's at {loadout}, just saying.
+# Apologise no !sore missed @dylan
+Would've been handy, not gonna lie. You're grand.
+# Apologise no !sore missed @nadia
+It's not your job. It's just nice. At load-out, be nice.
+# Apologise no !sore missed @franck
+We are four, we do it. Next time you come, we are five.
+
+# Gossip yes
+No. Go on.
+I didn't hear that. What else?
+I knew it. I knew it.
+You're terrible. And?
+Shh. Walls.
+# Gossip yes night
+At this hour? Okay, quick.
+# Gossip yes @clea
+Wait. Wait. Start from the beginning, I've got a queue in an hour.
+# Gossip yes @malik
+Nooo. I called it. In Hamburg I called it.
+# Gossip yes @gareth
+I've known that since Tuesday. Sound travels to me, love.
+# Gossip yes @solene
+A bartender never repeats. So, tell me everything.
+# Gossip yes @ffion
+Oh, you lot are better than telly.
+# Gossip no
+Tell them, not me.
+Not my business.
+I'd rather not.
+Yeah, I'm not doing that.
+# Gossip no busy
+I've got work.
+# Gossip no @sacha
+If it's true, say it to them. If it's not, don't say it to me.
+# Gossip no @nadia
+If it's a problem, it's my problem. If it's not, I don't want it.
+# Gossip no @horst
+What is said on the bus stays on the bus. Also from you.
+# Gossip no @ilse
+I have fourteen microphones open. I hear enough.
+
+# Invite yes
+Yeah, go on.
+Five minutes. Let's go.
+You had me at "want to".
+Lead the way.
+Yes. God, yes.
+# Invite yes close
+You're paying, right?
+I was hoping you'd ask. I wasn't going to say it.
+# Invite yes low
+Yeah. Okay. Could do with some air.
+# Invite yes evening|after
+One. I mean it. One.
+# Invite yes @ruben
+Is there food there? Doesn't matter. Is there, though?
+# Invite yes @priya
+Only if we walk. Fast.
+# Invite yes @kevin
+If nobody talks to me, yes.
+# Invite yes @tomasz
+Outside? With the sun? For you, okay.
+# Invite yes @callum
+Me? Yeah. Yes. Okay.
+# Invite no
+Can't. Work.
+Not now. Next time, for real.
+I'm wiped. Go without me.
+Rain check.
+# Invite no busy
+Look at this. Does this look finished?
+Bring me one back.
+# Invite no low
+Not feeling it. Thanks, though.
+I'm going to lie down.
+# Invite no cold
+I'm good, thanks.
+# Invite no @nadia
+In my next life.
+# Invite no @theo
+Smoke, noise, people. No. Bring me tea?
+# Invite no @horst
+I sleep now. So you live later.
+
+# Bye
+Yep. Later.
+See you.
+Go on, then.
+Later.
+# Bye busy
+Yep.
+Mind the step.
+# Bye evening
+Have a good one.
+Break something. Not a string.
+# Bye after
+Good night. Good one tonight.
+See you on the next one.
+# Bye night
+Night. Curtain.
+Go to bed.
+# Bye close
+Finally.
+Don't get lost. Or do.
+# Bye house after
+Safe road. Come back.
+See you on the next one.
+# Bye cold
+Bye.
+# Bye @nadia
+{next}. {nexttime}. I'm watching you.
+# Bye @fatou
+Take a banana.
+# Bye @moussa
+Good evening. Mind the street, people drive like poets.
+# Bye @horst
+Sleep well. Curve in ten minutes, then straight.
+
+# Check
+Hey. Put that down a second. You mean the tour, or you?
+Hang on. Say that again. Is that a joke, or are you not okay?
+Stop. Look at me. The tour, or you?
+Hey. I'm not laughing at that one. What do you mean?
+# Check busy
+Wait. Let me put this down. You mean today, or... everything?
+# Check close
+Hey. No. Talk to me. You mean this place, or you mean you?
+
+# Any
+Mm-hm.
+Yeah, maybe.
+If you say so.
+Right.
+Hm.
+
+# Sms partner cross
+you were online at 2. i'm not angry i just want to know if i still exist
+ok.
+i saw you read it
+whatever time you finish, i'll be asleep by then. again
+i told my whole day to the cat last night. he read it and didn't answer either
+i don't need a novel. one word. i'm not asking for much
+your mum called ME to ask how you are
+# Sms partner cross ?silent
+you read it. two blue ticks. that's all i got
+so you're alive, your bass player posted a kebab
+i waited up. stupid
+# Sms partner cross ?sorry
+i know you're sorry. i'd like you to be here
+ok. call me before the show, not after. please
+# Sms partner fine
+the neighbour's cat came in and slept on your hoodie. i let him
+made too much pasta again. still cook for two
+did you eat something with a colour in it
+saw a van like yours and waved. it wasn't you
+# Sms partner fine ?luck
+have a good one tonight. look at the back row, that's where i'd be
+break a string. just one
+# Sms partner fine ?after
+so? how was it
+you'll be loud and stupid now. call me anyway
+# Sms partner fine ?night
+going to sleep. hope it was a good one x
+# Sms partner ?miss
+your side of the bed is cold and i'm using it for laundry
+# Sms partner ?call
+can you call before 6? nothing serious. well. call me
+# Sms mother
+hello darling are you eating properly. where are you now
+i watched the video. it is very loud but you look happy. stand up straight
+it was on the news, the weather. have you got a scarf. mum
+# Sms father
+all good here. tell the driver to go easy. dad
+saw a photo. good crowd. dad
+# Sms manager
+quick one: 15 min podcast today? they're flexible (they're not)
+label wants something real from backstage. real but not too real
+tonight's {sold}. don't worry. can you guys do a post
+# Sms tourmanager
+{next} is {nexttime}. thumbs please
+bus is at {buscall}. i need everyone. everyone includes you
+you good? come get a coffee when you're up, no agenda
+i have 3 thumbs. there are 9 of you
+# Sms bandmate
+you awake
+who is snoring. if it's the driver we have a problem
+found a toilet. clean. lock works. tell no one
+where are you. there's food
+# Sms bandmate ?sorry
+i was a dick earlier. not about you. kebab?
+# Sms crewmate
+you left your tuner on the floor. i stepped on it. it's fine. are you
+can you come to the stage when you can. nothing's broken. yet
+# Sms friend
+yooo you're in town!! can you get me and julie in? she loves you guys (what's the band name again)
+that was insane last time. come eat at ours when you're back
+bro we're at the door they don't have my name
+
+// ---- People with hardly any English: French slips in.
+# Greet foreign
+Bonjour.
+Salut. Hello.
+Hello. Ça va?
+# Greet foreign evening|show|after|night
+Bonsoir.
+Salut. Still here, you.
+# Introduce no foreign
+Yes, yes. I know you.
+We said already, no?
+# HowAreYou foreign
+Ça va, ça va. And you?
+Good. Tired, but good.
+Comme ci. It's work.
+# OfferHelp foreign busy
+Yes. Here. Doucement.
+Ah, merci. Take there. No, there.
+# OfferHelp foreign free
+No, no. It's finished. Merci.
+Sit. It's good. Everything is good.
+# Thank foreign
+De rien.
+It's nothing. It's normal.
+Avec plaisir.
+# Joke yes foreign
+Ha! I don't understand. But ha.
+Pas mal. Pas mal!
+# Joke no foreign
+Hm? Sorry, my English.
+Not now. After, after.
+# Compliment foreign
+Ah. Merci. That's nice.
+You think? Bon. Merci.
+# Ask foreign
+Hm. I don't know, this. Ask Bastien.
+Pardon? Slowly.
+# Ask ?toilet foreign
+There. The corridor. No, not there. There.
+Up, near the restaurant. Better.
+# Ask ?shower foreign
+The corridor. One. Only one.
+# Ask ?coffee|?food foreign
+Upstairs. The restaurant. Fatou, she's upstairs.
+# Ask ?time|?bus|?guest|?sold foreign
+Bastien. He knows the hours.
+# Ask ?person foreign
+Hm. I saw, but where... I don't know.
+# Confide yes foreign
+Ah. Merde. Sit.
+I don't have the words in English. But I understand.
+# Confide no foreign
+Ah... Pardon. My English is not good for this.
+You have friends here, no? Go see them.
+# Complain yes foreign
+Ah, oui. Oui, oui, oui.
+Every day the same. Every day.
+# Complain no foreign
+Hm. Me, I carry since ten hours.
+C'est la vie, no?
+# Snap foreign
+Ho. Doucement.
+Speak nicely. Even in English I hear.
+# Apologise yes foreign
+It's good. It's forgotten.
+Allez. No problem.
+# Apologise no sore foreign
+Hm. Not yet.
+Later. After.
+# Apologise no !sore foreign
+Why sorry?
+For what? It's nothing.
+# Gossip yes foreign
+Non! No. And then?
+I say nothing. But I listen.
+# Gossip no foreign
+I don't know this person. Good.
+Hm. No. Not me.
+# Invite yes foreign
+Yes. Allez. Five minutes.
+With pleasure. You pay?
+# Invite no foreign
+Can't. Work. Next time.
+No, thank you. I'm finished, me.
+# Bye foreign
+Salut. À plus.
+Yes. See you. Ciao.
+# Check foreign
+Attends. Wait. You say a joke, or it's not good, you?
+# Any foreign
+Hm.
+Oui, oui.
+Yes. Maybe.
+
+// ---- The player says nothing.
+# Ignore
+Okay. Good talk.
+...Right, then.
+You're somewhere else, aren't you.
+Hello? Anyone in?
+Take your time.
+# Ignore busy
+Well. I've got this to do.
+If it comes back to you, I'm here all day.
+# Ignore close
+You've got the face again. The far-away one.
+We can also just stand here. I like it.
+# Ignore low
+Yeah. Me too.
+# Ignore cold
+Mm. Thought so.
+# Ignore new
+...Do you need something?
+# Ignore foreign
+Hm. Okay. Bon.
+# Ignore @nadia
+I bill by the minute.
+# Ignore @gareth
+I'll take that as applause.
+# Ignore @fatou
+You don't talk, you eat. Good system.
+
+# Confide ?prelude yes
+Go on.
+Yeah. Sit.
+Course. Is it bad?
+I'm listening. Properly.
+# Confide ?prelude yes busy
+Hang on. Two seconds. Okay. Go.
+# Confide ?prelude yes close
+That's never a good start. Go on, then.
+# Confide ?prelude no
+Uh. Sure?
+Me? Okay. If you want.
+# Confide ?prelude foreign
+Yes. Sit. Slowly, the English.
+
+# Ask ?long
+Long enough to know where the good plug is.
+Too long. Ask my back.
+# Ask ?long crew
+On this one? Since the first day. Feels like since the first tour.
+# Ask ?long house
+Long enough. I know which step is loose.
+# Ask ?long @franck
+Thirty years. The stairs, they were already there.
+# Ask ?long @enzo
+It's my first week! Is it going okay? Do you think it's going okay?
+# Ask ?long @yanis
+Not long. My arms say long.
+# Ask ?long @momo
+Long enough. She tells me when something's wrong. The room, I mean.
+# Ask ?long @bastien
+Long enough to have seen every band behave badly once.
+# Ask ?long @fatou
+Long enough to know who washes his plate.
+# Ask ?long @lucile
+Long enough to hate that lamp. That one. There.
+# Ask ?long @moussa
+Some years. Before, I taught children. Same job, louder now.
+# Ask ?long @solene
+Long enough. People think I'm new every night. I like that.
+# Ask ?long @gareth
+Thirty years of this. I came in to fix a cable.
+# Ask ?long @horst
+Longer than you play, I think.
+# Ask ?long @clea
+First tour! Ever! I know where everything is, though. I made labels.
+# Ask ?what @fatou
+It's good, that's what it is. You sit, you taste, then you ask.
+# Ask ?what
+It's what it looks like. I think.
+
+// ---- On the phone, from home.
+# Greet far
+Hey. There you are.
+Oh. It's you. Hi.
+Hi stranger.
+# Greet far low
+Hi.
+You've got two minutes or a real minute?
+# HowAreYou far
+Okay. Long day. You?
+Fine. Quiet. It's very quiet here.
+# HowAreYou far low
+Tired. Tired of the quiet, mostly.
+You can hear how I am.
+# Apologise far yes
+Okay. Thank you. That's all I wanted, you know.
+Alright. Just... don't vanish on me.
+# Apologise far no
+You said that on Tuesday.
+Mm. I need a bit longer than that.
+# Confide far
+Oh, love. Go on.
+Tell me. I've got my shoes off, I've got time.
+# Ask far
+I don't know, you're the one who's there.
+Hang on, I'll look. No. No idea.
+# Thank far
+Don't thank me. Come home in one piece.
+# Joke far yes
+Idiot. I missed that.
+# Joke far no
+Yeah. Not tonight.
+# Compliment far
+Stop it. Say it again.
+# Complain far
+You chose it. I know. I know you know.
+# Snap far
+Okay. I'm going to hang up before we say something.
+# Invite far
+I'd love that. When you're back. An actual date, with plates.
+# Gossip far yes
+No! Him? No.
+# Bye far
+Night. Eat something.
+Okay. Go. Break a leg, or whatever it is.
+Love you. Go.
+# Ignore far
+Are you still there?
+I can hear you breathing. That's something.
+# OfferHelp far
+From there? With what, a guitar?
+# Any far
+Mm-hm. I'm listening.
+
+// ---- The player talks to the machine instead of the person.
+# Meta
+What?
+Who are you talking to?
+You need water. And a nap.
+Is that a lyric?
+Say that again in human.
+# Meta low|tired
+Not now. Whatever that is.
+# Meta foreign
+Hm? No. In French, please.
+# Meta @horst
+You are tired. It's normal. Sit.
+# Meta @gareth
+Lad's gone. It's day nine. It happens to all of them.
+# Meta @nadia
+Drink something. Not that.
+
+# Ask ?give
+Not mine to give. Ask Nadia.
+You can ask. Answer's no, but you can ask.
+Depends. Is it coming back?
+# Ask ?give @nadia
+Write it down, sign it, bring it back. In that order.
+# Ask ?give @clea
+Staff price. And you tell me when you take one. Every time.
+No. Okay, the one with the hole. Fifteen. And you tell me.
+# Ask ?give @dylan
+Ask me again when it's not the only one I have.
+# Ask ?give @fatou
+Take. But the bowl, it comes back.
+# Ask ?give foreign !@fatou
+Not to me, this. Ask Bastien.
+
+# Any
+Ask me later.
+Good question.
+# Any !busy
+Tell me about it.
+Yeah?
+Go on, I'm half listening.
+# Any busy
+Yeah. Hold that thought.
+# Any close
+You say that every time.
+# Any foreign !busy
+Ah bon?
+
+// ---- A real question, about nothing on the day sheet.
+# Opinion
+Depends who's asking.
+Honestly? I'd have to think about it.
+Ask me after midnight. I'm more honest.
+Yes. No. It's complicated.
+Better than Hamburg.
+# Opinion busy
+Yes. Probably. Can I finish this?
+# Opinion low
+I've got no opinions left today.
+# Opinion close
+You know the answer. You want me to say it out loud.
+# Opinion cold
+Do you want the truth or an answer?
+# Opinion @gareth
+Honestly? A bit too much of it. Lovely, but a lot.
+It'll be fine with people in.
+# Opinion @momo
+She's old, she's honest. Treat her gently and she sings.
+# Opinion @nadia
+I'll have an opinion when we're on time.
+# Opinion @dylan
+Ah she's grand. Don't hit her like a donkey and she'll hold.
+# Opinion @kevin
+It's fine. Everything's fine. Next question.
+# Opinion @malik
+Good. Not me good. But good.
+# Opinion @sacha
+Do you want the kind version?
+# Opinion @ruben
+I liked it. I like everything. Ask someone meaner.
+# Opinion @theo
+Ask me when I've got a voice to say it with.
+# Opinion @ilse
+It was fine. If it's not fine, I tell you. You'll know.
+# Opinion @tomasz
+It was too bright. Life, I mean. Everything.
+# Opinion @clea
+I love it. I love all of it. Is that bad?
+# Opinion @lucile
+From up there you all look the same. Small, and a bit lost.
+# Opinion @bastien
+I've seen better. I've seen a lot worse.
+# Opinion foreign
+Hm. It's good. I think it's good.

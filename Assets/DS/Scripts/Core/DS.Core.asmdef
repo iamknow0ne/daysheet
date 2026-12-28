@@ -1,0 +1,1 @@
+{ "name": "DS.Core", "rootNamespace": "DS", "references": ["DS.Sim"], "autoReferenced": true, "noEngineReferences": false, "includePlatforms": [] }

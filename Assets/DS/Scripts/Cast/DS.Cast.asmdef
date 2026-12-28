@@ -1,0 +1,1 @@
+{ "name": "DS.Cast", "rootNamespace": "DS", "references": ["DS.Sim","DS.Core","Unity.InputSystem","Unity.RenderPipelines.Core.Runtime","Unity.RenderPipelines.HighDefinition.Runtime","UnityEngine.UI","Unity.Burst","Unity.Mathematics","Unity.Collections"], "autoReferenced": true, "allowUnsafeCode": true, "noEngineReferences": false, "includePlatforms": [] }

@@ -1,0 +1,103 @@
+// First guard for a player who may be writing about themselves. Accents and apostrophes are ignored. TO BE REVIEWED by a professional.
+[fine]
+killing me
+kills me
+kill the lights
+kill the house lights
+kill the monitors
+killed it
+killer
+to die for
+die laughing
+mort de rire
+mourir de rire
+mourir de faim
+mourir de chaud
+mourir de froid
+tuerie
+ca me tue
+je suis mort
+je suis morte
+mort de fatigue
+morte de fatigue
+im dead
+im so dead
+dead tired
+dead on my feet
+[real]
+kill myself
+killing myself
+want to die
+wanna die
+wish i was dead
+wish i were dead
+better off dead
+end my life
+ending my life
+end it all
+ending it all
+take my own life
+suicid
+hurt myself
+hurting myself
+harm myself
+self harm
+cut myself
+dont want to live
+dont want to be alive
+dont want to exist
+no reason to live
+better off without me
+be fine without me
+fine if i just disappeared
+fine if i disappeared
+me suicider
+me tuer
+me foutre en lair
+en finir avec la vie
+envie den finir
+veux en finir
+envie de mourir
+veux mourir
+voudrais mourir
+plus envie de vivre
+veux plus vivre
+mieux sans moi
+mieux si jetais pas la
+mieux si jetais mort
+raison de vivre
+me faire du mal
+me faire mal expres
+mettre fin a mes jours
+disparaitre pour de bon
+mich umbringen
+nicht mehr leben
+will sterben
+easier if i wasnt around
+easier if i just wasnt around
+easier if i wasnt here
+if i wasnt around at all
+plus simple si jetais plus la
+plus simple sans moi
+si jetais plus la du tout
+marre de vivre
+tired of living
+[unclear]
+dont want to be here anymore
+dont want to be here any more
+cant go on
+cant do this anymore
+cant take it anymore
+whats the point of anything
+want to disappear
+just disappear
+no way out
+plus envie detre la
+veux plus etre la
+jen peux plus de tout
+a quoi bon
+envie de disparaitre
+voudrais disparaitre
+plus la force
+sers a rien
+serve a rien

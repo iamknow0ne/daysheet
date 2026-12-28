@@ -1,0 +1,1 @@
+{ "name": "DS.Ui", "rootNamespace": "DS", "references": ["DS.Sim","DS.Core","Unity.TextMeshPro","Unity.InputSystem","Unity.RenderPipelines.Core.Runtime","Unity.RenderPipelines.HighDefinition.Runtime","UnityEngine.UI"], "autoReferenced": true, "noEngineReferences": false, "includePlatforms": [] }

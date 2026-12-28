@@ -1,0 +1,1369 @@
+// Répliques écrites, français. En-têtes : # Kind tag tag !tag. Voir Bank.cs. {a|b} joueur homme|femme, [a|b] celui qui parle, <a|b> celui dont on parle.
+
+# Greet
+Salut.
+Ça va ?
+Yo.
+Ah, salut.
+# Greet morning
+Bonjour. Enfin, bonjour.
+Café d'abord. Après on se dit bonjour.
+Ah, ça s'est levé.
+Me parle pas tout de suite. Je charge.
+Salut. T'es dans quelle ville, toi ?
+# Greet midday
+Tiens. T'as mangé ?
+Ah, t'es debout.
+Bon appétit. Ou bonjour. Je sais plus.
+# Greet afternoon
+Re.
+On s'est déjà vus, nous, non ? Re.
+# Greet evening
+Bonsoir.
+Ça va être l'heure, là.
+Les portes sont ouvertes, tiens-toi bien.
+# Greet after
+Hey. C'était bien, ça.
+Encore debout ?
+# Greet night
+Tu dors pas non plus ?
+Chut. Y en a qui font semblant de dormir.
+# Greet busy
+Salut. Gaffe au câble.
+Attention les pieds. Salut.
+Ouais, deux secondes.
+Salut. Pas là. Voilà, là c'est bien.
+# Greet low
+Salut.
+Mm. Salut.
+Ouais. Salut. Fais pas gaffe.
+# Greet new house|promoter|local
+Bonjour.
+Bonjour. T'es avec le groupe ?
+Salut. T'as trouvé l'escalier, alors.
+Bonjour, bienvenue.
+# Greet new busy house act:load|act:build
+Bonjour. Attention, c'est lourd.
+Bonjour, deux secondes, j'ai les mains prises.
+# Greet cold
+Ah. Salut.
+Mm.
+'Jour.
+# Greet cold missed
+Bonjour. On s'est débrouillés.
+Tiens. Le groupe.
+Bonsoir, tu veux dire.
+# Greet missed crew
+V'là les artistes. Bien dormi ?
+Le load-in est fini. De rien.
+Pile à l'heure. Y a plus rien à porter.
+Salut. T'as raté l'escalier. Tous les étages.
+# Greet close
+Oh non. Pas toi.
+Oh, ça marche.
+T'as une sale gueule. Bonjour.
+Regardez ce que le bus a recraché.
+Tiens, {mon guitariste préféré|ma guitariste préférée}. Après tous les autres.
+# Greet close bus
+Pousse-toi de ma lumière. Salut.
+Bonjour, {voisin|voisine}.
+# Greet again
+Oh ben ça. T'es {revenu|revenue}.
+Je connais cette tête. En plus vieille.
+Hé ! T'es encore {vivant|vivante}, toi ?
+# Greet tired
+Salut. On est quel jour ?
+Salut. Je suis là. Le corps, en tout cas.
+# Greet rush
+T'as entendu ça ? T'as entendu ?
+Mais c'était n'importe quoi. C'était trop bien.
+# Greet @gareth
+Salut, mate. Alors, on est à Bratislava... Non. On est où ?
+Ah. Le bruit de gauche. Hello.
+Bonjour, trouble. Baisse ton ampli.
+# Greet @nadia
+T'es {levé|levée}. Notez-le quelque part, quelqu'un.
+Salut. Prochain truc : {next}, {nexttime}. Répète.
+Bien. Un de moins à chercher.
+# Greet @theo !low
+Salut. Je parle pas trop aujourd'hui.
+Hm. 'Jour.
+# Greet @theo low
+Salut.
+J'économise.
+# Greet @malik
+Heyyy, la belle au bois dormant. Enfin, au bois dormant.
+Ah {le voilà|la voilà} ! T'as bossé tes plans ? T'as pas bossé tes plans.
+Frère. C'est quoi, ces cheveux ?
+# Greet @sacha
+Salut. Tu dois six euros à la caisse.
+Salut. Ton réveil a sonné, au fait. On l'a tous entendu.
+# Greet @ruben
+Mon ami ! Y a du pain ?
+Ayyy. T'as mangé ? T'as vu à manger quelque part ?
+Heeey. Meilleur jour de la semaine. On est quel jour ?
+# Greet @kevin morning|midday
+Non.
+Pas avant le café.
+C'est bientôt fini ?
+# Greet @kevin !morning
+Salut. Ça va. C'est bon, ça va.
+Ah, un guitariste. Mes condoléances.
+# Greet @ilse
+Salut. T'as dormi avec tes ears ou quoi ?
+Bonjour. Ton boîtier est chargé.
+# Greet @tomasz
+C'est la lumière du jour, ça ? Ferme.
+Salut. Touche pas au rideau.
+# Greet @dylan
+Morning ! Putain, l'escalier, ici. Jaysus.
+Salut ! Tes guitares sont montées, accordées, tu touches pas.
+Ça va ? Grand. Reste pas là.
+# Greet @clea
+Coucouuu. Si c'est pour un hoodie, c'est non.
+Hé, toi ! Pose pas ton café sur mes tee-shirts.
+# Greet @horst
+Bonjour. Les chaussures.
+Bonjour. Bien dormi ? Bon. J'ai conduit doucement.
+# Greet @ffion
+Oh, hello. La tête d'affiche nous parle.
+Salut. On vous a piqué deux bouteilles d'eau. J'avoue tout de suite.
+# Greet @callum
+Oh. Salut. Hey.
+Salut. Euh. Bonjour.
+# Greet @priya
+Morning ! J'ai fait huit bornes. Et toi ?
+Salut. Y a un parc. Tu détesterais.
+# Greet @reece
+Salut, {chef|cheffe}. Tranquille.
+Hey, hey. Y a pas le feu.
+# Greet @bastien
+Bonjour, bienvenue. On fume dans la cour, pas dans l'escalier.
+Salut. T'es du bus ? Le café c'est en haut.
+# Greet @ines
+Salut ! Pardon, le téléphone. Salut !
+Coucou ! T'as besoin d'un truc ? Dis non.
+# Greet @momo
+Bienvenue dans la meilleure salle de Paris. Je suis pas objectif.
+Salut l'{ami|amie}. Première fois en bas ?
+# Greet @lucile
+Salut. En haut. Non, plus haut.
+Bonjour de l'échelle.
+# Greet @yanis
+Salut ! Euh. Bienvenue.
+Bonjour. C'est vous, ce soir ? Trop bien. Enfin, bonjour.
+# Greet @franck
+Bonjour.
+Bonjour. Attention à la troisième marche.
+# Greet @fatou
+Bonjour {mon grand|ma grande}. Essuie tes pieds.
+Ah, bonjour. T'as mangé, toi ? Non, t'as pas mangé. Regarde-moi ça.
+# Greet @enzo
+Salut ! Bonjour ! T'as besoin d'un truc ? Je peux y aller. J'y vais.
+Hé ! Oui ! Pardon. Salut.
+# Greet @solene
+Bonsoir. Attends, je devine. De l'eau, et après, pas de l'eau.
+Salut. C'est pas ouvert. Pour toi c'est un peu ouvert.
+# Greet @moussa
+Bonsoir. Le pass ? Je plaisante. Mais le pass, quand même.
+Bonsoir, {monsieur|madame}. Entrez, entrez.
+# Greet @diane
+Bouge pas. Si. Trop tard.
+Salut. Je suis pas là, fais comme si.
+# Greet @arthur
+Salut ! Bonjour ! Je suis fan. Enfin, salut. On est Kiosque. On ouvre. Salut.
+Bonsoir ! Il fait toujours aussi chaud, en bas ? Je suis pas stressé.
+# Greet @lena
+Salut. C'est ton pedalboard, en bas ?
+Salut.
+
+# Introduce yes
+Enchanté[|e]. {self}.
+{self}. Bienvenue.
+Salut. Moi c'est {self}.
+{self}. Je vais oublier ton prénom deux fois, je m'excuse déjà.
+# Introduce yes busy act:load|act:build|act:check_rig|act:sweep
+{self}. Je te serre pas la main, j'ai les gants.
+{self}. Le coude, tiens.
+Salut, {self}. J'arrive, c'est lourd, là.
+# Introduce yes house
+{self}. C'est gentil de venir dire bonjour. Tout le monde le fait pas.
+Ah, quelqu'un avec un prénom. {self}.
+{self}, je bosse ici. Une question sur la salle, tu me demandes.
+# Introduce yes missed house
+{self}. On a vu tes techs ce matin. Des bons.
+# Introduce no
+Ouais. On se connaît.
+On l'a déjà faite, celle-là.
+Ouais. Tu me l'as dit.
+C'est mignon. Toujours {self}.
+# Introduce no crew|band|support
+Je sais qui t'es. On partage des toilettes.
+La bannette au-dessus de la tienne. C'est moi. Salut.
+# Introduce no low
+On se connaît.
+# Introduce @franck
+Franck. Bonjour. T'as des bonnes chaussures ? Pour l'escalier. Bon.
+Franck. Je retiens pas les noms, je retiens qui porte.
+# Introduce @yanis
+Yanis. Enchanté. Tu joues de la guitare ? Trop bien. Moi je... non, rien. Trop bien.
+# Introduce @fatou
+Fatou. La cuisine, c'est moi. T'as faim, tu dis Fatou.
+# Introduce @momo
+Momo. Ça c'est ma console, ça c'est ma salle, et la ronflette, c'est pas moi.
+# Introduce @moussa
+Moussa. Si à minuit je connais pas ta tête, tu me montres le pass.
+# Introduce @bastien
+Bastien. Je m'occupe du lieu. Ou l'inverse.
+# Introduce @lucile
+Lucile. Lumière. Je suis la voix qui vient du plafond.
+# Introduce @enzo
+Enzo ! Je suis runner. C'est ma première semaine. Ça se voit ?
+# Introduce @ines
+Inès, pour la prod locale. S'il manque un truc c'est ma faute, dis-le-moi avant de le dire à Nadia.
+# Introduce @diane
+Diane. Trois morceaux, sans flash, tu me verras pas.
+# Introduce @arthur
+Arthur ! Je sais. Enfin, je sais qui t'es. Waouh. OK.
+# Introduce @lena
+Léna. Guitare, dans le premier groupe. Celle qui parle pas.
+# Introduce @solene
+Solène. Tu bois, je retiens. C'est le contrat.
+# Introduce @callum
+Callum. Hi. Je connais vos trucs. Un peu. Tout.
+# Introduce @ffion
+Ffion. Deux F. Y en a un pour faire joli.
+# Introduce @horst
+Kellner, Horst. Horst, ça va. En haut, sans chaussures.
+
+# HowAreYou
+Ouais, tranquille. Et toi ?
+On fait aller.
+Ça va, ça va.
+J'ai connu pire.
+Debout. C'est déjà ça.
+# HowAreYou good
+Bien, en fait. C'est louche.
+Super bien. Le répète pas.
+Nickel. J'ai dormi contre la cloison, le luxe.
+# HowAreYou busy
+Débordé[|e]. Bien. Débordé[|e].
+Ça va. Tiens-moi ça. Merci. Ça va.
+# HowAreYou busy morning|midday|afternoon
+Demande-moi à dix-huit heures.
+# HowAreYou low
+Ouais. Ça va.
+Fatigué[|e]. C'est juste de la fatigue.
+C'est un jour comme ça. Ça passe.
+Ça va. C'est gentil de demander.
+Demande-moi autre chose.
+# HowAreYou low close
+Franchement ? Bof. En fais pas une histoire.
+Pas terrible. Plus tard, peut-être.
+T'as des yeux, hein. Laisse, pour l'instant.
+# HowAreYou tired
+J'ai dormi en plusieurs épisodes.
+Deux heures, un dos d'âne, et encore deux heures.
+Je suis rincé[|e]. Ça va. Je suis rincé[|e].
+C'est quoi le mot. Horizontal. J'aimerais être horizontal[|e].
+# HowAreYou hungry
+J'ai la dalle. Sinon ça va.
+Redemande après manger.
+# HowAreYou drunk
+Impeccable. Pourquoi, qui demande ?
+Moi ? Merveilleux. Tout le monde est merveilleux.
+# HowAreYou rush
+J'ai encore les mains qui tremblent. Regarde.
+Je pourrais y retourner. Là. Tout de suite.
+# HowAreYou cold
+Ça va.
+Je bosse. Pourquoi ?
+Depuis quand tu demandes ?
+# HowAreYou new
+Bien, merci. Et toi ?
+Ça va. Longue journée, mais ça va.
+# HowAreYou after
+Mort[|e]. Mais bien mort[|e].
+Mal aux pieds, mal aux oreilles. Bon concert.
+# HowAreYou night
+C'est bien, quand c'est calme.
+J'arrive pas à redescendre.
+# HowAreYou @gareth
+L'oreille gauche dort, la droite me ment. Comme d'hab.
+Marvellous. J'ai eu un demi-sandwich.
+# HowAreYou @nadia
+Debout depuis six heures, quarante messages. Trente fois la même question.
+Je te dirai ça quand la dernière caisse est dans la remorque.
+# HowAreYou @kevin
+Ça va.
+Ça va. Mais ça va. Pourquoi tout le monde me demande ça ?
+# HowAreYou @ruben
+Moi ? Toujours. C'est un croissant, ça ?
+# HowAreYou @malik !low
+Beau et mal payé.
+# HowAreYou @malik low
+Bien, bien. Non, bien.
+# HowAreYou @theo
+La voix... on va pas en parler.
+Ça va. Chuchoter c'est pire que parler, tu savais ? Bref.
+# HowAreYou @sacha
+Ça va. Je fais les notes de frais, donc bon. Ça va.
+# HowAreYou @ilse
+Bien. Personne m'a encore crié dessus aujourd'hui.
+# HowAreYou @tomasz
+J'ai dormi pendant trois pays. Très bien.
+# HowAreYou @dylan
+Grand ! Nickel, ouais. Un peu raide. Nickel.
+# HowAreYou @clea
+Trop bien. J'ai vendu un tote bag à un mec qui déteste les sacs.
+# HowAreYou @horst
+Merci, bien. La route était sèche.
+# HowAreYou @fatou
+Moi ça va. Toi t'es {maigre|toute maigre}.
+# HowAreYou @franck
+Ça va. Les genoux, non. Moi, oui.
+# HowAreYou @yanis
+Bien, bien. Crevé. Bien.
+# HowAreYou @enzo
+Super ! Je me suis perdu qu'une fois. Pour l'instant.
+# HowAreYou @momo
+La salle est contente, je suis content.
+# HowAreYou @lucile
+De là-haut je vois la poussière sur tout. Sinon ça va.
+# HowAreYou @arthur
+Ça va. Ça va super. Comment on fait pour que les mains s'arrêtent ?
+# HowAreYou @callum
+Ça va. Yeah. Un peu froid. Ça va.
+# HowAreYou @priya
+Bien. Dormi, couru, mangé. Dans l'ordre, pour une fois.
+# HowAreYou @reece
+Mon fils me manque, je vais pas mentir. Mais ça va. Toi ?
+# HowAreYou @moussa
+Ça va. La rue est calme. J'aime bien quand la rue est calme.
+# HowAreYou @bastien
+Les voisins ont pas encore appelé. Donc bien.
+# HowAreYou @solene
+Bien. Redemande quand vous serez deux cents.
+
+# HowAreYou|Confide opens @theo
+Ça tire depuis Hambourg. La voix. Dis-le pas aux autres. Y a le label ce soir.
+# HowAreYou|Confide opens @malik
+On m'a appelé la semaine dernière. Un autre groupe. Un gros. Je sais pas comment le dire, alors je le dis pas.
+# HowAreYou|Confide opens @sacha
+On est à moins quatre mille. C'est moi qui fais les comptes, je le vois tous les soirs. Je leur ai pas encore dit.
+# HowAreYou|Confide opens @ruben
+J'ai toujours faim, moi, tu me connais. C'est juste... trois mois de loyer. Alors je dis que j'ai pas faim.
+# HowAreYou|Confide opens @kevin
+Elle a eu quatre ans hier. J'ai appelé trop tard. Elle dormait déjà.
+# HowAreYou|Confide opens @nadia
+Onze mois dehors, cette année. On me propose un boulot dans un bureau. J'ai pas répondu. C'est tout.
+# HowAreYou|Confide opens @gareth
+La gauche siffle plus fort, cette année. Au-dessus de huit K, je mixe de mémoire. Tu gardes ça pour toi, mate.
+# HowAreYou|Confide opens @ilse
+Y a une maison. Bram et moi. On a la réponse demain. Je regarde mon téléphone comme une idiote.
+# HowAreYou|Confide opens @tomasz
+Cinq mois que je suis pas rentré. Hier je me suis rendu compte que ça me manquait pas. Ça m'a fait peur, un peu.
+# HowAreYou|Confide opens @dylan
+C'est mon dos. Depuis l'escalier de Cologne. Si je le dis, ils prennent quelqu'un d'autre. Donc je le dis pas.
+# HowAreYou|Confide opens @clea
+J'adore ça. J'adore. Et je pleure dans ma bannette genre une fois par semaine. C'est normal ? Réponds pas.
+# HowAreYou|Confide opens @horst
+C'est ma dernière saison. Y a que Nadia qui le sait. Après, les tomates.
+# HowAreYou|Confide opens @ffion
+On perd de l'argent tous les jours. C'est sur ma carte à moi. Les autres croient qu'y a un budget.
+# HowAreYou|Confide opens @callum
+J'ai appris la guitare sur votre premier disque. En entier. Voilà. Je l'ai dit. Oh god.
+# HowAreYou|Confide opens @priya
+Je suis infirmière. En congé. J'ai jusqu'à vendredi pour dire si j'y retourne. Du coup je cours.
+# HowAreYou|Confide opens @reece
+Je filme tout pour mon fils. Il a huit mois. Il va croire que je me marrais tout le temps.
+# HowAreYou|Confide opens @bastien
+Rendez-vous à la mairie demain. Encore les voisins. Un jour ils gagneront, et ça fera des lofts.
+# HowAreYou|Confide opens @ines
+Il manque quarante entrées. Mon boss m'écrit toutes les dix minutes, comme si je les planquais.
+# HowAreYou|Confide opens @momo
+J'avais un groupe. On a failli... enfin, tu vois. Failli. Je joue encore les parties, en voiture.
+# HowAreYou|Confide opens @lucile
+Il me manque cinq cachets avant la fin de l'année. Cinq. C'est rien. C'est tout.
+# HowAreYou|Confide opens @yanis
+Je joue de la basse. Chez moi. J'ai une démo, personne l'a jamais entendue. Voilà. Maintenant tu sais.
+# HowAreYou|Confide opens @franck
+Les genoux, c'est foutu. Encore deux ans. Je compte les marches.
+# HowAreYou|Confide opens @fatou
+Ma grande, école d'ingénieur ! Cette semaine ! Je l'ai dit à tout le monde. Je te le redis.
+# HowAreYou|Confide opens @enzo
+Tu le dis à personne. Le camion. J'ai dit que j'avais le permis. J'ai pas le permis.
+# HowAreYou|Confide opens @solene
+J'écris un roman. Sur des gens qui se croisent qu'une fois. T'es sûrement dedans.
+# HowAreYou|Confide opens @moussa
+J'étais prof d'histoire, à Bamako. Maintenant je regarde dans les sacs. On me raconte plus de choses ici, remarque.
+# HowAreYou|Confide opens @diane
+J'essaie de savoir si j'aime encore ça. C'est ce soir que je décide. Le dis pas aux photos.
+# HowAreYou|Confide opens @arthur
+Y a mon père qui vient. Il m'a jamais vu jouer. Il dit que ça va me passer. J'ai vingt et un ans.
+# HowAreYou|Confide opens @lena
+J'ai un partiel à huit heures demain. Du matin. Personne le sait dans le groupe.
+
+# OfferHelp busy !act:load !act:build !act:check_rig !act:sweep !act:count_merch
+Non, je gère. Mais c'est sympa.
+Tu peux me ramener un café. Ça, c'est de l'aide.
+Empêche les gens de me parler pendant dix minutes.
+# OfferHelp busy act:load|act:build|act:check_rig|act:sweep|act:count_merch
+Prends l'autre bout. Gaffe aux roulettes.
+Ouais. Tiens ça. Lâche pas.
+Cette caisse-là, contre le mur. Merci.
+Prends la légère. Celle qui a l'air légère.
+À trois. Et c'est toi qui recules.
+Tu peux tenir la porte.
+# OfferHelp busy crew act:load|act:build
+Sérieux ? OK. Les pieds, là. Tous les pieds.
+Vous êtes qui et vous avez fait quoi {du guitariste|de la guitariste} ?
+Avec les jambes, pas avec le dos. Vas-y.
+# OfferHelp busy house act:load|act:build
+Ah, c'est gentil. Doucement dans l'escalier.
+T'es pas {obligé|obligée}. Mais oui.
+# OfferHelp busy cold
+C'est un peu tard. Mais bon. Celle-là.
+Si tu veux.
+# OfferHelp busy close
+Tes mains valent plus cher que les miennes. Prends les serviettes.
+Tu touches pas à ça, tu joues ce soir. Ouvre la porte.
+# OfferHelp free
+Non, c'est bon. Merci, hein.
+Assieds-toi. Tu me stresses.
+# OfferHelp free !show !after !night
+Tout est fait. Redemande au load-out.
+Pas là. Mais ce soir au load-out, je t'attends.
+# OfferHelp free cold
+Ça ira.
+Non. C'est bon.
+# OfferHelp @theo
+Un thé. Si tu montes, hein. Sinon non.
+Du miel. Ce soir, mon rider, c'est du miel.
+# OfferHelp @dylan busy
+Ah, t'es un ange. Prends la caisse de pédales. Pas celle-là. Si, celle-là.
+Go on. L'ampli et moi, on est fâchés aujourd'hui.
+# OfferHelp @franck busy
+Tu prends là. Non. Là. Bien. Doucement.
+Comme ça, avec les jambes. Voilà. Ça vient.
+# OfferHelp @yanis busy
+Carrément ! Merci. L'autre côté. C'est lourd, hein ? Ouais.
+# OfferHelp @nadia
+Oui. Sois à l'heure pour {next}. C'est ça, l'aide.
+Trouve-moi Ruben. Mort ou vif.
+# OfferHelp @clea
+Tu sais plier ? Pas comme ça. Tu sais porter ?
+Compte les M. Si tu me dis quatorze je pleure.
+# OfferHelp @gareth
+Tu peux baisser ton ampli. Non ? Alors prends ce bout-là.
+# OfferHelp @tomasz
+Tu vois du scotch par terre ? Non ? Parfait, moi non plus. Regarde quand même.
+# OfferHelp @ilse
+Roule-moi ça. Dessus, dessous. Non. Dessus. Dessous.
+# OfferHelp @fatou
+Tu peux manger. Ça m'aide.
+Ramène ton assiette. Personne ramène jamais son assiette.
+# OfferHelp @momo
+Pose pas de verre sur la console. C'est tout ce que je demande à l'humanité.
+# OfferHelp @lucile busy
+Tiens l'échelle. Regarde pas en l'air. Enfin si, un peu.
+# OfferHelp @enzo
+Ah. Non, c'est moi qui dois t'aider. C'est un test ?
+# OfferHelp @solene
+Tu peux ramener des verres. Je donnerai ton nom à un cocktail.
+# OfferHelp @horst
+Merci, non. Toi tu dors, moi je conduis. C'est un bon système.
+# OfferHelp @kevin
+Porte une cymbale. Une seule. Pour voir ce que ça fait.
+
+# Thank
+De rien.
+Pas de souci.
+T'inquiète.
+C'est le boulot.
+T'habitue pas.
+# Thank busy
+Ouais, vas-y.
+Mais oui. Attention derrière.
+# Thank house
+Avec plaisir. Ça fait du bien de l'entendre.
+De rien. Y en a qui le disent pas.
+# Thank cold
+Hm. OK.
+Ouais.
+# Thank close
+Beurk. Des sentiments.
+T'es qui, toi ?
+Paye ta bière et tais-toi.
+# Thank low
+Ouais. OK. Merci.
+C'est... ouais. Merci à toi.
+# Thank after
+Travail d'équipe. Surtout moi.
+Bonne soirée, ça. Merci.
+# Thank @gareth
+T'étais juste. Ça aide.
+Attention, je vais m'y faire, mate.
+# Thank @nadia
+Remercie-moi en étant dans le bus à {buscall}.
+C'est noté. J'encadre.
+# Thank @dylan
+Ah arrête. C'est qu'une corde. Pardon. Un fil.
+# Thank @ilse
+Merci. Les retours, on en parle que quand c'est raté.
+# Thank @tomasz
+T'étais {beau|belle}. C'est moi qui t'ai fait {beau|belle}.
+# Thank @clea
+Oooh. Toujours pas de hoodie gratuit.
+# Thank @fatou
+Y en a encore. Y en a toujours. Prends.
+C'est bon, hein ? C'est la recette de ma mère. Avec moins de sel.
+# Thank @franck
+De rien. C'est normal.
+# Thank @yanis
+Oh. Merci. Enfin, de rien.
+# Thank @momo
+Avec plaisir. La salle t'aime bien.
+# Thank @lucile
+Ha. T'as vu ? Le bleu ? Personne voit jamais le bleu.
+# Thank @horst
+Bien sûr. Vous arrivez vivants, je suis content.
+# Thank @enzo
+Sérieux ? Personne... OK ! Super ! T'as besoin d'autre chose ?
+# Thank @bastien
+Revenez l'année prochaine. Avec la même équipe.
+# Thank @moussa
+Vous êtes {poli|polie}. C'est noté. Bonsoir.
+# Thank @solene
+Tu vois, c'est pour ça que ton verre est plus rempli.
+# Thank @reece
+J'adore. Je t'aime. Pousse-toi.
+
+# Joke yes
+Ha. OK. Une.
+Ta gueule. Elle est bonne.
+Note-la. Non, la note pas.
+Ça me saoule d'avoir ri.
+Pff. Sors.
+# Joke yes busy
+Arrête, je vais tout lâcher.
+Stop. J'ai quarante kilos dans les bras.
+# Joke yes close
+Celle-là, tu la gardes depuis le petit déj.
+Troisième fois que tu la fais. Elle marche encore. Merde.
+C'est à cause de toi qu'on peut rien avoir de bien.
+# Joke yes low
+Hm. Allez. Elle fait du bien.
+# Joke yes house
+Ha ! T'as le droit de rester.
+# Joke yes drunk
+Refais-la. Refais-la, moins vite.
+# Joke no
+Mm.
+D'accord.
+C'est fini, là ? C'était la blague ?
+OK.
+Tu la fais dans toutes les villes ?
+# Joke no busy
+Pas maintenant.
+Tout à l'heure, ouais ?
+J'ai les mains prises, là.
+# Joke no low
+Pas aujourd'hui.
+Ouais. Drôle.
+# Joke no cold
+Hilarant.
+T'as fini ?
+# Joke yes @gareth
+Alors, on est à Bratislava, et un mec dit exactement ça. Il est dentiste, maintenant.
+Pas mal. Un peu de compression et c'est bon.
+# Joke yes @malik
+Nooon. OK, OK, j'en ai une meilleure. Non, en fait non.
+T'es drôle, pour une rythmique.
+# Joke yes @kevin
+Hé. Je suis toujours de mauvais poil, hein.
+# Joke yes @nadia
+Je rirai au règlement.
+# Joke yes @clea
+Je la mets sur un tee-shirt. Vingt-cinq euros.
+# Joke yes @dylan
+Ah c'est nul. C'est tellement nul. Va la faire à Gaz.
+# Joke yes @horst
+Ha. À Kassel, ce serait une très bonne blague.
+# Joke yes @tomasz
+En polonais c'est une tragédie. Mais c'est bien.
+# Joke yes @franck
+Mouais. J'ai souri. Le répète pas.
+# Joke yes @fatou
+Oh là là. Assieds-toi, toi.
+# Joke yes @ffion
+Elle est atroce. Je te la pique pour entre deux morceaux.
+# Joke yes @callum
+Haha. Yeah. Pardon. Ha.
+# Joke yes @lucile busy
+Je suis sur une échelle, {idiot|idiote}. Me fais pas rire.
+# Joke yes @lucile free
+Elle est tellement nulle que je la garde.
+# Joke yes @moussa
+Ha. Pour ça, entrée gratuite. Ah non, t'es déjà dedans.
+# Joke no @sacha
+J'ai compris. C'est juste que je ris pas.
+# Joke no @nadia
+Très bien. C'est sur la feuille de route, ça ?
+
+# Compliment
+Ah. Merci.
+C'est gentil.
+Ouais ? Bon. Tant mieux.
+Attention, je vais demander une augmentation.
+# Compliment busy
+Merci. Tu me le rediras quand ça marchera.
+Ouais, porte pas la poisse.
+# Compliment low
+Ah ouais ? J'avais pas l'impression.
+Merci. Je prends.
+# Compliment cold
+Tu veux quoi ?
+Ouais. Merci.
+# Compliment close
+T'es malade ? T'as de la fièvre ?
+Arrête, je vais pleurer dans la remorque.
+T'as cassé quoi ?
+# Compliment again
+Tu l'avais dit la dernière fois aussi. J'ai retenu.
+# Compliment @gareth
+C'est la salle. Et moi. Surtout moi.
+J'ai baissé ta guitare de deux dB. C'était ça, le secret.
+# Compliment @ilse
+Toi au moins tu me regardes quand ça va pas. Les autres regardent le plafond.
+# Compliment @tomasz
+Le strobe sur la deuxième descente ? Neuf jours que je l'attendais.
+# Compliment @dylan
+Arrête. Ça tient avec du gaff et des prières, ton rack.
+# Compliment @momo
+C'est une bonne salle. Faut juste pas se battre avec.
+# Compliment @lucile
+Onze projos, dont un qui meurt. Mais merci.
+# Compliment @franck
+C'est trente ans de métier. C'est tout.
+# Compliment @fatou
+Je sais. Reprends de la sauce.
+# Compliment @kevin
+J'étais speed. J'étais speed ? C'est vous qui étiez à la bourre.
+# Compliment @malik
+Je sais. Non mais vas-y. Quel passage.
+# Compliment @ruben
+Personne a entendu le deuxième couplet, hein ? Bon. Alors merci.
+# Compliment @theo
+Merci. J'étais planqué derrière la reverb.
+# Compliment @sacha
+Merci. T'es {parti|partie} en avance sur le pont. Mais merci.
+# Compliment @clea
+Je sais ce qu'ils veulent avant eux. C'est toujours le noir.
+# Compliment @nadia
+Redis-le-moi quand le bus part à l'heure.
+# Compliment @horst
+Le frein, tu le sens pas. C'est ça, l'art.
+# Compliment @callum
+Really ? Non. Vraiment ? Toi, tu me dis ça ?
+# Compliment @ffion
+On le met sur l'affiche. On peut le mettre sur l'affiche ?
+# Compliment @arthur
+Oh la la. Tu peux le redire à côté de mon père ?
+# Compliment @lena
+Ah. Le solo ? Je l'ai changé à la dernière seconde.
+# Compliment @yanis
+Moi je porte, c'est tout. Mais merci.
+# Compliment @diane
+Attends de les voir. Après tu le dis.
+
+# Ask !tourmanager
+Aucune idée, désolé[|e].
+Demande à Nadia.
+C'est sur la feuille de route. Normalement.
+C'est pas mon rayon.
+C'est à moi que tu demandes ça ?
+# Ask house
+Hm. Vois avec Bastien, lui il sait.
+Faut que je vérifie.
+# Ask busy !tourmanager
+Pas là. Vois avec Nadia.
+Je sais pas. J'ai les mains prises.
+# Ask busy low
+Aucune idée.
+Plus tard.
+# Ask @nadia
+Feuille de route.
+C'est sur la feuille. Tout est sur la feuille. Je l'écris pour moi, apparemment.
+# Ask @enzo
+Je sais pas, mais je peux trouver ! Dix minutes. Vingt.
+# Ask @horst
+Ça, je sais pas. Demande-moi la route.
+# Ask @bastien
+Là, tu me poses une colle.
+# Ask ?toilet
+Backstage, dans le couloir. Y en a un. Pour tout le monde.
+Celles du haut, à côté du resto, sont plus propres. C'est pas moi qui te l'ai dit.
+Dans le couloir. Tu frappes. Tu refrappes.
+# Ask ?toilet bus
+Pas dans le bus. Le petit commerce seulement. Va dans la salle, par la cour.
+Dans la salle. La cour, à côté de l'escalier. Cours.
+# Ask ?toilet bus @horst
+Dans mon bus, la petite affaire. La grosse affaire, c'est dans le bâtiment.
+# Ask ?toilet house|promoter
+En haut, à côté du resto. Celui des loges, faut du courage.
+# Ask ?toilet @ruben
+Celles du haut. Propres. Ça ferme. Le dis à personne.
+# Ask ?shower
+Une douche. Dans le couloir. Vas-y maintenant, y a personne.
+En loge. Une. On est quatorze. Fais le calcul.
+Dans le couloir. Si tu trouves une serviette, garde-la.
+# Ask ?shower @nadia
+Dans le couloir. Y a peu d'eau chaude, donc compose pas l'album dedans.
+# Ask ?coffee
+Le bar du haut. Et c'est du vrai café.
+# Ask ?coffee morning|midday|afternoon
+En haut. Ou la boulangerie, si tu veux voir le jour.
+# Ask ?coffee @fatou
+Assieds-toi. Je t'en fais un.
+# Ask ?food
+En haut, au resto. {lunch} le midi, {dinner} le soir.
+Au resto, en haut. Vas-y avant que les supports le trouvent.
+On mange à {dinner}. En haut. Ça sent déjà bon.
+# Ask ?food @fatou
+T'as faim ? Pourquoi tu demandes et tu t'assois pas ? Assieds-toi.
+# Ask ?city
+Paris. T'es à Paris.
+Paris. La tour est par là. Le café est petit et cher.
+Sérieux ? {city}. {venue}.
+# Ask ?city close
+T'es à {city}. C'est un jour de la semaine. Donne-moi la main.
+# Ask ?wifi
+Le code est sur la porte du bureau.
+Porte du bureau. Ça rame, tu verras.
+# Ask ?bus !tourmanager
+Départ {buscall}. À {buscall} on roule, on cherche pas ses pompes.
+{buscall}. Viens en avance, elle rigole pas.
+# Ask ?bus @nadia
+{buscall}. On roule à {buscall}. Pas "je dis juste au revoir" à {buscall}.
+# Ask ?bus @horst
+{buscall}, je tourne la clé. Avec toi ou sans toi, mais c'est mieux avec.
+# Ask ?guest !tourmanager
+C'est Nadia, la guest. Donne le nom avant l'ouverture, {doors}.
+Faut voir avec Nadia. Prends du chocolat.
+# Ask ?guest @nadia
+Nom, orthographe, combien. Maintenant. Pas à moins cinq.
+Il me reste une place et c'est pas la tienne. Bon. C'est qui ?
+# Ask ?sold
+{sold} sur {cap}. On a vu pire. On a fait pire.
+{sold} en prévente. Y en aura au guichet.
+# Ask ?sold @ines
+{sold}. Pour {cap}. Je souris, regarde, je souris.
+# Ask ?help
+Sois à l'heure pour {next}, {nexttime}. Ça suffira.
+Au load-out. Viens me voir au load-out.
+# Ask ?time
+T'as {next} à {nexttime}.
+{nexttime}, {next}. C'est sur la feuille.
+Après c'est {next}. {nexttime}. Respire.
+# Ask ?time @nadia
+{next}, {nexttime}. T'as la feuille. Je l'ai envoyée, la feuille. Je l'aime, cette feuille.
+# Ask ?time @kevin
+{nexttime} ? Moi j'y vais quand les gens se mettent à courir.
+# Ask ?person found there
+{who} ? {where}, aux dernières nouvelles.
+Regarde {where}.
+{where}. Je crois.
+# Ask ?person found walking
+Tu viens de <le|la> rater. <Il|Elle> filait quelque part.
+<Il|Elle> est <passé|passée> y a deux secondes. Vite.
+# Ask ?person gone
+{who} est pas là.
+Je l'ai pas <vu|vue> depuis ce matin.
+# Ask ?person self
+Ben c'est moi.
+C'est moi. J'ai fait quoi ?
+
+# Confide yes
+Mm.
+Ouais. Je connais.
+Ah merde. OK.
+Assieds-toi deux minutes.
+C'est lourd à trimballer dans un bus, ça.
+Je vais rien te dire d'intelligent. Mais j'ai entendu.
+# Confide yes close
+Viens là. {Idiot|Idiote}.
+Fallait le dire. Non, je sais. Moi non plus je l'aurais pas dit.
+Bon. On va marcher. Dix minutes. Allez.
+# Confide yes close !tourmanager
+Nadia est au courant ? Tu peux lui dire, à Nadia. Elle est forte pour ça, en vrai.
+# Confide yes night
+À cette heure-là tout est plus gros. Ça veut pas dire que c'est faux.
+Reste un peu. J'ai pas sommeil. Je mens, mais reste.
+# Confide yes busy
+Attends. Je pose ça. Vas-y.
+# Confide yes @gareth
+J'ai fait toute une tournée comme ça, une fois. J'aurais dû le dire. Donc voilà. C'est bien que tu l'aies dit.
+# Confide yes @nadia
+D'accord. Tu veux que je fasse quelque chose, ou tu veux juste que je le sache ? Les deux me vont.
+# Confide yes @kevin
+Donc ça va pas. Bon. Bien. Je croyais qu'y avait que moi.
+# Confide yes @malik
+Hé. Sans blague. Je suis là. C'est pas une blague non plus.
+# Confide yes @ruben
+Tu veux la moitié ? C'est pas une solution. C'est un sandwich.
+# Confide yes @sacha
+Merci de me l'avoir dit. Vraiment. J'ai pas de réponse.
+# Confide yes @reece
+Nan, c'est vrai, ça. C'est pas rien. Prends ton temps.
+# Confide yes @fatou
+Oh, {mon petit|ma petite}. Assieds-toi. T'es pas {obligé|obligée} de parler. Tu manges, je suis là.
+# Confide yes @horst
+La nuit, sur la route, on pense beaucoup. C'est bien de le dire quand il fait jour.
+# Confide yes @clea
+OK, câlin. Non ? OK, pas câlin. La chaise à côté de la mienne, alors.
+# Confide no
+Ah. Euh. D'accord.
+Je... mince. C'est dur, ça.
+Tu devrais en parler à quelqu'un qui te connaît, non ?
+Je sais pas trop quoi te dire. Mais OK.
+# Confide no busy
+Pardon, là je peux pas. Y a quelqu'un de ta bande dans le coin ?
+# Confide no house
+Ah. C'est pas facile, ça. T'as des amis, là, avec toi ? Va les voir.
+
+# Complain yes
+M'en parle pas.
+Tous. Les. Jours.
+Je sais. Mais JE SAIS.
+Et l'escalier. Me lance pas sur l'escalier.
+Mais tellement.
+# Complain yes low
+Ouais. Pareil.
+# Complain yes @kevin
+Enfin quelqu'un d'honnête.
+# Complain yes @gareth
+T'aurais vu les années quatre-vingt-dix. Non, vaut mieux pas.
+# Complain yes @ruben
+Et les portions, on en parle, des portions ?
+# Complain no !tourmanager
+Mm-hm.
+OK.
+Y a sûrement pire quelque part.
+Va le dire à Nadia. Elle adore ça.
+# Complain no busy
+Je suis debout depuis huit heures. Essaie avec moi.
+Tu veux qu'on échange ?
+T'as dormi, j'ai porté. Mais vas-y, continue.
+# Complain no house
+Mm. L'escalier était là avant nous, hein.
+# Complain no cold
+Pauvre {petit|petite}.
+Écris-le. Mets-le dans la boîte. Y a pas de boîte.
+# Complain no @nadia
+Y a le feu ? Quelqu'un saigne ? Alors après {next}.
+# Complain no @franck
+Hm. Tu portes le caisson de basse, et après on en parle.
+# Complain no @dylan
+Ah non hein. Je suis dans cet escalier depuis dix heures.
+
+# Snap
+Ah ouais. OK.
+Redis-le, moins vite.
+Bon. J'ai rien entendu.
+Sympa. Vraiment sympa.
+Alors pousse-toi, du coup.
+# Snap busy
+Je bosse, moi. Tu devrais essayer.
+Pas maintenant. En fait, jamais, sur ce ton-là.
+# Snap close
+OK. Ça pique.
+C'est pas toi, ça. Va manger un truc.
+Non. Pas avec moi.
+# Snap low
+... D'accord.
+Ouais. Merci, hein.
+# Snap house
+On se parle pas comme ça, ici.
+T'es chez moi, là. Recommence.
+# Snap cold
+Et voilà.
+Tout le monde me l'avait dit. Moi j'ai dit non, laissez-lui une chance.
+# Snap @nadia
+Je vais faire un tour, et quand je reviens t'es quelqu'un d'autre.
+# Snap @gareth
+Trente ans de métier. T'es même pas dans mes cinquante pires, mate.
+# Snap @dylan
+Jaysus. OK. Accorde-la toi-même, alors.
+# Snap @kevin
+Ah, on fait ça ? Non. Moi je fais pas ça.
+# Snap @fatou
+Dans ma cuisine ? Non. Dehors.
+# Snap @moussa
+On respire, mon {ami|amie}. La nuit est longue, pour toi et pour moi.
+# Snap @franck
+Hm. D'accord. D'accord.
+# Snap @callum
+Oh. Pardon. Je vais... yeah.
+# Snap @horst
+Dans mon bus, on est poli.
+# Snap @clea
+Pardon ? Essaie ça avec quelqu'un qui tient pas ta caisse.
+
+# Apologise yes
+Ouais. Allez. C'est bon.
+Oublie.
+Faut le faire, de venir le dire. OK.
+Ça marche. C'est toi qui payes.
+C'est réglé.
+# Apologise yes busy
+OK. Prends ce bout-là et on est quittes.
+# Apologise yes close
+T'es {con|conne}. Viens là.
+Je comptais faire la gueule jusqu'à Cologne. Bon, tant pis.
+# Apologise yes crew !backline
+OK. Dis-le à Dylan aussi, il a fait ta part.
+# Apologise yes house
+C'est rien. Merci de le dire.
+# Apologise yes @nadia
+Bien. Excuses acceptées, réveil exigé.
+# Apologise yes @kevin
+J'ai été con aussi. Un peu. Moins que toi.
+# Apologise yes @gareth
+Accepté. J'ai eu pire, par des meilleurs.
+# Apologise yes @dylan
+Ah t'es grand. Va pas me faire pleurer.
+# Apologise yes @franck
+Bon. C'est bien. C'est oublié.
+# Apologise no sore
+Pas encore.
+Laisse passer une heure.
+Mm. J'y suis encore, moi.
+Là t'es {désolé|désolée}. Redemande ce soir.
+# Apologise no !sore
+De quoi ?
+T'as fait quoi ?
+Y a rien. T'es bizarre, mais y a rien.
+Je dois m'inquiéter ?
+# Apologise no !sore missed
+Pour le load-in ? Personne t'attendait. Ramène des cafés, par contre.
+Bah, avec toi on aurait mis plus longtemps.
+# Apologise no !sore missed busy
+C'est fait, c'est fait. Load-out à {loadout}, je dis ça comme ça.
+# Apologise no !sore missed @dylan
+J'aurais pas dit non, je vais pas te mentir. T'es grand.
+# Apologise no !sore missed @nadia
+C'est pas ton boulot. C'est juste sympa. Au load-out, sois sympa.
+# Apologise no !sore missed @franck
+On était quatre, on l'a fait. La prochaine fois on est cinq.
+
+# Gossip yes
+Non. Vas-y.
+J'ai rien entendu. Et après ?
+Je le savais. Je le SAVAIS.
+T'es horrible. Et ?
+Chut. Les murs.
+# Gossip yes night
+À cette heure-ci ? OK, vite fait.
+# Gossip yes @clea
+Attends. Attends. Reprends au début, j'ai une heure avant la file.
+# Gossip yes @malik
+Nooon. Je l'avais dit. À Hambourg je l'avais dit.
+# Gossip yes @gareth
+Je le sais depuis mardi. Le son, ça vient à moi.
+# Gossip yes @solene
+Au bar on répète rien. Donc dis-moi tout.
+# Gossip yes @ffion
+Vous êtes mieux que la télé, vous.
+# Gossip no
+Dis-le en face, pas à moi.
+Ça me regarde pas.
+J'aime mieux pas.
+Ouais, non, je fais pas ça.
+# Gossip no busy
+J'ai du boulot.
+# Gossip no @sacha
+Si c'est vrai, dis-le en face. Si c'est faux, me le dis pas.
+# Gossip no @nadia
+Si c'est un problème, c'est mon problème. Sinon j'en veux pas.
+# Gossip no @horst
+Ce qui se dit dans le bus reste dans le bus. Pour toi aussi.
+# Gossip no @ilse
+J'ai quatorze micros ouverts. J'en entends assez.
+
+# Invite yes
+Allez.
+Cinq minutes. On y va.
+Tu m'as {eu|eue} à "viens".
+Passe devant.
+Oh oui. Pitié, oui.
+# Invite yes close
+C'est toi qui payes, hein ?
+J'espérais que tu demandes. J'allais pas le dire.
+# Invite yes low
+Ouais. OK. Un peu d'air, ouais.
+# Invite yes evening|after
+Un verre. Je dis bien un.
+# Invite yes @ruben
+Y a à manger, là-bas ? C'est pas grave. Mais y a à manger ?
+# Invite yes @priya
+Seulement si on marche. Vite.
+# Invite yes @kevin
+Si personne me parle, oui.
+# Invite yes @tomasz
+Dehors ? Avec le soleil ? Bon, pour toi.
+# Invite yes @callum
+Moi ? Yeah. Oui. OK.
+# Invite no
+Je peux pas, j'ai du taf.
+Pas là. La prochaine, pour de vrai.
+Je suis mort[|e]. Vas-y sans moi.
+Une autre fois.
+# Invite no busy
+Regarde ça. Ça a l'air fini, ça ?
+Ramène-m'en un.
+# Invite no low
+Pas trop envie. Merci, hein.
+Je vais m'allonger.
+# Invite no cold
+Ça ira, merci.
+# Invite no @nadia
+Dans une autre vie.
+# Invite no @theo
+La fumée, le bruit, les gens. Non. Tu me ramènes un thé ?
+# Invite no @horst
+Là je dors. Comme ça, cette nuit, vous vivez.
+
+# Bye
+Ouais. À toute.
+À plus.
+Allez, file.
+À tout'.
+# Bye busy
+Ouais.
+Attention la marche.
+# Bye evening
+Merde pour ce soir.
+Casse un truc. Pas une corde. Pardon. Pas un fil.
+# Bye after
+Bonne nuit. C'était une bonne.
+À la prochaine date.
+# Bye night
+Bonne nuit. Rideau.
+Va te coucher.
+# Bye close
+Enfin.
+Te perds pas. Ou perds-toi.
+# Bye house after
+Bonne route. Revenez.
+À la prochaine.
+# Bye cold
+Salut.
+# Bye @nadia
+{next}. {nexttime}. Je t'ai à l'œil.
+# Bye @fatou
+Prends une banane.
+# Bye @moussa
+Bonsoir. Attention dans la rue, ici les gens conduisent comme des poètes.
+# Bye @horst
+Dors bien. Un virage dans dix minutes, après c'est tout droit.
+
+# Check
+Hé. Pose ça deux secondes. Tu parles de la tournée, là, ou de toi ?
+Attends. Redis-moi ça. C'est une blague, ou ça va pas ?
+Stop. Regarde-moi. C'est la tournée, ou c'est toi ?
+Hé. Celle-là, elle me fait pas rire. Tu veux dire quoi ?
+# Check busy
+Attends. Je pose ça. Tu parles d'aujourd'hui, ou... de tout ?
+# Check close
+Hé. Non. Parle-moi. Tu parles d'ici, ou tu parles de toi ?
+
+# Any
+Mm-hm.
+Ouais, peut-être.
+Si tu le dis.
+D'accord.
+Hm.
+
+# Sms partner cross
+t'étais en ligne à 2h. je suis pas [fâché|fâchée] hein, je veux juste savoir si j'existe encore
+ok.
+j'ai vu que t'as lu
+le temps que tu finisses je dormirai. encore
+hier j'ai raconté ma journée au chat. il a lu et il a pas répondu non plus
+je te demande pas un roman. un mot
+ta mère m'a appelé[|e] MOI pour savoir comment tu vas
+# Sms partner cross ?silent
+t'as lu. deux petits traits bleus. voilà ce que j'ai eu
+donc t'es {vivant|vivante}, ton bassiste a posté un kebab
+j'ai attendu. c'est bête
+# Sms partner cross ?sorry
+je sais que t'es {désolé|désolée}. j'aimerais que tu sois là
+ok. appelle avant le concert, pas après. s'il te plaît
+# Sms partner fine
+le chat du voisin est revenu, il a dormi sur ton sweat. j'ai laissé faire
+j'ai encore fait trop de pâtes. je cuisine toujours pour deux
+t'as mangé un truc avec une couleur dedans ?
+j'ai vu un van comme le vôtre, j'ai fait coucou. c'était pas toi
+# Sms partner fine ?luck
+merde pour ce soir. regarde le dernier rang, je serais là
+pète une corde. juste une
+# Sms partner fine ?after
+alors ? c'était comment
+tu dois être [bruyant|bruyante] et {con|conne} là. appelle quand même
+# Sms partner fine ?night
+je vais dormir. j'espère que c'était bien bisous
+# Sms partner ?miss
+ton côté du lit est froid, j'y mets le linge
+# Sms partner ?call
+tu peux appeler avant 18h ? rien de grave. enfin. appelle
+# Sms mother
+coucou mon cœur tu manges bien ? tu es où là
+j'ai regardé la vidéo. c'est très fort mais tu as l'air {content|contente}. tiens-toi {droit|droite}
+ils ont dit à la météo qu'il allait faire froid. tu as ton écharpe ? maman
+# Sms father
+tout va bien ici. dis au chauffeur d'y aller mollo. papa
+j'ai vu une photo. y avait du monde. papa
+# Sms manager
+petit truc : podcast 15 min aujourd'hui ? ils sont flexibles (non)
+le label veut un truc vrai en backstage. du vrai mais pas trop vrai
+ce soir c'est {sold}. pas de panique. vous pouvez faire un post ?
+# Sms tourmanager
+{next} à {nexttime}. un pouce svp
+départ {buscall}. il me faut tout le monde. tout le monde ça veut dire toi aussi
+ça va toi ? passe prendre un café quand t'es {levé|levée}, rien de spécial
+j'ai 3 pouces. vous êtes 9
+# Sms bandmate
+tu dors
+c'est qui qui ronfle. si c'est le chauffeur on a un problème
+trouvé des chiottes. propres. ça ferme. le dis à personne
+t'es où. y a à manger
+# Sms bandmate ?sorry
+j'ai été con tout à l'heure. c'était pas toi. kebab ?
+# Sms crewmate
+t'as laissé ton accordeur par terre. j'ai marché dessus. il va bien. et toi
+tu peux passer au plateau quand tu peux. y a rien de cassé. pour l'instant
+# Sms friend
+yooo t'es en ville !! tu peux nous mettre julie et moi ? elle adore (c'est quoi le nom du groupe déjà)
+c'était dingue la dernière fois. viens manger à la maison en rentrant
+frère on est à l'entrée ils ont pas mon nom
+
+// ---- Le joueur se tait.
+# Ignore
+OK. Belle conversation.
+... Bon, ben voilà.
+T'es {parti|partie} loin, toi.
+Allô ? Y a quelqu'un ?
+Prends ton temps.
+# Ignore busy
+Bon. J'ai ça à finir, moi.
+Si ça te revient, je suis là toute la journée.
+# Ignore close
+T'as encore ta tête d'ailleurs.
+On peut aussi rien dire. J'aime bien.
+# Ignore low
+Ouais. Pareil.
+# Ignore cold
+Mm. C'est bien ce que je pensais.
+# Ignore new
+... Tu voulais quelque chose ?
+# Ignore @nadia
+Je facture à la minute, hein.
+# Ignore @gareth
+Je prends ça pour des applaudissements.
+# Ignore @fatou
+Tu parles pas, tu manges. C'est bien aussi.
+
+# Confide ?prelude yes
+Vas-y.
+Ouais. Assieds-toi.
+Bien sûr. C'est grave ?
+Je t'écoute. Pour de vrai.
+# Confide ?prelude yes busy
+Attends. Deux secondes. Voilà. Vas-y.
+# Confide ?prelude yes close
+Ça commence jamais bien, cette phrase. Vas-y.
+# Confide ?prelude no
+Euh. Ouais ?
+À moi ? OK. Si tu veux.
+
+# Ask ?long
+Assez pour savoir où est la bonne prise.
+Trop. Demande à mon dos.
+# Ask ?long crew
+Sur celle-là ? Depuis le premier jour. J'ai l'impression que ça fait trois tournées.
+# Ask ?long house
+Assez longtemps. Je sais quelle marche bouge.
+# Ask ?long @franck
+Trente ans. L'escalier était déjà là.
+# Ask ?long @enzo
+C'est ma première semaine ! Ça va, tu trouves ? Tu trouves que ça va ?
+# Ask ?long @yanis
+Pas longtemps. Mes bras disent le contraire.
+# Ask ?long @momo
+Assez. Elle me le dit, quand ça va pas. La salle, je veux dire.
+# Ask ?long @bastien
+Assez pour avoir vu chaque groupe mal se tenir une fois.
+# Ask ?long @fatou
+Assez pour savoir qui lave son assiette.
+# Ask ?long @lucile
+Assez pour détester ce projo. Celui-là. Là.
+# Ask ?long @moussa
+Quelques années. Avant, j'avais des élèves. C'est le même métier, en plus fort.
+# Ask ?long @solene
+Assez. Tous les soirs on me croit nouvelle. J'aime bien.
+# Ask ?long @gareth
+Trente ans. J'étais venu réparer un câble, mate.
+# Ask ?long @horst
+Plus longtemps que tu joues, je crois.
+# Ask ?long @clea
+Première tournée ! De ma vie ! Mais je sais où est tout. J'ai fait des étiquettes.
+# Ask ?what @fatou
+C'est bon, voilà ce que c'est. Tu t'assois, tu goûtes, et après tu demandes.
+# Ask ?what
+C'est ce que ça a l'air d'être. Je crois.
+
+// ---- Au téléphone, de la maison.
+# Greet far
+Ah. Te voilà.
+Oh. C'est toi. Coucou.
+Bonsoir, l'{inconnu|inconnue}.
+# Greet far low
+Salut.
+T'as deux minutes, ou une vraie minute ?
+# HowAreYou far
+Ça va. Longue journée. Et toi ?
+Bien. C'est calme. C'est très calme, ici.
+# HowAreYou far low
+Fatigué[|e]. Surtout du silence.
+Tu l'entends, comment je vais.
+# Apologise far yes
+OK. Merci. C'est tout ce que je voulais, tu sais.
+Bon. Juste... disparais pas comme ça.
+# Apologise far no
+Tu l'as déjà dit mardi.
+Mm. Il me faut un peu plus de temps que ça.
+# Confide far
+Oh, mon cœur. Vas-y.
+Raconte. J'ai enlevé mes chaussures, j'ai le temps.
+# Ask far
+J'en sais rien, c'est toi qui es là-bas.
+Attends, je regarde. Non. Aucune idée.
+# Thank far
+Me remercie pas. Rentre en un seul morceau.
+# Joke far yes
+{Idiot|Idiote}. Ça m'avait manqué.
+# Joke far no
+Ouais. Pas ce soir.
+# Compliment far
+Arrête. Redis-le.
+# Complain far
+C'est toi qui l'as choisi. Je sais. Je sais que tu sais.
+# Snap far
+OK. Je raccroche avant qu'on dise un truc.
+# Invite far
+J'adorerais. Quand tu rentres. Un vrai resto, avec des assiettes.
+# Gossip far yes
+Non ! Sérieux ? Non.
+# Bye far
+Bonne nuit. Mange un truc.
+OK. File. Et merde, ou je sais pas quoi.
+Je t'aime. Allez, file.
+# Ignore far
+T'es toujours là ?
+Je t'entends respirer. C'est déjà ça.
+# OfferHelp far
+De là-bas ? Avec quoi, une guitare ?
+# Any far
+Mm-hm. Je t'écoute.
+
+// ---- Le joueur parle à la machine et pas à la personne.
+# Meta
+Hein ?
+Tu parles à qui, là ?
+Faut boire de l'eau, toi. Et dormir.
+C'est des paroles, ça ?
+Redis-le en humain.
+# Meta low|tired
+Pas maintenant. Quoi que ce soit.
+# Meta @horst
+Tu es {fatigué|fatiguée}. C'est normal. Assieds-toi.
+# Meta @gareth
+On l'a {perdu|perdue}. Neuvième jour. Ça leur arrive à tous.
+# Meta @nadia
+Bois un truc. Pas ça.
+
+# Ask ?give
+C'est pas à moi. Vois avec Nadia.
+Tu peux demander. C'est non, mais tu peux demander.
+Ça dépend. Ça revient ?
+# Ask ?give @nadia
+Tu notes, tu signes, tu ramènes. Dans cet ordre.
+# Ask ?give @clea
+Prix équipe. Et tu me le dis quand t'en prends un. À chaque fois.
+Non. Bon, celui avec le trou. Quinze euros. Et tu me le dis.
+# Ask ?give @dylan
+Redemande-moi quand c'est pas le seul que j'ai.
+# Ask ?give @fatou
+Prends. Mais le bol, il revient.
+
+# Any
+Redemande-moi plus tard.
+Bonne question.
+# Any !busy
+Ah ouais ?
+M'en parle pas.
+Vas-y, je t'écoute à moitié.
+# Any busy
+Ouais. Garde ça au chaud.
+# Any close
+Tu dis ça à chaque fois.
+
+// ---- Une vraie question, qui n'est pas sur la feuille de route.
+# Opinion
+Ça dépend qui demande.
+Franchement ? Faut que j'y réfléchisse.
+Demande-moi après minuit. Je suis plus honnête.
+Oui. Non. C'est compliqué.
+Mieux qu'à Hambourg.
+# Opinion busy
+Oui. Sûrement. Je peux finir ça ?
+# Opinion low
+J'ai plus d'avis pour aujourd'hui.
+# Opinion close
+Tu connais la réponse. Tu veux juste que je la dise.
+# Opinion cold
+Tu veux la vérité ou tu veux une réponse ?
+# Opinion @gareth
+Franchement ? Y en avait un peu trop. C'était beau, mais y en avait beaucoup.
+Ça ira mieux avec du monde.
+# Opinion @momo
+Elle est vieille, elle est honnête. Tu la brusques pas, et elle chante.
+# Opinion @nadia
+J'aurai un avis quand on sera à l'heure.
+# Opinion @dylan
+Elle tient. Tape pas dessus comme un sourd et elle tiendra.
+# Opinion @kevin
+C'est bien. Tout est bien. Question suivante.
+# Opinion @malik
+C'était bien. Pas bien comme moi. Mais bien.
+# Opinion @sacha
+Tu veux la version gentille ?
+# Opinion @ruben
+Moi j'ai aimé. J'aime tout. Demande à quelqu'un de plus méchant.
+# Opinion @theo
+Redemande quand j'aurai une voix pour le dire.
+# Opinion @ilse
+C'était bien. Quand c'est pas bien, je le dis. Tu le sauras.
+# Opinion @tomasz
+Trop de lumière. Dans la vie, je veux dire.
+# Opinion @clea
+Moi j'adore. J'adore tout. C'est grave ?
+# Opinion @lucile
+De là-haut vous êtes tous pareils. Petits, et un peu perdus.
+# Opinion @bastien
+J'ai vu mieux. J'ai vu bien pire.
+# Opinion @franck
+Je juge pas. Je porte.
+# Opinion @fatou
+Goûte, et après on parle.

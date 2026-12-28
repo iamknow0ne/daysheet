@@ -1,0 +1,637 @@
+// Overheard, English. A speaks first, then B, then A. A blank line ends an exchange. {a|b} goes by the person spoken to, [a|b] by the speaker, <a|b> by the one talked about.
+
+# small
+Eaten?
+Twice.
+Same.
+
+Is it still raining?
+Is it ever not?
+
+What day is it?
+Venue day.
+Fair.
+
+Got a lighter?
+I quit.
+Me too. Got a lighter?
+
+You sleep?
+On and off.
+More on or more off?
+Don't.
+
+Have you seen my charger?
+White one?
+They're all white.
+Then yes.
+
+How many stairs, you reckon?
+I stopped at forty.
+
+Coffee up there's good.
+Good good, or tour good?
+Good good.
+Say no more.
+
+# small morning
+Morning.
+Is it?
+
+Who was snoring?
+Everybody. In shifts.
+
+# small morning bus
+Is that my mug?
+It was in the sink.
+It's always my mug.
+
+# small evening
+How's it looking out there?
+Heads. Actual heads.
+
+Nervous?
+No. Bit. No.
+
+# small after
+Good one.
+Fast one.
+Good and fast.
+
+Is there pizza?
+There was pizza.
+
+# small night bus
+You awake?
+No.
+Okay.
+
+Where are we?
+Motorway.
+Which one?
+The long one.
+
+# small a:frontofhouse b:housesound
+Is that hum yours or mine?
+That's the fridge.
+Which fridge?
+Exactly.
+
+# small a:housesound b:frontofhouse
+She's a bit boomy down there till they come in.
+Aren't we all.
+
+# small a:tourmanager
+Have you got five minutes?
+No.
+Great. It'll take ten.
+
+Who's got the float?
+Which float?
+Don't do that to me.
+
+# small b:tourmanager
+What time's the thing?
+Which thing?
+The thing.
+It's on the day sheet.
+
+# small a:monitors b:vocals
+More of you?
+Less of everyone.
+Got it.
+
+# small a:backline b:drums
+Did you move the kick?
+A centimetre.
+I'll find that centimetre.
+
+# small a:merch
+We're out of large.
+Already?
+I've got S and double XL. Choose your future.
+
+# small a:stagehand b:stagehand
+Four?
+Three. It's mostly air.
+You said that about the organ.
+
+# small a:cook
+You take the lid off again, I cut the hand off.
+It smelled good.
+It's going to smell good at dinner.
+
+# small a:lights b:houselight
+Which one's dying?
+Number seven. It's been dying since March.
+Leave it. I'll make it look like I meant it.
+
+# small a:driver
+Shoes.
+They're clean.
+Shoes.
+
+# small a:door
+Quiet, for now.
+Don't say that.
+Sorry. Terrible. It's terrible.
+
+# small a:localmusician b:localmusician
+There's a rider. We've got a rider.
+It's two beers and a banana.
+It's OUR banana.
+
+# small a:supportmusician b:supportmusician
+How many did we sell last night?
+Three. And a tote bag.
+We're rich.
+
+# introduce
+Hey, I don't think we've met. {a}.
+{b}. You're with the bus?
+With the bus, under the bus. Depends on the day.
+
+{a}. Hi.
+{b}. First time here?
+First time awake here.
+
+Sorry, what was your name?
+{b}. You?
+{a}. I'll forget it, don't be offended.
+Same.
+
+# introduce b:house
+Hi, {a}. We're the ones making a mess of your stage.
+{b}. I've seen worse. I've swept worse.
+
+# introduce a:house
+{a}, I work here. Need anything?
+{b}. A map of the stairs.
+
+# introduce b:localmusician
+You're opening tonight?
+Yes! {b}. Is it... do we just go on?
+{a}. Breathe. Then you just go on.
+
+# joke yes
+Drummer walks into a bar.
+Early?
+Late. Then early.
+
+You know what I like about you?
+What?
+Nothing, I was asking.
+
+Nice shirt.
+It's yours.
+I know it's mine.
+
+What's the difference between this and a holiday?
+The holiday ends.
+
+# joke yes a:frontofhouse
+So we're in Bratislava...
+No.
+You don't know which one.
+I know all of them. No.
+
+# joke yes b:drums
+How do you know the stage is level?
+Go on.
+The drummer drools out of both sides.
+I'm right here.
+
+# joke yes a:lights
+Sound people. Always the room's fault.
+And you lot have never seen a sunrise.
+I've programmed several.
+
+# joke yes a:drums
+I wasn't fast. You were slow.
+All four of us?
+It's a pattern.
+
+# joke yes b:merch
+Got any free stuff?
+Advice.
+
+# joke yes bandmates
+Remember when you could play that?
+Remember when you had hair?
+Wow. Okay. Morning.
+
+# joke no
+So he says, "that's not my cymbal."
+...
+You had to be there.
+I was there.
+
+Knock knock.
+No.
+
+# joke no low
+Smile, it's only Tuesday.
+Not today, yeah?
+
+# row
+Can you not?
+Can I not what?
+That. All of it.
+
+Say it to my face, then.
+I'm literally saying it to your face.
+
+You always do this.
+Do what?
+This.
+
+# row ?loadin
+Where were you this morning?
+Asleep.
+Yeah. We noticed.
+
+Four of us. On those stairs. Four.
+Nobody asked me.
+Exactly.
+
+# row ?schedule
+It said ten.
+It said ten for you.
+It's one sheet. It's the same sheet.
+
+# row ?lounge
+Whose noodles are these?
+Not mine.
+They've been "not mine" for three days.
+
+It's a lounge, not a bin.
+Then stop sitting in it.
+
+# row ?noise
+Two in the morning. Doors slamming.
+It was one door.
+Eleven times.
+
+# row ?turn
+I did it yesterday.
+I did it in Cologne. And Hamburg.
+You want a medal?
+I want you to do it.
+
+# row ?stairs
+You had the light end.
+There's no light end.
+There is, and you had it.
+
+# row ?door
+Who left it open?
+Why are you looking at me?
+Because you're the one with the key.
+
+# row ?sleep
+I haven't slept, alright?
+Nobody's slept.
+Then nobody talk to me.
+
+# row ?money
+I'm not paying for that again.
+It was six euros.
+It's always six euros.
+
+# row ?home
+Don't.
+I only asked if you'd called.
+And I said don't.
+
+# row ?partner
+You've been on that phone all day.
+And?
+And we're working.
+And I'm trying to have a life.
+
+# row ?person
+Ask {who}, since you two talk so much.
+What's that supposed to mean?
+Nothing. It means nothing.
+
+# row a:backline
+Who touched the pedals?
+Moved. Not touched.
+There's no "moved". There's touched.
+
+# makeup
+Hey. Earlier.
+Yeah.
+I was being a dick.
+Bit. Me too.
+
+I got you a coffee.
+Is it an apology coffee?
+It's a coffee.
+Thanks.
+
+We good?
+We're good.
+You sure?
+Don't push it.
+
+# makeup night
+You still up?
+Yeah. Listen, I'm sorry.
+Go to sleep. It's fine.
+
+# makeup bandmates
+Same again tomorrow?
+The shouting or the show?
+The show.
+Then yeah.
+
+# confide
+You alright?
+Yeah.
+...
+No. But later, okay?
+
+Can I say something and you don't do anything about it?
+Go on.
+That's it. I just wanted to be able to.
+
+I don't know if I'm built for this.
+Who is?
+
+# confide ?partner
+It's bad, at home. Isn't it?
+It's quiet. Quiet's worse.
+Did you call?
+I've got my thumb on it.
+
+# confide ?sleep
+I'm so tired I'm scared of being tired.
+Lie down. I'll cover.
+You sure?
+Twenty minutes. Go.
+
+# confide ?home
+I couldn't remember the colour of my kitchen.
+Mine's blue. I think it's blue.
+You could ask someone.
+Yeah. That's the bit.
+
+# confide ?money
+Are you coming to eat?
+Nah, not hungry.
+You said that yesterday. I've got you, idiot.
+
+# confide ?person
+Did I do something to {who}?
+Not to me <he|she> said you didn't.
+That's not a no.
+Go ask. <He|She> won't bite.
+
+# confide ?loadin|?schedule|?lounge|?noise|?turn
+It's not about that, is it?
+No.
+Alright. Sit there. I'll do the talking.
+
+# gossip
+You didn't hear this from me.
+I never do.
+It's about {who}.
+It's always about {who}.
+
+# gossip ?snap
+{who} bit someone's head off this morning.
+Whose?
+Doesn't matter. Whoever was closest.
+
+Watch out for {who} today.
+Bad?
+Loud.
+
+# gossip ?snap ofplayer
+{who} snapped at me. Out of nowhere.
+<He's|She's> had no sleep.
+I've had no sleep.
+
+# gossip ?ignored ofplayer
+Your guitarist walked straight past me.
+<He|She> was asleep.
+<His|Her> eyes were open.
+
+# gossip ?ignored noname
+Who's the one with the hair?
+Which one?
+Walks past, doesn't say hello.
+Ah. That one.
+
+# gossip ?help ofplayer
+{who} carried a case.
+Our {who}?
+On <his|her> own two legs.
+Write the date down.
+
+# gossip ?help noname
+The one from the band, there. Offered a hand.
+Seriously?
+Meant it, too.
+
+# gossip ?help
+{who} lifted half of that this morning.
+I saw. Say thanks, will you?
+I did. <He|She> nearly died.
+
+# gossip ?intro
+{who} came over and said hello. With a name and everything.
+Raised properly, that one.
+
+# gossip ?intro noname
+One of the band came to shake my hand.
+Which one?
+The polite one.
+There's one?
+
+# gossip ?thanks
+{who} said thank you. Out loud.
+Is <he|she> alright?
+
+# gossip ?badjoke
+{who} is doing jokes again.
+While you're lifting?
+While I'm lifting.
+
+# gossip ?funny
+{who} got me good, earlier.
+Tell me.
+It's not funny when I tell it.
+
+# gossip ?complain
+{who}'s complaining about the stairs.
+Did <he|she> carry anything?
+Guess.
+
+# gossip ?secret
+Is {who} okay?
+Why?
+Just look after <him|her> a bit, today.
+
+# gossip ?sorry
+{who} came and said sorry.
+Properly?
+Properly.
+Well then.
+
+# gossip ?other
+How's {who} doing?
+Hard to say. Quiet.
+Quiet good?
+Just quiet.
+
+# small
+Is this chair anyone's?
+It's nobody's. It's broken.
+Perfect.
+
+You've got gaffer on your back.
+How long?
+Since Tuesday.
+
+What's that smell?
+Us.
+
+My phone says it's nine.
+Your phone's still in Denmark.
+
+Did it shrink, this corridor?
+You got wider.
+Tour food.
+
+Have you got a pen?
+I had a pen.
+Everyone had a pen.
+
+I found a sock.
+Is it dry?
+It's a sock, I didn't interview it.
+
+What are you doing on the day off?
+Laundry.
+Living the dream.
+
+How's the back?
+Which part?
+
+I had a dream about a bed.
+What happened in it?
+Nothing. It was just a bed.
+
+You hear that?
+What?
+Nothing. No fans, no fridge, nothing.
+Don't get used to it.
+
+What's in the sandwich?
+Hope, mostly.
+
+It's cold in here.
+It'll be forty degrees by nine.
+Then I'll complain about that.
+
+Do we know anyone in this town?
+You do now.
+
+Who drew on the set list?
+It's a horse.
+It's a very sad horse.
+
+You're limping.
+I'm walking with character.
+
+# small afternoon
+Is it four yet?
+It's been four for an hour.
+
+# small outside
+Where'd you park a bus like that?
+Carefully.
+
+# joke yes
+Tell me something good.
+There's soup.
+Something better.
+There's more soup.
+
+You're in my light.
+It's off.
+You're in my dark, then.
+
+I've decided to quit.
+When?
+After dinner.
+
+You look rested.
+Take that back.
+
+If I die, don't let the label pick the photo.
+Which photo?
+You know which photo.
+
+What did you study?
+This.
+Did you pass?
+
+I could've been a dentist.
+You'd have been late for the teeth.
+
+That's not how you coil a cable.
+It's how I coil a cable.
+That's a nest.
+
+# joke yes a:backline
+Guitarists, right?
+Seven strings and he still can't find the note.
+
+# joke yes a:stagehand
+They always say it's the last case.
+It's never the last case.
+It's a philosophy, that.
+
+# joke yes a:bass
+Did anyone notice I wasn't playing in the second verse?
+Were you not?
+Perfect.
+
+# joke yes a:tourmanager
+I love you all equally.
+Really?
+No.
+
+# joke yes a:cook
+You want the small plate or the big plate?
+What's the difference?
+The big one, you say thank you twice.
+
+# joke no
+Get it?
+I got it. I'm giving it back.
+
+# row
+Say please.
+Are you serious?
+Try it. It's free.
+
+Move.
+Say that again?
+Move. Please. Better?
+Not really.
+
+# makeup
+You still angry?
+A bit.
+How much of a bit?
+Half a beer.
+
+# confide
+How are you, really?
+Really really?
+Yeah.
+Ask me when we're outside.

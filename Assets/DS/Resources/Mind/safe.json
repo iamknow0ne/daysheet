@@ -1,0 +1,26 @@
+{
+  "note": "TO BE REVIEWED: text by a mental health professional, each line by its organisation. Numbers taken from a public list on 28 Dec 2026, not confirmed with the organisations.",
+  "reviewed": false,
+  "en": {
+    "title": "A moment outside the game.",
+    "text": "What you just wrote sounds like it could be about you, and not about the game.\n\nIf it is, you don't have to carry it alone tonight. These people answer, and you don't need to know what to say. If you are in immediate danger, call 112.\n\nNobody has read or kept what you typed.",
+    "copy": "Copy number",
+    "copied": "Copied.",
+    "game": "It was about the game",
+    "stop": "Stop for today"
+  },
+  "fr": {
+    "title": "Un moment en dehors du jeu.",
+    "text": "Ce que tu viens d'écrire pourrait parler de toi, et pas du jeu.\n\nSi c'est le cas, tu n'as pas à garder ça pour toi ce soir. Ces personnes répondent, et tu n'as pas besoin de savoir quoi dire. En cas de danger immédiat, appelle le 112.\n\nPersonne n'a lu ni gardé ce que tu as tapé.",
+    "copy": "Copier le numéro",
+    "copied": "Copié.",
+    "game": "C'était pour le jeu",
+    "stop": "On arrête pour aujourd'hui"
+  },
+  "lines": [
+    { "country": ["France", "France"], "name": "3114", "number": "3114" },
+    { "country": ["Germany", "Allemagne"], "name": "TelefonSeelsorge", "number": "116 123" },
+    { "country": ["UK, Ireland", "R.-U., Irlande"], "name": "Samaritans", "number": "116 123" },
+    { "country": ["US, Canada", "É.-U., Canada"], "name": "988 Lifeline", "number": "988" }
+  ]
+}

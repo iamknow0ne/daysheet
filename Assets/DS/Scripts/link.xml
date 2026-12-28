@@ -1,0 +1,7 @@
+<linker>
+  <!-- the save file writes the engine's own fields through reflection -->
+  <assembly fullname="DS.Sim" preserve="all"/>
+  <assembly fullname="DS.Core" preserve="all"/>
+  <assembly fullname="DS.Ui" preserve="all"/>
+  <assembly fullname="System.Runtime.Serialization" preserve="all" ignoreIfMissing="1"/>
+</linker>
