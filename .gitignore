@@ -1,0 +1,16 @@
+Library/
+Temp/
+Logs/
+obj/
+Build/
+Builds/
+UserSettings/
+Captures/
+*.csproj
+*.slnx
+.DS_Store
+Tools/.venv/
+Tools/dl/
+Tools/__pycache__/
+Temp_hold.json
+Temp_queue.json
