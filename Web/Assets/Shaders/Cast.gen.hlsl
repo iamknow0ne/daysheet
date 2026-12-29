@@ -71,20 +71,21 @@ void DSSkin_float(float3 POS, float3 NRM, float3 TAN, float3 BIT, float4 UV0, fl
 #endif
 }
 
+// Style.w: 1 lashes, .25 modelled hair (a closed shape with a picture of strands on it), 0 loose cards.
 // Colour of a card: r along the hair, g a number of its own, b how deep it lies in the rest. Hue: root colour, grey. Tip: colour, where it starts. Style: gloss, spread of tone, softness of the root, 1 = lashes.
 void DSHair_float(float3 POS, float3 NRM, float3 TAN, float3 BIT, float4 UV0, float4 UV1, float4 UV2, float4 VC, bool FACE, UnityTexture2D Cards, float4 Hue, float4 Tip, float4 Style,
     out float3 oAlb, out float3 oN, out float AO, out float3 Dir, out float3 Trans, out float Rim, out float Smooth, out float3 Tint, out float Shift, out float Smooth2, out float3 Tint2, out float Shift2, out float Alp, out float Cut)
 {
     oAlb = .1; oN = NRM; AO = 1; Dir = TAN; Trans = .1; Rim = .1; Smooth = .5; Tint = .5; Shift = .1; Smooth2 = .3; Tint2 = .5; Shift2 = -.1; Alp = 1; Cut = .5;
 #ifndef SHADERGRAPH_PREVIEW
-    float4 c = SAMPLE_TEXTURE2D(Cards.tex, Cards.samplerstate, UV0.xy); float along = VC.r, id = VC.g, deep = VC.b; bool lash = Style.w > .5;
+    float4 c = SAMPLE_TEXTURE2D(Cards.tex, Cards.samplerstate, UV0.xy); float along = VC.r, id = VC.g, deep = VC.b; bool lash = Style.w > .5, full = Style.w > .1 && !lash;
     float al = c.a; if (!lash) al *= smoothstep(-.01, .05 + Style.z, along); float w = max(fwidth(UV0.x) * 2048 / 8, 1); al = saturate(al * lerp(1, 1.5, saturate(w * .25)));   // far away the gaps close instead of thinning out
 #if defined(SHADERPASS) && defined(SHADERPASS_SHADOWS) && (SHADERPASS == SHADERPASS_SHADOWS)
     Cut = .42;
 #else
-    Cut = lerp(.10, .72, dsGrain(POS));
+    Cut = full ? lerp(.34, .58, dsGrain(POS)) : lerp(.10, .72, dsGrain(POS));
 #endif
-    Alp = al; float one = saturate(frac(id * 17.31 + c.r * .35)); float3 col = lerp(Hue.rgb, Tip.rgb, smoothstep(Tip.a, 1, along + (id - .5) * .3)); float grey = step(1 - Hue.a, frac(id * 7.77 + floor(UV0.x * 90) * .37)); col = lerp(col, dot(col, .33) * .25 + float3(.40, .39, .37), grey);
+    Alp = al; float one = full ? saturate(id * .8 + c.r * .2) : saturate(frac(id * 17.31 + c.r * .35)); float3 col = lerp(Hue.rgb, Tip.rgb, smoothstep(Tip.a, 1, along + (id - .5) * .3)); float grey = full ? saturate(Hue.a * 1.5 * smoothstep(.55 - Hue.a * .5, .80 - Hue.a * .3, c.r)) : step(1 - Hue.a, frac(id * 7.77 + floor(UV0.x * 90) * .37)); col = lerp(col, dot(col, .33) * .25 + float3(.40, .39, .37), grey);
     float tone = lerp(1, lerp(.62, 1.42, c.r) * lerp(.78, 1.24, one), Style.y); col *= tone * lerp(.45, 1.05, c.g); if (lash) col = Hue.rgb * .5;
     float open = saturate(deep); AO = lerp(.22, 1, open * open) * lerp(.7, 1, saturate(along * 3)); oAlb = saturate(col * lerp(.55, 1, open));
     oN = normalize(FACE ? NRM : lerp(-NRM, NRM, .75)); Dir = normalize(TAN + BIT * (c.r - .5) * .35); Smooth = clamp(Style.x + (c.r - .5) * .14 + (one - .5) * .10, .1, .85); Smooth2 = Smooth * .72; float3 sheen = saturate(col * 3.2 / max(max(col.r, col.g), .02) * .33); Tint = lerp(.55, sheen, .35) * open; Tint2 = sheen * .75 * open; Shift = .09 + (one - .5) * .09; Shift2 = -.13 + (c.r - .5) * .10;

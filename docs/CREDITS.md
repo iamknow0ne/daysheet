@@ -6,7 +6,11 @@
 - Songs, guitars, bass, synthesisers: written and generated for this game (Tools/Show). Gear models and pictures: made for this game, no real brands.
 
 ## People (Cast)
-Bodies, skins, eyelashes, teeth and most clothes: MakeHuman and its community, CC0. Hair, beards, brows, passes, radios, prints: made for this game.
+Bodies, skins, eyelashes, teeth and most clothes: MakeHuman and its community, CC0. Beards, brows, passes, radios, prints: made for this game.
+Hair: MakeHuman (short, bob, ponytail, long: CC0) and its community, from https://static.makehumancommunity.org/assets/assetpacks.html, changed (reshaped, colours replaced by our own):
+- CC0: hair 01 and 02 by culturalibre, blunt bobs by toigo, hair bun by rehmanpolanski, unkempt French braid by Elvaerwyn
+- CC BY: braided rows by Elvaerwyn
+- Curls: made for this game
 Movements: Universal Animation Library 1 and 2 by Quaternius (https://quaternius.com), CC0. Close-up cloth: Poly Haven, CC0.
 Clothes under Creative Commons Attribution, changed (smoothed, prints and colours removed), from https://static.makehumancommunity.org/assets/assetpacks.html:
 - Hooded sweat jacket, male tank shirt, ladies tank, short trousers by Elvaerwyn (CC BY)

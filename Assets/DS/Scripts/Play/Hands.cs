@@ -15,22 +15,28 @@ namespace DS
         {
             var me = Tour.me; if (me == null || Tour.paused) return; if (Tour.world.Day != day) { day = Tour.world.Day; met.Clear(); } if (Time.time > next) { next = Time.time + .1f; Search(); Manners(); }
             if (Pilot.locked) { prompt = null; return; }
-            if (Keys.greet.WasPressedThisFrame()) Hello(); if (!Keys.use.WasPressedThisFrame()) return;
-            if (thing != null) thing.Use(); else if (person != null) Talk(person.who); else if (spot != null && act != null && Doings.Now == null) Doings.Begin(act, spot);
+            if (Keys.greet.WasPressedThisFrame()) Hello(); if (Keys.use.WasPressedThisFrame() && !(Happening.Open && UnityEngine.InputSystem.Mouse.current != null && UnityEngine.InputSystem.Mouse.current.leftButton.wasPressedThisFrame)) Press();      // while something is being told a click only means: go on
+        }
+        public void Press()
+        {
+            if (Pilot.locked) return;
+            if (thing != null) { Pilot.It.Halt(); thing.Use(); } else if (person != null) Talk(person.who); else if (spot != null && act != null && Doings.Now == null) Doings.Begin(act, spot);
         }
 
         void Search()
         {
             thing = null; person = null; spot = null; act = null; facing = null; prompt = null; point = null; var p = Pilot.It; if (Doings.Now != null) { prompt = Doings.Now.id == "sleep" ? null : Say.T("Stop", "Arrêter"); if (p.seat == null) prompt = null; return; }
             var eye = p.Eye; if (p.seat != null) eye = p.cam.position; var dir = p.cam.forward; float best = .72f; int n = Physics.OverlapSphereNonAlloc(eye, 1.9f, hits, 1 << Layer.Use, QueryTriggerInteraction.Collide);
-            for (int i = 0; i < n; i++) { var u = hits[i].GetComponentInParent<IUse>(); if (u == null || !u.Can) continue; float d = Vector3.Dot((u.Point - eye).normalized, dir); if (d > best) { best = d; thing = u; } }
-            if (thing != null) { prompt = thing.Prompt; point = thing.Point; return; }
+            for (int i = 0; i < n; i++) { var u = hits[i].GetComponentInParent<IUse>(); if (u == null || !u.Can || Far(u.Point.y)) continue; float d = Vector3.Dot((u.Point - eye).normalized, dir); if (d > best) { best = d; thing = u; } }
+            if (p.seat == null && !p.Going) { var w = Ways.Near(p.transform.position, eye, dir, thing != null && (thing.Point - eye).magnitude < .9f ? best : .3f); if (w != null) thing = w; } if (thing != null) { prompt = thing.Prompt; point = thing.Point; return; }
             best = .86f; foreach (var a in Lives.It.bodies.Values) { if (!a.isActiveAndEnabled || a.head == null || a.who.act == "sleep") continue; var v = a.head.position - eye; float r = v.magnitude; if (r > 2.6f) continue; float d = Vector3.Dot(v / r, dir); if (d > best && Clear(eye, a.head.position)) { best = d; person = a; } }
             if (person != null) { facing = person.who; prompt = Name(person.who); point = person.head.position + Vector3.up * .22f; return; }
-            if (p.seat != null) return; float near2 = 1.5f * 1.5f, top = .35f;
-            foreach (var s in Spot.All) { if (s.user != null || s.pose == "play") continue; var v = s.transform.position + Vector3.up * .7f - eye; v.y *= .35f; if (v.sqrMagnitude > near2) continue; float d = Vector3.Dot(v.normalized, dir) - v.magnitude * .2f; if (d <= top) continue; var l = Doings.At(s); if (l.Count == 0) continue; top = d; spot = s; act = l[0]; }
+            if (p.seat != null || p.Going) return; { var w = Ways.Near(p.transform.position, eye, dir, -1.5f); if (w != null) { thing = w; prompt = w.Prompt; return; } } float near2 = 1.5f * 1.5f, top = .35f;
+            foreach (var s in Spot.All) { if (s.user != null || s.pose == "play" || Mathf.Abs(s.transform.position.y - p.transform.position.y) > .9f) continue; var v = s.transform.position + Vector3.up * .7f - eye; v.y *= .35f; if (v.sqrMagnitude > near2) continue; float d = Vector3.Dot(v.normalized, dir) - v.magnitude * .2f; if (d <= top) continue; var l = Doings.At(s); if (l.Count == 0) continue; top = d; spot = s; act = l[0]; }
             if (act != null) { prompt = Doings.Words(act); point = spot.transform.position + Vector3.up * .8f; }
         }
+        // Through the ceiling there is another room.
+        static bool Far(float y) { float d = y - Pilot.It.transform.position.y; return d < -.6f || d > 2.05f; }
         static bool Clear(Vector3 a, Vector3 b) => !Physics.Linecast(a, b, 1 << Layer.Ground | 1 << Layer.Prop, QueryTriggerInteraction.Ignore);
 
         // Strangers have no name until somebody says it.

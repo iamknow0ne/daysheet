@@ -46,6 +46,7 @@ namespace DS.Cast
             nav.enabled = true; if (!nav.isOnNavMesh && NavMesh.SamplePosition(transform.position, out var h, 2.5f, NavMesh.AllAreas)) nav.Warp(h.position); var way = NavMesh.SamplePosition(to, out var e, 1.4f, NavMesh.AllAreas) ? e.position : to;
             if (!nav.isOnNavMesh || !nav.SetDestination(way)) { nav.enabled = false; going = true; lost = Time.time + Mathf.Clamp(Vector3.Distance(transform.position, to) / 1.3f, .3f, 12); return; }   // no floor to walk on: be there a little later bool tired = who.mood < .35f || who[Need.Sleep] > .7f, late = act == "walk" || who.traits.drive > .85f; nav.speed = (tired ? 1.0f : late ? 1.5f : 1.28f) * Mathf.Clamp(height / 1.76f, .92f, 1.08f) * R(.95f, 1.05f); gait = who.traits.pride > .5f ? "stroll" : "walk"; going = true; turning = 0; Play(carrying ? "case" : "idle", .3f);
         }
+        Vector3 aside, asideTo; float asideTill; public override void Aside(Vector3 by) { if (seated || who.isPlayer) return; asideTo = by; asideTill = .5f; }
         void Leave() { shift = Vector3.zero; var p = transform.position; if (NavMesh.SamplePosition(p, out var h, 1.6f, NavMesh.AllAreas)) transform.position = h.position; CastSystem.Lift(slot); }
         void Update()
         {
@@ -85,7 +86,7 @@ namespace DS.Cast
             bool gesture = life.Speaking && !carrying && (pose == "stand" || pose == "sit"); talkW = Mathf.MoveTowards(talkW, gesture ? .85f : 0, dt * 2.2f); if (talkW > .001f) lay[n++] = new Lay { clip = Motions.Id(seated ? "sittalk" : "talk"), time = Time.time + who.look.seed % 10, weight = Mathf.SmoothStep(0, 1, talkW) * (1 - walkW * .6f), mask = Mask.Arms };
             p.layers = n; p.legs = s.legs; p.sole = s.sole; p.hipOff = -s.offset[Rig.ThighL].y; p.dt = dt; p.time = Time.time; p.seed = (uint)Mathf.Abs(who.look.seed); p.breath = pose == "lie" ? 1.5f : 1 + who.body.rush; p.turn = transform.rotation; p.turnL = p.turnR = quaternion.identity;
             var goalShift = shift; if (sitting && seated) { var clip = Motions.clips[current]; goalShift.y = seat + .092f - (Motions.hips[clip.start].y * s.legs + s.sole + p.hipOff); } else sitting = false; shiftNow = Vector3.Lerp(shiftNow, goalShift, 1 - Mathf.Exp(-6 * dt)); slide = Vector3.Lerp(slide, Vector3.zero, 1 - Mathf.Exp(-5 * dt)); var back = who.isPlayer && !shown && !seated ? Vector3.back * .10f : Vector3.zero;
-            p.shift = shiftNow + Quaternion.Inverse(transform.rotation) * slide + back; p.root = pos; bool planted = legsFree; p.lockFeet = planted ? 1 : 0; p.duck = Duck(dt);
+            asideTill -= dt; aside = Vector3.Lerp(aside, asideTill > 0 ? asideTo : Vector3.zero, 1 - Mathf.Exp(-(asideTill > 0 ? 9 : 2.5f) * dt)); p.shift = shiftNow + Quaternion.Inverse(transform.rotation) * (slide + aside) + back; p.root = pos; bool planted = legsFree; p.lockFeet = planted ? 1 : 0; p.duck = Duck(dt);
             // how they carry the day
             float low = Mathf.Clamp01(1 - who.mood) * .6f + who[Need.Sleep] * .5f + (1 - who.body.back) * .5f; if (pose == "stand" || walkW > .1f) { p.spine = new float3(low * 9 - who.traits.nerve * 2, 0, 0); p.neck = new float3(low * 9, 0, 0); p.sag = low * 5; }
             life.Aim(this, dt, ref p); prop?.Hands(ref p, transform, talkW); return true;

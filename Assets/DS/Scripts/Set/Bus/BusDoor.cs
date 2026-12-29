@@ -6,7 +6,7 @@ namespace DS
     public class BusDoor : MonoBehaviour, IUse
     {
         public string kind = "slide"; public Vector3 travel, grip, hinge; public string en = "Door", fr = "Porte"; public bool locked, alone; [Range(0, 1)] public float start; public bool shutAtOne;      /* sliding doors were built open: 1 is shut */ float at = -1, to, keep; Vector3 home; Quaternion turn; bool ready; static readonly Collider[] near = new Collider[8];
-        public float Open => at; public string Prompt => (to > .5f != shutAtOne ? Say.T("Close: ", "Fermer : ") : Say.T("Open: ", "Ouvrir : ")) + Say.T(en, fr); public bool Can => !locked; public Vector3 Point => home == default && !ready ? transform.position + grip : transform.position + transform.rotation * grip;
+        public float Open => at; public string Prompt => (to > .5f != shutAtOne ? Say.T("Close: ", "Fermer : ") : Say.T("Open: ", "Ouvrir : ")) + Say.T(en, fr); public bool Can => !locked && (kind != "plug" || Shut);      /* the driver shuts the outer doors, not whoever wants to get out */ public Vector3 Point => home == default && !ready ? transform.position + grip : transform.position + transform.rotation * grip;
         public bool Shut => shutAtOne ? at > .5f : at < .5f; public void Use() { Go(to < .5f ? 1 : 0); keep = 6; }
         public void Go(float open) { if (open == to) return; to = open; Ev.SoundAt?.Invoke(kind == "plug" ? "busdoor" : kind == "ramp" ? "ramp" : "slidedoor", Point); }
         void Awake() { home = transform.localPosition; turn = transform.localRotation; ready = true; to = start; Pose(start); }

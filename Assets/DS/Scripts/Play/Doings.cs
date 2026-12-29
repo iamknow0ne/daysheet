@@ -21,6 +21,7 @@ namespace DS
             foreach (var a in Acts.All.Values)
             {
                 if (a.work || !a.For(me.role) || !place.Has(a.tag) || w.Minute < a.from || w.Minute > a.to) continue;
+                if (a.pose == "lie" && s.pose != "lie") continue;      // nobody sleeps on a table bench at eleven in the morning
                 if (s.only != "" && Array.IndexOf(s.only.Split(' '), a.id) < 0) continue;
                 l.Add(a);
             }
@@ -29,7 +30,7 @@ namespace DS
 
         public static void Begin(Act a, Spot s)
         {
-            if (a == null) return; var w = Tour.world; var me = Tour.me; Now = a; me.act = a.id; me.pose = a.pose; if (s != null) { me.place = s.place; Pilot.It.Take(s, a.pose == "work" ? "stand" : a.pose); }
+            if (a == null) return; var w = Tour.world; var me = Tour.me; Now = a; me.act = a.id; me.pose = a.pose; if (s != null) { me.place = s.place; Pilot.It.Take(s, a.pose == "work" ? "stand" : a.pose == "stand" && (s.pose == "sit" || s.pose == "stool") ? s.pose : a.pose); }
             int len = a.id == "sleep" ? 480 : Mathf.RoundToInt((a.min + a.max) * .5f); end = w.t + len; Tour.speed = a.id == "sleep" ? 60 : a.id == "toilet" || a.id == "water" ? 4 : Mathf.Clamp(len / 4f, 4, 14); Started?.Invoke(a); Ev.Sound?.Invoke("do_" + a.id);
         }
 

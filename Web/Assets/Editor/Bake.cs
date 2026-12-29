@@ -106,8 +106,8 @@ namespace DS.WebEd
         // What one lamp gives at a point: towards the lamp, and how much (lux on a surface that faces it). s: which of its many points
         public static float Give(in Lamp l, float3 p, float2 s, out float3 dir, out float dist)
         {
-            float3 at = l.at; float e = 1; if (l.kind == 2) at += l.ax * (s.x - .5f) * l.w + l.ay * (s.y - .5f) * l.h; else if (l.kind == 3) at += l.ax * (s.x - .5f) * l.w; else { float z = s.x * 2 - 1, r = math.sqrt(1 - z * z), a = s.y * 6.2832f; at += new float3(math.cos(a) * r, z, math.sin(a) * r) * .05f; }
-            float3 d = at - p; float q = math.max(math.lengthsq(d), .0025f); dist = math.sqrt(q); dir = d / dist; if (dist > l.reach) return 0; float w = q / (l.reach * l.reach); w = math.saturate(1 - w * w); e = l.power / q * w * w;
+            float3 at = l.at; float e = 1; if (l.kind == 2) at += l.ax * (s.x - .5f) * l.w + l.ay * (s.y - .5f) * l.h; else if (l.kind == 3) at += l.ax * (s.x - .5f) * l.w; else { float z = s.x * 2 - 1, r = math.sqrt(1 - z * z), a = s.y * 6.2832f; at += new float3(math.cos(a) * r, z, math.sin(a) * r) * math.max(.05f, l.w * .35f); }
+            float3 d = at - p; float q = math.max(math.lengthsq(d), .0025f); dist = math.sqrt(q); dir = d / dist; if (dist > l.reach) return 0; float w = q / (l.reach * l.reach); w = math.saturate(1 - w * w); e = l.power / (q + (l.kind == 0 ? l.w * l.w : 0)) * w * w;      /* a bare bulb a hand below a ceiling burns a hole in it: w of a point lamp is the size of its shade */
             if (l.kind == 1) { float c = math.saturate((math.dot(-dir, l.dir) - l.cosOut) / math.max(l.cosIn - l.cosOut, 1e-3f)); e *= c * c; } else if (l.kind == 2) e *= l.w * l.h * math.max(0, math.dot(-dir, l.dir)); else if (l.kind == 3) { float c = math.dot(dir, l.ax); e *= l.w * math.sqrt(math.max(0, 1 - c * c)); } return e;
         }
         public static float4 One(int i) => new float4(i == 0 ? 1 : 0, i == 1 ? 1 : 0, i == 2 ? 1 : 0, i == 3 ? 1 : 0);

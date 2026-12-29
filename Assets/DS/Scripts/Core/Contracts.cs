@@ -26,6 +26,7 @@ namespace DS
         public abstract void Speak(float seconds, AudioSource voice);           // moves the mouth; voice may be null
         public abstract void Feel(string face);                                 // neutral, smile, laugh, tired, annoyed, sad, focus, surprised
         public abstract void Show(bool visible);
+        public virtual void Aside(Vector3 by) { }                               // leans out of somebody's way for a moment
     }
 
     public static class Make

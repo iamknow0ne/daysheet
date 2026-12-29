@@ -40,6 +40,9 @@ namespace DS
         static void Clear() { NewTour = null; Continue = SaveAndLeave = DiaryClosed = Quit = null; Saved = null; Prompt = null; PromptAt = null; It = null; pad = false; keys = cursor = true; hud = menu = null; busyFrame = -9; bodies.Clear(); looked = 0; }
 
         // The phone, a talk or a page has the controls. Stays true for one frame after closing, so the key that closed it does nothing else.
+        // Hands and eyes are taken: a phone, a talk, a menu, a choice to make. A scene that is only told is no reason to stand still.
+        public static bool glass;                                               // played with fingers: no keys to name
+        public static bool Hold { get { bool b = Phone.Up || Talk.Open || Menu.Open || Happening.Choosing; if (b) holdFrame = Time.frameCount; return b || Time.frameCount - holdFrame <= 1; } } static int holdFrame = -9;
         public static bool Busy { get { bool b = Phone.Up || Talk.Open || Menu.Open || Happening.Open; if (b) busyFrame = Time.frameCount; return b || Time.frameCount - busyFrame <= 1; } }
         public static bool Typing { get { var g = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null; return g != null && g.TryGetComponent<TMP_InputField>(out var f) && f.isFocused; } }
         internal static bool PhoneHasPointer => !Talk.Open && !Menu.Open && !Happening.Open;
@@ -63,7 +66,7 @@ namespace DS
 
         void Update()
         {
-            worldWords.alpha = Menu.Open ? 0 : 1; if (Prompt != null) Hud.Prompt(Prompt(), PromptAt?.Invoke()); Device(); if (keys) Keys_(); bool b = Busy; if (cursor && b != wasBusy | pad != wasPad) { wasBusy = b; wasPad = pad; Cursor.visible = b && !pad; Cursor.lockState = b && !pad ? CursorLockMode.None : CursorLockMode.Locked; }
+            worldWords.alpha = Menu.Open ? 0 : 1; if (Prompt != null) Hud.Prompt(Prompt(), PromptAt?.Invoke()); Device(); if (keys) Keys_(); bool b = Hold; if (cursor && b != wasBusy | pad != wasPad) { wasBusy = b; wasPad = pad; Cursor.visible = b && !pad; Cursor.lockState = b && !pad ? CursorLockMode.None : CursorLockMode.Locked; }
         }
         bool wasBusy, wasPad;
 

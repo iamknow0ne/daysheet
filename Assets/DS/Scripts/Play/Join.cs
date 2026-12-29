@@ -13,7 +13,7 @@ namespace DS
 
         void Awake()
         {
-            It = this; Ui.Join(Camera.main); Ui.Prompt = () => Pilot.locked || Happening.Open ? null : Hands.prompt; Ui.PromptAt = () => Hands.point; Options(); Opt.Changed += Options; Hooks.Sky = m => Daylight.Set(Season(m), Rain(m)); Roofs(); Site.Changed += s => { if (It == this) Roofs(); };
+            It = this; Ui.Join(Camera.main); Ui.Prompt = () => Pilot.locked ? null : Hands.prompt; Ui.PromptAt = () => Hands.point; Options(); Opt.Changed += Options; Hooks.Sky = m => Daylight.Set(Season(m), Rain(m)); Roofs(); Site.Changed += s => { if (It == this) Roofs(); };
             Ui.DiaryClosed += () => Flow.It.Night(); Ui.NewTour += New; Ui.Continue += Carry; Ui.SaveAndLeave += () => { SaveFile.Write(true); Quit(); }; Ui.Quit += Quit; Ui.Saved = Line; Doings.Started += Started; Safe.StopForToday = () => { SaveFile.Write(true); Quit(); };
         }
         // Where it does not rain: the bus, the passage, the rooms along the courtyard, and everything below ground.
@@ -43,9 +43,10 @@ namespace DS
         // Five in the morning: the page of the day that ends, then the next city.
         int paged = -1; void Page(Stop s) { if (paged == Tour.world.Day) return; paged = Tour.world.Day; setPlayed = checkPlayed = false; SaveFile.Write(true); if (Flow.It.Gone || s.kind == "festival" || Tour.road.After > 1) return; Ui.ShowDiary(); }      /* at home nobody writes a diary */
 
+        float pushing; Vector3 from;
         void Update()
         {
-            bool job = Jobs.Now != null; Pilot.locked = Ui.Busy || job || Tour.world == null; Ui.cursor = !job; if (Tour.world == null) return;
+            bool job = Jobs.Now != null; if (Happening.Choosing && !Ui.pad && Keys.Move.sqrMagnitude > .3f) { pushing += Time.unscaledDeltaTime; if (pushing > .28f) { Happening.WalkOn(); from = Pilot.It.transform.position; } } else pushing = 0; if (Happening.Walked > .5f && (Happening.Walked > 40 || (Pilot.It.transform.position - from).sqrMagnitude > 36)) { if (Tour.road?.story.now != null) Tour.road.story.Pass(); else Happening.Leave(); } Pilot.locked = Ui.Hold || job || Tour.world == null; Ui.cursor = !job; if (Tour.world == null) return;
             if (!Pilot.locked && Keys.use.WasPressedThisFrame() && Hands.prompt != null) Hud.Pressed();
             if (job) Tour.me.act = Jobs.Now.Title != null && asked == "set" ? "play" : Tour.me.act;
             if (Time.time < next) return; next = Time.time + .5f; Lights(); if (!job && !Ui.Busy) Stage();

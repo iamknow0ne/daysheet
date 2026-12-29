@@ -16,7 +16,10 @@ namespace DS
     // Something happens. A few lines low in the view, one after another, then two to four things you can do. No frame, no title, and no word about what it cost.
     public class Happening : MonoBehaviour
     {
-        public static bool Open { get; private set; } internal static float High => it != null && it.all.alpha > .02f ? it.at.sizeDelta.y + 24 : 0; static Happening it; const float Wide = 860;
+        public static bool Open { get; private set; }
+        // Words never stop your legs. Choices do, until you walk on: then they wait in the corner, for the number keys or a finger, and after a while nobody waits for an answer any more.
+        public static bool Choosing => Open && it != null && it.asked && !it.aside; public static void WalkOn() { if (Open && it != null && it.asked && !it.aside) { it.aside = true; it.walked = Time.unscaledTime; } } bool asked, aside; float walked; public static float Walked => Open && it != null && it.aside ? Time.unscaledTime - it.walked : 0;
+        internal static float High => it != null && it.all.alpha > .02f ? it.at.sizeDelta.y + 24 : 0; static Happening it; const float Wide = 860;
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void Clear() { it = null; Open = false; }
         RectTransform at; CanvasGroup all; Image shade; float y; int mark; bool hurry; readonly List<RectTransform> rows = new List<RectTransform>(); Action leave;
 
@@ -31,12 +34,12 @@ namespace DS
 
         IEnumerator Run(List<Seen_> lines, List<string> choices, Action<int> pick, int m)
         {
-            Wipe(); all.interactable = all.blocksRaycasts = true; foreach (var l in lines)
+            asked = aside = false; Wipe(); all.interactable = all.blocksRaycasts = true; foreach (var l in lines)
             {
                 if (string.IsNullOrEmpty(l.text)) continue; Line(l); if (l.kind == "say" && l.who != null) { var b = Ui.BodyOf(l.who); if (b != null) b.Speak(1 + l.text.Length * .055f, null); } if (l.kind == "hear") Ev.Sound?.Invoke("scene_hear"); hurry = false; for (float t = 0, need = .9f + l.text.Length * .034f; t < need && !hurry; t += Time.unscaledDeltaTime) yield return null;
             }
             if (choices == null || choices.Count == 0) { yield return new WaitForSecondsRealtime(1.4f); if (m == mark) { Open = false; yield return Gone(.8f); } yield break; }
-            Lay(12); for (int i = 0; i < choices.Count; i++) Choice(i, choices[i], pick); if (Ui.pad) { yield return null; var t = at.GetComponentInChildren<Tap>(); if (t != null) EventSystem.current?.SetSelectedGameObject(t.gameObject); }
+            asked = true; Lay(12); for (int i = 0; i < choices.Count; i++) Choice(i, choices[i], pick); if (Ui.pad) { yield return null; var t = at.GetComponentInChildren<Tap>(); if (t != null) EventSystem.current?.SetSelectedGameObject(t.gameObject); }
         }
         void Wipe() { foreach (var r in rows) if (r != null) Destroy(r.gameObject); rows.Clear(); y = 0; if (all.alpha < .05f) shade.rectTransform.sizeDelta = new Vector2(Wide + 660, 400); }
 

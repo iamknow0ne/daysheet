@@ -9,7 +9,7 @@ namespace DS
         public BusBunk bunk; public MeshFilter cloth; public Mesh shut; public Vector3 grip; [Range(0, 1)] public float start; Mesh mine; Vector3[] a, b, na, nb, v, n; float at = -1, to; static readonly List<Vector3> second = new List<Vector3>();
         public float Open => Mathf.Max(at, 0);
         public string Prompt => to > .5f ? Say.T("Close the curtain", "Fermer le rideau") : Say.T("Open the curtain", "Ouvrir le rideau");
-        public bool Can { get { if (bunk == null || bunk.spot == null) return true; var u = bunk.spot.user; return u == null || Tour.me == null || u == Tour.me; } }      // a closed curtain is a locked door
+        public bool Can { get { return bunk == null || Tour.me == null || bunk.number == Tour.me.bunk; } }      // everybody else's is a locked door
         public Vector3 Point => transform.TransformPoint(grip);
         public void Use() { Pull(to < .5f); }
         public void Pull(bool open) { float want = open ? 1 : 0; if (Mathf.Approximately(want, to)) return; to = want; Ev.SoundAt?.Invoke("curtain", Point); }

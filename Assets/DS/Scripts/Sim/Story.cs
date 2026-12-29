@@ -299,6 +299,9 @@ namespace DS.Sim
         // Walking away, or never answering, is an answer: the one that costs nothing now.
         public void Leave() { var m = now; if (m == null) return; var c = m.choices.LastOrDefault(x => x.way == Way.Easy); Do(m, c); }
 
+        // You just walked off. Nobody chose anything: the moment goes by.
+        public void Pass() { var m = now; if (m != null) Do(m, null); }
+
         void Do(Moment m, Choice c)
         {
             now = null; Log(m, c); c?.then?.Invoke(m); var s = m.sit; int took = c != null ? c.mins : 0;

@@ -15,7 +15,7 @@ namespace DS.Cast
         public static string Hair(Look l)
         {
             bool alt = (l.seed & 1) == 1;
-            switch (l.hair) { case null: case "bald": case "": case "scarf": return null; case "short": return l.woman ? "h_short_f" : "h_short"; case "long": return l.woman ? "h_long" : "h_long_m"; case "bob": return l.hairColour == "red" || alt ? "h_bob2" : "h_bob"; default: return "h_" + l.hair; }
+            switch (l.hair) { case null: case "bald": case "": case "scarf": case "buzz": return null;      /* a buzz cut is only a shadow on the skin */ case "short": return l.woman ? "h_short_f" : "h_short"; case "curly": return l.woman ? "h_curls" : "h_curly"; case "long": return l.woman ? "h_long" : "h_long_m"; case "bob": return l.hairColour == "red" || alt ? "h_bob2" : "h_bob"; default: return "h_" + l.hair; }
         }
         public static string Beard(Look l) { switch (l.beard) { case "short": case "full": case "goatee": case "moustache": return "b_" + l.beard; default: return null; } }
 
