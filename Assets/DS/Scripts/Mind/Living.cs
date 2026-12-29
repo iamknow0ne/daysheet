@@ -217,7 +217,7 @@ namespace DS
             var slots = Slots(a, w.Player ?? b, about); slots["a"] = a.Short; slots["b"] = b.Short;
             for (int n = 0; n < 8; n++)
             {
-                var s = scenes[Lang].Pick(c.kind, t, a.id, w.t) ?? scenes[Lang].Pick("small", t, a.id, w.t); if (s == null) break; var l = s.Split('\t'); var r = new string[l.Length]; bool ok = true;
+                bool near = w.places["home_bed"] != null; var s = near ? scenes[Lang].Pick("near", t, a.id, w.t) : scenes[Lang].Pick(c.kind, t, a.id, w.t) ?? scenes[Lang].Pick("small", t, a.id, w.t); if (s == null) { if (near) return null; break; }      /* in your own street nobody talks like a crew */ var l = s.Split('\t'); var r = new string[l.Length]; bool ok = true;
                 for (int i = 0; i < l.Length && ok; i++) { var me = i % 2 == 0 ? a : b; var you = i % 2 == 0 ? b : a; r[i] = Bank.Fill(l[i], you.look.woman, me.look.woman, about != null && about.look.woman, slots); ok = r[i] != null && Timely(r[i]); }
                 if (ok) { for (int i = 0; i < r.Length; i++) Written?.Invoke(i % 2 == 0 ? a : b, r[i]); return r; }
             }
