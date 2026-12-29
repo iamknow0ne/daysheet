@@ -17,8 +17,8 @@ namespace DS
         public void NewTour(Person me, string band, int seed, Love love = null)
         {
             Sites.Load("paris");
-            var road = Road.Start(seed, me, band, love); var w = road.w; Tour.road = road; Tour.Begin(w, me); w.embodied = false; int wake = M.At("10:46") + new System.Random(seed).Next(0, 20);
-            me.bunk = w.people.Values.Count(p => p.sleepsOnBus && p.role != Role.Driver) - 1; road.story.hold = true; while (w.Minute < wake) { me.act = "sleep"; me.place = "bus_bunks"; me.heading = null; me.until = w.t + 60; road.Step(); } me.until = w.t; road.story.hold = false;
+            var road = Road.Start(seed, me, band, love); var w = road.w; Tour.road = road; Tour.Begin(w, me); w.embodied = false; int own = Craft.Wake(me.role), wake = own < 0 ? M.At("10:46") + new System.Random(seed).Next(0, 20) : own + new System.Random(seed).Next(0, 8);
+            me.bunk = me.role == Role.Driver ? 15 : w.people.Values.Count(p => p.sleepsOnBus && p.role != Role.Driver) - 1; road.story.hold = true; while (w.Minute < wake) { me.act = "sleep"; me.place = "bus_bunks"; me.heading = null; me.until = w.t + 60; road.Step(); } me.until = w.t; road.story.hold = false;
             me[Need.Toilet] = .78f; me[Need.Water] = .6f; me[Need.Food] = .55f; me[Need.Wash] = .7f; me[Need.Sleep] = .34f; me.home.partnerMood = me.home.partner != null ? .3f : .7f; Bodies(); Wake();
         }
 
@@ -48,6 +48,9 @@ namespace DS
             Lives.It.Begin(W); GetComponent<Tale>().Begin(Tour.road); Tour.road.Morning -= NextDay; Tour.road.Morning += NextDay; Tour.road.Leaves -= Off; Tour.road.Leaves += Off; Tour.road.Finished -= Over; Tour.road.Finished += Over; var pi = Pilot.It; pi.Fit(Me); if (Make.Body != null) { pi.body = Make.Body(Me, null); if (pi.body != null) { pi.body.who = Me; pi.body.Show(false); foreach (var c in pi.body.GetComponentsInChildren<Collider>()) c.enabled = false; } }
         }
 
+        // Into the bunk, now: after a night at the wheel.
+        public void Bunk() { Wake(); }
+
         // Eyes open, in the bunk, no idea which city this is.
         void Wake()
         {
@@ -60,8 +63,9 @@ namespace DS
         public void Minute()
         {
             var w = W; if (w == null || w.sheet == null) return; Daylights(w);
-            foreach (var i in w.sheet.items) if (!i.done && i.title != "" && w.Minute >= i.Start) { i.done = true; Ev.Cue?.Invoke(i); if (i.Wants(Me)) Called?.Invoke(i); }
-            var next = w.sheet.Next(w.Minute, Me); if (next != null && next.title != "" && next.at != told && next.Start - w.Minute <= 10) { told = next.at; if (Me.place != next.place) Ev.Hint?.Invoke(next.title + " " + M.Clock(next.Start), 5); }
+            bool crew = !Craft.Plays(Me); string T(Item i) => i.title != "" && !(crew && i.who != null) ? i.title : crew && i.who != null && i.Wants(Me) ? Craft.Title(i, Me.role).In(Say.french) ?? "" : i.title;
+            foreach (var i in w.sheet.items) if (!i.done && T(i) != "" && w.Minute >= i.Start) { i.done = true; if (i.title != "") Ev.Cue?.Invoke(i); if (i.Wants(Me)) Called?.Invoke(i); }
+            var next = w.sheet.items.Where(i => i.Start > w.Minute && i.Wants(Me) && T(i) != "").OrderBy(i => i.Start).ThenBy(i => i.who == null ? 1 : 0).FirstOrDefault(); if (next != null && next.at != told && next.Start - w.Minute <= 10) { told = next.at; if (Me.place != next.place) Ev.Hint?.Invoke(T(next) + " " + M.Clock(next.Start), 5); }
             if (waiting && (next == null || next.Start - w.Minute <= 8)) Waiting(false);
         }
         static void Daylights(World w) => Hooks.Sky?.Invoke(w.Minute % 1440);
@@ -116,8 +120,8 @@ namespace DS
         public void Night()
         {
             if (W != null && Tour.road.chapter >= 3) { Ui.ShowLater(); return; } if (W != null && Mine && Asleep) { Doings.SleepTill(W.t - W.Minute + M.At("09:10") + new System.Random(W.t).Next(0, 50), Pilot.It.seat); return; }
-            if (W == null || Me.place != "bus_bunks" || W.Minute < 295 || W.Minute > 420) return; var b = Pilot.It.seat != null && Pilot.It.seat.pose == "lie" ? Pilot.It.seat : null; if (b == null) return;
-            Doings.SleepTill(W.t - W.Minute + M.At("10:05") + new System.Random(W.t).Next(0, 45), b);
+            bool wheel = W != null && Me.role == Role.Driver; if (W == null || Me.place != "bus_bunks" || W.Minute < 295 || W.Minute > (wheel ? 760 : 420)) return; var b = Pilot.It.seat != null && Pilot.It.seat.pose == "lie" ? Pilot.It.seat : null; if (b == null) return;
+            int up = Craft.Wake(Me.role); bool off = Tour.road.Stop.kind == "off"; Doings.SleepTill(W.t - W.Minute + (up < 0 || off && !wheel ? M.At("10:05") + new System.Random(W.t).Next(0, 45) : up + new System.Random(W.t).Next(0, 10)), b);
         }
 
         // Letting time go by, which is most of touring.

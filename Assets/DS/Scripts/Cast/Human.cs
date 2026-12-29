@@ -32,7 +32,7 @@ namespace DS.Cast
         void OnDestroy() => puppet?.Free();
         public override void Show(bool v)
         {   // in first person your own head goes, your body, arms and shadow stay
-            shown = v; if (!sewn) return; bool own = who != null && who.isPlayer; var s = v ? UnityEngine.Rendering.ShadowCastingMode.On : UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly;
+            shown = v; if (!sewn) return; bool own = who != null && who.isPlayer && !Jobs.apart; var s = v ? UnityEngine.Rendering.ShadowCastingMode.On : UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly;
             foreach (var r in new Renderer[] { puppet.face, puppet.hair }) if (r) { r.enabled = v || own; r.shadowCastingMode = s; } puppet.body.enabled = v || own; foreach (var e in new[] { puppet.eyeL, puppet.eyeR }) e.GetChild(0).gameObject.SetActive(v);
         }
 

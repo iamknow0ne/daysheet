@@ -21,7 +21,7 @@ namespace DS
         public static Road Read(string text)
         {
             Road r; using (var j = new JsonTextReader(new StringReader(text)) { MaxDepth = 256 }) r = Made().Deserialize<Road>(j);
-            r.w.rng = new Random(r.w.t); return r;                                 // dice are not part of anybody's past
+            if (r.watch == null) r.watch = new Watch(); r.w.rng = new Random(r.w.t); return r;                                 // dice are not part of anybody's past
         }
 
         class Fields : DefaultContractResolver

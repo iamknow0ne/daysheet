@@ -48,6 +48,18 @@ namespace DS
             }
             if (left > 0) return; Time.captureDeltaTime = 0; File.WriteAllText(dir + "/said.txt", Said());
         }
+        // One picture without a window: the world, and what lies over it (canvases drawn by a camera of their own, on black, laid on top).
+        public static System.Collections.IEnumerator Still(string file, int w = 1280, int h = 720)
+        {
+            yield return null; var a = new RenderTexture(w, h, 24); var b = new RenderTexture(w, h, 24); var cam = It && It.own ? It.own : Camera.main; var was = cam.targetTexture; bool en = cam.enabled; for (int i = 0; i < 40; i++) { cam.targetTexture = a; cam.Render(); cam.targetTexture = was; cam.enabled = en; yield return null; }      /* the eye needs a second to get used to a room */
+            var g = new GameObject("over"); g.transform.position = new Vector3(0, 4000, 0); var c = g.AddComponent<Camera>(); c.targetTexture = b; c.nearClipPlane = .1f; c.farClipPlane = 50; c.clearFlags = CameraClearFlags.SolidColor; c.backgroundColor = Color.black; c.enabled = false;
+#if DS_HDRP
+            var d = g.AddComponent<UnityEngine.Rendering.HighDefinition.HDAdditionalCameraData>(); d.clearColorMode = UnityEngine.Rendering.HighDefinition.HDAdditionalCameraData.ClearColorMode.Color; d.backgroundColorHDR = Color.black; d.volumeLayerMask = 0; d.customRenderingSettings = true; foreach (var f in new[] { UnityEngine.Rendering.HighDefinition.FrameSettingsField.Postprocess, UnityEngine.Rendering.HighDefinition.FrameSettingsField.AtmosphericScattering, UnityEngine.Rendering.HighDefinition.FrameSettingsField.ExposureControl }) { d.renderingPathCustomFrameSettingsOverrideMask.mask[(uint)f] = true; d.renderingPathCustomFrameSettings.SetEnabled(f, false); }
+#endif
+            var l = Resources.FindObjectsOfTypeAll<Canvas>().Where(x => x.isRootCanvas && x.renderMode == RenderMode.ScreenSpaceOverlay && x.isActiveAndEnabled).OrderBy(x => x.sortingOrder).ToList(); foreach (var x in l) { x.renderMode = RenderMode.ScreenSpaceCamera; x.worldCamera = c; x.planeDistance = 10; } yield return null; Canvas.ForceUpdateCanvases(); for (int i = 0; i < 2; i++) c.Render(); foreach (var x in l) if (x) x.renderMode = RenderMode.ScreenSpaceOverlay;
+            var p = new Texture2D(w, h, TextureFormat.RGB24, false); var act = RenderTexture.active; RenderTexture.active = a; p.ReadPixels(new Rect(0, 0, w, h), 0, 0); var u = p.GetPixels32(); RenderTexture.active = b; p.ReadPixels(new Rect(0, 0, w, h), 0, 0); var v = p.GetPixels32(); RenderTexture.active = act; for (int i = 0; i < u.Length; i++) { int m = Mathf.Max(v[i].r, Mathf.Max(v[i].g, v[i].b)); float k = Mathf.Clamp01(m / 24f); u[i] = Color32.Lerp(u[i], v[i], k); }
+            p.SetPixels32(u); p.Apply(); File.WriteAllBytes(file + ".jpg", p.EncodeToJPG(88)); Destroy(p); Destroy(g); a.Release(); b.Release();
+        }
         static Human[] Humans => Human.all.Where(h => h && h.slot >= 0 && h.transform.position.y > -100).ToArray();
         void Measure()
         {

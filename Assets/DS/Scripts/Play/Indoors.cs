@@ -10,6 +10,7 @@ namespace DS
         static Bounds Box(float x0, float x1, float y0, float y1, float z0, float z1) { var b = new Bounds(); b.SetMinMax(new Vector3(x0, y0, z0), new Vector3(x1, y1, z1)); return b; }
         static uint Light(Vector3 p) { if (bus.Contains(p)) return Daylight.BusBodies; var s = Site.Now; if (s != null && s.indoor != null) foreach (var b in s.indoor) if (b.Contains(p)) return Daylight.HallBodies; return Daylight.Outside; }
 
+        void Awake() => Jobs.shade = t => { if (t != null) Daylight.Dress(t, Light(t.position + Vector3.up * .5f)); };
         void Update()
         {
             if (Tour.world == null || Time.time < next) return; next = Time.time + .4f; turn++;

@@ -11,7 +11,7 @@ namespace DS
     // It hangs what the tour carries on the house's "Rig" bars and stands the floor package around the drums, then follows the song.
     public partial class LightRig : MonoBehaviour       // LightRigWeb.cs: the same for the browser
     {
-        public static LightRig It; public static float haze = 1, dim = 1; public readonly List<Lamp> lamps = new List<Lamp>(); public string look = "";
+        public static LightRig It; public static string hand; public static float handAt, bump; public static bool strobing; public static int focus = -1; public static Vector3 focusAt;      /* somebody is at the light desk: their look, since when, their accents. focus: one lamp is being pointed */ public static float haze = 1, dim = 1; public readonly List<Lamp> lamps = new List<Lamp>(); public string look = "";
         struct Beam { public Vector4 a, d, c, g; } readonly Beam[] beams = new Beam[64]; GraphicsBuffer buf; Material mat; Mesh cone; RenderParams rp; static Vector3 O(float x, float y, float z) => Site.Out(new Vector3(x, y, z)); static Vector3 V(float x, float y, float z) => Site.T * new Vector3(x, y, z); readonly Vector3 c = O(1, -3.6f, 36);
         Light keyL, keyR, backL, backR, wash, strobe, blind, sweepA, sweepB, air; float smoke = .25f; Vector3 fb, bb; Color A, B, W = new Color(1, .93f, .84f); int seed;
 
@@ -75,6 +75,8 @@ namespace DS
             if (song) Palette(g.song.id); else { A = new Color(.25f, .38f, 1); B = new Color(1, .55f, .2f); }
             if (ph == Phase.Set && song) Headliner(g, t, ref key, ref keyC, ref blinders, ref flash, ref amb, ref ambC); else if ((ph == Phase.Support || ph == Phase.Opener) && song) Small(g, t, ref key, ref keyC, ref flash, ref amb);
             else if (ph == Phase.Soundcheck || ph == Phase.LineCheck || ph == Phase.Build) Work(t, ref key, ref keyC, ref amb, ref ambC); else if (ph == Phase.Change || ph == Phase.Between || ph == Phase.House || ph == Phase.After || (ph == Phase.Set && !song) || ph == Phase.Support || ph == Phase.Opener) Dim(ph, t, ref key, ref keyC, ref amb);
+            if (hand != null) { if (strobing) flash = Mathf.Max(flash, Strobe(t, 11)); if (bump > .02f) { blinders = Mathf.Max(blinders, bump * .9f); Each("floor", l => l.want = Mathf.Max(l.want, bump)); } bump = Mathf.MoveTowards(bump, 0, dt * 3.4f); }
+            if (focus >= 0) { foreach (var l in lamps) l.want = 0; Each("back", l => { l.speed = 420; l.colour = Color.white; l.angle = 3.2f; l.want = l.index == focus % 5 ? .8f : l.index < focus ? .10f : 0; if (l.index == focus % 5) l.aim = focusAt; }); key = .16f; amb = .15f; }
             float hazy = ph == Phase.Set ? 1 : ph == Phase.Support || ph == Phase.Opener || ph == Phase.Change ? .75f : ph == Phase.House ? .5f : ph == Phase.Soundcheck || ph == Phase.LineCheck ? .4f : .12f; smoke = Mathf.MoveTowards(smoke, hazy, dt * .06f); bool on = ph == Phase.Set || ph == Phase.Support || ph == Phase.Opener || ph == Phase.Between || ph == Phase.Intro; 
 #if DS_HDRP
             vol.weight = Mathf.MoveTowards(vol.weight, on ? 1 : 0, dt * .8f); eyes.fixedExposure.value = ph == Phase.Set ? ev : ev - .4f; fog.meanFreePath.value = Mathf.Lerp(160, 34, smoke);
@@ -94,9 +96,10 @@ namespace DS
 
         void Headliner(Gig g, float t, ref float key, ref Color keyC, ref float blinders, ref float flash, ref float amb, ref Color ambC)
         {
-            var s = g.part; if (s == null) return; float into = g.time - s.start, left = s.end - g.time, u = Mathf.Clamp01(into / (s.end - s.start)), ph = g.beatPhase; int bt = Mathf.Max(0, g.beat), br = Mathf.Max(0, g.bar); float k = g.kick, sn = g.snare, cr = g.crash; Color cool = Color.Lerp(A, Color.white, .35f); int way = g.song.id == "glass" ? 1 : g.song.id == "signal" ? 2 : 0;       // 0 straight lines that flip, 1 slow water, 2 low and wide, from the floor
-            switch (s.kind)
+            var s = g.part; if (s == null) return; float into = g.time - s.start, left = s.end - g.time, u = Mathf.Clamp01(into / (s.end - s.start)), ph = g.beatPhase; int bt = Mathf.Max(0, g.beat), br = Mathf.Max(0, g.bar); float k = g.kick, sn = g.snare, cr = g.crash; Color cool = Color.Lerp(A, Color.white, .35f); int way = g.song.id == "glass" ? 1 : g.song.id == "signal" ? 2 : 0; string kind = s.kind; if (hand != null) { kind = hand; into = t - handAt; left = 99; u = Mathf.Clamp01(into / 9); }       // 0 straight lines that flip, 1 slow water, 2 low and wide, from the floor
+            switch (kind)
             {
+                case "black": break;
                 case "intro":                                                   // black, then blue breathing out of the floor
                     Each("floor", l => { l.colour = A; l.want = Mathf.Clamp01(u * 2.4f - Mathf.Abs(l.side) * .7f) * (.35f + .2f * Mathf.Sin(t * .8f + l.index)); l.aim = l.Home + new Vector3(l.side * 1.2f, 4, -.5f - u * 5); l.speed = 40; }); Each("back", l => { l.colour = Color.Lerp(A, Color.white, .5f); l.want = u > .5f ? (u - .5f) * .5f : 0; l.aim = new Vector3(1 + l.side * 1.5f, -3.6f, 35.2f); l.angle = 1.5f; }); Bars(A, (i, n) => .05f + .2f * u * Mathf.PerlinNoise(t * .7f, i * 3.1f)); amb = .12f + u * .2f; ambC = A;
                     if (left < 1.2f) { flash = left < .9f && left > .12f ? Strobe(t, 6 + (1.2f - left) * 9) * .25f : 0; } break;

@@ -145,7 +145,7 @@ namespace DS
         }
         public int StartOf(Item i) => i.at + (late.TryGetValue(i.id, out int l) ? l : 0);
 
-        void Cue(Item i) { if (i.title != "" && Tour.me != null && i.Wants(Tour.me)) Tell("sheet", "Day Sheet", Say.T($"Now: {Words.Title(i)}. {Words.Place(i.place)}.", $"Maintenant : {Words.Title(i)}. {Words.Place(i.place)}.")); }
+        void Cue(Item i) { if (i.id == "drive_in" || i.id == "drive" && Jobs.Now != null) return; if (i.title != "" && Tour.me != null && i.Wants(Tour.me)) Tell("sheet", "Day Sheet", Say.T($"Now: {Words.Title(i)}. {Words.Place(i.place)}.", $"Maintenant : {Words.Title(i)}. {Words.Place(i.place)}.")); }
         void Entered(string p) { Learn(p); Status(); dirty = true; }
 
         // ---- messages

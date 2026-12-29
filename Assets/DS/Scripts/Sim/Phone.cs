@@ -14,7 +14,7 @@ namespace DS.Sim
     {
         public string id, chain, brief, from; public Func<Phone, Duo> text; public List<Answer> answers = new List<Answer>();
         public int patience; public string ignored; public float hurt;                // patience: minutes before silence becomes an answer. hurt: what that silence costs
-        public Func<Phone, bool> when; public int at0, at1; public float weight = 1; public int gap = 9; public bool once, home;   // when != null: may start by itself
+        public Func<Phone, bool> when; public int at0, at1; public float weight = 1; public int gap = 9; public bool once, home, crew; public Role[] of;   // when != null: may start by itself
     }
 
     public class Chain
@@ -44,7 +44,7 @@ namespace DS.Sim
         {
             road = r; void C(string id, string en, string fr, bool group = false) => chains[id] = new Chain { id = id, name = new Duo(en, fr), group = group };
             var p = me; string partner = p?.home.partner; if (partner != null) C("partner", partner, partner);
-            C("tm", "TOUR — read it", "TOURNÉE — lisez", true); C("band", "the idiots", "les abrutis", true); C("mum", "Mum", "Maman"); C("manager", "Judith (mgmt)", "Judith (mgmt)"); C("bank", "Your bank", "Votre banque"); C("network", "Your network", "Votre opérateur"); C("friend", "Bruno", "Bruno"); C("landlord", "Landlord", "Propriétaire"); C("horst", "Horst (bus)", "Horst (bus)");
+            C("tm", "TOUR — read it", "TOURNÉE — lisez", true); if (p == null || Craft.Plays(p)) C("band", "the idiots", "les abrutis", true); else C("band", "crew only (no singers)", "équipe seulement (sans chanteurs)", true); C("mum", "Mum", "Maman"); C("manager", "Judith (mgmt)", "Judith (mgmt)"); C("bank", "Your bank", "Votre banque"); C("network", "Your network", "Votre opérateur"); C("friend", "Bruno", "Bruno"); C("landlord", "Landlord", "Propriétaire"); C("horst", "Horst (bus)", "Horst (bus)"); if (p != null && p.role == Role.PromoterRep) chains["manager"].name = new Duo("Marc (agency)", "Marc (agence)");
         }
 
         // ---------------------------------------------------------------- what the game calls
@@ -106,7 +106,7 @@ namespace DS.Sim
         void Start()
         {
             int m = w.Minute; if (story.now != null) return; bool after = road.phase == Phase.After;
-            foreach (var g in Nodes.Values.Where(n => n.when != null && n.home == after && chains.ContainsKey(n.chain) && m >= n.at0 && m < n.at1).GroupBy(n => n.chain).ToList())
+            foreach (var g in Nodes.Values.Where(n => n.when != null && n.home == after && chains.ContainsKey(n.chain) && (n.from == null || n.from != me.id && w.people.ContainsKey(n.from) || after) && Fits(n) && m >= n.at0 && m < n.at1).GroupBy(n => n.chain).ToList())
             {
                 var c = chains[g.Key]; if (c.node != null || post.Any(p => p.chain == c.id)) continue; int lately = c.log.Count(x => !x.mine && w.t - x.t < 720); int cap = c.id == "partner" ? 3 : c.id == "tm" ? 4 : c.id == "band" ? 3 : 1; if (lately >= cap || c.Last != null && w.t - c.Last.t < (c.group ? 45 : 110)) continue;
                 var can = g.Where(n => !(sent.TryGetValue(n.id, out int at) && (n.once || w.t - at < n.gap * 1440)) && n.when(this)).ToList(); if (can.Count == 0) continue;
@@ -115,6 +115,9 @@ namespace DS.Sim
                 if (pick.weight >= 9 || w.R() < 15f / Math.Max(30, pick.at1 - m)) Ask(c.id, pick.id);
             }
         }
+
+        // The band writes to the band, the crew to the crew; and some messages are for one trade only.
+        bool Fits(Node n) { bool plays = Craft.Plays(me); if (n.of != null) return Array.IndexOf(n.of, me.role) >= 0; if (!plays && (n.chain == "manager" && !n.home && me.role != Role.TourManager || n.id == "video")) return false; return n.chain != "band" || n.home || (n.crew ? !plays : plays); }
 
         public void Send(string chain, string node, int delay) { if (chains.ContainsKey(chain)) post.Add(new Post { t = w.t + delay, chain = chain, node = node }); }
 
@@ -159,11 +162,11 @@ namespace DS.Sim
 
         // ================================================================ the written messages
 
-        static Node N(string chain, string id, string brief, Func<Phone, Duo> text, int patience = 0, string ignored = null, float hurt = 0) { var n = new Node { id = id, chain = chain, brief = brief, text = text, patience = patience, ignored = ignored, hurt = hurt }; Nodes[id] = n; return n; }
-        static Node N(string chain, string id, string brief, string en, string fr, int patience = 0, string ignored = null, float hurt = 0) => N(chain, id, brief, p => new Duo(en, fr), patience, ignored, hurt);
+        internal static Node N(string chain, string id, string brief, Func<Phone, Duo> text, int patience = 0, string ignored = null, float hurt = 0) { var n = new Node { id = id, chain = chain, brief = brief, text = text, patience = patience, ignored = ignored, hurt = hurt }; Nodes[id] = n; return n; }
+        internal static Node N(string chain, string id, string brief, string en, string fr, int patience = 0, string ignored = null, float hurt = 0) => N(chain, id, brief, p => new Duo(en, fr), patience, ignored, hurt);
         static Duo By(Phone p, Duo warm, Duo dry, Duo worried, Duo proud) => p.love.temper == "dry" ? dry : p.love.temper == "worried" ? worried : p.love.temper == "proud" ? proud : warm;
 
-        static Phone() { Partner(); Family(); Tour(); World_(); }
+        static Phone() { Partner(); Family(); Tour(); World_(); PhoneCrew.Write(); }
 
         static void Partner()
         {
@@ -283,6 +286,8 @@ namespace DS.Sim
 
     static class NodeWords
     {
+        public static Node For(this Node n, params Role[] r) { n.of = r; return n; }
+        public static Node Crew(this Node n) { n.crew = true; return n; }
         public static Node A(this Node n, string en, string fr, Way way, float love, string next = null, Action<Phone> then = null) { n.answers.Add(new Answer { text = new Duo(en, fr), way = way, love = love, next = next, then = then }); return n; }
         public static Node Home(this Node n) { n.home = true; return n; }
         public static Node From(this Node n, string who) { n.from = who; return n; }

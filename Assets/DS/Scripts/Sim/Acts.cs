@@ -53,16 +53,16 @@ namespace DS.Sim
             A("pad", "work", "sit", 15, 30, .12f, "is on the practice pad", (Need.Fun, .1f)).Only(Role.Drums).Between("11:00", "21:00").Heals("hands", .04f).Rest(120);
             A("steam", "quiet", "sit", 10, 18, .12f, "is steaming their voice", (Need.Quiet, .3f)).Only(Role.Vocals).Between("12:00", "21:00").Heals("voice", .06f).Rest(150);
             A("stretch", "quiet", "stand", 8, 15, .07f, "is stretching", (Need.Quiet, .15f)).Heals("back", .06f).Rest(180);
-            A("laptop", "sit", "sit", 20, 45, .3f, "is working through e-mails", (Need.Quiet, .05f)).Only(Role.TourManager, Role.PromoterRep, Role.HouseManager, Role.Manager).Rest(15);
-            A("check_rig", "stage", "work", 10, 25, .2f, "is checking the rig", (Need.Fun, .03f)).Only(Role.Backline, Role.HouseSound, Role.HouseLight, Role.Lights, Role.Monitors, Role.FrontOfHouse).Between("10:00", "19:00").Rest(45);
+            A("laptop", "sit", "sit", 20, 45, .3f, "is working through e-mails", (Need.Quiet, .05f)).Only(Role.TourManager, Role.PromoterRep, Role.HouseManager, Role.Manager, Role.StageManager).Rest(15);
+            A("check_rig", "stage", "work", 10, 25, .2f, "is checking the rig", (Need.Fun, .03f)).Only(Role.Backline, Role.HouseSound, Role.HouseLight, Role.Lights, Role.Monitors, Role.FrontOfHouse, Role.StageManager).Between("10:00", "19:00").Rest(45);
             A("count_merch", "merch", "work", 20, 40, .25f, "is counting shirts").Only(Role.Merch).Between("12:00", "19:00").Rest(60);
-            A("sweep", "floor", "work", 8, 20, .15f, "is coiling cable").Only(Role.Stagehand, Role.HouseManager).Between("10:00", "19:00").Rest(45);
+            A("sweep", "floor", "work", 8, 20, .15f, "is coiling cable").Only(Role.Stagehand, Role.HouseManager, Role.StageManager, Role.Backline).Between("10:00", "19:00").Rest(45);
 
             // The jobs on the sheet
             foreach (var j in new[] { ("drive", "driver", "sit", "is driving"), ("load", "load", "work", "is loading gear"), ("build", "stage", "work", "is building the stage"), ("soundcheck", "stage", "play", "is soundchecking"), ("play", "stage", "play", "is on stage"),
                 ("mix", "foh", "work", "is behind the desk"), ("monitors", "mons", "work", "is on monitors"), ("lights", "foh", "work", "is running lights"), ("sell", "merch", "stand", "is selling merch"), ("guard", "door", "stand", "is on the door"),
                 ("tickets", "boxoffice", "sit", "is on the box office"), ("pour", "bar", "work", "is behind the bar"), ("cook", "kitchen", "work", "is cooking"), ("settle", "office", "sit", "is settling the show"), ("warmup", "dressing", "stand", "is warming up"),
-                ("wings", "wings", "stand", "is standing side of stage"), ("watch", "floor", "stand", "is watching the band"), ("queue", "queue", "stand", "is in the queue"), ("press", "quiet", "sit", "is doing an interview"), ("meeting", "sit", "sit", "is in a meeting"), ("board", "lounge", "sit", "is on the bus") })
+                ("wings", "wings", "stand", "is standing side of stage"), ("watch", "floor", "stand", "is watching the band"), ("queue", "queue", "stand", "is in the queue"), ("press", "quiet", "sit", "is doing an interview"), ("meeting", "sit", "sit", "is in a meeting"), ("count", "lounge", "stand", "is counting heads"), ("walkround", "load", "work", "is walking round the bus"), ("board", "lounge", "sit", "is on the bus") })
                 All[j.Item1] = new Act { id = j.Item1, tag = j.Item2, pose = j.Item3, says = j.Item4, work = true, pull = 0 };
         }
     }

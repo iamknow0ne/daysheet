@@ -30,11 +30,11 @@ namespace DS
             }
         }
 
-        public static string Plays(Role r) => r switch { Role.Vocals => T("I sing", "je chante"), Role.LeadGuitar => T("lead guitar", "guitare lead"), Role.RhythmGuitar => T("rhythm guitar", "guitare rythmique"), Role.Bass => T("bass", "basse"), Role.Drums => T("drums", "batterie"), _ => T("I play in the band", "je joue dans le groupe") };
+        public static string Plays(Role r) => r switch { Role.Vocals => T("I sing", "je chante"), Role.LeadGuitar => T("lead guitar", "guitare lead"), Role.RhythmGuitar => T("rhythm guitar", "guitare rythmique"), Role.Bass => T("bass", "basse"), Role.Drums => T("drums", "batterie"), _ => Craft.Says(r).In(Say.french) };
         public static string Job(Person p) => p.role switch
         {
             Role.Vocals => T("vocals", "chant"), Role.LeadGuitar => T("lead guitar", "guitare lead"), Role.RhythmGuitar => T("rhythm guitar", "guitare rythmique"), Role.Bass => T("bass", "basse"), Role.Drums => T("drums", "batterie"), Role.TourManager => T("tour manager", "régie de tournée"),
-            Role.FrontOfHouse => T("front of house", "son façade"), Role.Monitors => T("monitors", "retours"), Role.Lights => T("lights", "lumières"), Role.Backline => "backline", Role.Merch => "merch", Role.Driver => T("driver", "bus"), Role.SupportMusician => p.band, Role.LocalMusician => p.band,
+            Role.FrontOfHouse => T("front of house", "son façade"), Role.Monitors => T("monitors", "retours"), Role.Lights => T("lights", "lumières"), Role.Backline => "backline", Role.StageManager => T("stage manager", "régie plateau"), Role.Merch => "merch", Role.Driver => T("driver", "bus"), Role.SupportMusician => p.band, Role.LocalMusician => p.band,
             Role.HouseManager => T("house manager", "régie générale du lieu"), Role.PromoterRep => T("promoter's rep", "accueil, prod locale"), Role.HouseSound => T("house sound", "son du lieu"), Role.HouseLight => T("house lights", "lumière du lieu"), Role.Stagehand => T("stagehand", "plateau"), Role.Runner => "runner", Role.Cook => T("kitchen", "cuisine"), Role.Bar => "bar",
             Role.Door => T("door", "entrée"), Role.Photographer => T("photos", "photos"), _ => ""
         };
@@ -62,7 +62,7 @@ namespace DS
             switch (i)
             {
                 case Intent.Greet: return W(minute < 720 ? "greet.am" : "greet.pm", seed, 3);
-                case Intent.Introduce: return me.role == Role.Vocals ? T($"Hi. {me.Short}, I sing. We haven't met.", $"Salut. {me.Short}, je chante. On s'est pas présentés.") : minute > 675 && minute < 960 && busy ? T($"Hi, I'm {me.Short}, {Plays(me.role)}. I slept through load-in, that's on me.", $"Salut, moi c'est {me.Short}, {Plays(me.role)}. Je dormais pendant le load-in, c'est pour moi.") : T($"Hi, I'm {me.Short}, {Plays(me.role)}. We haven't met.", $"Salut, moi c'est {me.Short}, {Plays(me.role)}. On s'est pas présentés.");
+                case Intent.Introduce: return me.role == Role.Vocals ? T($"Hi. {me.Short}, I sing. We haven't met.", $"Salut. {me.Short}, je chante. On s'est pas présentés.") : Craft.Plays(me) && minute > 675 && minute < 960 && busy ? T($"Hi, I'm {me.Short}, {Plays(me.role)}. I slept through load-in, that's on me.", $"Salut, moi c'est {me.Short}, {Plays(me.role)}. Je dormais pendant le load-in, c'est pour moi.") : T($"Hi, I'm {me.Short}, {Plays(me.role)}. We haven't met.", $"Salut, moi c'est {me.Short}, {Plays(me.role)}. On s'est pas présentés.");
                 case Intent.HowAreYou: return W("how", seed, 3); case Intent.OfferHelp: return W("help", seed, 3); case Intent.Thank: return W("thank", seed, 2); case Intent.Joke: return W("joke", me.role == Role.Drums ? 1 + Math.Abs(seed) % 2 : seed, 3);
                 case Intent.Compliment: return W("nice", o.role == Role.FrontOfHouse || o.role == Role.HouseSound || o.role == Role.Monitors ? 1 : 0, 2);
                 case Intent.Ask: return me[Need.Toilet] > .5f ? T(words["toilet"].Item1, words["toilet"].Item2) : me[Need.Wash] > .7f ? T(words["shower"].Item1, words["shower"].Item2) : W("ask", o.party == Party.House ? 0 : 1, 2);
@@ -78,7 +78,7 @@ namespace DS
         {
             var l = new List<Offer>(); int m = w?.Minute ?? 600, seed = o.id.Sum(c => c) + (w?.Day ?? 0) * 7 + used.Count; var b = me.To(o.id); var theirs = o.To(me.id); bool busy = Busy(o), first = last == null;
             void Add(Intent i) { if (l.Count < 4 && !used.Contains(i) && l.All(x => x.intent != i)) l.Add(new Offer(For(i, me, o, m, seed + (int)i), i)); }
-            if (last?.offers != null) foreach (var s in last.offers.Where(s => !string.IsNullOrWhiteSpace(s)).Take(3)) l.Add(new Offer(s.Trim(), null));
+            if (last?.offers != null) foreach (var s in last.offers.Where(s => !string.IsNullOrWhiteSpace(s)).Take(3)) l.Add(new Offer(Deed(s.Trim()), null));
             if (theirs.strain > .15f) Add(Intent.Apologise);
             if (!b.introduced) Add(Intent.Introduce);
             if (first) Add(Intent.Greet);
@@ -143,7 +143,9 @@ namespace DS
             ["Bus arrives"] = "Arrivée du bus", ["Load-in"] = "Load-in", ["Build and focus"] = "Montage, réglages lumière", ["Lunch"] = "Déjeuner", ["Line check"] = "Line check", ["Soundcheck"] = "Balance", ["Label visit"] = "Visite du label", ["Support soundcheck"] = "Balance première partie", ["Opener soundcheck"] = "Balance ouverture", ["Interview"] = "Interview", ["Dinner"] = "Dîner",
             ["Doors"] = "Portes", ["Changeover"] = "Changement de plateau", ["Curfew"] = "Couvre-feu", ["Load-out"] = "Load-out", ["Settlement"] = "Clôture des comptes", ["Bus call"] = "Départ bus", ["Drive"] = "Route"
         };
-        public static string Title(Item i) => Say.french && frItem.TryGetValue(i.title, out var f) ? f : i.title;
+        // Some offers come back as the name of a deed. This is how somebody would say it.
+        static string Deed(string s) { switch (s) { case "carry": return Say.T("Give me one end.", "Passe-moi un bout."); case "count": return Say.T("I'll count with you.", "Je compte avec toi."); case "beer": return Say.T("A beer, then?", "Une bière, alors ?"); case "coffee": return Say.T("Coffee?", "Un café ?"); case "smoke": return Say.T("Come out for a smoke?", "On sort fumer ?"); default: return s; } }
+        public static string Title(Item i) => !Say.french ? i.title : frItem.TryGetValue(i.title, out var f) ? f : i.id == "drive" ? i.title.Replace(" to ", " – ").Replace("about ", "environ ") : i.title;
         static readonly Dictionary<string, string> frPlace = new Dictionary<string, string>
         {
             ["bus_bunks"] = "Couchettes", ["bus_rear"] = "Salon arrière", ["bus_front"] = "Salon du bas", ["bus_galley"] = "Kitchenette", ["bus_wc"] = "WC du bus", ["bus_cab"] = "Poste de conduite", ["queue"] = "La file", ["bakery"] = "La boulangerie", ["court"] = "La cour", ["door"] = "L'entrée", ["box"] = "Billetterie", ["resto"] = "Restaurant", ["bar"] = "Bar du haut", ["kitchen"] = "Cuisine", ["wc_public"] = "Toilettes du public", ["stairs"] = "L'escalier", ["tiers"] = "Les marches", ["pit"] = "La fosse", ["foh"] = "Régie façade", ["merch"] = "Stand merch", ["hallbar"] = "Bar de la salle", ["stage"] = "Scène", ["wings"] = "Bord de scène", ["mons"] = "Régie retours", ["corridor"] = "Couloir des loges", ["dressing"] = "Loge du groupe", ["dressing2"] = "Loge première partie", ["shower"] = "La douche", ["wc_back"] = "Toilettes des loges", ["office"] = "Bureau de prod"

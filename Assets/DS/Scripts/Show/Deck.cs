@@ -7,6 +7,7 @@ namespace DS
     {
         public static Deck It; public static bool ears; public bool paused;
         public static readonly float[] ear = { .55f, .5f, .35f, .25f, .45f, .5f, .5f, .35f, .5f, .55f };      // kick snare toms cymbals bass gtrL gtrR synth vox click: your monitor mix, kept from soundcheck to the show
+        public static float[] desk; static float thrown; public static void Throw(float s) { thrown = Mathf.Max(thrown, s); }      // the desk at front of house, when somebody is working it: one level for every instrument. Throw: the voice into the echo
         public static float mineLate, mineLevel = 1, mineBend; public static int mine = -1;                      // what your own playing does to your own instrument
         const int N = 10; readonly AudioSource[] src = new AudioSource[N + 1]; readonly AudioLowPassFilter[] low = new AudioLowPassFilter[N + 1]; readonly float[] vol = new float[N + 1]; double start; float from, fade = 1, fadeTo = 1, fadeRate = 1; Song song; Transform ear_; bool stems;
         static readonly Vector3[] onStage = { new Vector3(0, .8f, 3.9f), new Vector3(0, 1.1f, 4.1f), new Vector3(0, 1.3f, 4f), new Vector3(0, 1.7f, 4f), new Vector3(-3.2f, .4f, 3.2f), new Vector3(2.6f, .4f, 1.4f), new Vector3(-2.6f, .4f, 1.4f), new Vector3(0, .3f, .4f), new Vector3(0, .3f, .3f), Vector3.zero };
@@ -43,15 +44,22 @@ namespace DS
             for (int i = 0; i <= N; i++)
             {
                 float v = 0, cut = 22000, blend = 0; Vector3 at = Site.At(0, 2.4f, -.4f);
-                if (i == N) { if (one) Wall(where, ref v, ref cut); if (one && (hall || stage)) { v = hall ? .9f - back * .2f : .5f; cut = hall ? 16000 : 5200; blend = .4f; } }
+                if (i == N) { if (one) Wall(where, ref v, ref cut); if (one && (hall || stage)) { v = hall ? desk != null ? Mathf.Clamp01(Loud() * 1.15f) : .9f - back * .2f : .5f; cut = hall ? 16000 : 5200; blend = .4f; } }
                 else if (ear) { v = i == 9 ? Deck.ear[9] * .5f : Deck.ear[i]; if (i == mine) v *= mineLevel; }
-                else if (hall && i != 9) { v = .82f - back * .22f; cut = Mathf.Lerp(20000, 9000, back); blend = .55f; at += Site.T * new Vector3(i == 5 ? 5 : i == 6 ? -5 : 0, 0, 0); if (i == mine) v *= mineLevel; }
+                else if (hall && i != 9) { v = desk != null ? desk[i] * .96f : .82f - back * .22f; cut = Mathf.Lerp(20000, 9000, back); blend = .55f; at += Site.T * new Vector3(i == 5 ? 5 : i == 6 ? -5 : 0, 0, 0); if (i == mine) v *= mineLevel; }
                 else if (stage && i != 9) { v = i == 1 || i == 3 ? .95f : i == 0 || i == 2 ? .75f : .42f; cut = i < 4 ? 20000 : 5200; blend = .85f; at = Backline.Front + Site.T * onStage[i]; if (i == mine) v *= mineLevel; }
                 v *= fade * quiet; vol[i] = Mathf.Lerp(vol[i], v, 1 - Mathf.Exp(-dt * 7)); src[i].volume = vol[i]; src[i].spatialBlend = Mathf.MoveTowards(src[i].spatialBlend, blend, dt * 2); src[i].reverbZoneMix = ear || i == N && one && !hall ? 0 : 1; src[i].transform.position = at; src[i].panStereo = ear ? (i == 5 ? .55f : i == 6 ? -.55f : 0) : i == 5 ? .3f : i == 6 ? -.3f : 0;
                 float c = low[i].cutoffFrequency; c = Mathf.Lerp(c, cut, 1 - Mathf.Exp(-dt * 5)); low[i].cutoffFrequency = c; low[i].enabled = c < 19000;
             }
-            if (mine >= 0 && stems && src[mine].isPlaying) Drift();
+            if (mine >= 0 && stems && src[mine].isPlaying) Drift(); if (stems) Thrown(dt);
         }
+
+        static float Loud() { float a = 0; for (int i = 0; i < 9; i++) a += desk[i]; return a / 9 + desk[8] * .3f; }
+#if DS_HDRP
+        AudioEchoFilter echo; void Thrown(float dt) { if (echo == null) { if (thrown <= 0) return; echo = src[8].gameObject.AddComponent<AudioEchoFilter>(); echo.delay = 420; echo.decayRatio = .52f; echo.dryMix = 1; echo.wetMix = 0; } thrown -= dt; echo.wetMix = Mathf.MoveTowards(echo.wetMix, thrown > 0 ? .75f : 0, dt * (thrown > 0 ? 9 : .5f)); }
+#else
+        void Thrown(float dt) => thrown = 0;
+#endif
 
         // Loose playing is heard as loose: your instrument slides behind or ahead of the band and is pulled back when you lock in again.
         void Drift() { var a = src[mine]; float want = song.length > 0 ? Clock - mineLate : a.time, now = a.time; float e = want - now; a.pitch = Mathf.Clamp(1 + e * 1.2f, .95f, 1.05f) * (1 + mineBend); if (Mathf.Abs(e) > .25f && want > 0 && want < a.clip.length) a.time = want; }

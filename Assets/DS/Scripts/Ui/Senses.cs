@@ -35,7 +35,7 @@ namespace DS
         void Update()
         {
             var me = Tour.me; float dt = Time.unscaledDeltaTime; if (me == null || Menu.Open) { edge.color = Color.black.A(0); if (!Hud.Waking) Hud.Lid(0); foreach (var s in signs) s.g.alpha = 0; return; }
-            float On(float v, float a, float b) => Mathf.SmoothStep(0, 1, Mathf.InverseLerp(a, b, v)); tired = On(me[Need.Sleep], .6f, .98f); float dry = On(me[Need.Water], .75f, 1), low = On(.4f - me.mood, 0, .35f), drunk = On(me.body.drunk, .25f, 1);
+            float On(float v, float a, float b) => Mathf.SmoothStep(0, 1, Mathf.InverseLerp(a, b, v)); tired = On(me[Need.Sleep], .7f, 1.08f) * (1 - .55f * On(me.body.rush, .3f, .9f));      /* adrenaline keeps eyes open */ float dry = On(me[Need.Water], .75f, 1), low = On(.4f - me.mood, 0, .35f), drunk = On(me.body.drunk, .25f, 1);
             muffle = Mathf.Clamp01(tired * .35f + drunk * .3f + On(1 - me.body.ears, .3f, 1) * .5f + (me.body.rush < .35f && me.body.rush > .05f && me.act != "play" ? .25f : 0)); ring = On(1 - me.body.ears, .15f, .9f); shake = Mathf.Max(On(cold, .6f, 1), On(1 - me.body.hands, .6f, 1) * .5f);
             phase += dt * Mathf.Lerp(1.45f, 3.4f, Mathf.Max(effort, On(me.body.rush, .3f, 1) * .7f)); breath = .5f + .5f * Mathf.Sin(phase);
             edge.color = Color.black.A(Mathf.Clamp01(tired * .26f + dry * .2f + low * .22f + Mathf.Sin(phase) * .03f * (tired + dry))); tone.saturation.value = -(tired * 26 + low * 22 + dry * 12); split.intensity.value = drunk * .45f + tired * .05f; Eyes(dt); Signs(me, dt); Thoughts(me);
@@ -44,7 +44,7 @@ namespace DS
         // Tired eyes do not blur. They close, a little longer every time.
         void Eyes(float dt)
         {
-            if (Hud.Waking) return; blink -= dt; float len = Mathf.Lerp(.16f, .5f, tired) + (tired > .9f ? .5f : 0); if (blink < -len) blink = Mathf.Lerp(9, 3.2f, tired) * UnityEngine.Random.Range(.7f, 1.4f); float closed = tired < .15f ? 0 : blink < 0 ? Mathf.Sin(Mathf.Clamp01(-blink / len) * Mathf.PI) : 0; float rest = tired * .13f + Mathf.Sin(Time.unscaledTime * .37f) * .03f * tired; lid = Mathf.Max(rest, Mathf.Lerp(rest, 1, closed)); Hud.Lid(Phone.Up || Talk.Open ? lid * .5f : lid);
+            if (Hud.Waking) return; blink -= dt * (Jobs.Now != null && blink > 0 ? .5f : 1); float len = Mathf.Lerp(.16f, .42f, tired); if (blink < -len) blink = Mathf.Lerp(9, 3.2f, tired) * UnityEngine.Random.Range(.7f, 1.4f); float closed = tired < .15f ? 0 : blink < 0 ? Mathf.Sin(Mathf.Clamp01(-blink / len) * Mathf.PI) : 0; float rest = tired * .13f + Mathf.Sin(Time.unscaledTime * .37f) * .03f * tired; lid = Mathf.Max(rest, Mathf.Lerp(rest, 1, closed)); Hud.Lid(Phone.Up || Talk.Open ? lid * .5f : lid);
         }
 
         // A sign comes when a line is crossed and leaves by itself. Only what cannot wait any more stays.

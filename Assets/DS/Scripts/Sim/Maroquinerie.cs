@@ -78,8 +78,8 @@ namespace DS.Sim
             w.show = new Show { id = "ds-001", venue = "La Maroquinerie", city = "Paris", country = "France", date = "12 March 2027", capacity = 500, sold = 412, lat = 48.8686, lon = 2.3919, note = band };
             foreach (var p in Roster.Bus(band, player != null ? player.role : Role.Fan)) w.people[p.id] = p;
             foreach (var p in Roster.House()) w.people[p.id] = p;
-            if (player != null) { player.isPlayer = true; player.onTour = player.sleepsOnBus = true; player.party = Party.Band; player.band = band; w.people[player.id] = player; }
-            w.sheet = Sheet(w.show); Roster.Bonds(w); int bunk = 0;
+            if (player != null) { Craft.Fit(player, band); w.people[player.id] = player; }
+            w.sheet = Sheet(w.show); Craft.Sheet(w.sheet, player, null); Roster.Bonds(w); int bunk = 0;
             foreach (var p in w.people.Values)
             {
                 bool bus = p.sleepsOnBus; p.here = bus; p.place = bus ? "bus_bunks" : "door"; p.act = bus ? "sleep" : "idle"; p.pose = bus ? "lie" : "stand"; if (bus && p.role != Role.Driver) p.bunk = bunk++;

@@ -46,6 +46,7 @@ namespace DS.Sim
         public Func<Moment, bool> when; public List<Part> cast = new List<Part>(); public List<Beat> beats = new List<Beat>(); public List<Choice> choices = new List<Choice>();
         public Action<Moment> prep;                                       // looks things up before the first line
         public Duo others;                                              // how it looks from outside; empty: it only happens to the player
+        public Role[] of;                                                // whose trade it belongs to; null: anybody's
         public bool player = true, onstage, asleep, open, wakes; public int first, wait = 12;   // first: on the first day it comes as soon as it can, in this order. open: the game or the phone asks for it, never the director
         public Dictionary<string, Action<Moment>> later = new Dictionary<string, Action<Moment>>();
 
@@ -141,7 +142,7 @@ namespace DS.Sim
         static Story()
         {
             Acts.All["talk"] = new Act { id = "talk", tag = "none", pose = "stand", says = "is talking", who = new Role[0], min = 4, max = 9 };
-            Situations.Write(); SituationsDay.Write(); SituationsShow.Write(); SituationsRoad.Write(); Arcs.Write();
+            Situations.Write(); SituationsDay.Write(); SituationsShow.Write(); SituationsRoad.Write(); SituationsCrew.Write(); Arcs.Write();
         }
 
         public Story(Road r) { road = r; w = r.w; }
@@ -232,7 +233,7 @@ namespace DS.Sim
         // Is the person in a state and a place for it?
         bool Room(Sit s, Person me)
         {
-            if (road.phase == Phase.After != s.AtHome) return false;
+            if (road.phase == Phase.After != s.AtHome) return false; if (s.of != null ? !me.isPlayer || Array.IndexOf(s.of, me.role) < 0 : me.isPlayer && !Craft.Plays(me) && SituationsCrew.Players.Contains(s.id)) return false;
             bool stage = OnStage(me); if (s.onstage != stage || me.heading != null) return false; if (!s.asleep && Asleep(me)) return false; if (me.act == "toilet" || me.act == "shower") return false;
             return s.where == null || Fits(s.where, me.place);
         }

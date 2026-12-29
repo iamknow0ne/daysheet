@@ -29,6 +29,7 @@ namespace DS.Sim
         public float euros = 212.4f, kitty = -4000, fans = .5f, name, perHead = 9, lastHouse; public bool thrift; public string over; int endDay = -1; Stop none; public int chapter;       /* 0 on tour, 1 at home, 2 the summer, 3 all of it is over */
 
         public event Action<Stop> Morning;                       // a new day has begun: load its venue
+        public Watch watch = new Watch();                        // what the player has done of their own trade today
         public event Action<string> Finished;                    // the player's tour is over: "end" or "home"
 
         // ---------------------------------------------------------------- beginning
@@ -83,7 +84,7 @@ namespace DS.Sim
             if (endDay < 0 && m == Stop.arrive && moving && m < 720) Arrive(); if (endDay < 0 && !moving && m > 1500 && w.sheet?.Get("drive") is Item go && m >= go.at + 5 && m < 1735 && story.now == null) Depart();
             if (Last && m == M.At("22:48")) Arcs.Finale(this);
             var s = w.sheet?.Get("set"); if (s != null && m == s.End && Stop.good == 0) Played();
-            story.Tick(); phone.Tick();
+            watch.Tick(this); story.Tick(); phone.Tick();
         }
 
         // Sleep, slowly. A parked bunk is worth most of a bed, a moving one less, and drink spoils both.
@@ -119,7 +120,7 @@ namespace DS.Sim
         {
             var b = w.people.Values.Where(p => p.party == Party.Band && p.here).ToList(); if (b.Count == 0) return; float tight = b.Average(p => Of(p).tight), sleep = b.Average(p => Of(p).debt) / 25, drunk = b.Average(p => p.body.drunk); var v = b.FirstOrDefault(p => p.role == Role.Vocals); float voice = v != null ? v.body.voice : .8f, room = Stop.sold / (float)Math.Max(1, Stop.cap);
             float strain = 0; int n = 0; foreach (var x in b) foreach (var y in b) if (x != y) { strain += x.To(y.id).strain; n++; } if (n > 0) strain /= n;
-            float q = M.Clamp(.14f + tight * .36f + voice * .2f + room * .14f - sleep * .16f - strain * .25f - drunk * .15f + (w.R() - .5f) * .38f, .05f, 1); Stop.good = q; fans = M.Clamp(fans + (q - .5f) * .05f);
+            float q = M.Clamp(.14f + tight * .36f + voice * .2f + room * .14f - sleep * .16f - strain * .25f - drunk * .15f + (w.R() - .5f) * .38f + watch.craft * .22f, .05f, 1); Stop.good = q; fans = M.Clamp(fans + (q - .5f) * .05f);
             foreach (var p in b) { var x = Of(p); x.Conf((q - .52f) * .12f); x.Tight(phase == Phase.Wall ? .004f : .016f); p.mood = M.Clamp(p.mood + (q - .5f) * .22f); Story.Wear(p, "hands", -.05f); Story.Wear(p, "back", -.058f); Story.Wear(p, "ears", -.012f); if (p.role == Role.Vocals) Story.Wear(p, "voice", p.body.health < .82f ? -.21f : -.15f); }
             foreach (var p in w.people.Values.Where(p => p.party == Party.Crew && p.here).ToList()) { p.mood = M.Clamp(p.mood + (q - .5f) * .1f); Story.Wear(p, "back", -.03f); }
             w.Note("show", null, q > .74f ? "A very good show in " + City + "." : q > .5f ? "A decent show in " + City + "." : "A hard show in " + City + ".");
@@ -146,7 +147,7 @@ namespace DS.Sim
             var s = Stop; var rng = w.rng; bool club = s.kind != "off", opener = club && s.kind != "festival" && (s.venue == "La Maroquinerie" || rng.NextDouble() < .6);
             // Off at a quarter past one, plus the road, plus the legal break. A day off can take the long way.
             int there = 75 + s.km * 60 / 78 + (s.km > 330 ? 45 : 0); s.arrive = fromHotel ? 300 : club ? Math.Max(315, Math.Min(630, there)) : Math.Max(480, Math.Min(690, there));
-            moving = !fromHotel && s.arrive > 301; w.sheet = Route.Sheet(s, Tonight == s ? null : Tonight, rng, opener); w.show = w.sheet.show; w.places = moving ? Route.Moving() : Venue();
+            moving = !fromHotel && s.arrive > 301; w.sheet = Route.Sheet(s, Tonight == s ? null : Tonight, rng, opener); Craft.Sheet(w.sheet, w.Player, s); w.show = w.sheet.show; w.places = moving ? Route.Moving() : Venue();
             if (moving) { int left = s.arrive - 300; w.sheet.items.Add(new Item { id = "drive_in", title = "On the road", at = 300, dur = left, place = "bus_cab", act = "drive", who = new[] { Role.Driver } }); }
             if (club) Hire(opener);
             foreach (var p in w.people.Values.Where(p => p.onTour).ToList()) { var x = Of(p); if (x.away > 0 && --x.away == 0 && !p.here) Back(p); if (p.here) Settle(p, fromHotel ? "hotel_room" : "bus_bunks"); }
@@ -159,7 +160,7 @@ namespace DS.Sim
         // Keeps what they were doing if the place still exists; otherwise they wake up somewhere that does.
         void Settle(Person p, string bed)
         {
-            p.heading = null; p.with = null; if (p.role == Role.Driver) { p.doing = null; p.place = w.places["bus_cab"] != null ? "bus_cab" : w.places.all.Keys.First(); p.until = w.t; return; }
+            p.heading = null; p.with = null; if (p.role == Role.Driver && !p.isPlayer) { p.doing = null; p.place = w.places["bus_cab"] != null ? "bus_cab" : w.places.all.Keys.First(); p.until = w.t; return; }
             bool asleep = p.act == "sleep" || p.act == "nap"; if (w.places[p.place] == null) p.place = w.places[bed] != null ? bed : w.places.all.Keys.First(); if (asleep && w.places[bed] != null) p.place = bed; if (!asleep) p.until = w.t; else p.until = Math.Max(p.until, w.t + 1); p.doing = null;
         }
 
@@ -203,7 +204,7 @@ namespace DS.Sim
         // Legal rest: the driver goes to a hotel once the bus is parked, and comes back at half past eleven at night.
         public void Driver(int m)
         {
-            foreach (var p in w.people.Values.ToList()) if (p.role == Role.Driver && p.onTour)
+            foreach (var p in w.people.Values.ToList()) if (p.role == Role.Driver && p.onTour && !p.isPlayer)
                 {
                     if (p.here && m == Math.Max(M.At("07:15"), Stop.arrive + 15) && !moving) { p.here = false; p.heading = null; p.doing = null; }
                     if (!p.here && m == M.At("23:30") && !(Stop.kind == "off" && Stop.hotel) && w.places["bus_cab"] != null && Of(p).away == 0) Rested(p);
@@ -248,7 +249,7 @@ namespace DS.Sim
         // Money, thin as it is.
         void Accounts()
         {
-            var s = Stop; if (s.kind == "off") { kitty -= s.hotel ? 3350 : 2900; return; } bool dropped = s.good < 0; perHead = dropped ? 0 : 6.5f + fans * 5 + s.good * 3 + w.R() * 2.5f; float merch = s.sold * perHead * .46f, fee = dropped ? 0 : 2100 + s.sold * 4.3f; kitty += fee + merch - (thrift ? 4180 : 4430); if (Day % 7 == 3) euros += 210;
+            var s = Stop; if (s.kind == "off") { kitty -= s.hotel ? 3350 : 2900; return; } bool dropped = s.good < 0; perHead = dropped ? 0 : 6.5f + fans * 5 + s.good * 3 + w.R() * 2.5f; float merch = s.sold * perHead * .46f, fee = dropped ? 0 : 2100 + s.sold * 4.3f; kitty += fee + merch - (thrift ? 4180 : 4430); if (Day % 7 == 3) euros += w.Player != null && !Craft.Plays(w.Player) ? 390 : 210;
             if (Day == 8) euros -= 640; euros -= w.R(0, 7);               // the rent leaves on day five of the month, whatever you are doing
         }
 

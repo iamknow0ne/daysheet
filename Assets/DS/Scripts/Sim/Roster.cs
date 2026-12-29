@@ -43,7 +43,7 @@ namespace DS.Sim
                 P("priya", "Priya Nair", "", 28, true, "Leicester", Role.SupportMusician, Party.Support, "Saltmarrow", "en", "Drummer of the support band. Direct, sporty, up before everyone, runs in every city.", .65f, .4f, .9f, .6f, .85f, .4f, "", false, .7f, .45f, "She is a nurse on unpaid leave and has to decide by Friday if she goes back.", "brown", "braid", "black", "none", "tank_black", "leggings", 1.69f, .4f),
                 P("reece", "Reece Adomako", "", 27, false, "London", Role.SupportMusician, Party.Support, "Saltmarrow", "en", "Bass in the support band and drives their merch. Mellow, sees the funny side, good listener.", .85f, .15f, .55f, .7f, .7f, .2f, "Tasha", true, .8f, .3f, "He became a father in the spring and films everything to show his son one day.", "dark", "locs", "black", "short", "tee_white", "cargo_olive", 1.85f, .5f)
             };
-            foreach (var p in l.Where(p => p.role == player && p.party == Party.Band).ToList()) l.Remove(p);
+            foreach (var p in l.Where(p => p.role == player && p.party != Party.Support).ToList()) l.Remove(p);
             return l;
         }
 

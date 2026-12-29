@@ -60,7 +60,7 @@ namespace DS
 
     // A thing to do with your hands or your ears, that takes over for a while.
     public interface IJob { string Title { get; } void Begin(Action<float> done); void Cancel(); }   // done: 0 to 1, how well it went
-    public static class Jobs { public static readonly Dictionary<string, Func<IJob>> All = new Dictionary<string, Func<IJob>>(); public static IJob Now; }
+    public static class Jobs { public static bool apart;      /* the eyes have left the player's own body: do not draw it */ public static Action<UnityEngine.Transform> shade;      /* lights a thing by the room it is in, not by the open sky */ public static float lift;       /* how far a job's own things push the spoken lines up the picture */ public static readonly Dictionary<string, Func<IJob>> All = new Dictionary<string, Func<IJob>>(); public static IJob Now; }
 
     public class Sms { public string from, text; public int t; public bool mine, read; public string[] replies; }
 

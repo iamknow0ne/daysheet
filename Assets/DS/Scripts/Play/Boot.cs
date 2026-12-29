@@ -22,10 +22,11 @@ namespace DS
         // The scene may already hold a part (while it is being built); otherwise its prefab.
         static void Place(string n) { var root = GameObject.Find(n); if (root != null && root.transform.childCount > 0) return; var pre = Res.Load<GameObject>("Set/" + n); if (pre == null) return; var o = Object.Instantiate(pre, root != null ? root.transform : null); o.name = n; }
 
+        static Role Asked() { var a = System.Environment.GetCommandLineArgs(); int i = System.Array.IndexOf(a, "-ds.role"); return i >= 0 && i + 1 < a.Length && System.Enum.TryParse<Role>(a[i + 1], out var r) ? r : Role.RhythmGuitar; }      // tests: -ds.role StageManager
         public static void Quick()
         {
-            var me = new Person { id = "me", name = "Alex Moreau", from = "Paris", age = 32, role = Role.RhythmGuitar, speaks = new[] { "fr", "en" }, manner = "", home = new Home { city = "Paris", partner = "Lou", partnerMood = .3f, money = .4f } };
-            Flow.It.NewTour(me, "Cendre Froide", 7, new Love());
+            var me = new Person { id = "me", name = "Alex Moreau", from = "Paris", age = 32, role = Asked(), speaks = new[] { "fr", "en" }, manner = "", home = new Home { city = "Paris", partner = "Lou", partnerMood = .3f, money = .4f } };
+            Flow.It.NewTour(me, "Cendre Froide", 7, new Love()); UnityEngine.Object.FindAnyObjectByType<Join>()?.After();
         }
     }
 }

@@ -10,6 +10,10 @@ namespace DS
         {
             Jobs.All["set"] = Job.New<SetJob>; Jobs.All["soundcheck"] = Job.New<SoundcheckJob>; Jobs.All["strings"] = Job.New<StringsJob>; Jobs.All["loadout"] = Job.New<LoadoutJob>;
             Jobs.All["changeover"] = Job.New<ChangeoverJob>; Jobs.All["merch"] = Job.New<MerchJob>; Jobs.All["shower"] = Job.New<ShowerJob>; Jobs.All["coffee"] = Job.New<CoffeeJob>; Jobs.All["warmup"] = Job.New<WarmupJob>;
+            // the crew
+            Jobs.All["mix"] = Job.New<MixJob>; Jobs.All["mixcheck"] = () => { MixJob.check = true; return Job.New<MixJob>(); }; Jobs.All["ears"] = Job.New<EarsJob>; Jobs.All["earcheck"] = () => { EarsJob.check = true; return Job.New<EarsJob>(); };
+            Jobs.All["lights"] = Job.New<LightsJob>; Jobs.All["lightcheck"] = () => { LightsJob.mode = 1; return Job.New<LightsJob>(); }; Jobs.All["focus"] = () => { LightsJob.mode = 2; return Job.New<LightsJob>(); }; Jobs.All["side"] = Job.New<SideJob>; Jobs.All["call"] = Job.New<CallJob>; Jobs.All["carry"] = Job.New<CarryJob>; Jobs.All["settle"] = Job.New<SettleJob>; Jobs.All["count"] = Job.New<CountJob>; Jobs.All["doors"] = Job.New<DoorsJob>; Jobs.All["sell"] = Job.New<SellJob>;
+            Jobs.All["lunch"] = Job.New<KitchenJob>; Jobs.All["dinner"] = () => { KitchenJob.night = true; return Job.New<KitchenJob>(); }; Jobs.All["drive"] = Job.New<DriveJob>;
         }
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         public static void Go()

@@ -10,7 +10,7 @@ namespace DS
     // While it lasts the day runs faster; it can be broken off at any time.
     public static class Doings
     {
-        public static Act Now; public static event Action<Act> Started; public static event Action<Act, bool> Ended; static int end;
+        public static Act Now; public static Item duty;      /* the line of the day sheet the player is working on */ public static event Action<Act> Started; public static event Action<Act, bool> Ended; static int end;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void Clear() { Now = null; Started = null; Ended = null; }
 
@@ -25,23 +25,39 @@ namespace DS
                 if (s.only != "" && Array.IndexOf(s.only.Split(' '), a.id) < 0) continue;
                 l.Add(a);
             }
-            return l.OrderByDescending(a => a.gives.Sum(g => g.Value * me[g.Key]) + a.pull * .5f).ToList();
+            l = l.OrderByDescending(a => a.gives.Sum(g => g.Value * me[g.Key]) + a.pull * .5f).ToList(); if (Mine(s) is Item i) l.Insert(0, Acts.All[i.act]); return l;
+        }
+
+        // Your own work comes first, where it is done and when it is time for it.
+        public static Item Mine(Spot s)
+        {
+            var i = Craft.Now(Tour.world, Tour.me, 8); if (i == null || i.place != s.place || s.pose == "lie" || s.only != "" && Array.IndexOf(s.only.Split(' '), i.act) < 0) return null; if (Tour.road.watch.Did(i.id) && i.id != "sell" && i.id != "box" && i.id != "loadin") return null; return i;
+        }
+
+        public static Act Here(Vector3 from, out Spot at)
+        {
+            at = null; var i = Craft.Now(Tour.world, Tour.me, 8); if (i == null || i.place != Tour.me.place || Tour.road.watch.Did(i.id) && i.id != "sell" && i.id != "box" && i.id != "loadin" || !Acts.All.TryGetValue(i.act, out var a) || !a.work) return null;
+            float best = 1e9f; foreach (var s in Spot.All) { if (s.place != i.place || s.user != null || s.pose == "lie" || s.pose == "play" || s.only != "" && Array.IndexOf(s.only.Split(' '), i.act) < 0) continue; float d = (s.transform.position - from).sqrMagnitude; if (d < best) { best = d; at = s; } } return a;
         }
 
         public static void Begin(Act a, Spot s)
         {
             if (a == null) return; var w = Tour.world; var me = Tour.me; Now = a; me.act = a.id; me.pose = a.pose; if (s != null) { me.place = s.place; Pilot.It.Take(s, a.pose == "work" ? "stand" : a.pose == "stand" && (s.pose == "sit" || s.pose == "stool") ? s.pose : a.pose); }
-            int len = a.id == "sleep" ? 480 : Mathf.RoundToInt((a.min + a.max) * .5f); end = w.t + len; Tour.speed = a.id == "sleep" ? 60 : a.id == "toilet" || a.id == "water" ? 4 : Mathf.Clamp(len / 4f, 4, 14); Started?.Invoke(a); Ev.Sound?.Invoke("do_" + a.id);
+            duty = a.work ? Craft.Now(w, me, 8) : null; int len = a.id == "sleep" ? 480 : a.work ? duty != null ? Mathf.Clamp(duty.End - w.Minute, 4, 95) : 20 : Mathf.RoundToInt((a.min + a.max) * .5f); end = w.t + len; Tour.speed = a.id == "sleep" ? 60 : a.id == "toilet" || a.id == "water" ? 4 : Mathf.Clamp(len / 4f, 4, 14); Started?.Invoke(a); Ev.Sound?.Invoke("do_" + a.id);
         }
 
         // Sleep that lasts until morning is really there, not eight hours by the clock.
         public static void SleepTill(int t, Spot bunk) { if (Now == null || Now.id != "sleep") { Stop(); Begin(Acts.All["sleep"], bunk); } end = t; }
         public static void Tick() { if (Now != null && Tour.world.t >= end) { bool lie = Now.id == "sleep"; Stop(true); if (Pilot.It.seat != null && !lie && Pilot.It.pose == "stand") Pilot.It.Rise(); } }
-        public static void Stop(bool whole = false) { if (Now == null) return; var a = Now; Now = null; Tour.speed = 1; Tour.me.last[a.id] = Tour.world.t; Tour.me.act = "idle"; if (Pilot.It.seat != null && Pilot.It.pose == "lie" && Pilot.It.body != null) Pilot.It.body.Pose("lie", "idle"); Ended?.Invoke(a, whole); }
+        public static void Stop(bool whole = false) { if (Now == null) return; var a = Now; Now = null; Tour.speed = 1; if (a.work && duty != null && !Tour.road.watch.Did(duty.id)) Tour.road.watch.Finish(Tour.road, duty, whole ? .62f : .45f); duty = null; Tour.me.last[a.id] = Tour.world.t; Tour.me.act = "idle"; if (Pilot.It.seat != null && Pilot.It.pose == "lie" && Pilot.It.body != null) Pilot.It.body.Pose("lie", "idle"); Ended?.Invoke(a, whole); }
+
+        // Put down again at once: something else takes over from here.
+        public static void Drop() { Now = null; duty = null; Tour.speed = 1; }
 
         // What the player reads when looking at it.
         public static string Words(Act a)
         {
+            if (a.work) { var i = duty ?? Craft.Now(Tour.world, Tour.me, 8); return i != null ? Craft.Offer(i, Tour.me.role).In(Say.french) : a.id; }
             switch (a.id)
             {
                 case "sleep": return Say.T("Sleep", "Dormir"); case "nap": return Say.T("Lie down for a bit", "S'allonger un peu"); case "toilet": return Say.T("Use the toilet", "Aller aux toilettes"); case "shower": return Say.T("Take a shower", "Prendre une douche");

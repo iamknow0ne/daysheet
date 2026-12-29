@@ -15,16 +15,16 @@ namespace DS
     // Everything else in the game goes on believing in a mouse and a keyboard: this presses them.
     public class Fingers : MonoBehaviour
     {
-        public static bool on; public static float feel = 1; Mouse mouse; Keyboard keys; RectTransform root, ring, knob; CanvasGroup stick; Canvas canvas; int walk = -1, view = -1, hand = -1; Vector2 from, mark; float since, moved; bool ran;
+        public static bool on; public static float feel = 1; Mouse mouse; Keyboard keys; RectTransform root, ring, knob; CanvasGroup stick; Canvas canvas; int walk = -1, view = -1, hand = -1, own = -1; Vector2 from, mark; float since, moved; bool ran;
         class Round { public string id; public Key key; public RectTransform at; public CanvasGroup g; public TMPro.TextMeshProUGUI sign, word; public int finger = -1; public bool show, hold; public System.Action did; public float r; } readonly List<Round> rounds = new List<Round>(); readonly HashSet<Key> down = new HashSet<Key>(), was = new HashSet<Key>(); Vector2 delta, pointer; bool press; static Sprite disc, circle;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)] static void Go() { var g = new GameObject("Fingers"); DontDestroyOnLoad(g); g.AddComponent<Fingers>(); }
         void OnEnable() { UnityEngine.InputSystem.EnhancedTouch.EnhancedTouchSupport.Enable(); }
         void Begin()
         {
-            on = Ui.glass = true; mouse = Mouse.current ?? InputSystem.AddDevice<Mouse>(); keys = Keyboard.current ?? InputSystem.AddDevice<Keyboard>(); disc = Disc(false); circle = Disc(true); var g = new GameObject("Glass", typeof(RectTransform)); g.transform.SetParent(transform, false); canvas = g.AddComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 90; var s = g.AddComponent<CanvasScaler>(); s.uiScaleMode = CanvasScaler.ScaleMode.ConstantPixelSize; root = (RectTransform)g.transform;
+            on = Ui.glass = Paw.glass = true; mouse = Mouse.current ?? InputSystem.AddDevice<Mouse>(); keys = Keyboard.current ?? InputSystem.AddDevice<Keyboard>(); disc = Disc(false); circle = Disc(true); var g = new GameObject("Glass", typeof(RectTransform)); g.transform.SetParent(transform, false); canvas = g.AddComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 90; var s = g.AddComponent<CanvasScaler>(); s.uiScaleMode = CanvasScaler.ScaleMode.ConstantPixelSize; root = (RectTransform)g.transform;
             ring = Put("stick", 128, circle, new Color(1, 1, 1, .34f)); knob = Put("knob", 58, disc, new Color(1, 1, 1, .42f)); stick = ring.gameObject.AddComponent<CanvasGroup>(); knob.SetParent(ring, false); stick.alpha = 0;
-            Add("phone", Key.Tab, "messages", 30); Add("menu", Key.Escape, "settings", 21); Add("up", Key.Q, "back", 25); Add("use", Key.E, "hand", 35); Add("hello", Key.G, "wave", 25); Add("time", Key.T, "clock", 23); Add("run", Key.None, "run", 23); Add("second", Key.R, "2", 27); Add("nod", Key.Space, "3", 27); foreach (var r in rounds) if (r.id == "run") r.did = () => ran = !ran;
+            Add("phone", Key.Tab, "messages", 30); Add("menu", Key.Escape, "settings", 21); Add("up", Key.Q, "back", 25); Add("use", Key.E, "hand", 35); Add("hello", Key.G, "wave", 25); Add("time", Key.T, "clock", 23); Add("run", Key.None, "run", 23); Add("second", Key.R, "2", 27); Add("nod", Key.Space, "3", 27); Add("work", Key.F, "case", 29); foreach (var r in rounds) if (r.id == "run") r.did = () => ran = !ran;
         }
         RectTransform Put(string n, float size, Sprite s, Color c) { var g = new GameObject(n, typeof(Image)); g.transform.SetParent(root, false); var i = g.GetComponent<Image>(); i.sprite = s; i.color = c; i.raycastTarget = false; var r = i.rectTransform; r.anchorMin = r.anchorMax = Vector2.zero; r.sizeDelta = Vector2.one * size; return r; }
         void Add(string id, Key k, string sign, float r) { var q = new Round { id = id, key = k, r = r }; q.at = Put(id, r * 2, disc, new Color(.06f, .06f, .06f, .46f)); var edge = Put("edge", r * 2, circle, new Color(1, 1, 1, .30f)); edge.SetParent(q.at, false); edge.anchorMin = Vector2.zero; edge.anchorMax = Vector2.one; edge.sizeDelta = Vector2.zero; edge.anchoredPosition = Vector2.zero; q.g = q.at.gameObject.AddComponent<CanvasGroup>(); q.g.alpha = 0; q.sign = Glyph.On(q.at, id, r); rounds.Add(q); }
@@ -34,12 +34,13 @@ namespace DS
         float Unit => Mathf.Clamp(Mathf.Min(UnityEngine.Screen.width, UnityEngine.Screen.height) / 390f, .8f, 3.2f);      // sizes are those of a phone held sideways
         void Update()
         {
-            var all = Finger.activeTouches; if (!on) { if (all.Count == 0) return; Begin(); } bool job = Jobs.Now != null, busy = Ui.Hold || Tour.world == null, live = !busy, legs = live || Happening.Open && Tour.world != null; float u = Unit; canvas.scaleFactor = u; delta = Vector2.zero; down.Clear(); foreach (var r in rounds) r.hold = false; Lay(job, live, u);
+            var all = Finger.activeTouches; if (!on) { if (all.Count == 0) return; Begin(); } bool job = Jobs.Now != null, busy = Ui.Hold || Tour.world == null, live = !busy, legs = live || Happening.Open && Tour.world != null; float u = Unit; canvas.scaleFactor = u; delta = Vector2.zero; down.Clear(); foreach (var r in rounds) r.hold = false; Lay(job, live, u); Paw.born = false; Paw.finger = null;
             foreach (var f in all)
             {
                 int id = f.touchId; var at = f.screenPosition; bool born = f.phase == UnityEngine.InputSystem.TouchPhase.Began, gone = f.phase == UnityEngine.InputSystem.TouchPhase.Ended || f.phase == UnityEngine.InputSystem.TouchPhase.Canceled;
-                if (born) { var r = live || Phone.Up ? Under(at, u) : null; if (r != null) { r.finger = id; r.did?.Invoke(); } else if (Phone.Up && Ui.Busy) hand = id; else if (legs && at.x < UnityEngine.Screen.width * .42f && walk < 0 && (live || !Hud_(at))) { walk = id; from = at; } else if (live && view < 0) { view = id; mark = at; since = Time.unscaledTime; moved = 0; } }
+                if (born) { var r = live || Phone.Up ? Under(at, u) : null; if (r != null) { r.finger = id; r.did?.Invoke(); } else if (job && live && Paw.On(at)) { own = id; Paw.born = true; } else if (Phone.Up && Ui.Busy) hand = id; else if (legs && at.x < UnityEngine.Screen.width * .42f && walk < 0 && (live || !Hud_(at))) { walk = id; from = at; } else if (live && view < 0) { view = id; mark = at; since = Time.unscaledTime; moved = 0; } }
                 foreach (var r in rounds) if (r.finger == id) { r.hold = true; if (gone) r.finger = -1; }
+                if (id == own) { Paw.finger = at; if (gone) own = -1; }
                 if (id == hand) { pointer = at; press = !gone; if (gone) hand = -1; }
                 if (id == walk) { var d = (at - from) / (52 * u); if (d.magnitude > 1.35f) from = at - d.normalized * (1.35f * 52 * u); Keys.thumb = Vector2.ClampMagnitude(d, 1) * Mathf.InverseLerp(.10f, .35f, d.magnitude); if (gone) { walk = -1; Keys.thumb = Vector2.zero; } }
                 if (id == view) { var d = at - mark; mark = at; moved += d.magnitude; delta += d / u * (2.35f * feel); if (gone) { view = -1; if (live && moved < 14 * u && Time.unscaledTime - since < .32f) Tap(at, job); } }
@@ -70,6 +71,7 @@ namespace DS
                     case "up": s = live && (seat || job); p = job ? new Vector2(w - 34, h - 34) : new Vector2(w - 116, b + 48); break;
                     case "hello": s = live && !job && !seat && Hands.facing == null && Someone(); p = new Vector2(w - 58, b + 122); break;
                     case "run": s = live && !job && !seat && walk >= 0; p = new Vector2(from.x / u, Mathf.Min(from.y / u + 98, h - 40)); break;
+                    case "work": s = live && !job && Hands.duty != null; p = new Vector2(w - 196, b + 58); break;
                     case "second": s = job; p = new Vector2(w - 52, b + 52); break;
                     case "nod": s = job; p = new Vector2(w - 54, b + 124); break;
                 }
@@ -109,6 +111,7 @@ namespace DS
                 case "hello": Arc(-.12f, .02f, .34f, 60, 330, 12); Line(-.32f, -.3f, -.44f, -.5f); Arc(.02f, .02f, .5f, -28, 28, 6); break;
                 case "run": Line(-.34f, .3f, -.02f, 0, -.34f, -.3f); Line(.04f, .3f, .36f, 0, .04f, -.3f); break;
                 case "second": Line(-.2f, .3f, -.2f, -.3f); Line(.2f, .3f, .2f, -.3f); break;
+                case "work": Line(-.44f, -.32f, .44f, -.32f, .44f, .18f, -.44f, .18f, -.44f, -.32f); Line(-.16f, .18f, -.16f, .36f, .16f, .36f, .16f, .18f); Line(-.44f, -.04f, .44f, -.04f); break;
                 case "nod": Line(-.3f, .14f, 0, -.16f, .3f, .14f); break;
             }
             return null;

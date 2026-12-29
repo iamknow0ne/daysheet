@@ -1,10 +1,25 @@
 # Day Sheet
 
-One day on tour, from the bunk to bus call, and then the next. You play a musician; everybody else on the tour has a life of their own.
+One day on tour, from the bunk to bus call, and then the next. You choose who you are on it; everybody else has a life of their own.
 
 **In the browser: https://iamknow0ne.github.io/daysheet/** (a computer with a graphics chip, a big phone at most; about 200 MB, so not on a train). It plays the same tour with simpler pictures: written lines instead of a model, and only the first towns have a place of their own; later ones borrow La Maroquinerie.
 
 The full version is for the Mac: Unity 6000.5.1f1 with HDRP. The route is whole: 27 shows in 26 rooms, from Paris round Europe and back to Paris, six days off, then eight days at home, one field in June, and October. The towns, the people and their stories are here, the built app is not (3.5 GB). The rooms are invented, apart from what a venue publishes about itself; so are the bands, the people and the brands.
+
+**Who you can be.** Five in the band: vocals, two guitars, bass, drums. Ten who make it possible, each with their own wake-up time, their own lines on the day sheet, their own work to do by hand, their own trouble, and a crew chat the singers are not in:
+
+| | The work you do with your hands |
+|---|---|
+| Sound, front of house | the load-in, the soundcheck line by line, the mix of the whole show: find what rings, stay under the limit, echo on the last word |
+| Sound, monitors | read faces and hands from the side of the stage, give each of them what they ask for in their ears |
+| Lights | focus five lamps, then play the looks and the hits by hand, on the turn of the song |
+| Backline, roadie | cases down the stairs, the changeover with a torch, side of stage with a spare of everything |
+| Stage manager | twenty-five minutes, nine jobs, six people; then call the start of the show on the headset |
+| Tour manager | the load-in, the settlement with the promoter, the head count on the bus |
+| Promoter | the box office window and the guest list, the settlement from the other side of the table |
+| Catering | lunch and dinner for nineteen, and the list of what each of them can't eat |
+| Merch | the table, the queue, the sums |
+| Driver | sleep by day, walk round the bus, then the night drive: lane, wind, lorries, coffee, the law on rest |
 
 **Play:** build it (below), then open `Builds/Day Sheet.app`. The people think with a model on this Mac: the Gemma 4 12B from LM Studio's folder, run by the game itself with the program inside Ollama's app (about 9 GB of memory while you play). If that file or Ollama is gone, the game takes a smaller model from Ollama, and without any model they still talk, from written lines.
 
@@ -12,6 +27,7 @@ The full version is for the Mac: Unity 6000.5.1f1 with HDRP. The route is whole:
 |---|---|---|
 | Walk, look | W A S D, mouse | sticks |
 | Use, sit, talk to someone | E or click | A |
+| Start your own work, where it is done | F | X |
 | Say hello while passing | G | Y |
 | Phone | Tab or P | up |
 | First person / over the shoulder | V | right stick click |

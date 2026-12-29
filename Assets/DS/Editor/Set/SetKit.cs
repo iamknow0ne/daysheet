@@ -20,6 +20,17 @@ namespace DS.Ed
 
         public static void Fresh() { made.Clear(); list = JsonUtility.FromJson<Mats>(File.ReadAllText(Art + "BusMesh/mats.json")).mats.ToDictionary(m => m.name); Directory.CreateDirectory(Art + "BusMat"); }
 
+        // The driver's sun blind was drawn pulled down, right across the road. Rolled up it is a strip under the ceiling.
+        public static int RollUp(Mesh m)
+        {
+            var v = m.vertices; int k = 0; for (int i = 0; i < v.Length; i++) if (v[i].x > -6.612f && v[i].x < -6.588f && v[i].y > 1.600f && v[i].y < 1.632f && v[i].z > -1.16f && v[i].z < -.08f) { v[i].y += .27f; k++; }
+            if (k > 0) m.SetVertices(v); return k;
+        }
+        public static string RollUpAll()
+        {
+            int k = 0; string names = ""; foreach (var m in AssetDatabase.LoadAllAssetsAtPath(Art + "BusMesh/inside.asset").OfType<Mesh>()) { int n = RollUp(m); if (n > 0) { k += n; names += m.name + " " + n + ", "; EditorUtility.SetDirty(m); } } AssetDatabase.SaveAssets(); return "blind: " + names + k;
+        }
+
         public static List<Shape> Read(string file)
         {
             var l = new List<Shape>(); var box = Art + "BusMesh/" + Path.GetFileNameWithoutExtension(file) + ".asset"; AssetDatabase.DeleteAsset(box); bool first = true;
@@ -31,7 +42,7 @@ namespace DS.Ed
                     var s = new Shape { name = S(), tag = JsonUtility.FromJson<Tag>(S()) }; int c = f.ReadInt32(); bool two = f.ReadInt32() == 1; var m = new Mesh { name = s.name, indexFormat = c > 65000 ? IndexFormat.UInt32 : IndexFormat.UInt16 };
                     m.SetVertices(A<Vector3>(c, 12)); m.SetNormals(A<Vector3>(c, 12)); m.SetUVs(0, A<Vector2>(c, 8)); m.SetUVs(1, A<Vector2>(c, 8)); m.SetColors(A<Color32>(c, 4)); if (two) { m.SetUVs(2, A<Vector3>(c, 12)); m.SetUVs(3, A<Vector3>(c, 12)); }
                     int k = f.ReadInt32(); m.subMeshCount = k; s.mats = new string[k]; for (int j = 0; j < k; j++) { s.mats[j] = S(); m.SetIndices(A<int>(f.ReadInt32(), 4), MeshTopology.Triangles, j, false); }
-                    m.RecalculateBounds(); m.RecalculateTangents(); m.UploadMeshData(false); s.mesh = m; if (first) AssetDatabase.CreateAsset(m, box); else AssetDatabase.AddObjectToAsset(m, box); first = false; l.Add(s);
+                    RollUp(m); m.RecalculateBounds(); m.RecalculateTangents(); m.UploadMeshData(false); s.mesh = m; if (first) AssetDatabase.CreateAsset(m, box); else AssetDatabase.AddObjectToAsset(m, box); first = false; l.Add(s);
                 }
             }
             AssetDatabase.SaveAssets(); return l;

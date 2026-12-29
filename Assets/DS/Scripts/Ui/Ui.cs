@@ -23,7 +23,7 @@ namespace DS
         public static event Action Quit;                                        // nobody listening: the application closes
         // ---- what the game tells it
         public static Func<string> Saved;                                       // one line about the saved tour ("Paris, 14:32"), or null when there is none
-        public static Func<string> Prompt; public static Func<Vector3?> PromptAt;      // asked every frame: the words, and where the thing is (null: middle of the view)
+        public static Func<string> Duty, Prompt; public static Func<Vector3?> PromptAt;      // asked every frame: the words, and where the thing is (null: middle of the view)
 
         // One call from Play, once: everything on, the phone in this camera's hand. Story joins by itself whenever Tour.Begin runs with Tour.road set.
         public static void Join(Camera cam) { Boot(); PhoneBody.Attach(cam); }
@@ -37,7 +37,7 @@ namespace DS
         InputAction phone, pause, back; static CanvasGroup worldWords;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Clear() { NewTour = null; Continue = SaveAndLeave = DiaryClosed = Quit = null; Saved = null; Prompt = null; PromptAt = null; It = null; pad = false; keys = cursor = true; hud = menu = null; busyFrame = -9; bodies.Clear(); looked = 0; }
+        static void Clear() { NewTour = null; Continue = SaveAndLeave = DiaryClosed = Quit = null; Saved = null; Prompt = null; PromptAt = null; Duty = null; It = null; pad = false; keys = cursor = true; hud = menu = null; busyFrame = -9; bodies.Clear(); looked = 0; }
 
         // The phone, a talk or a page has the controls. Stays true for one frame after closing, so the key that closed it does nothing else.
         // Hands and eyes are taken: a phone, a talk, a menu, a choice to make. A scene that is only told is no reason to stand still.
@@ -71,6 +71,8 @@ namespace DS
         bool wasBusy, wasPad;
 
         // Whichever was touched last decides whether selection is drawn.
+        // What a button is called on the pad somebody is holding.
+        public static string Button(string x) { if (!(Gamepad.current is UnityEngine.InputSystem.DualShock.DualShockGamepad)) return x; switch (x) { case "A": return Say.T("Cross", "Croix"); case "B": return Say.T("Circle", "Rond"); case "X": return Say.T("Square", "Carré"); case "Y": return "Triangle"; default: return x; } }
         void Device()
         {
             var g = Gamepad.current; var k = Keyboard.current; var m = Mouse.current; if (m != null && (m.delta.ReadValue().sqrMagnitude > 9 || m.leftButton.wasPressedThisFrame)) { if (pad) { pad = false; if (!Typing) EventSystem.current?.SetSelectedGameObject(null); } return; }

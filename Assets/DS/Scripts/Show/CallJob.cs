@@ -1,0 +1,74 @@
+using System.Collections.Generic;
+using DS.Sim;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace DS
+{
+    // The stage manager's twenty-five minutes. Nine things to do, five people who can do them, two that cannot start before two others are finished. Then the call: music out, house lights, tape, go.
+    public class CallJob : Job
+    {
+        public override string Title => Say.T("Changeover", "Le changement de plateau"); enum Skill { Any, Strong, Sound, Gear, Ears, Light }
+        class Task { public string en, fr, sound; public Skill skill; public float time; public int[] after; public float got; public Hand by; public bool done; public Text row; public Image bg; }
+        class Hand { public string name; public Skill[] can; public Role role; public Task on; public Image pad, bar; public Text what; public float mood = 1; }
+        readonly List<Task> tasks = new List<Task>(); readonly List<Hand> hands = new List<Hand>(); int pick, hand; float limit = 118, wrong, q0, said; Vector3 me; Text clock; bool card1, card2, calling; int asked = -1, cue; Image slab; float cueAt, needle; float[] hit = new float[4]; Image track, zone, pin; Text cueT; float slip;
+        static Task T(string en, string fr, Skill s, float time, string sound, params int[] after) => new Task { en = en, fr = fr, skill = s, time = time, after = after, sound = sound };
+
+        protected override void Open()
+        {
+            Gig.held = true; Gig.It?.Go(Phase.Change); Gig.It?.Play("tape", 0, true); if (Sounds.Where != Room.Stage) Ev.Entered?.Invoke("stage"); me = Site.Out(new Vector3(4.6f, -3.6f, 34.6f)); var to = Site.Out(new Vector3(.4f, -2.8f, 36.4f)) - (me + Vector3.up * 1.64f); yaw = Quaternion.LookRotation(to).eulerAngles.y; pitch = 7; cam.fieldOfView = 66; Tour.speed = 23 * Tour.secondsPerMinute / (limit + 14);
+            tasks.Add(T("Their drums off the stage", "Leur batterie dehors", Skill.Strong, 17, "case_roll")); tasks.Add(T("Cables off the floor", "Ramasser les câbles", Skill.Any, 12, "cloth")); tasks.Add(T("Our riser forward", "Avancer notre praticable", Skill.Strong, 13, "case_roll", 0)); tasks.Add(T("Mics on the drums", "Micros sur la batterie", Skill.Sound, 17, "latch", 2)); tasks.Add(T("Guitars out, racks on", "Guitares sorties, racks allumés", Skill.Gear, 18, "jack_in", 1)); tasks.Add(T("Ear packs, five, checked", "Cinq boîtiers, vérifiés", Skill.Ears, 15, "switch")); tasks.Add(T("Haze, slowly", "La fumée, doucement", Skill.Light, 11, "haze")); tasks.Add(T("Set lists, water, towels", "Setlists, eau, serviettes", Skill.Any, 10, "gaffer")); tasks.Add(T("Line check", "Line check", Skill.Sound, 19, "shot_kick", 3, 4, 5));
+            void H(Role r, Role or, params Skill[] can) { Person p = null; foreach (var o in Tour.world != null ? Tour.world.people.Values : (IEnumerable<Person>)new Person[0]) if (!o.isPlayer && o.here && (o.role == r || p == null && o.role == or) && !hands.Exists(h => h.name == o.Short)) { p = o; if (o.role == r) break; } hands.Add(new Hand { name = p != null ? p.Short : r.ToString(), role = p != null ? p.role : r, can = can }); }
+            H(Role.Backline, Role.Stagehand, Skill.Gear, Skill.Any); H(Role.Stagehand, Role.Runner, Skill.Strong, Skill.Any); H(Role.Stagehand, Role.Runner, Skill.Strong, Skill.Any); H(Role.HouseSound, Role.FrontOfHouse, Skill.Sound, Skill.Any); H(Role.Monitors, Role.Lights, Skill.Ears, Skill.Sound); if (hands[4].role != Role.Lights) H(Role.HouseLight, Role.Lights, Skill.Light);
+            slab = Slab(ui, new Vector2(0, .5f), new Vector2(300, 60), new Vector2(520, 9 * 48 + 92), Dark); clock = Label(slab.transform, 34, new Vector2(.5f, 1), new Vector2(0, -38), Warm); for (int i = 0; i < tasks.Count; i++) { var k = tasks[i]; k.bg = Slab(slab.transform, new Vector2(.5f, 1), new Vector2(0, -98 - i * 48), new Vector2(492, 44), Color.clear, 1.8f); Paw.areas.Add(k.bg.rectTransform); k.row = Label(k.bg.transform, 23, new Vector2(.5f, .5f), Vector2.zero, Color.white); k.row.alignment = TextAnchor.MiddleLeft; k.row.rectTransform.sizeDelta = new Vector2(464, 44); }
+            float w = 200, x0 = -(hands.Count - 1) * w / 2; for (int i = 0; i < hands.Count; i++) { var h = hands[i]; h.pad = Slab(ui, new Vector2(.5f, 0), new Vector2(x0 + i * w, 168), new Vector2(w - 10, 96), Dark, 1.4f); Paw.areas.Add(h.pad.rectTransform); var n = Label(h.pad.transform, 24, new Vector2(.5f, 1), new Vector2(0, -26), Color.white); n.text = (Paw.glass ? "" : "<color=#ffdb8f>" + (i + 1) + "</color>  ") + h.name; n.rectTransform.sizeDelta = new Vector2(w - 20, 34); h.what = Label(h.pad.transform, 17, new Vector2(.5f, 0), new Vector2(0, 36), Pale); h.what.rectTransform.sizeDelta = new Vector2(w - 16, 40); h.bar = Box(h.pad.transform, new Vector2(0, 0), new Vector2(12, 11), new Vector2(2, 5), Good); h.bar.rectTransform.pivot = new Vector2(0, .5f); }
+            Jobs.lift = 150; Speak(Role.HouseManager, "Twenty-five minutes. The stage is yours.", "Vingt-cinq minutes. Le plateau est à toi.", 2.6f); Tip("W/S: what. 1 to " + hands.Count + ", or A/D and E: who", "W/S : quoi. 1 à " + hands.Count + ", ou A/D et E : qui"); Draw();
+        }
+
+        bool Ready(Task k) { foreach (var a in k.after) if (!tasks[a].done) return false; return true; }
+        protected override void Step(float dt)
+        {
+            Head(-9999, 9999, -40, 60); Clear(me + Vector3.up * 1.6f, .7f, 1.2f); if (calling) { Call(dt); return; } if (Asking) { int a = Answer(); if (a >= 0) Card(a); Run(dt * .35f); Draw(); return; }
+            int u = Paw.Rise; if (u != 0) { for (int i = 0; i < tasks.Count; i++) { pick = (pick - u + tasks.Count) % tasks.Count; if (!tasks[pick].done && tasks[pick].by == null) break; } Play("switch", .08f); } int s = Paw.Side; if (s != 0) hand = (hand + s + hands.Count) % hands.Count; int k = Paw.Pick; if (Paw.born) { for (int i = 0; i < tasks.Count; i++) if (Touched(tasks[i].bg.rectTransform, out _)) { pick = i; Paw.used = true; } for (int i = 0; i < hands.Count; i++) if (Touched(hands[i].pad.rectTransform, out _)) { k = i; Paw.used = true; } } else if (k < 0 && Paw.Do && !Paw.glass) k = hand; if (k >= 0 && k < hands.Count) { hand = k; Give(tasks[pick], hands[k]); }
+            Run(dt); Draw(); if (!card1 && t > 34) { card1 = true; asked = 0; Ask(Say.T("Their singer is hugging people in the middle of the stage. Eleven people so far.", "Leur chanteuse fait la bise à tout le monde au milieu du plateau. Onze personnes pour l'instant."), Say.T("“That was lovely. Now everybody back here, with me.”", "« C'était super. Maintenant tout le monde derrière, avec moi. »"), Say.T("“OFF. THE. STAGE.”", "« DÉGAGEZ. LE. PLATEAU. »"), Say.T("Work around them.", "Travailler autour.")); }
+            else if (!card2 && t > 72) { card2 = true; asked = 1; Ask(Say.T("The bar wants ten more minutes. The bar is making money.", "Le bar demande dix minutes de plus. Le bar fait du chiffre."), Say.T("“Five, and curfew is still curfew.”", "« Cinq, et l'heure de fin bouge pas. »"), Say.T("“On time. We're a tour, not a happy hour.”", "« À l'heure. C'est une tournée, pas un happy hour. »"), Say.T("“Sure, take ten.”", "« Vas-y, prends dix. »")); }
+            bool all = true; foreach (var x in tasks) if (!x.done) all = false; if (all) { q0 = Mathf.Clamp01(1.12f - Mathf.Max(0, t - limit * .82f) / limit); Begin(); return; } if (t > limit * .62f && said < 1) { said = 1; Speak(Role.TourManager, "Ten minutes, stage.", "Dix minutes, plateau.", 2); } if (t > limit && said < 2) { said = 2; Speak(Role.TourManager, "We're late. Talk to me.", "On est à la bourre. Parle-moi.", 2.4f); } if (t > limit * 1.45f) { int d = 0; foreach (var x in tasks) if (x.done) d++; q0 = d / (float)tasks.Count * .5f; Begin(); }
+        }
+        void Give(Task k, Hand h)
+        {
+            if (k.done || k.by != null) return; if (h.on != null) { Tell(h, "One thing at a time.", "Une chose à la fois.", 1.6f); return; } if (!Ready(k)) { wrong += .5f; string need = ""; foreach (var a in k.after) if (!tasks[a].done) { need = Say.T(tasks[a].en, tasks[a].fr); break; } Tell(h, "Can't yet. First: " + need.ToLowerInvariant() + ".", "Pas possible. D'abord : " + need.ToLowerInvariant() + ".", 2.4f); return; }
+            k.by = h; h.on = k; k.got = 0; bool fit = Fits(h, k); if (!fit) { wrong++; Tell(h, "Me? ...Fine. It'll take what it takes.", "Moi ? ...Bon. Ça prendra le temps que ça prendra.", 2.4f); } else if (Random.value < .5f) { int r = Random.Range(0, 4); Tell(h, new[] { "On it.", "Got it.", "Two minutes.", "Yep." }[r], new[] { "Je m'en occupe.", "Ça marche.", "Deux minutes.", "Vu." }[r], 1.2f); } Play(k.sound, .5f); for (int i = 0; i < tasks.Count; i++) { int j = (pick + i) % tasks.Count; if (!tasks[j].done && tasks[j].by == null && Ready(tasks[j])) { pick = j; break; } }
+        }
+        static bool Fits(Hand h, Task k) => System.Array.IndexOf(h.can, k.skill) >= 0 || k.skill == Skill.Any;
+        void Tell(Hand h, string en, string fr, float s) { Person p = null; if (Tour.world != null) foreach (var o in Tour.world.people.Values) if (o.Short == h.name && !o.isPlayer) p = o; if (p != null) Ev.Said?.Invoke(p, Say.T(en, fr), s); }
+        void Run(float dt) { foreach (var h in hands) { var k = h.on; if (k == null) continue; k.got += dt * (Fits(h, k) ? 1 : .48f) * h.mood; if (k.got < k.time) continue; k.done = true; k.by = null; h.on = null; Play("latch", .4f); if (k.sound == "haze") Play("haze", .5f); } }
+        void Card(int a)
+        {
+            if (asked == 0) { if (a == 0) { Like(Role.SupportMusician, .06f, .05f, "got us off that stage without making us feel small."); foreach (var h in hands) h.mood = 1.08f; } else if (a == 1) { Like(Role.SupportMusician, -.10f, -.02f, "shouted at us to get off the stage."); } else foreach (var h in hands) h.mood = .8f; if (a == 1) Play("murmur_few", .3f); }
+            else { if (a == 0) { limit += 9; Like(Role.Bar, .05f, .05f, "gave us five minutes and meant five."); } else if (a == 1) Like(Role.Bar, -.05f, .03f, "didn't give the bar one minute."); else { limit += 18; slip = 1; Like(Role.TourManager, -.03f, -.08f, "gave away ten minutes we didn't have."); } }
+        }
+        void Draw()
+        {
+            float left = Mathf.Max(0, (limit - t) / limit * 25); clock.text = calling ? "" : Mathf.FloorToInt(left).ToString("00") + ":" + Mathf.FloorToInt(Mathf.Repeat(left, 1) * 60).ToString("00"); clock.color = left < 4 ? Bad : Warm;
+            for (int i = 0; i < tasks.Count; i++) { var k = tasks[i]; bool r = Ready(k); k.bg.color = i == pick && !k.done ? new Color(1, 1, 1, .15f) : Color.clear; k.row.text = (k.done ? "<color=#ffffff50>" : k.by != null ? "<color=#8ce69e>" : r ? "<color=#ffffff>" : "<color=#ffffff70>") + Say.T(k.en, k.fr) + "</color>" + (k.by != null ? "<color=#ffffff80>   " + k.by.name + "</color>" : ""); }
+            for (int i = 0; i < hands.Count; i++) { var h = hands[i]; bool fit = pick < tasks.Count && Fits(h, tasks[pick]); h.pad.color = i == hand && !Paw.glass ? new Color(.20f, .21f, .24f, .92f) : Dark; h.what.text = h.on != null ? Say.T(h.on.en, h.on.fr) : Can(h); h.what.color = h.on != null ? Good : fit ? Warm : Pale; h.bar.rectTransform.sizeDelta = new Vector2(h.on != null ? Mathf.Max(2, 166 * h.on.got / h.on.time) : 0, 5); }
+        }
+        static string Can(Hand h) { switch (h.can[0]) { case Skill.Gear: return Say.T("backline", "backline"); case Skill.Strong: return Say.T("strong", "costaud"); case Skill.Sound: return Say.T("sound", "son"); case Skill.Ears: return Say.T("ears", "retours"); default: return Say.T("lights", "lumière"); } }
+
+        // ---- the call. Four words on the radio, each at its moment.
+        static readonly string[] CueE = { "House music, out.", "House lights, go.", "Tape, go.", "Band. Walk." }, CueF = { "Musique de salle, off.", "Lumières salle, top.", "Bande, top.", "Le groupe. Allez-y." };
+        void Begin()
+        {
+            calling = true; Unask(); foreach (var h in hands) h.pad.gameObject.SetActive(false); slab.gameObject.SetActive(false); var s = Slab(ui, new Vector2(.5f, 0), new Vector2(0, 210), new Vector2(760, 130), Dark); track = Box(s.transform, new Vector2(.5f, 0), new Vector2(0, 34), new Vector2(680, 8), new Color(1, 1, 1, .16f)); zone = Box(track.transform, new Vector2(0, .5f), new Vector2(520, 0), new Vector2(70, 18), new Color(.55f, .9f, .62f, .55f)); pin = Box(track.transform, new Vector2(0, .5f), Vector2.zero, new Vector2(5, 34), Warm); cueT = Label(s.transform, 32, new Vector2(.5f, 1), new Vector2(0, -44), Color.white); cue = 0; needle = -.12f; Speak(Role.TourManager, "Band's behind you. Whenever you like.", "Le groupe est derrière toi. Quand tu veux.", 2.4f); Tip("Everybody has a radio in their ear and nobody moves until you say so. E, on the mark", "Tout le monde a une radio dans l'oreille et personne ne bouge avant toi. E, sur le repère"); Jobs.lift = 220; cueT.text = Say.T(CueE[0], CueF[0]);
+        }
+        void Call(float dt)
+        {
+            float v = .30f + cue * .06f; needle += dt * v; pin.rectTransform.anchoredPosition = new Vector2(680 * Mathf.Clamp01(needle), 0); float to = 555 / 680f; if (cueAt > 0) { cueAt -= dt; if (cueAt <= 0) { cue++; if (cue >= 4) { Done(); return; } needle = -.10f; cueT.text = Say.T(CueE[cue], CueF[cue]); zone.color = new Color(.55f, .9f, .62f, .55f); } return; }
+            bool go = Paw.Do; if (!go && needle < 1) return; float e = go ? Mathf.Abs(needle - to) : .4f; hit[cue] = Mathf.Clamp01(1.1f - e * 6); Play("talkback", .5f); if (Tour.me != null && go) Ev.Said?.Invoke(Tour.me, Say.T(CueE[cue], CueF[cue]), 1.3f); zone.color = hit[cue] > .6f ? Good : Bad; if (cue == 0) Gig.It?.Halt(1.6f); if (cue == 1) { Gig.It?.Go(Phase.Intro); Crowd.Cheer(1); Play("cheer_2", .6f); } if (cue == 3) Crowd.Cheer(1); cueAt = cue == 1 ? 2.2f : 1.3f;
+        }
+        void Done() { float q = Worth; Like(Role.Backline, .03f, q * .12f, "called the changeover so quietly that I forgot to be nervous."); Speak(Role.HouseManager, q > .78f ? "I've seen that done with more people and more shouting." : q > .5f ? "On time, more or less. Which is on time." : "We'll find those minutes somewhere.", q > .78f ? "J'ai vu ça avec plus de monde et plus de cris." : q > .5f ? "À l'heure, à peu près. Donc à l'heure." : "On les rattrapera quelque part, ces minutes.", 3.4f); if (slip > 0) Tour.world?.sheet?.Slip("set", 5); End(q); }
+        protected override float Worth { get { float c = 0; foreach (var h in hit) c += h; int d = 0; foreach (var k in tasks) if (k.done) d++; return Mathf.Clamp01((calling ? q0 : d / (float)tasks.Count * .7f) * .72f + (calling ? c / 4 * .28f : 0) - wrong * .025f); } }
+        protected override void View() { cam.transform.SetPositionAndRotation(me + Vector3.up * 1.64f, Quaternion.Euler(pitch, yaw, 0)); }
+        protected override void Close() { Gig.held = false; Jobs.lift = 0; }
+    }
+}

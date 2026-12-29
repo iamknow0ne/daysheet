@@ -15,7 +15,7 @@ namespace DS.Sim
         TourManager, FrontOfHouse, Monitors, Lights, Backline, Merch, Driver,
         SupportMusician, LocalMusician,
         HouseManager, PromoterRep, HouseSound, HouseLight, Stagehand, Runner, Cook, Bar, Door, BoxOffice, Photographer,
-        Fan, Partner, Parent, Friend, Manager
+        Fan, Partner, Parent, Friend, Manager, StageManager
     }
 
     // Who someone is. Fixed for years. 0 to 1.
