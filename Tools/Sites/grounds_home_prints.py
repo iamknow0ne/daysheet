@@ -67,6 +67,12 @@ for i, (a, b, c, w, h) in enumerate(PK):
 for i, (a, c) in enumerate((('TOMATES pelées', (190, 36, 30)), ('POIS CHICHES', (214, 180, 110)), ('SARDINES', (40, 90, 140)), ('MAÏS', (250, 200, 40)), ('HARICOTS', (60, 110, 60)), ('Confiture FRAISE', (170, 20, 50)), ('MIEL du toit', (230, 160, 40)), ('MOUTARDE', (236, 200, 60)), ('Eau VALBRUNE', (120, 180, 220)), ('LIMONADE', (220, 236, 180)), ('BIÈRE du faubourg', (150, 70, 30)), ('VIN de table', (90, 20, 40)))): im, d = new(700, 260, c); f = K_ if sum(c) > 430 else W_; d.rectangle((0, 20, 699, 34), fill=f + (255,)); d.rectangle((0, 226, 699, 240), fill=f + (255,)); [T(im, 130, a, ('black', 'brush', 'copper')[i % 3], 110, f, x=x, w=.44) for x in (175, 525)]; keep('tin%d' % i, im, .24, 760)
 im, d = new(700, 460, (20, 40, 60)); T(im, 90, 'BEURRE LE BLEU      2,80', 'mono', 40, W_); T(im, 160, 'CITRONS  0,412 kg   1,40', 'mono', 40, W_); T(im, 300, 'TOTAL  4,20 €', 'black', 90, (120, 250, 150)); keep('till', im, .24, 1400)
 im, d = new(700, 260, (244, 196, 20)); T(im, 90, 'CAISSE OUVERTE', 'narrow', 100, K_); T(im, 190, 'sac 0,15 € · bonjour gratuit', 'avenir', 60, K_); keep('sac', im, .42, 900)
+# ---- what the mirrors show: pictures taken from where they hang (grounds_home_look.py mirrors), turned round, a little soft
+for n, w in (('hall', .44), ('fire', .88), ('entry', .84), ('bath', .44), ('ward', .60)):
+    p_ = H + '/mirrors/%s.jpg' % n
+    if not os.path.exists(p_): im, d = new(300, {'hall': 436, 'fire': 382, 'entry': 450, 'bath': 409, 'ward': 960}[n], (70, 72, 72))
+    else: im = Image.open(p_).convert('RGB').transpose(Image.FLIP_LEFT_RIGHT).filter(ImageFilter.GaussianBlur(1.6)); a_ = np.asarray(im).astype(float); a_ = a_ * .82 + a_.mean((0, 1)) * .10; y_, x_ = np.mgrid[0:im.height, 0:im.width]; e_ = np.minimum(np.minimum(x_, im.width - x_), np.minimum(y_, im.height - y_)) / 14; a_ *= (1 - .35 * np.exp(-e_))[..., None]; im = Image.fromarray(np.clip(a_, 0, 255).astype(np.uint8)).convert('RGBA')
+    keep('mr_' + n, im, w, 1200)
 # ---- all on one sheet
 G_, W0 = 6, 4096; items.sort(key=lambda q: -q[1].height); x = y = G_; row = 0; at = {}
 for n, im, w, h in items:

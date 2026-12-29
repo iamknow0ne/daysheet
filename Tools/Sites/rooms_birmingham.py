@@ -218,14 +218,14 @@ with on('kitchen', 'N', 14.35):                                                 
     put('mug', .04, .44, -.92, 40, col='none'); sign('bertha', 0, 1.38, -.812, (0, 0, -1), .30, 0, .02)
 spot('bar', 14.0, 0, 25.45, 20, 'stand', 'coffee water', (14.35, 1.1, 26.4)); spot('bar', 14.7, 0, 25.5, 350, 'stand', 'coffee water', (14.35, 1.1, 26.4)); put(relit('panel_x', 'kitchen', 3600), 15.1, 2.895, 25.7, 0, 1, room='kitchen', col='none'); light('kitchen', 'point', 15.1, 2.4, 25.7, 'kitchen', 1500, 3600, 5, shadow=True); zone('bar', 13.7, 15.0, -.1, 2.9, 25.0, 26.9, 'small')
 St.room = 'resto'
-dining(15.36, 29.5, 90, 8, tw=2.9, table='wooden_table_02', chairs=['painted_wooden_chair_01', 'chair_cafe', 'chair_cafe2', 'dining_chair_02'], seed=51, ccol='none')
+dining(15.12, 29.55, 90, 8, tw=2.6, table='wooden_table_02', chairs=['painted_wooden_chair_01', 'chair_cafe', 'chair_cafe2', 'dining_chair_02'], seed=51, ccol='none')
 with on('resto', 'S', 14.45):
     with obj('teatable'): box('oak', 0, 0, -.22, 1.1, .90, .40, .008); box('marble', 0, .90, -.23, 1.16, .035, .46, .006)
     things([('mugs', -.35, -.22, 0), ('mugs', -.05, -.24, 90), ('wicker_basket_01', .35, -.22, 0)], .937)
 [spot('bar', x, 0, 27.95, 180, 'stand', 'coffee beer water snack', (x, 1.1, 27.3)) for x in (14.2, 14.75)]; zone('bar', 13.7, 15.05, -.1, 2.9, 27.1, 28.2, 'small')
 [spot('resto', x, 0, z, r, 'stand', 'breakfast lunch dinner snack hang meeting') for x, z, r in ((14.0, 28.9, 80), (14.0, 29.7, 90), (14.0, 30.5, 100), (14.05, 31.1, 120), (14.6, 28.0, 60), (13.95, 28.35, 80))]
 with obj('restowall', col='none', shadow=False): sign('menu', 14.3, 1.75, 31.394, (0, 0, -1), .5); sign('cater', 15.0, 2.35, 27.106, (0, 0, 1), .001); sign('gumbo', 15.6, 1.8, 31.394, (0, 0, -1), .44, 1)
-[lamp('shade', 15.5, 2.895, z, 'resto', 1000, 2550, 5, drop=.75, shadow=z < 29, s=.95) for z in (28.7, 30.3)]
+[lamp('shade', 15.15, 2.895, z, 'resto', 1000, 2550, 5, drop=.75, shadow=z < 29, s=.95) for z in (28.7, 30.3)]
 St.room = 'dressing'
 with on('dressing', 'E', 33.65): sofa('sofa_03', 0, -.52, 0, 3, s=.9)
 with on('dressing', 'N', 15.1): mirror_table(0, 2.6, 2)

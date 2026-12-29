@@ -2,22 +2,22 @@
 What one remembers: that the bag stands in the way, that the cups have an order, and that nothing hums. Next door everything hums."""
 F1, FH, Y2 = 3.57, 2.6, 7.14; WX = (-5.4, -2.75, -.1, 2.55, 5.2, 7.85); RISE, RUN, NS = .21, .272, 17; ZT = 4.9 + NS * RUN; AT = ATLAS['sign']; SG = 'sign_home'
 _w = lambda c, s=(.05, .4): dict(_c(c, s), size=3)
-mats(dict(w_live=_w((.98, .93, .85)), w_pale=_w((1, .975, .93)), w_kit=_w((.98, .97, .90)), w_hall=_w((.98, .92, .82)), w_bed=_w((.82, .90, .94)), w_ceil=_w((1, 1, 1)), w_stair=_w((.94, .84, .68)), w_dado=_w((.40, .22, .15), (.2, .62)), w_cafe=_w((.94, .78, .57)), w_shop=_w((1, 1, 1)), w_front=_t('painted_plaster_wall', 3, (1.18, 1.08, .90), (0, .35)), w_red=_c((.34, .07, .06), (.35, .7)), w_green=_c((.05, .22, .14), (.35, .7)),
+mats(dict(w_live=_w((.98, .93, .85)), w_pale=_w((1, .975, .93)), w_kit=_w((.99, .94, .82)), w_hall=_w((.98, .92, .82)), w_bed=_w((.82, .90, .94)), w_ceil=_w((1, 1, 1)), w_stair=_w((.94, .84, .68)), w_dado=_w((.40, .22, .15), (.2, .62)), w_cafe=_w((.94, .78, .57)), w_shop=_w((1, 1, 1)), w_bath=_w((.90, .97, .95)), w_stone=_t('cream_plaster', 3, (.98, .95, .87), (0, .35)), w_door=_c((.17, .36, .40), (.35, .7)), w_floor=dict(_c((.94, .94, .92), (.30, .55)), size=3), w_coat1=_t('hessian_230', .35, (.78, .56, .34), (0, .12), double=True), w_coat2=_t('cotton_jersey', .35, (.17, .22, .34), (0, .15), double=True), w_coat3=_t('cotton_jersey', .35, (.42, .46, .38), (0, .15), double=True), w_front=_t('painted_plaster_wall', 3, (1.18, 1.08, .90), (0, .35)), w_red=_c((.34, .07, .06), (.35, .7)), w_green=_c((.10, .34, .23), (.35, .7)),
     w_parquet=_t('herringbone_parquet', 1.5, (1.12, .93, .70), (.05, .62)), w_net=dict(tint=[.95, .94, .90], smooth=[.1, .1], alpha='glass', opacity=.50, double=True), w_sofa=_t('hessian_230', .4, (.62, .78, .58), (0, .12)), w_worn=_t('hessian_230', .4, (.84, .98, .76), (0, .12)), w_rug=_t('hessian_230', .5, (.62, .22, .16), (0, .1)), w_rug2=_t('hessian_230', .5, (1.0, .86, .62), (0, .1)), w_blanket=_t('towel', .4, (.95, .62, .26), (0, .15), double=True), w_linen=_t('cotton_jersey', .4, (1.5, 1.66, 1.62), (0, .22), double=True), w_quilt=_t('cotton_jersey', .5, (.52, .72, .86), (0, .2), double=True), w_drape=_t('cotton_jersey', .4, (.92, .62, .36), (0, .2), double=True), w_shade=dict(tint=[.9, .82, .66], smooth=[.1, .1]),
-    w_wood=_t('oak_veneer_01', 1.2, (1.0, .82, .60), (.05, .5)), w_runner=_t('dirty_carpet', 1.4, (.95, .24, .18), (0, .15)), w_runner2=_t('dirty_carpet', 1.4, (1.25, .52, .40), (0, .15)), w_enamel=_p((.90, .89, .84), .8), w_carrot=_p((.86, .34, .06), .35), w_leek=_p((.42, .56, .22), .35), w_potato=_p((.56, .40, .22), .2), w_onion=_p((.66, .36, .14), .5), w_lemon=_p((.92, .78, .10), .5), w_apple=_p((.62, .10, .07), .7), w_orange=_p((.92, .42, .05), .45), w_cabbage=_p((.34, .52, .26), .4), w_tomato=_p((.72, .08, .05), .8), w_pumpkin=_p((.80, .30, .05), .5), w_belt=_c((.09, .09, .095), (.2, .4)), w_shelf=_p((.86, .87, .86), .45)))
+    w_wood=_t('oak_veneer_01', 1.2, (1.0, .82, .60), (.05, .5)), w_runner=_t('dirty_carpet', 1.4, (.95, .24, .18), (0, .15)), w_runner2=_t('dirty_carpet', 1.4, (1.25, .52, .40), (0, .15)), w_enamel=_p((.90, .89, .84), .8), w_carrot=_p((.86, .34, .06), .35), w_leek=_p((.42, .56, .22), .35), w_potato=_p((.56, .40, .22), .2), w_onion=_p((.66, .36, .14), .5), w_lemon=_p((.92, .78, .10), .5), w_apple=_p((.62, .10, .07), .7), w_orange=_p((.92, .42, .05), .45), w_cabbage=_p((.34, .52, .26), .4), w_tomato=_p((.72, .08, .05), .8), w_pumpkin=_p((.80, .30, .05), .5), w_belt=_c((.09, .09, .095), (.2, .4)), w_shelf=_p((.86, .87, .86), .45), w_latch=_p((.50, .48, .44), .42, .7)))
 view((5.2, 1.65, -4), (2, 4, 8), 24)
 # ================================================================ the plan
 room('entry', 4.1, 6.9, .3, 4.9, 0, 3.27, dict(W='w_stair', E='w_stair', S='w_stair', N=None), 'tile_cement', 'ceil_white', 'p_brown', ('w_dado', 1.25), .5, 'home_hall', 'corridor', ev=.2)
 room('stairs', 4.1, 6.9, 4.9, 12.7, 0, Y2 + 2.6, 'w_stair', 'tile_cement', 'ceil_white', 'p_brown', ('w_dado', 1.25), .5, 'home_hall', 'corridor', ev=.2)
 room('landing', 4.1, 6.9, 3.6, 4.9, F1, F1 + FH, dict(W='w_stair', E='w_stair', S='w_stair', N=None), 'planks', 'ceil_white', 'p_brown', ('w_dado', 1.1), .5, 'home_hall', 'corridor', ev=.2)
 hole('z', 4.9, 5.5, 2.8, 0, 3.27, 'hole', bare=True); hole('z', 4.9, 5.5, 2.8, F1, F1 + FH, 'hole', bare=True)
-flat = lambda id, x0, x1, z0, z1, wall, floor, ev, base='white_paint', tone=.75, quiet=.8: room(id, x0, x1, z0, z1, F1, F1 + FH, wall, floor, 'w_ceil', base, None, tone, id, 'small', quiet, ev=ev)
+flat = lambda id, x0, x1, z0, z1, wall, floor, ev, base='white_paint', tone=.75, quiet=.8, dado=None: room(id, x0, x1, z0, z1, F1, F1 + FH, wall, floor, 'w_ceil', base, dado, tone, id, 'small', quiet, ev=ev)
 flat('home_hall', .9, 3.9, 3.9, 5.1, 'w_hall', 'w_parquet', .5, quiet=.7); flat('home_kitchen', .9, 3.9, .3, 3.7, 'w_kit', 'tile_cement', .8); flat('home_sofa', -3.8, .78, .3, 5.1, 'w_live', 'w_parquet', .8, quiet=.9)
-flat('home_bed', -7.7, -3.94, .3, 3.9, 'w_bed', 'w_parquet', .6, quiet=1); flat('home_bath', 1.6, 3.9, 5.3, 7.5, 'tile_white', 'tile_cement', .3, None, .62, .9)
-room('home_cafe', -7.7, 3.7, .3, 8.4, 0, 3.27, 'w_cafe', 'tile_cement', 'ceil_white', 'wood_dark', ('wood_dark', 1.05), .45, 'home_cafe', 'small', ev=.35)
-room('home_shop', 10.3, 23.7, .3, 10.4, 0, 3.2, 'w_shop', 'terrazzo', 'ceil_tile', 'p_grey', None, .68, 'home_shop', 'small', ev=.5)
+flat('home_bed', -7.7, -3.94, .3, 3.9, 'w_bed', 'w_parquet', .6, quiet=1); flat('home_bath', 1.6, 3.9, 5.3, 7.5, 'w_bath', 'tile_cement', .5, None, .72, .9, ('tile_metro', 1.52))
+room('home_cafe', -7.7, 3.7, .3, 8.4, 0, 3.27, 'w_cafe', 'tile_cement', 'w_ceil', 'wood_dark', ('wood_dark', 1.05), .6, 'home_cafe', 'small', ev=.9)
+room('home_shop', 10.3, 23.7, .3, 10.4, 0, 3.2, 'w_shop', 'w_floor', 'w_ceil', 'p_grey', None, .75, 'home_shop', 'small', ev=1.25)
 # ------ doors
-door('street', 'z', .15, 5.2, 1.4, 2.6, 0, 'w_green', double=True, into=1, maker=gleaf, en='Number 37', fr='Le 37', trim='w_green', room='outside')
+door('street', 'z', .15, 5.2, 1.4, 2.6, 0, 'w_door', double=True, into=1, maker=gleaf, en='Number 37', fr='Le 37', trim='w_door', room='outside')
 door('flat', 'x', 4.0, 4.36, .90, 2.08, F1, 'w_dado', into=-1, hinge=0, en='Home', fr='Chez toi', trim='white_paint', room='landing')
 door('kitchen', 'z', 3.8, 1.5, .88, 2.06, F1, 'white_paint', into=-1, hinge=0, en='Kitchen', fr='Cuisine', start=1, trim='white_paint', room='home_hall')
 hole('x', .84, 4.5, 1.0, F1, F1 + 2.18, 'hole', 'white_paint')
@@ -31,10 +31,10 @@ for x, w in ((-6.2, 2.4), (-3.4, 2.4), (1.35, 3.0)): window('z', .15, x, w, .75,
 for x, w in ((11.2, .9), (16.2, 3.7), (20.9, 4.2)): window('z', .15, x, w, .55, 2.75, 'w_green', max(1, round(w / 1.4)), 1, glass='glass', lit=1, sill=None, bar=.06)
 for x in WX[:4]: window('z', .15, x, 1.12, F1 + .16, F1 + 2.32, 'white_paint', 2, 3, glass='glass', lit=2.4, sill='lintel', bar=.05)
 window('z', 12.85, 5.5, 1.25, 4.2, 6.4, 'white_paint', 2, 3, glass='glass', lit=1, sill='zinc'); window('z', 12.85, 5.5, 1.1, Y2 + .8, Y2 + 2.1, 'white_paint', 2, 2, glass='glass', lit=1, sill='zinc')
-out = 'w_front'; outer('w_red', 'z', 0, -8, 3.9, -.15, 3.3, -1, 'front'); outer('limestone', 'z', 0, 3.9, 10, -.15, 3.3, -1, 'front'); outer(out, 'z', 0, -8, 10, 3.3, 13.0, -1, 'front'); outer(out, 'z', 13, -8, 10, -.15, 13.0, 1, 'back'); outer(out, 'x', -8, 0, 13, -.15, 13.0, -1, 'side'); outer(out, 'x', 10, 0, 13, -.15, 13.0, 1, 'side')
+out = 'w_front'; outer('w_red', 'z', 0, -8, 3.9, -.15, 3.3, -1, 'front'); outer('w_stone', 'z', 0, 3.9, 10, -.15, 3.3, -1, 'front'); outer(out, 'z', 0, -8, 10, 3.3, 13.0, -1, 'front'); outer(out, 'z', 13, -8, 10, -.15, 13.0, 1, 'back'); outer(out, 'x', -8, 0, 13, -.15, 13.0, -1, 'side'); outer(out, 'x', 10, 0, 13, -.15, 13.0, 1, 'side')
 outer('w_green', 'z', 0, 10, 24, -.15, 3.5, -1, 'front'); outer('cream_brick', 'z', 0, 10, 24, 3.5, 13.65, -1, 'front'); outer('cream_brick', 'z', 13, 10, 24, -.15, 13.65, 1, 'back'); outer('cream_brick', 'x', 24, 0, 13, -.15, 13.65, 1, 'side')
 fk = random.Random(37); some = lambda: 'w_linen' if fk.random() < .4 else None
-window('z', 0, 8.4, 1.2, .95, 2.6, 'white_paint', 2, 2, fake=True, blind='p_grey', sill='lintel', reveal='limestone')
+window('z', 0, 8.4, 1.2, .95, 2.6, 'white_paint', 2, 2, fake=True, blind='p_grey', sill='lintel', reveal='w_stone')
 [window('z', 0, x, 1.12, y + .16, y + 2.32, 'white_paint', 2, 3, fake=True, blind=some(), sill='lintel', reveal=out) for k, y in enumerate((F1, 6.67, 9.77)) for x in WX if k or x > 4]
 [window('z', 0, x, 1.3, y, y + 1.75, 'white_paint', 2, 2, fake=True, blind=some(), sill='lintel', reveal='cream_brick') for y in (4.5, 7.6, 10.7) for x in (11.6, 14.3, 17.0, 19.7, 22.4)]
 [window('z', 13, x, 1.1, y + .7, y + 2.2, 'white_paint', 2, 2, fake=True, sill='zinc', reveal=out) for y in (0, F1, 6.67, 9.77) for x in (-6, -3, 0, 2.6, 8.4)]; [window('z', 13, x, 1.2, y, y + 1.6, 'white_paint', 2, 2, fake=True, sill='zinc', reveal='cream_brick') for y in (4.5, 7.6, 10.7) for x in (11.6, 15, 18.6, 22)]
@@ -88,14 +88,14 @@ with part('paper_x'): lathe(L('x', 2700), [(.21 * math.sin(t), -.62 - .20 * math
 with part('enamel_x'): tube('blk_paint', [(0, 0, 0), (0, -.66, 0)], .004, 6); lathe('w_enamel', [(.025, -.62), (.05, -.66), (.17, -.76), (.175, -.775)], 0, 0, 0, 24); lathe(L('x', 2600), [(0, -.80), (.028, -.79), (.034, -.76), (.02, -.72)], 0, 0, 0, 12)
 with part('aguitar'):      # hangs by its head, its face looks to -z, y = 0 is the peg
     half = [(.055, 0), (.10, -.02), (.145, -.08), (.15, -.14), (.115, -.21), (.12, -.26), (.175, -.33), (.20, -.41), (.185, -.48), (.12, -.53), (0, -.545)]; P_ = [(x, y - .62) for x, y in half + [(-x, y) for x, y in half[-2::-1]]]; n_ = len(P_)
-    for zz_, sg in ((-.10, -1), (-.012, 1)): St.geo.add('w_wood' if sg < 0 else 'rosewood', [(0, -.90, zz_)] + [(x, y, zz_) for x, y in P_], [(0, 0, sg)] * (n_ + 1), [(0, 0)] + P_, [[0, i + 1, (i + 1) % n_ + 1] for i in range(n_)])
+    for zz_, sg in ((-.10, -1), (-.012, 1)): St.geo.add('w_wood' if sg < 0 else 'rosewood', [(0, -.90, zz_)] + [(x, y, zz_) for x, y in P_], [(0, 0, sg)] * (n_ + 1), [(0, -.90)] + P_, [[0, i + 1, (i + 1) % n_ + 1] for i in range(n_)])
     for i in range(n_): (a, b), (c, d) = P_[i], P_[(i + 1) % n_]; nn = np.array([-(d - b), c - a, 0]); nn = nn / (np.linalg.norm(nn) or 1); nn = nn if nn[0] * (a + c) + nn[1] * (b + d + 1.8) > 0 else -nn; quad('rosewood', (a, b, -.10), (c, d, -.10), (c, d, -.012), (a, b, -.012), tuple(nn))
-    an = np.linspace(0, 6.283, 21); St.geo.add('blk_paint', [(0, -.83, -.1008)] + [(.047 * math.cos(a), -.83 + .047 * math.sin(a), -.1008) for a in an], [(0, 0, -1)] * 22, [(0, 0)] * 22, [[0, i + 1, i + 2] for i in range(20)]); box('rosewood', 0, -.80, -.112, .052, .66, .022, .004); box('wood_dark', 0, -.15, -.10, .07, .17, .018, .004); box('rosewood', 0, -1.05, -.106, .15, .022, .014, .003); [box('steel', -.018 + .0072 * i, -1.04, -.1255, .0009, .92, .0009, 0) for i in range(6)]; [cyl('chrome', s * .045, -.03 - .045 * i, -.10, .006, .02, 8, .001) for s in (-1, 1) for i in range(3)]
+    an = np.linspace(0, 6.283, 21); St.geo.add('blk_paint', [(0, -.83, -.1008)] + [(.047 * math.cos(a), -.83 + .047 * math.sin(a), -.1008) for a in an], [(0, 0, -1)] * 22, [(0, 0)] + [(.047 * math.cos(a), .047 * math.sin(a)) for a in an], [[0, i + 1, i + 2] for i in range(20)]); box('rosewood', 0, -.80, -.112, .052, .66, .022, .004); box('wood_dark', 0, -.15, -.10, .07, .17, .018, .004); box('rosewood', 0, -1.05, -.106, .15, .022, .014, .003); [box('steel', -.018 + .0072 * i, -1.04, -.1255, .0009, .92, .0009, 0) for i in range(6)]; [cyl('chrome', s * .045, -.03 - .045 * i, -.10, .006, .02, 8, .001) for s in (-1, 1) for i in range(3)]
 with part('gcase'):        # standing on its wide end, with everything stuck on it that sticks
     half = [(.08, 1.12), (.085, .62), (.13, .56), (.155, .47), (.135, .38), (.16, .30), (.205, .20), (.20, .08), (.13, .01), (0, 0)]; Q_ = half + [(-x, y) for x, y in half[-2::-1]]; m_ = len(Q_)
-    for zz_, sg in ((-.14, -1), (0, 1)): St.geo.add('leather_blk', [(0, .3, zz_)] + [(x, y, zz_) for x, y in Q_], [(0, 0, sg)] * (m_ + 1), [(0, 0)] + Q_, [[0, i + 1, (i + 1) % m_ + 1] for i in range(m_)])
-    for i in range(m_): (a, b), (c, d) = Q_[i], Q_[(i + 1) % m_]; nn = np.array([-(d - b), c - a, 0]); nn = nn / (np.linalg.norm(nn) or 1); nn = nn if nn[0] * (a + c) + nn[1] * (b + d - .7) > 0 else -nn; quad('leather_blk', (a, b, -.14), (c, d, -.14), (c, d, 0), (a, b, 0), tuple(nn)); tube('chrome', [(a, b, -.07), (c, d, -.07)], .004, 5, 0)
-    [box('chrome', x, y, -.085, .035, .05, .03, .003) for x, y in ((.20, .16), (-.20, .16), (.10, .68), (-.10, .68))]; [card('stickers', k, (x, y, -.1405), (0, 0, -1), w, r) for k, x, y, w, r in (('s81', -.05, .22, .10, 8),) if k in ATLAS['stickers']]; card(SG, 'pc2', (.03, .40, -.1405), (0, 0, -1), .12, -11); card(SG, 'lp1', (-.02, .10, -.1405), (0, 0, -1), .09, 6)
+    for zz_, sg in ((-.14, -1), (0, 1)): St.geo.add('leather_blk', [(0, .3, zz_)] + [(x, y, zz_) for x, y in Q_], [(0, 0, sg)] * (m_ + 1), [(0, .3)] + Q_, [[0, i + 1, (i + 1) % m_ + 1] for i in range(m_)])
+    for i in range(m_): (a, b), (c, d) = Q_[i], Q_[(i + 1) % m_]; nn = np.array([-(d - b), c - a, 0]); nn = nn / (np.linalg.norm(nn) or 1); nn = nn if nn[0] * (a + c) + nn[1] * (b + d - .7) > 0 else -nn; quad('leather_blk', (a, b, -.14), (c, d, -.14), (c, d, 0), (a, b, 0), tuple(nn)); tube('w_latch', [(a, b, -.07), (c, d, -.07)], .004, 5, 0)
+    [box('w_latch', x, y, -.085, .035, .05, .03, .003) for x, y in ((.20, .16), (-.20, .16), (.10, .68), (-.10, .68))]; [card('stickers', k, (x, y, -.1405), (0, 0, -1), w, r) for k, x, y, w, r in (('s81', -.05, .22, .10, 8),) if k in ATLAS['stickers']]; card(SG, 'pc2', (.03, .40, -.1405), (0, 0, -1), .12, -11); card(SG, 'lp1', (-.02, .10, -.1405), (0, 0, -1), .09, 6)
 with part('tourbag'):      # a duffel that has been in the hold for five weeks
     rbox('fabric_blk', 0, .03, 0, .66, .33, .31, .11, 5, .03); [box('p_orange', x, .355, 0, .035, .008, .30, .002) for x in (-.17, .17)]; [tube('blk_paint', [(.17, .20, s * .165), (.17, .34, s * .12), (.10, .47, s * .035), (-.10, .47, s * .035), (-.17, .34, s * .12), (-.17, .20, s * .165)], .013, 8, .06) for s in (-1, 1)]; box('blk_metal', 0, .363, 0, .52, .005, .012, .001); [cyl('rubber', x, 0, .13, .035, .02, 14, .003, 'x') for x in (-.27, .25)]; tube('p_orange', [(.17, .36, -.10), (.19, .30, -.172), (.20, .24, -.180)], .005, 6, .02)
 with part('moka'): lathe('alu', [(.045, 0), (.048, .02), (.034, .075), (.032, .085), (.036, .09), (.052, .16), (.048, .165), (.02, .18), (0, .185)], 0, 0, 0, 8, sharp=10); tube('plast_blk', [(.045, .15, 0), (.095, .15, 0), (.085, .08, 0)], .009, 8, .015); cyl('plast_blk', 0, .185, 0, .009, .016, 8)
@@ -106,7 +106,7 @@ with part('pram'):
     tube('rubber', [(-.22, .98, .52), (.22, .98, .52)], .016, 8); rbox('p_blue', 0, .44, -.02, .40, .28, .74, .10, 4); rbox('w_linen', 0, .66, .08, .36, .08, .50, .035, 3)
     an = np.linspace(0, math.pi, 11); G = [[(.21 * math.cos(a), .68 + .30 * math.sin(a) * (1 - .35 * b * b), -.36 + .36 * b) for a in an] for b in np.linspace(0, 1, 5)]; St.geo.add('p_blue', [p for r_ in G for p in r_], [(math.cos(a), math.sin(a), 0) for _ in range(5) for a in an], [(p[0], p[2]) for r_ in G for p in r_], [f for j in range(4) for i in range(10) for f in ([j * 11 + i, j * 11 + i + 1, (j + 1) * 11 + i + 1], [j * 11 + i, (j + 1) * 11 + i + 1, (j + 1) * 11 + i])]); box('p_blue', 0, .66, -.355, .40, .26, .012, .004)
 with part('fireplace'):    # it has not worked since 1962; at the wall at +z
-    [box('marble', s * .58, 0, -.12, .18, .98, .24, .006) for s in (-1, 1)]; [box('marble', s * .58, .84, -.135, .20, .10, .27, .006) for s in (-1, 1)]; box('marble', 0, .80, -.12, .98, .18, .22, .006); box('marble', 0, .98, -.16, 1.46, .035, .34, .008); box('marble', 0, 0, -.32, 1.40, .02, .42, .004); box('blk_brick', 0, .02, -.012, .98, .78, .02, 0); [box('blk_paint', s * .47, .02, -.12, .04, .78, .20, .002) for s in (-1, 1)]; box('brass', 0, 1.06, -.02, .98, 1.22, .035, .008); box('mirror', 0, 1.11, -.040, .88, 1.12, .004, 0)
+    [box('marble', s * .58, 0, -.12, .18, .98, .24, .006) for s in (-1, 1)]; [box('marble', s * .58, .84, -.135, .20, .10, .27, .006) for s in (-1, 1)]; box('marble', 0, .80, -.12, .98, .18, .22, .006); box('marble', 0, .98, -.16, 1.46, .035, .34, .008); box('marble', 0, 0, -.32, 1.40, .02, .42, .004); box('blk_brick', 0, .02, -.012, .98, .78, .02, 0); [box('blk_paint', s * .47, .02, -.12, .04, .78, .20, .002) for s in (-1, 1)]; box('brass', 0, 1.06, -.02, .98, 1.22, .035, .008); card(SG, 'mr_fire', (0, 1.67, -.040), (0, 0, -1), .88)
 with part('dryrack'):
     [tube('p_white', [(sx * .46, 0, -.30 * s), (sx * .46, .90, .22 * s)], .009, 7, 0) for sx in (-1, 1) for s in (-1, 1)]; [tube('p_white', [(-.46, .90, z), (.46, .90, z)], .005, 6, 0) for z in np.linspace(-.24, .24, 7)]; [tube('p_white', [(sx * .46, .90, -.26), (sx * .46, .90, .26)], .008, 6, 0) for sx in (-1, 1)]
     [cloth(m_, x, .90 - h_, .905, w_, z, i) for i, (m_, x, h_, w_, z) in enumerate((('w_quilt', -.18, .52, .48, -.24), ('w_linen', .22, .60, .40, -.08), ('cloth_grey', -.24, .44, .34, .08), ('w_drape', .12, .34, .26, .08), ('towel_b', .33, .20, .10, .16), ('towel_b', .20, .20, .10, .16), ('w_blanket', -.16, .58, .52, .24)))]
@@ -137,7 +137,7 @@ with on('entry', 'W', 2.6):
     with obj('letterboxes', col='box'): [St_put('letterbox', -.405 + (i % 4) * .27, 1.02 + .28 * (i // 4), 0) for i in range(8)]; box('w_wood', 0, 1.585, -.10, 1.12, .03, .22, .004)
     with obj('names', col='none', shadow=False): [sign('lb%d' % i, -.405 + (i % 4) * .27, 1.02 + .28 * (i // 4) + .135, -.1905, (0, 0, -1), .095) for i in range(8)]; [sign('nopub', -.405 + (i % 4) * .27, 1.02 + .28 * (i // 4) + .055, -.1905, (0, 0, -1), .07) for i in (1, 4, 6)]; [box('paper', -.405 + (i % 4) * .27, 1.02 + .28 * (i // 4) + .205, -.205, .15, .008, .05, 0, ry=6) for i in (4, 2)]
 with on('entry', 'E', 2.4):
-    with obj('entry_mirror', col='none'): box('brass', 0, .95, -.012, .94, 1.36, .024, .005); box('mirror', 0, 1.0, -.026, .84, 1.26, .004, 0)
+    with obj('entry_mirror', col='none'): box('brass', 0, .95, -.012, .94, 1.36, .024, .005); card(SG, 'mr_entry', (0, 1.63, -.026), (0, 0, -1), .84)
     sign('syndic', -1.0, 1.60, 0, (0, 0, -1), .21, 1.2); sign('door', -1.28, 1.56, 0, (0, 0, -1), .21, -2)
 with on('stairs', 'E', 6.0): sign('velo', 0, 1.35, 0, (0, 0, -1), .14, 3)
 for x, y, z, rm in ((5.5, 3.27, 2.4, 'entry'), (5.5, F1 + FH, 4.2, 'landing'), (6.3, Y2 - .25, 11.4, 'stairs'), (5.6, Y2 + 2.6, 8.4, 'stairs')): lamp('globe', x, y, z, 'h_stairs', 620, 2600, 7, drop=.8, room=rm, s=.8)
@@ -147,24 +147,24 @@ print('stairs'); redraw()
 # ================================================================ the hall: what one trips over
 wire = lambda c, x, y, z, a, rm: put('switch', x, y, z, a, col='none', kind='switch', args=dict(circuit=c), room=rm)
 St.room = 'home_hall'; ha = R_('home_hall')
-with on(ha, 'N', 3.36):
+with on(ha, 'N', 3.24):
     hooks(0, 5, 1.70, .16, (), 'w_wood')
     with obj('coats', col='none'):
-        for i, (m_, w_, h_) in enumerate((('w_drape', .40, .74), ('cloth_blk', .44, .82), ('w_quilt', .36, .60))):
+        for i, (m_, w_, h_) in enumerate((('w_coat1', .38, .78), ('w_coat2', .42, .86), ('w_coat3', .34, .62))):
             x = -.26 + i * .26; z0_ = -.07 - .03 * (i % 2); half = lambda v: w_ * (.16 + .84 * min(1, v / .13) ** .6) * .5 * (1 + .22 * v); sheet_of(m_, [[(x + (u * 2 - 1) * half(v), 1.68 - h_ * v - .03 * abs(u * 2 - 1) * (v < .2), z0_ - .085 * math.cos((u - .5) * math.pi) * (.45 + .55 * v) - .010 * math.sin(u * 19 + i) * v) for u in np.linspace(0, 1, 17)] for v in (0, .03, .07, .12, .2, .4, .6, .8, 1)])
             for s_ in (-1, 1): X_ = x + s_ * w_ * .47; tube(m_, [(X_, 1.68 - h_ * .15, z0_ - .03), (X_ + s_ * .025, 1.68 - h_ * .45, z0_ - .045), (X_ + s_ * .01, 1.68 - h_ * .84, z0_ - .06)], .042, 9, .12)
             tube(m_, [(x - .055, 1.665, z0_ - .05), (x, 1.70, z0_ + .005), (x + .055, 1.665, z0_ - .05)], .018, 7, .04)
         tube('w_blanket', [(-.42, 1.68, -.08), (-.44, 1.25, -.10), (-.41, .98, -.09)], .032, 8, .1)
-put('tourbag', 2.94, F1, 4.765, 12, col='box')
-with at(2.94, F1, 4.765, 12):
+put('tourbag', 1.46, F1, 4.77, -11, col='box')
+with at(1.46, F1, 4.77, -11):
     with obj('laminate', col='none'): card(SG, 'lam', (.20, .165, -.184), (0, .12, -1), .086, 7)
-put('gcase', 1.42, F1, 5.03, -4, col='box')
+put('gcase', 3.66, F1, 5.05, 4, col='box')
 with on(ha, 'S', 2.5):
     with obj('hallmirror', col='none'):
-        box('w_wood', 0, 1.18, -.014, .52, .72, .026, .005); box('mirror', 0, 1.22, -.029, .44, .64, .003, 0); box('w_wood', 0, .92, -.10, .56, .028, .20, .005); [box('w_wood', s * .22, .80, -.06, .02, .12, .10, .002) for s in (-1, 1)]; lathe('p_teal', [(.03, 0), (.075, .02), (.095, .05), (.088, .05), (.06, .02), (0, .014)], -.10, .948, -.10, 20); [tube('brass', [(-.10 + dx, .985, -.10 + dz), (-.10 + dx * .2, .975, -.09)], .003, 5, 0) for dx, dz in ((.04, .02), (-.03, .03), (.01, -.04))]; lathe('p_red', [(0, -.004), (.012, -.004), (.012, .004), (0, .004)], -.04, .99, -.08, 10)
+        box('w_wood', 0, 1.18, -.014, .52, .72, .026, .005); card(SG, 'mr_hall', (0, 1.54, -.029), (0, 0, -1), .44); box('w_wood', 0, .92, -.10, .56, .028, .20, .005); [box('w_wood', s * .22, .80, -.06, .02, .12, .10, .002) for s in (-1, 1)]; lathe('p_teal', [(.03, 0), (.075, .02), (.095, .05), (.088, .05), (.06, .02), (0, .014)], -.10, .948, -.10, 20); [tube('brass', [(-.10 + dx, .985, -.10 + dz), (-.10 + dx * .2, .975, -.09)], .003, 5, 0) for dx, dz in ((.04, .02), (-.03, .03), (.01, -.04))]; lathe('p_red', [(0, -.004), (.012, -.004), (.012, .004), (0, .004)], -.04, .99, -.08, 10)
         [sign('pc%d' % k, .20, 1.62 - k * .11, -.030, (0, 0, -1), .10, 6 - 9 * k) for k in (1, 3)]; [box('paper', .13, .949 + i * .004, -.10, .21, .003, .11, 0, ry=8 * i) for i in range(5)]
-with obj('shoes', room='home_hall', col='none'): [rbox(m_, x, F1, z, .10, .085, .27, .035, 3, ry=a) for m_, x, z, a in (('leather_brown', 3.34, 4.98, 4), ('leather_brown', 3.46, 4.96, -5), ('p_white', 3.64, 4.95, 12), ('p_white', 3.77, 4.90, 20))]
-lamp('globe', 2.3, F1 + FH, 4.45, 'h_hall', 420, 2600, 5, drop=.6, room='home_hall', s=.6); wire('h_hall', 2.0, F1 + 1.15, 3.906, 180, 'home_hall')
+with obj('shoes', room='home_hall', col='none'): [rbox(m_, x, F1, z, .10, .085, .27, .035, 3, ry=a) for m_, x, z, a in (('leather_brown', 3.00, 4.95, 4), ('leather_brown', 3.12, 4.94, -5), ('p_white', 3.27, 4.93, 9), ('p_white', 3.40, 4.90, 18))]
+lamp('globe', 2.3, F1 + FH, 4.45, 'h_hall', 700, 2600, 5, drop=.6, room='home_hall', s=.6); wire('h_hall', 2.0, F1 + 1.15, 3.906, 180, 'home_hall')
 spot('home_hall', 3.42, F1, 4.32, -90); spot('home_hall', 2.52, F1, 4.42, 180, 'stand'); spot('home_hall', 1.36, F1, 4.36, 90, 'stand')
 
 # ================================================================ the kitchen: the cups have an order
@@ -253,7 +253,7 @@ with on(be, 'N', BX):
     things((('mug', -1.08, -.12, 50, .55), ('potted_plant_04', 1.08, -.12, 0, .55)), room='home_bed')
     with obj('nightthings', col='none'): pile(-.95, .55, -.12, 1, 3, 20); box('blk_gloss', .95, .55, -.14, .075, .009, .15, .003, ry=14); sign('photo', 0, 1.42, 0, (0, 0, -1), .088, 2)
 with on(be, 'W', 2.25):      # local x = z
-    with obj('wardrobe', col='box'): box('w_wood', 0, 0, -.24, 2.1, 2.16, .48, .008); [box('w_wood', x, .10, -.49, .68, 2.0, .022, .006) for x in (-.70, .70)]; box('mirror', 0, .14, -.492, .60, 1.92, .012, .002); [cyl('brass', x, 1.05, -.505, .014, .02, 12, .003, 'z') for x in (-.40, .40)]
+    with obj('wardrobe', col='box'): box('w_wood', 0, 0, -.24, 2.1, 2.16, .48, .008); [box('w_wood', x, .10, -.49, .68, 2.0, .022, .006) for x in (-.70, .70)]; card(SG, 'mr_ward', (0, 1.10, -.492), (0, 0, -1), .60); [cyl('brass', x, 1.05, -.505, .014, .02, 12, .003, 'z') for x in (-.40, .40)]
     put('cardboard_box_01_0', .62, 2.16, -.26, 90, .9, col='none')
     with obj('suitcase', col='none'): rbox('leather_brown', -.35, 2.16, -.24, .80, .22, .42, .03, 3); [box('brass', -.35 + s * .22, 2.24, -.452, .05, .05, .01, .002) for s in (-1, 1)]
 with obj('chairclothes', room='home_bed', col='none'): rbox('cloth_grey', -4.42, F1 + .46, .78, .40, .07, .36, .03, 3, ry=8); rbox('w_quilt', -4.42, F1 + .53, .80, .36, .05, .30, .022, 3, ry=-12); rbox('w_drape', -4.40, F1 + .60, .60, .40, .26, .05, .02, 2, ry=6)
@@ -264,7 +264,7 @@ with obj('bedrug', room='home_bed', col='none'): box('w_rug2', -4.75, F1, 2.45, 
 St.room = 'home_bath'; ba = R_('home_bath')
 with on(ba, 'N', 3.14):
     put('tub', 0, 0, -.355, 0, col='mesh'); put('shower', .56, .10, 0, 0, col='none', kind='tap', args=dict(seconds=600, sound='shower', what='shower'))
-    with obj('showercurtain', col='none'): tube('chrome', [(-.76, 1.98, -.70), (.76, 1.98, -.70)], .011, 10); curtain('w_linen', (-.72, -.70), (-.12, -.70), .30, 1.96, .10, .035, 6, 6)
+    with obj('showercurtain', col='none'): tube('p_white', [(-.76, 1.98, -.70), (.76, 1.98, -.70)], .011, 10); curtain('w_linen', (-.72, -.70), (-.12, -.70), .30, 1.96, .10, .035, 6, 6)
     spot('home_bath', .34, .12, -.36, 180, 'stand', 'shower')
     with obj('tubthings', col='none'): [cyl(m_, x, .56, -.035, .024, h_, 10, .006) for m_, x, h_ in (('p_teal', -.62, .19), ('p_white', -.55, .16), ('p_orange', -.47, .21))]; rbox('p_yellow', -.36, .56, -.04, .09, .05, .06, .02, 2)
 with on(ba, 'N', 1.95): put('washer', 0, 0, -.32, 0, col='box'); put('towels_b', 0, .855, -.30, 20, col='none')
@@ -272,7 +272,7 @@ with obj('lessive', room='home_bath', col='none'): pack('pk19', 1.74, F1 + .855,
 with on(ba, 'W', 6.32): put('wc', 0, 0, 0, 0, col='box'); spot('home_bath', 0, 0, -.75, 0, 'stand', 'toilet')
 with on(ba, 'E', 5.78):      # local x = -z
     with obj('basin', col='box'): rbox('porcelain', 0, .70, -.20, .54, .15, .40, .05, 4)
-    with obj('basin_in', col='none'): cyl('blk_paint', 0, .8502, -.20, .016, .001, 12, 0); box('porcelain', 0, 0, -.12, .14, .70, .14, .03); box('w_wood', 0, 1.14, -.012, .50, .66, .022, .004); box('mirror', 0, 1.17, -.025, .44, .60, .003, 0); box('w_wood', 0, 1.06, -.06, .50, .016, .12, .003); lathe('btl_clear', [(.026, 0), (.032, .09), (.029, .09), (.024, .005), (0, .005)], .16, 1.076, -.07, 14); tube('p_red', [(.16, 1.085, -.07), (.176, 1.262, -.082)], .0045, 6, 0); box('p_white', .1775, 1.255, -.084, .012, .026, .016, .002); cyl('p_white', -.16, 1.076, -.07, .02, .12, 10, .005); rbox('p_green', -.05, 1.076, -.06, .13, .03, .03, .012, 2)
+    with obj('basin_in', col='none'): cyl('blk_paint', 0, .8502, -.20, .016, .001, 12, 0); box('porcelain', 0, 0, -.12, .14, .70, .14, .03); box('w_wood', 0, 1.14, -.012, .50, .66, .022, .004); card(SG, 'mr_bath', (0, 1.47, -.025), (0, 0, -1), .44); box('w_wood', 0, 1.06, -.06, .50, .016, .12, .003); lathe('btl_clear', [(.026, 0), (.032, .09), (.029, .09), (.024, .005), (0, .005)], .16, 1.076, -.07, 14); tube('p_red', [(.16, 1.085, -.07), (.176, 1.262, -.082)], .0045, 6, 0); box('p_white', .1775, 1.255, -.084, .012, .026, .016, .002); cyl('p_white', -.16, 1.076, -.07, .02, .12, 10, .005); rbox('p_green', -.05, 1.076, -.06, .13, .03, .03, .012, 2)
     put('tap', 0, .85, -.05, 0, col='none', kind='tap', args=dict(sound='tap', seconds=6, what='tap')); spot('home_bath', 0, 0, -.72, 0, 'stand', 'wash_face'); walllamp('sconce', 0, 1.98, 'h_bath', 420, 2800, 4, .28, room='home_bath')
 with on(ba, 'E', 6.5): [put('calathea_orbifolia_01_%d' % k, x, 1.545, -.03, 40 * k, .7, col='none') for k, x in ((3, .18), (4, -.18))]
 with on(ba, 'S', 3.3): put('towel_hung', 0, 1.62, -.04, 0, col='none')
@@ -282,7 +282,7 @@ put('fern_02_0', 1.86, F1 + 1.72, 6.32, 20, .6, col='none', room='home_bath'); w
 
 # ================================================================ the café
 St.room = 'home_cafe'; ca = R_('home_cafe')
-with on(ca, 'N', -3.3): bar_set(5.6, 'wood_dark', 'zinc', 'home_cafe', 'cafe', backmat='wood_dark', panel='frames', stools=0, n=0, workers=1, seed=37, taps=1, lum=700, fridge=True); things((('espresso', 1.35, -.32, 0, .90), ('mugs', .55, -.30, 0, .90), ('CashRegister_01', -.9, -.28, 0, .90, .7)), room='home_cafe')
+with on(ca, 'N', -3.3): bar_set(5.6, 'wood_dark', 'zinc', 'home_cafe', 'cafe', backmat='wood_dark', panel='boards', stools=0, n=0, workers=1, seed=37, taps=1, lum=700, fridge=True); things((('espresso', 1.35, -.32, 0, .90), ('mugs', .55, -.30, 0, .90), ('CashRegister_01', -.9, -.28, 0, .90, .7)), room='home_cafe')
 for i, (x, z) in enumerate(((-6.6, 1.35), (-4.3, 1.35), (-6.6, 3.55), (-4.3, 3.55), (1.6, 1.45), (1.6, 3.75))):
     put('table2', x, 0, z, 0, col='box'); [put('bistro_wood', x + s * .62, 0, z, 90 * s + fk.uniform(-10, 10), col='box') for s in (-1, 1)]; things(((('cup', 'mug', 'pint')[i % 3], x + .14, z - .12, 40 * i, .762), ('plate_used' if i % 2 else 'salad', x - .1, z + .14, 0, .762)) if i in (0, 3, 4) else (('lemon', x, z, 0, .77),), room='home_cafe')
     if i % 2 == 0 or i > 3: lamp('globe', x, 3.27, z, 'cafe', 330, 2500, 4.5, drop=.8, room='home_cafe', s=.7)
@@ -294,7 +294,8 @@ put('potted_plant_01', 3.2, 0, .75, 40, 1.0, col='box', room='home_cafe'); put('
 with obj('cafeglass', room='home_cafe', col='none', shadow=False): sign('cafe2', -4.8, 2.42, .02, (0, 0, -1), 2.0); sign('cafe2', 1.35, 2.42, .02, (0, 0, -1), 2.0)
 
 # ================================================================ the supermarket: eleven kinds of butter
-St.room = 'home_shop'; sh = R_('home_shop'); PKW = (.19, .16, .13, .13, .12, .12, .10, .10, .14, .20, .20, .08, .17, .11, .20, .08, .08, .08, .08, .20, .22, .16, .30, .22)
+St.room = 'home_shop'; sh = R_('home_shop')
+with obj('joints', room='home_shop', col='none', shadow=False): [line_on_floor('p_grey', [(x, .3), (x, 10.4)], .006, .0015) for x in np.arange(10.9, 23.7, .6)]; [line_on_floor('p_grey', [(10.3, z), (23.7, z)], .006, .0016) for z in np.arange(.9, 10.4, .6)]; PKW = (.19, .16, .13, .13, .12, .12, .10, .10, .14, .20, .20, .08, .17, .11, .20, .08, .08, .08, .08, .20, .22, .16, .30, .22)
 def shelf_row(x0, x1, y, z, kinds, seed, room_=.30, tag=True):
     """packs side by side along x, their fronts at z looking to -z, each kind three to five times; a price under each"""
     q = random.Random(seed); x = x0
@@ -325,8 +326,8 @@ def gondola(x, z0, z1, left, right, seed):
 gondola(15.25, 3.9, 8.0, 'a', 'b', 1); gondola(17.85, 3.9, 8.0, 'c', 'd', 2); gondola(20.45, 3.9, 8.0, 'e', 'f', 3)
 # ------ the cold wall
 def chiller(x, w, rows, seed):
-    with obj('chiller', room='home_shop', col='box'): box('w_shelf', x, 0, 10.10, w, .34, .60, .006); box('w_shelf', x, .34, 10.36, w, 1.70, .06, .002); box('w_shelf', x, 2.02, 10.02, w, .16, .74, .006); [box('w_shelf', x + s * (w / 2 - .02), .34, 10.10, .04, 1.70, .60, .004) for s in (-1, 1)]; [box('steel', x, y, 10.16, w - .08, .014, .40 if y > .5 else .5, .001) for y in (.36, .80, 1.16, 1.52)]; box('blk_metal', x, .08, 9.795, w - .1, .18, .01, .002); box(L('fridge', 5200), x, 1.99, 9.74, w - .1, .022, .04, .002)
-    light('chill', 'spot', x, 2.0, 9.55, 'fridge', 420, 5200, 3.2, (0, -.8, .6), angle=140, inner=60, room='home_shop')
+    with obj('chiller', room='home_shop', col='box'): box('w_shelf', x, 0, 10.10, w, .34, .60, .006); box('w_shelf', x, .34, 10.36, w, 1.70, .06, .002); box('w_shelf', x, 2.02, 10.02, w, .16, .74, .006); [box('w_shelf', x + s * (w / 2 - .02), .34, 10.10, .04, 1.70, .60, .004) for s in (-1, 1)]; [box('w_shelf', x, y, 10.16, w - .08, .014, .40 if y > .5 else .5, .001) for y in (.36, .80, 1.16, 1.52)]; box('blk_metal', x, .08, 9.795, w - .1, .18, .01, .002); box(L('fridge', 5200), x, 1.99, 9.74, w - .1, .022, .04, .002)
+    light('chill', 'spot', x, 2.0, 9.55, 'fridge', 800, 5200, 3.2, (0, -.8, .6), angle=140, inner=60, room='home_shop')
     with obj('chilled', room='home_shop', col='none'):
         for j, kinds in enumerate(rows): kinds and shelf_row(x - w / 2 + .06, x + w / 2 - .06, (.374, .814, 1.174, 1.534)[j], 9.98 - (.06 if j == 0 else 0), kinds, seed + j, .34)
 chiller(13.0, 1.9, (['pk16', 'pk17'], ['pk16', 'pk17', 'pk18'], ['pk18', 'pk23'], ['pk23']), 50); chiller(17.0, 1.9, (['pk16'], ['pk23'], ['pk23', 'pk18'], ['pk15', 'pk18']), 60); chiller(19.0, 1.9, (['b8', 'b9'], ['b10', 'b9'], ['b10', 'b8'], ['pk18']), 70); chiller(15.0, 1.98, (None, None, None, None), 80)
@@ -343,12 +344,12 @@ with obj('butter', room='home_shop', col='none'):
 # ------ vegetables along the left wall
 VEG = (('w_carrot', 'c'), ('w_leek', 'l'), ('w_potato', 'o'), ('w_onion', 'o'), ('w_lemon', 'o'), ('w_apple', 'o'), ('w_lemon', 'b'), ('w_cabbage', 'g'), ('w_tomato', 'o'), ('w_cabbage', 's'), ('w_orange', 'o'), ('w_pumpkin', 'g'))
 with on(sh, 'W', 5.2):       # local x = z
-    with obj('vegstand', col='box'): box('timber', 0, 0, -.40, 4.3, .50, .76, .006); box('timber', 0, .50, -.20, 4.3, .34, .38, .006)
+    with obj('vegstand', col='box'): box('w_wood', 0, 0, -.40, 4.3, .50, .76, .006); box('w_wood', 0, .50, -.20, 4.3, .34, .38, .006)
     with obj('vegcrates', col='none'):
         for i in range(12):
             x = -1.79 + (i % 6) * .715; low = i < 6; y, z = (.56, -.58) if low else (.90, -.20); m_, kd = VEG[i]; q = random.Random(i)
             with at(x, y, z, 0, 1, -16):
-                box('timber', 0, 0, 0, .66, .02, .40, .002); [box('timber', 0, 0, s * .20, .68, .10, .014, .002) for s in (-1, 1)]; [box('timber', s * .335, 0, 0, .014, .10, .40, .002) for s in (-1, 1)]
+                box('w_wood', 0, 0, 0, .66, .02, .40, .002); [box('w_wood', 0, 0, s * .20, .68, .10, .014, .002) for s in (-1, 1)]; [box('w_wood', s * .335, 0, 0, .014, .10, .40, .002) for s in (-1, 1)]
                 if kd in 'og': r_ = .042 if kd == 'o' else .088; n_ = int(.62 / (r_ * 2.05)); k_ = int(.38 / (r_ * 2.05)); [lathe(m_, [(r_ * math.sin(t), -r_ * math.cos(t) * (.92 if kd == 'o' else .8)) for t in np.linspace(.05, 3.09, 6)], -.31 + r_ + (a + .5 * (b % 2) * (l_ % 2)) * r_ * 2.05 + q.uniform(-.006, .006), .055 + r_ + l_ * r_ * 1.5, -.19 + r_ + b * r_ * 2.05 + l_ * r_ * .6, 9, sharp=60) for l_ in range(2 if kd == 'o' else 1) for a in range(n_ - l_) for b in range(k_ - l_)]
                 elif kd == 'c': [tube(m_, [(-.28 + .56 * j / 34 + q.uniform(-.03, .03), .06 + .03 * (j % 4), -.15), (-.28 + .56 * j / 34, .07 + .03 * (j % 4), .14)], .015, 6, 0) for j in range(35)]
                 elif kd == 'l': [(tube('p_white', [(-.28 + .035 * j, .08 + .02 * (j % 3), -.17), (-.28 + .035 * j, .08 + .02 * (j % 3), 0)], .015, 6, 0), tube(m_, [(-.28 + .035 * j, .08 + .02 * (j % 3), 0), (-.28 + .035 * j, .10 + .02 * (j % 3), .18)], .018, 5, 0)) for j in range(17)]
@@ -371,7 +372,7 @@ with on(sh, 'E', 1.9): sign('promo1', 0, 1.7, 0, (0, 0, -1), .56); sign('promo2'
 with obj('stockdoor', room='home_shop', col='none'): box('p_grey', 22.3, 0, 10.38, .95, 2.1, .04, .005)
 with obj('winposters', room='home_shop', col='none', shadow=False): sign('promo3', 19.6, 1.75, .20, (0, 0, -1), .56); sign('promo0', 22.2, 1.75, .20, (0, 0, -1), .56); sign('promo2', 17.4, 1.95, .20, (0, 0, -1), .50)
 for x in (12.2, 15.25, 17.85, 20.45, 22.9):
-    for z in (2.0, 5.0, 8.0): lamp('tubeline', x, 3.19, z, 'shop_work', 1500, 4300, 6.5, 90, room='home_shop')
+    for z in (2.0, 5.0, 8.0): lamp('tubeline', x, 3.19, z, 'shop_work', 2300, 4400, 6.5, 90, room='home_shop')
 for x, z, a in ((11.9, 5.6, -90), (13.4, 8.9, 0), (15.0, 9.0, 0), (16.55, 6.2, -90), (19.1, 5.6, 90), (22.2, 6.9, 90)): spot('home_shop', x, 0, z, a, 'stand')
 print('shop'); redraw()
 
@@ -388,7 +389,7 @@ with obj('front_dress', room='outside', col='none'):
         for x in WX: [box('lintel', x + s * .64, y + .12, -.02, .13, 2.24, .06, .004) for s in (-1, 1)]; box('lintel', x, y + 2.34, -.03, 1.46, .14, .09, .006); [box('blk_metal', x, y + yy, -.13, 1.16, .03, .03, .002) for yy in (.24, .98)]; [box('blk_metal', x - .55 + .11 * i, y + .25, -.13, .012, .74, .012, 0) for i in range(11)]; [box('blk_metal', x + s * .57, y + .96, -.07, .02, .02, .14, .001) for s in (-1, 1)]
     for x in WX: [box('white_paint', x + s * .95, 6.67 + .16, -.03, .46, 2.16, .035, .004) for s in (-1, 1)]
     box('w_red', -2.05, 2.86, -.10, 11.75, .52, .20, .01); sign('cafe', -2.1, 3.13, -.20, (0, 0, -1), 2.9); [box('w_red', x, 0, -.05, .22, 2.9, .10, .008) for x in (-7.88, -4.8, -2.06, -.52, 3.0, 3.76)]; [box('w_red', x, .12, -.03, w, .56, .05, .008) for x, w in ((-6.2, 2.2), (-3.4, 2.2), (1.35, 2.7))]
-    box('limestone', 5.2, 2.72, -.06, 1.9, .30, .14, .012); [box('limestone', 5.2 + s * .84, 0, -.05, .24, 2.8, .12, .01) for s in (-1, 1)]; sign('n37', 5.2, 2.87, -.13, (0, 0, -1), .26); box('blk_metal', 6.3, 1.30, -.01, .11, .20, .02, .003); [cyl('steel', 6.27 + .03 * (i % 3), 1.35 + .035 * (i // 3), -.022, .010, .004, 8, .001, 'z') for i in range(12)]; sign('rue', 9.35, 3.0, 0, (0, 0, -1), .80)
+    box('w_stone', 5.2, 2.72, -.06, 1.9, .30, .14, .012); [box('w_stone', 5.2 + s * .84, 0, -.05, .24, 2.8, .12, .01) for s in (-1, 1)]; sign('n37', 5.2, 2.87, -.13, (0, 0, -1), .26); box('blk_metal', 6.3, 1.30, -.01, .11, .20, .02, .003); [cyl('steel', 6.27 + .03 * (i % 3), 1.35 + .035 * (i // 3), -.022, .010, .004, 8, .001, 'z') for i in range(12)]; sign('rue', 9.35, 3.0, 0, (0, 0, -1), .80)
     box('w_green', 17.0, 2.88, -.10, 13.9, .62, .22, .01); sign('shop', 14.6, 3.19, -.21, (0, 0, -1), 3.4); sign('shop2', 19.8, 3.19, -.21, (0, 0, -1), 3.6); [box('w_green', x, 0, -.05, .24, 2.9, .10, .008) for x in (10.12, 11.95, 14.1, 18.45, 23.3, 23.88)]
     for y in (3.55, 6.75, 9.85, 13.3): box('lintel', 17.0, y, -.05, 14.05, .16, .12, .008)
     for y in (4.5, 7.6, 10.7):

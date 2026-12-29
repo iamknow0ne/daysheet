@@ -37,8 +37,8 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BaseColorMap:
-        m_Texture: {fileID: 2800000, guid: 58e29df6f028f48798f478695d7d7c11, type: 3}
-        m_Scale: {x: 0.5, y: 0.5}
+        m_Texture: {fileID: 2800000, guid: 24ce767436ad94e348c949dff8f65749, type: 3}
+        m_Scale: {x: 0.33333334, y: 0.33333334}
         m_Offset: {x: 0, y: 0}
     - _BentNormalMap:
         m_Texture: {fileID: 0}
@@ -73,15 +73,15 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 2800000, guid: 58e29df6f028f48798f478695d7d7c11, type: 3}
-        m_Scale: {x: 0.5, y: 0.5}
+        m_Texture: {fileID: 2800000, guid: 24ce767436ad94e348c949dff8f65749, type: 3}
+        m_Scale: {x: 0.33333334, y: 0.33333334}
         m_Offset: {x: 0, y: 0}
     - _MaskMap:
-        m_Texture: {fileID: 2800000, guid: 405a2ff180b9543399c9d3d99724b288, type: 3}
+        m_Texture: {fileID: 2800000, guid: 9cd7d1f9f2b8f49bd99a2cd92f9f65a2, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _NormalMap:
-        m_Texture: {fileID: 2800000, guid: e2bd7294dff6a4bf5ab414476fcd3271, type: 3}
+        m_Texture: {fileID: 2800000, guid: e1bef1deceaf04c3cbf5a62146319d5e, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _NormalMapOS:
@@ -206,7 +206,7 @@ Material:
     - _ReceivesSSRTransparent: 0
     - _RefractionModel: 0
     - _Smoothness: 0.3
-    - _SmoothnessRemapMax: 0.85
+    - _SmoothnessRemapMax: 0.55
     - _SmoothnessRemapMin: 0.3
     - _SpecularAAScreenSpaceVariance: 0.1
     - _SpecularAAThreshold: 0.2
@@ -245,8 +245,8 @@ Material:
     - _ZTestTransparent: 4
     - _ZWrite: 1
     m_Colors:
-    - _BaseColor: {r: 1.75, g: 1.75, b: 1.7, a: 1}
-    - _Color: {r: 1.7500001, g: 1.7500001, b: 1.7, a: 1}
+    - _BaseColor: {r: 0.94, g: 0.94, b: 0.92, a: 1}
+    - _Color: {r: 0.94, g: 0.94, b: 0.92, a: 1}
     - _DiffusionProfileAsset: {r: 0, g: 0, b: 0, a: 0}
     - _DoubleSidedConstants: {r: 1, g: 1, b: -1, a: 0}
     - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}

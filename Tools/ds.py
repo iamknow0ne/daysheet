@@ -152,6 +152,8 @@ def up():
     for f, _ in list(status()): os.remove(f)
     os.makedirs(P + '/Logs', exist_ok=True); lock = P + '/Temp/UnityLockfile'
     if os.path.exists(lock): os.remove(lock)
+    left = P + '/Temp/__Backupscenes'                                                 # a question nobody is there to answer: restore the scene of a test?
+    if os.path.isdir(left): os.makedirs(P + '/tmp/scenes', exist_ok=True); os.rename(left, P + '/tmp/scenes/' + str(int(time.time())))
     subprocess.run(['open','-na',U.split('/Contents/')[0],'--args','-projectPath',P,'-accept-apiupdate','-logFile',LOG],check=True)
     for _ in range(60):
         q=editor_pid()

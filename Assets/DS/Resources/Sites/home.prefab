@@ -49,7 +49,7 @@ MonoBehaviour:
   id: home
   venue: Home
   city: Paris
-  show: 1
+  show: 0
   front: {x: 5.2, y: 0, z: -2}
   turn: 0
   width: 8

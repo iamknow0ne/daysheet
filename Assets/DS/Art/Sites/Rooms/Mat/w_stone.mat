@@ -53,8 +53,8 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BaseColorMap:
-        m_Texture: {fileID: 2800000, guid: 14e415ec39d2e4bb98328d47d3050105, type: 3}
-        m_Scale: {x: 0.4, y: 0.4}
+        m_Texture: {fileID: 2800000, guid: 20990ee7e92f84ef5967bea5b8dfdfcb, type: 3}
+        m_Scale: {x: 0.33333334, y: 0.33333334}
         m_Offset: {x: 0, y: 0}
     - _BentNormalMap:
         m_Texture: {fileID: 0}
@@ -89,15 +89,15 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 2800000, guid: 14e415ec39d2e4bb98328d47d3050105, type: 3}
-        m_Scale: {x: 0.4, y: 0.4}
+        m_Texture: {fileID: 2800000, guid: 20990ee7e92f84ef5967bea5b8dfdfcb, type: 3}
+        m_Scale: {x: 0.33333334, y: 0.33333334}
         m_Offset: {x: 0, y: 0}
     - _MaskMap:
-        m_Texture: {fileID: 2800000, guid: 29c353f42477c4b58801e8c092a8bba2, type: 3}
+        m_Texture: {fileID: 2800000, guid: c3f07fda5357249ed9d89e2c397e10ad, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _NormalMap:
-        m_Texture: {fileID: 2800000, guid: ab1723445a0c84e05be9e65166bccfad, type: 3}
+        m_Texture: {fileID: 2800000, guid: 4095c325f7d5b469ab563c0310bb98d9, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _NormalMapOS:
@@ -261,8 +261,8 @@ Material:
     - _ZTestTransparent: 4
     - _ZWrite: 1
     m_Colors:
-    - _BaseColor: {r: 1.5, g: 1.42, b: 1.24, a: 1}
-    - _Color: {r: 1.5, g: 1.42, b: 1.24, a: 1}
+    - _BaseColor: {r: 0.98, g: 0.95, b: 0.87, a: 1}
+    - _Color: {r: 0.97999996, g: 0.95, b: 0.87, a: 1}
     - _DiffusionProfileAsset: {r: 0, g: 0, b: 0, a: 0}
     - _DoubleSidedConstants: {r: 1, g: 1, b: -1, a: 0}
     - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}

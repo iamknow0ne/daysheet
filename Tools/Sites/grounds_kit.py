@@ -148,9 +148,12 @@ def cut(x0, x1, z0, z1, holes=None):
 def pavement(x0, x1, z0, z1, m='pave', y=0, walls=None, name=None, col=None, dx=.8, dz=.4):
     p = P(name or 'pave%d_%d' % (x0, z0 * 10), 'ground', 'Ground', False); [grid(p, *q, y, m, dx, dz, col or foot(walls if walls is not None else (z1,))) for q in cut(x0, x1, z0, z1)]; solid(x0, x1, -.5, y, z0, z1, 1); p.done(draw=False)
 
+def calm():
+    """boxes indoors where the renderer looks for no reflections in its own picture: in small rooms it finds the lamp or nothing, and every tap, tile and latch gets white edges and sparks"""
+    b = [(q['r'], q['h']) for q in G.spec.get('building', [])]; return [dict(lo=[r[0] + .05, -.2, r[2] + .05], hi=[r[1] - .05, h, r[3] - .05], free=0) for r, h in b] if G.id == 'home' else [dict(lo=[r[0] + .05, 3.15, r[2] + .05], hi=[r[1] - .05, h, r[3] - .05], free=0) for r, h in b[:1]] if G.id.endswith('_hotel') else []
 def finish(size=True):
     items = [(n, join(q['L'])) for n, q in G.mesh.items()]; b = write_gnd(GA + 'Mesh/%s.gnd' % G.id, items); grounds_mats.write(GA + 'Mesh/mats.json')
-    blocks = [dict(m=n, layer=G.mesh[n]['layer'], shadow=G.mesh[n]['shadow']) for n, _ in items]; json.dump(dict(id=G.id, blocks=blocks, nodes=G.nodes, solids=G.solids, spots=G.spots, zones=G.zones, lamps=G.lamps, lights=G.lights, queue=[dict(v=q) for q in G.queue], movers=G.movers, hours=G.hours, mist=G.mist, probe=G.probe or [0, 2.2, -4, 110, 30, 90]), open(GA + 'Mesh/%s.json' % G.id, 'w'))
+    blocks = [dict(m=n, layer=G.mesh[n]['layer'], shadow=G.mesh[n]['shadow']) for n, _ in items]; json.dump(dict(id=G.id, blocks=blocks, nodes=G.nodes, solids=G.solids, spots=G.spots, zones=G.zones, lamps=G.lamps, lights=G.lights, queue=[dict(v=q) for q in G.queue], movers=G.movers, hours=G.hours, mist=G.mist, calm=calm(), probe=G.probe or [0, 2.2, -4, 110, 30, 90]), open(GA + 'Mesh/%s.json' % G.id, 'w'))
     t = sum(len(d['T']) for _, d in items); u = sum(len(G.lib[n['m']]['d']['T']) for n in G.nodes if ':' not in n['m']); print('%s: %d blocks %dk triangles %.1f MB, %d things %dk triangles, %d solids, %d spots, %d lamps' % (G.id, len(items), t / 1000, b / 1e6, len(G.nodes), u / 1000, len(G.solids), len(G.spots), len(G.lamps)))
 def sign(p, n, M, k=1, lit=False, lift=.004, col=(1, 1, 1)):
     """a print of our own sheet or of rue Boyer's, lying in the xy plane of M"""

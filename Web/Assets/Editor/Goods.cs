@@ -54,7 +54,7 @@ namespace DS.WebEd
         }
         static Color[] Read(Texture2D t) { if (t.isReadable) return t.GetPixels(); var r = RenderTexture.GetTemporary(t.width, t.height, 0, RenderTextureFormat.ARGBFloat, RenderTextureReadWrite.Linear); r.filterMode = FilterMode.Point; Graphics.Blit(t, r); var was = RenderTexture.active; RenderTexture.active = r; var o = new Texture2D(t.width, t.height, TextureFormat.RGBAFloat, false, true); o.ReadPixels(new Rect(0, 0, t.width, t.height), 0, 0); RenderTexture.active = was; RenderTexture.ReleaseTemporary(r); var p = o.GetPixels(); Object.DestroyImmediate(o); return p; }
         // Five sizes of a person, from arm's length to the back of the hall, and only the corners they use. (Which size is drawn, Show/Crowd.cs says.)
-        static readonly int[] Sizes = { 2600, 1500, 900, 520, 340 };
+        static readonly int[] Sizes = { 9500, 4200, 1900, 900, 420 };
         static Mesh Lean(Mesh m, int fan, int most)
         {
             var all = new List<int[]>(); foreach (int size in Sizes) { List<int> idx = null; for (int l = 0; l < Mathf.Max(1, m.lodCount); l++) { var q0 = new List<int>(); for (int s = 0; s < m.subMeshCount; s++) q0.AddRange(m.lodCount > 1 ? m.GetIndices(s, l, true) : m.GetIndices(s)); if (idx == null || q0.Count > 200 * 3) idx = q0; if (idx.Count / 3 <= size) break; } all.Add(idx.ToArray()); }
