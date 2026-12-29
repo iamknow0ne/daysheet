@@ -74,8 +74,8 @@ if __name__ == '__main__':
         roots = [R + 'Set/Bus.prefab'] if w == 'bus' else [R + 'Set/Street.prefab', R + 'Set/Venue.prefab', R + 'Play/Nav.asset'] if w == 'paris' else [R + 'Sites/%s.prefab' % w, R + 'Sites/%s_nav.asset' % w]
         if w == 'ui': roots = under('Ui', 'Mind', '/Art/Ui/TMP')
         if w == 'cast':
-            roots = [R + 'Cast/' + f for f in ('small.asset', 'heads.asset', 'bodies.asset', 'wear.asset', 'crowd.asset')] + under('Show/Crowd'); to = W + '/Assets/Made/Files/Cast'; subprocess.run([sys.executable, W + '/Tools/lean.py', R + 'Cast', to], check=True); clone(R + 'Cast/motion.bytes', to + '/motion.bytes')
-        if w == 'show': roots = under('Show/Gear', 'Show/Mat', 'Show/Music', 'Show/Fx', 'Show/Shots', 'Show/Bed')
+            roots = [R + 'Cast/' + f for f in ('small.asset', 'heads.asset', 'bodies.asset', 'wear.asset', 'crowd.asset')] + under('Show/Crowd'); to = W + '/Assets/Made/Files/Cast'; subprocess.run([W + '/Tools/.venv/bin/python', W + '/Tools/lean.py', R + 'Cast', to], check=True); clone(R + 'Cast/motion.bytes', to + '/motion.bytes')
+        if w == 'show': roots = [f for f in under('Show/Gear', 'Show/Mat', 'Show/Music', 'Show/Fx', 'Show/Shots', 'Show/Bed') if '/Music/' not in f or f.endswith(('mix.ogg', 'map.json'))]      # the songs as one mix
         if not os.path.exists(roots[0]): print('no such place:', w, '- there are ui cast show bus paris', *towns); sys.exit(1)
         print(w, '%d files taken over, %d in all' % copy(roots, g))
     if '--copy' not in o: sys.exit(unity('DS.WebEd.Port.Run', '-ds.places', ','.join(want), *(['-ds.fast'] if '--fast' in o else [])))

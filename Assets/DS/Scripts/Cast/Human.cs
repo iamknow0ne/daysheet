@@ -67,7 +67,7 @@ namespace DS.Cast
         // finds the real surface under the spot, so nobody floats above a sofa or sinks into a stool
         void Sit(string clip)
         {
-            float want = pose == "stool" ? .72f : clip == "drums" ? .50f : .455f; seat = want; var o = transform.position + Vector3.up * 1.15f; int m = 1 << Layer.Prop | 1 << Layer.Ground | 1; if (Physics.Raycast(o, Vector3.down, out var h, 1.1f, m, QueryTriggerInteraction.Ignore)) { float y = h.point.y - transform.position.y; if (y > .25f && y < .95f) seat = y; } sitting = true;
+            float want = pose == "stool" ? .72f : clip == "drums" ? .50f : .455f; seat = want; var o = transform.position + Vector3.up * 1.15f; int m = 1 << Layer.Prop | 1 << Layer.Ground | 1; if (Physics.Raycast(o, Vector3.down, out var h, 1.1f, m, QueryTriggerInteraction.Ignore)) { float y = h.point.y - transform.position.y; bool high = pose == "stool"; if (y > .25f && y < (high ? .84f : .58f)) seat = y; else { string n = h.collider.name.ToLowerInvariant(); if (!high && (n.Contains("sofa") || n.Contains("arm") || n.Contains("couch"))) seat = .42f; } } sitting = true;      /* the box of a chair ends at the top of its back: higher than a seat can be, it is not the seat */
         }
         bool sitting;
         void Play(string clip, float seconds)
@@ -88,7 +88,7 @@ namespace DS.Cast
             p.shift = shiftNow + Quaternion.Inverse(transform.rotation) * slide + back; p.root = pos; bool planted = legsFree; p.lockFeet = planted ? 1 : 0; p.duck = Duck(dt);
             // how they carry the day
             float low = Mathf.Clamp01(1 - who.mood) * .6f + who[Need.Sleep] * .5f + (1 - who.body.back) * .5f; if (pose == "stand" || walkW > .1f) { p.spine = new float3(low * 9 - who.traits.nerve * 2, 0, 0); p.neck = new float3(low * 9, 0, 0); p.sag = low * 5; }
-            life.Aim(this, dt, ref p); prop?.Hands(ref p, transform); return true;
+            life.Aim(this, dt, ref p); prop?.Hands(ref p, transform, talkW); return true;
         }
         float duck; int look; float Duck(float dt)
         {   // tall people on a bus know this move

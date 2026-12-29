@@ -45,14 +45,14 @@ namespace DS.WebEd
             {
                 var roots = new List<GameObject>(); Site site; if (id == "paris") { roots.Add(Bring(Src + "Files/Set/Street.prefab")); roots.Add(Bring(Src + "Files/Set/Venue.prefab")); site = new GameObject("site").AddComponent<Site>(); typeof(Sites).GetMethod("Paris", BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, new object[] { site }); hall = new Bounds(new Vector3(1, -1.9f, 28.9f), new Vector3(24.5f, 5.4f, 20.6f)); } else { var g = Bring(Src + "Files/Sites/" + id + ".prefab"); roots.Add(g); site = g.GetComponent<Site>(); if (site.show && site.hall.size.x > 1) hall = site.hall; }
                 if (site.indoor != null) indoor.AddRange(site.indoor); if (indoor.Count > 4) Debug.Log("WEB " + id + " has " + indoor.Count + " indoor boxes; people look at the first four only");
-                foreach (var r in roots) Look(r); foreach (var r in roots) Lamps(r); foreach (var r in roots) Take(r.transform); Stand(id != "road"); foreach (var c in chunks.Values) Fine(c); Light(); foreach (var r in roots) Save(r, id == "paris" ? "Set/" + r.name : "Sites/" + id, r == roots[roots.Count - 1]);
+                foreach (var r in roots) { Count(r, r.name + " before"); Look(r); } foreach (var r in roots) Lamps(r); Fewer(roots); foreach (var r in roots) Take(r.transform); Stand(id != "road"); foreach (var c in chunks.Values) Fine(c); Light(); foreach (var r in roots) Save(r, id == "paris" ? "Set/" + r.name : "Sites/" + id, r == roots[roots.Count - 1]);
                 string nav = Src + (id == "paris" ? "Files/Play/Nav.asset" : "Files/Sites/" + id + "_nav.asset"); if (File.Exists(nav)) { string to = Out + (id == "paris" ? "Files/Play/Nav.asset" : "Files/Sites/" + id + "_nav.asset"); AssetDatabase.DeleteAsset(to); AssetDatabase.CopyAsset(nav, to); }
             }
 
             // ---------- the bus: its light was traced long ago and is only moved from pictures into the corners
             public void Bus()
             {
-                bus = true; var g = Bring(Src + "Files/Set/Bus.prefab"); Look(g); Take(g.transform); foreach (var c in chunks.Values) { bool skin = !c.mat.shader.name.StartsWith("DS/In"); if (skin) c.mat = Loose(c.mat); else { Fine(c); Read(c); } c.at = room.Add(c.v, c.n, c.f, Albedo(c.mat), Cut(c.mat)); } room.skyScale = 1 / 3.5f; room.Build(); int k = 0; foreach (var c in chunks.Values) for (int i = 0; i < c.v.Count; i++) { room.light[c.at + i] = c.light != null ? c.light[i] : 0; k++; } Save(g, "Set/Bus", true);
+                bus = true; var g = Bring(Src + "Files/Set/Bus.prefab"); Count(g, "before"); Look(g); Fewer(new List<GameObject> { g }); Take(g.transform); foreach (var c in chunks.Values) { bool skin = !c.mat.shader.name.StartsWith("DS/In"); if (skin) c.mat = Loose(c.mat); else { Fine(c); Read(c); } c.at = room.Add(c.v, c.n, c.f, Albedo(c.mat), Cut(c.mat)); } room.skyScale = 1 / 3.5f; room.Build(); int k = 0; foreach (var c in chunks.Values) for (int i = 0; i < c.v.Count; i++) { room.light[c.at + i] = c.light != null ? c.light[i] : 0; k++; } Save(g, "Set/Bus", true);
             }
 
             // ---------- which things keep a body of their own: what moves, and what some script holds on to
@@ -82,7 +82,7 @@ namespace DS.WebEd
             {
                 foreach (var r in root.GetComponentsInChildren<MeshRenderer>(true))
                 {
-                    var f = r.GetComponent<MeshFilter>(); if (f == null || f.sharedMesh == null) continue; bool on = true; for (var t = r.transform; t != null; t = t.parent) on &= t.gameObject.activeSelf; if (!r.enabled) on = false; bool mine = own.Contains(r) || !on; int raw = Tris(f.sharedMesh); before += raw; var mesh = Thin(f.sharedMesh, r.transform.lossyScale, r.sharedMaterials.Any(m => m != null && Cut(m)));
+                    var f = r.GetComponent<MeshFilter>(); if (f == null || f.sharedMesh == null) continue; bool on = true; for (var t = r.transform; t != null; t = t.parent) on &= t.gameObject.activeSelf; if (!r.enabled) on = false; bool mine = own.Contains(r) || !on; int raw = Tris(f.sharedMesh); before += raw; var mesh = Thin(f.sharedMesh);
                     if (mine) { f.sharedMesh = mesh; r.sharedMaterials = r.sharedMaterials.Select(Loose).ToArray(); r.lightProbeUsage = LightProbeUsage.Off; r.reflectionProbeUsage = ReflectionProbeUsage.Off; r.motionVectorGenerationMode = MotionVectorGenerationMode.ForceNoMotion; loose += Tris(mesh); heavy[r.name + (on ? "" : " (off)")] = (heavy.TryGetValue(r.name + (on ? "" : " (off)"), out int hv) ? hv : 0) + Tris(mesh); if (on && !bus) for (int s = 0; s < mesh.subMeshCount; s++) { var m = s < r.sharedMaterials.Length ? r.sharedMaterials[s] : null; if (m != null && !Clear(m)) room.Add(mesh.vertices.Select(r.transform.TransformPoint).ToArray(), Normals(mesh).Select(n => r.transform.TransformDirection(n).normalized).ToArray(), mesh.GetTriangles(s), Albedo(m), Cut(m)); } continue; }
                     var v = mesh.vertices; var nn = Normals(mesh); var tt = mesh.tangents; var uu = mesh.uv; var u1 = mesh.uv2; var cc = mesh.colors32; var M = r.transform.localToWorldMatrix; bool flip = M.determinant < 0; var mats = r.sharedMaterials;
                     for (int s = 0; s < mesh.subMeshCount; s++)
@@ -102,10 +102,35 @@ namespace DS.WebEd
             }
 
             // ---------- fewer triangles: a chair does not need five thousand
-            Mesh Thin(Mesh m, Vector3 scale, bool leafy)
+            Mesh Thin(Mesh m) => thin.TryGetValue(m, out var d) ? d : m;
+            void Fewer(List<GameObject> roots)
             {
-                if (thin.TryGetValue(m, out var d)) return d; int n = Tris(m); var e = Vector3.Scale(m.bounds.size, scale); float size = Mathf.Max(Mathf.Abs(e.x), Mathf.Max(Mathf.Abs(e.y), Mathf.Abs(e.z))); int most = bus ? (int)Mathf.Clamp(1500 * size, 240, 60000) : (int)Mathf.Clamp(size < 3 ? 1000 * size : 2200 * size, 240, 36000); if (leafy) most *= 2; if (bus) most *= 3; if (n <= most * 1.25f) return thin[m] = m; return thin[m] = Less(m, most);
+                var list = new List<(Mesh m, int most, float fine, float rough)>(); var known = new HashSet<Mesh>(); foreach (var r in roots.SelectMany(q => q.GetComponentsInChildren<MeshRenderer>(true)))
+                {
+                    var f = r.GetComponent<MeshFilter>(); var m = f != null ? f.sharedMesh : null; if (m == null || !known.Add(m)) continue; int n = Tris(m); if (n < 200) continue; var e = Vector3.Scale(m.bounds.size, r.transform.lossyScale); float size = Mathf.Max(Mathf.Abs(e.x), Mathf.Max(Mathf.Abs(e.y), Mathf.Abs(e.z))), scale = size / Mathf.Max(1e-5f, Mathf.Max(m.bounds.size.x, Mathf.Max(m.bounds.size.y, m.bounds.size.z)));
+                    if (r.sharedMaterials.Any(x => x != null && Cut(x))) { int most = (int)Mathf.Clamp(4000 * size, 480, 72000); if (n > most * 1.25f) thin[m] = Tight(Less(m, most)); continue; }      // leaves
+                    float fine = bus ? .0011f : Mathf.Clamp(.0016f * Mathf.Sqrt(size), .0012f, .012f); list.Add((m, bus ? (int)Mathf.Clamp(4500 * size, 500, 110000) : (int)Mathf.Clamp(size < 3 ? 1100 * size : 2400 * size, 240, 42000), fine / scale, (bus ? .0045f : fine * 6) / scale));
+                }
+                if (list.Count == 0) return; string a = Path.GetFullPath("Temp/few.in"), b = Path.GetFullPath("Temp/few.out"); using (var w = new BinaryWriter(File.Create(a)))
+                {
+                    w.Write(list.Count); foreach (var (m, most, fine, rough) in list)
+                    {
+                        var v = m.vertices; var n = Normals(m); var u = m.uv; var c = m.colors; w.Write(v.Length); w.Write(m.subMeshCount); w.Write(most); w.Write(fine); w.Write(rough); foreach (var q in v) { w.Write(q.x); w.Write(q.y); w.Write(q.z); }
+                        for (int i = 0; i < v.Length; i++) { w.Write(n[i].x); w.Write(n[i].y); w.Write(n[i].z); var k = i < u.Length ? u[i] : Vector2.zero; w.Write(k.x); w.Write(k.y); var l = i < c.Length ? c[i] : Color.white; w.Write(l.r); w.Write(l.g); w.Write(l.b); w.Write(l.a); } for (int s = 0; s < m.subMeshCount; s++) { var t = m.GetTopology(s) == MeshTopology.Triangles ? m.GetTriangles(s) : new int[0]; w.Write(t.Length); foreach (int i in t) w.Write(i); }
+                    }
+                }
+                var tools = Path.GetFullPath("Tools/"); using (var q = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(tools + ".venv/bin/python", "\"" + tools + "few.py\" \"" + a + "\" \"" + b + "\"") { UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true })) { string said = q.StandardOutput.ReadToEnd() + q.StandardError.ReadToEnd(); q.WaitForExit(); Debug.Log("WEB " + id + " few: " + said.Trim()); if (q.ExitCode != 0) throw new Exception("few.py failed"); }
+                using (var z = new BinaryReader(File.OpenRead(b))) foreach (var (m, _, _, _) in list) { var idx = new List<int[]>(); for (int s = 0; s < m.subMeshCount; s++) { var t = new int[z.ReadInt32()]; for (int i = 0; i < t.Length; i++) t[i] = z.ReadInt32(); idx.Add(t); } if (idx.Sum(x => x.Length) / 3 < Tris(m) * .93f) thin[m] = Tight(m, idx); }
             }
+            static Mesh Tight(Mesh m) { var l = new List<int[]>(); for (int s = 0; s < m.subMeshCount; s++) l.Add(m.GetTriangles(s)); return Tight(m, l); }
+            // the same mesh with other triangles, and without the corners nobody uses any more
+            static Mesh Tight(Mesh m, List<int[]> idx)
+            {
+                var to = new int[m.vertexCount]; for (int i = 0; i < to.Length; i++) to[i] = -1; var from = new List<int>(); foreach (var t in idx) for (int i = 0; i < t.Length; i++) { if (to[t[i]] < 0) { to[t[i]] = from.Count; from.Add(t[i]); } t[i] = to[t[i]]; } T[] P<T>(T[] a) => a.Length < to.Length ? null : from.Select(i => a[i]).ToArray();
+                var o = new Mesh { name = m.name, indexFormat = from.Count > 65000 ? IndexFormat.UInt32 : IndexFormat.UInt16 }; o.vertices = P(m.vertices); o.normals = P(Normals(m)); if (m.tangents.Length > 0) o.tangents = P(m.tangents); if (m.colors32.Length > 0) o.colors32 = P(m.colors32); if (m.uv.Length > 0) o.uv = P(m.uv); if (m.uv2.Length > 0) o.uv2 = P(m.uv2); o.subMeshCount = idx.Count; for (int s = 0; s < idx.Count; s++) o.SetTriangles(idx[s], s, false); o.RecalculateBounds(); return o;
+            }
+            // what the player's feet, hands and eyes need must come through the port whole
+            void Count(GameObject g, string when) => Debug.Log("WEB " + id + " " + when + ": " + g.GetComponentsInChildren<Spot>(true).Length + " spots, " + g.GetComponentsInChildren<Zone>(true).Length + " zones, " + g.GetComponentsInChildren<Collider>(true).Length + " colliders (" + g.GetComponentsInChildren<MeshCollider>(true).Length + " of them meshes, " + g.GetComponentsInChildren<MeshCollider>(true).Where(c => c.sharedMesh != null).Sum(c => Tris(c.sharedMesh)) / 1000 + "k triangles), " + g.GetComponentsInChildren<BusDoor>(true).Length + " bus doors, " + g.GetComponentsInChildren<VenueDoor>(true).Length + " doors");
 
             // ---------- long triangles are cut, or there would be no corner to keep a shadow in
             void Fine(Chunk c)
@@ -165,10 +190,10 @@ namespace DS.WebEd
                     foreach (var v in Object.FindObjectsByType<VenueLights>(FindObjectsInactive.Include, FindObjectsSortMode.None)) { foreach (var g in v.glows) { var on = new List<Renderer>(); if (g.on != null) on.AddRange(g.on.Where(r => r != null)); if (g.material != null && of.TryGetValue(g.material, out var l)) on.AddRange(l.Where(c => c.made != null).Select(c => c.made)); g.on = on.Distinct().ToArray(); } v.panes.Clear(); foreach (var a in v.airs) if (a.volume != null) a.volume.sharedProfile = null; }
                     var w = root.AddComponent<WebLight>(); w.bus = bus; w.hall = hall; w.tint = tint; w.shares = shares.ToArray(); w.volume = Air(root); AssetDatabase.AddObjectToAsset(w.volume, box);
                 }
-                foreach (var m in thin.Values) if (m != null && !AssetDatabase.Contains(m) && root.GetComponentsInChildren<MeshFilter>(true).Any(f => f.sharedMesh == m)) AssetDatabase.AddObjectToAsset(m, box);
+                foreach (var m in thin.Values) if (m != null && !AssetDatabase.Contains(m) && root.GetComponentsInChildren<MeshFilter>(true).Any(f => f.sharedMesh == m)) AssetDatabase.AddObjectToAsset(Closed(m), box);
                 foreach (var l in root.GetComponentsInChildren<Light>(true)) { bool lamp = root.GetComponentsInChildren<StreetLamp>(true).Any(s => s.lamp == l); if (lamp) { l.intensity = 0; l.range = .01f; l.shadows = LightShadows.None; l.cullingMask = 0; } else Object.DestroyImmediate(l); } foreach (var p in root.GetComponentsInChildren<ReflectionProbe>(true)) Object.DestroyImmediate(p); foreach (var p in root.GetComponentsInChildren<StreetMirror>(true)) Object.DestroyImmediate(p);
                 int lost = 0; foreach (var t in root.GetComponentsInChildren<Transform>(true)) lost += GameObjectUtility.RemoveMonoBehavioursWithMissingScript(t.gameObject); for (int go = 0; go < 6; go++) foreach (var t in root.GetComponentsInChildren<Transform>(true)) if (t != null && t != root.transform && t.childCount == 0 && t.GetComponents<Component>().Length == 1 && !Needed(t)) Object.DestroyImmediate(t.gameObject);
-                string to = Out + "Files/" + name + ".prefab"; PrefabUtility.SaveAsPrefabAsset(root, to); if (!last) return; AssetDatabase.SaveAssets(); after = chunks.Values.Sum(c => c.f.Count / 3);
+                string to = Out + "Files/" + name + ".prefab"; PrefabUtility.SaveAsPrefabAsset(root, to); Count(root, root.name + " after"); if (!last) return; AssetDatabase.SaveAssets(); after = chunks.Values.Sum(c => c.f.Count / 3);
                 Debug.Log("WEB " + id + " heaviest: " + string.Join(", ", chunks.Values.OrderByDescending(c => c.f.Count).Take(14).Select(c => c.name + " " + c.f.Count / 3000 + "k")) + " | moving: " + string.Join(", ", heavy.OrderByDescending(q => q.Value).Take(14).Select(q => q.Key + " " + q.Value / 1000 + "k")) + " | thinned: " + string.Join(", ", thin.Where(q => q.Key != q.Value).OrderByDescending(q => Tris(q.Key)).Take(14).Select(q => q.Key.name + " " + Tris(q.Key) / 1000 + ">" + (Tris(q.Value) / 1000f).ToString("0.0"))));
                 Debug.Log("WEB " + id + ": " + before / 1000 + "k triangles became " + after / 1000 + "k in " + chunks.Count + " pieces and " + loose / 1000 + "k that move; " + chunks.Values.Sum(c => c.v.Count) / 1000 + "k corners; " + chunks.Values.Select(c => c.mat).Distinct().Count() + " materials; " + new FileInfo(file).Length / 1048576 + " MB"); room.Dispose();
             }
@@ -180,8 +205,11 @@ namespace DS.WebEd
             Mesh Write(Chunk c)
             {
                 if (c.f.Count == 0) return null; var p = new Point[c.v.Count]; sbyte S(float x) => (sbyte)Mathf.RoundToInt(Mathf.Clamp(x, -1, 1) * 127); ushort H(float x) => Mathf.FloatToHalf(Mathf.Clamp(x, 0, 60000)); for (int i = 0; i < p.Length; i++) { var n = c.n[i]; var t = c.t[i]; var l = c.light != null ? c.light[i] : 0; p[i] = new Point { p = c.v[i], nx = S(n.x), ny = S(n.y), nz = S(n.z), nw = S(Set(c.v[i] + n * .12f) - 1), tx = S(t.x), ty = S(t.y), tz = S(t.z), tw = S(t.w), c = c.c[i], u = c.u[i], a = H(l.x), b = H(l.y), d = H(l.z), e = H(l.w) }; }
-                var m = new Mesh { name = c.name, indexFormat = p.Length > 65000 ? IndexFormat.UInt32 : IndexFormat.UInt16 }; m.SetVertexBufferParams(p.Length, Form); m.SetVertexBufferData(p, 0, 0, p.Length); m.SetTriangles(c.f, 0, false); m.RecalculateBounds(); m.Optimize(); m.UploadMeshData(false); return m;
+                var m = new Mesh { name = c.name, indexFormat = p.Length > 65000 ? IndexFormat.UInt32 : IndexFormat.UInt16 }; m.SetVertexBufferParams(p.Length, Form); m.SetVertexBufferData(p, 0, 0, p.Length); m.SetTriangles(c.f, 0, false); m.RecalculateBounds(); m.Optimize(); return Closed(m);
             }
+
+            // Nobody reads it while the game runs: the browser gives it to the graphics chip and forgets it.
+            static Mesh Closed(Mesh m) { var o = new SerializedObject(m); var p = o.FindProperty("m_IsReadable"); if (p != null) { p.boolValue = false; o.ApplyModifiedPropertiesWithoutUndo(); } return m; }
 
             // ---------- materials
             Material Loose(Material m) { if (m == null) return null; if (loosened.TryGetValue(m, out var l)) return l; string f = Out + "Mat/" + (bus ? "bus_" : "") + m.name + "." + AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(m)).Substring(0, 6) + ".loose.mat"; Prepare(m); l = AssetDatabase.LoadAssetAtPath<Material>(f); if (l == null) { l = new Material(m); AssetDatabase.CreateAsset(l, f); } else l.CopyPropertiesFromMaterial(m); l.shader = m.shader; if (bus && m.shader.name.StartsWith("DS/In")) l.DisableKeyword("DS_LOOSE"); l.EnableKeyword("DS_LOOSE"); EditorUtility.SetDirty(l); return loosened[m] = l; }

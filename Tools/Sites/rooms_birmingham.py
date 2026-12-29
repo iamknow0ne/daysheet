@@ -226,12 +226,12 @@ with on('resto', 'S', 14.45):
 with obj('restowall', col='none', shadow=False): sign('menu', 14.3, 1.75, 31.394, (0, 0, -1), .5); sign('cater', 15.0, 2.35, 27.106, (0, 0, 1), .001); sign('gumbo', 15.6, 1.8, 31.394, (0, 0, -1), .44, 1)
 [lamp('shade', 15.5, 2.895, z, 'resto', 1000, 2550, 5, drop=.75, shadow=z < 29, s=.95) for z in (28.7, 30.3)]
 St.room = 'dressing'
-with on('dressing', 'E', 34.0): sofa('sofa_03', 0, -.52, 0, 3, s=.95)
+with on('dressing', 'E', 33.65): sofa('sofa_03', 0, -.52, 0, 3, s=.9)
 with on('dressing', 'N', 15.1): mirror_table(0, 2.6, 2)
 with on('dressing', 'S', 15.5): sofa('sofa_02', 0, -.44, 0, 2, s=.88)
-put('gallinera_table', 14.75, 0, 33.85, 0, .9, room='dressing', col='none'); coffee_mess(14.75, 33.85, .44, 181, 4, .2)
-with on('dressing', 'W', 34.8): snack_table(0, 1.0, seed=83)
-for x, z, ry, o in ((14.65, 34.65, -90, 'snack water beer coffee'), (14.65, 35.05, -90, 'water beer snack coffee'), (14.15, 33.1, 60, 'warmup stretch call_home'), (15.2, 32.9, 20, '')): spot('dressing', x, 0, z, ry, 'stand', o)
+put('gallinera_table', 15.1, 0, 33.2, 0, .8, room='dressing', col='none'); coffee_mess(15.1, 33.2, .39, 181, 4, .18)
+with on('dressing', 'W', 34.0): snack_table(0, 1.0, seed=83)
+for x, z, ry, o in ((14.7, 33.8, -90, 'snack water beer coffee'), (14.7, 34.25, -90, 'water beer snack coffee'), (14.15, 33.0, 60, 'warmup stretch call_home'), (15.3, 34.4, 200, '')): spot('dressing', x, 0, z, ry, 'stand', o)
 lamp('shade', 15.0, 2.895, 33.7, 'dressing', 1300, 2550, 6, drop=.6, shadow=True)
 St.room = 'dressing2'
 with on('dressing2', 'E', 38.6): sofa('sofa_02', 0, -.44, 0, 2, 'dressing2', .92)

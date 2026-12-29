@@ -1,3 +1,3 @@
 #!/bin/bash
 # Signs the form and wakes up, then does what follows:  tour.sh desk step step ...
-m=$1; shift; cd "$(dirname "$0")/.." && exec bash Tools/t.sh $m ready world "say:tap New tour" wait:6 "say:tapn 19" wait:1 "say:tap Sign" wait:22 "$@"
+m=$1; shift; cd "$(dirname "$0")/.." && exec bash Tools/t.sh $m ready heap:title world heap:world "say:tap New tour" wait:6 heap:form "say:tapn 19" wait:1 "say:tap Sign" wait:22 heap:awake "$@"

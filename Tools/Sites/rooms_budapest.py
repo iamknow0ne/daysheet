@@ -216,7 +216,7 @@ St.room = 'resto'; view((15.8, 1.65, 32.2), (19.4, .7, 25.4), 16)
 for x, z, ry in ((19.95, 26.2, 90), (19.95, 31.0, 90), (17.6, 32.35, 0)):
     with at(x, 0, z, ry): put('tub', 0, 0, .0, 0, room='resto'); [spot('resto', dx, 0, -.44, 0, 'sit') for dx in (-.42, .42)]
 put('industrial_coffee_table', 18.7, 0, 26.2, 90, (.8, 1, .8), room='resto'); put('CoffeeTable_01', 18.6, 0, 31.0, 90, (.8, .85, .8), room='resto'); coffee_mess(18.7, 26.2, size('industrial_coffee_table')[1] + .004, 33, 6, .26); coffee_mess(18.6, 31.0, .445, 34, 6, .26)
-dining(17.6, 28.6, 0, 6, table='wooden_table_02', chairs=['painted_wooden_chair_01', 'chair_cafe', 'painted_wooden_chair_02', 'SchoolChair_01', 'chair_cafe2'], tw=2.3, seed=15)
+dining(17.6, 28.6, 0, 6, table='wooden_table_02', chairs=['painted_wooden_chair_01', 'chair_cafe', 'painted_wooden_chair_01', 'SchoolChair_01', 'chair_cafe2'], tw=2.3, seed=15)
 [spot('resto', x, 0, 25.15, 180, 'stand', 'breakfast lunch dinner snack hang meeting') for x in (16.3, 17.0, 17.7)]
 things([('plates', 16.3, 24.33, 0), ('chafe_veg', 17.0, 24.33, 0), ('bowls', 17.7, 24.33, 0)], 1.012, room='resto')
 with on('resto', 'W', 30.6):

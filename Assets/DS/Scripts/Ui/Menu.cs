@@ -19,7 +19,7 @@ namespace DS
 
         // ---- the stack
         static void Push(string name, Action<RectTransform> draw) { if (names.Contains(name)) return; if (pages.Count == 0) { held = Tour.paused; if (Tour.world != null) Tour.paused = true; if (Phone.Up) Phone.Lower(); if (Talk.Open) Talk.End(); } pages.Add(draw); names.Add(name); Redraw(true); }
-        public static void Back() { if (pages.Count == 0) return; string n = names[names.Count - 1]; if (n == "title") return; if (n == "create" && Create.Back()) return; if (n == "diary") { CloseDiary(); return; } Pop(); }
+        public static void Back() { if (pages.Count == 0) return; string n = names[names.Count - 1]; if (n == "title" || n == "later") return; if (n == "create" && Create.Back()) return; if (n == "diary") { CloseDiary(); return; } Pop(); }
         static void Pop() { if (pages.Count == 0) return; pages.RemoveAt(pages.Count - 1); names.RemoveAt(names.Count - 1); if (pages.Count == 0) { K.Empty(it.root); Tour.paused = held; } else Redraw(true); Ev.Sound?.Invoke("paper"); }
         public static void CloseAll() { pages.Clear(); names.Clear(); Create.Close(); K.Empty(it.root); Tour.paused = false; }
         internal static void Redraw(bool fresh = false)
@@ -67,6 +67,22 @@ namespace DS
 
         // ---- the end of the day
         public static void Diary(World w, Person me) { var d = DS.Diary.Write(w, me); Push("diary", r => { Dim(r, .82f); d.Draw(r, CloseDiary); }); }
+        // ---- October. A last sheet on a last door.
+        public static void Later(Road road, bool stay = true) => Push("later", r =>
+        {
+            Dim(r, .9f); var l = Endings.Of(road); string P(Duo d) => d.In(Say.french); float w = 1560, col = (w - 130 - 60) / 2; var p = new Paper(r, 0, 0, w, 1030, -.35f, 65); p.y = 30; p.Say(T("October", "Octobre"), K.Big, 96, Paper.Ink, -10, -4); p.Say(T("Where everybody is now", "Où en est tout le monde"), K.PrintB, 22, Paper.Grey, 10); p.Rule(4, 14); float top = p.y; int half = (l.Count + 1) / 2;
+            for (int c = 0; c < 2; c++)
+            {
+                float y = top; foreach (var x in l.Skip(c * half).Take(half))
+                {
+                    float left = p.edge + c * (col + 60); var n = K.Text(p.at, x.who.Short, K.PrintB, 20, Paper.Ink, left, y, 130, 26, TextAlignmentOptions.Left, false); var t = K.Text(p.at, P(x.line), K.Print, 17.5f, Paper.Ink, left + 112, y + 1, col - 112, 0); y += Mathf.Max(28, t.rectTransform.sizeDelta.y) + 3;
+                    if (x.close != 1 && x.close != 0) { var h = K.Text(p.at, x.close > 1 ? T("You two still write. Mostly at three in the morning.", "Vous vous écrivez encore. Surtout à trois heures du matin.") : T("You'd both cross the road.", "Vous changeriez de trottoir, tous les deux."), K.Pen, 23, Paper.Ball, left + 112, y - 4, col - 112, 0); y += h.rectTransform.sizeDelta.y; } y += 9;
+                }
+                p.y = Mathf.Max(p.y, y);
+            }
+            p.y = Mathf.Max(p.y + 4, 800); p.Rule(1.5f, 12); p.Say(P(Endings.You(road)), K.Pen, 29, Paper.Ball, 4); p.Say(P(Endings.Next(road)), K.Print, 19.5f, Paper.Ink, 0);
+            void B(string s, float x, Action did) { var b = K.Box(p.at, s, x, p.h - 62, 250, 44); K.Text(b, s, K.PrintB, 21, Paper.Ink, 0, 0, 250, 44, TextAlignmentOptions.Center, false); Paper.Mark(b, did); } if (stay) B(T("Stay at home a while", "Rester un peu à la maison"), w - 65 - 520, Pop); B(T("Back to the door", "Retour à la porte"), w - 65 - 250, () => { CloseAll(); Title(); });
+        });
         static void CloseDiary() { if (pages.Count == 0) return; Pop(); Ui.Fire(Ui.Said_.DiaryClosed); }
         internal static Coroutine Run(IEnumerator e) => it.StartCoroutine(e);
     }

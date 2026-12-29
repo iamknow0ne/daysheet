@@ -119,7 +119,7 @@ Material:
     - _Glow: {r: 0, g: 0, b: 0, a: 0}
     - _Smo: {r: 0.05, g: 0.3, b: 1, a: 0}
     - _Tint: {r: 2.11339, g: 2.25865, b: 2.38043, a: 0.3}
-    - _Wear: {r: 0.8, g: 0.8, b: 0.9, a: 0}
+    - _Wear: {r: 0.5, g: 0.32, b: 0.7, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &981732547381670382

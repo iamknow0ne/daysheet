@@ -41,7 +41,7 @@ i12 = src2.index('def nplate('); i13 = src2.index("for q in (('pl_fr0'"); exec(s
 for q in (('pl_de4', 'DD·AB 2718', (240, 240, 234), K_, 'D'), ('pl_de5', 'LI·SE 440', (240, 240, 234), K_, 'D'), ('pl_de6', 'KA·RL 1715', (240, 240, 234), K_, 'D'), ('pl_de7', 'S·WB 3006', (240, 240, 234), K_, 'D'), ('pl_cz1', '7AH 4418', (240, 240, 234), K_, 'CZ'), ('pl_at0', 'W·27183 K', (240, 240, 234), K_, 'A'), ('pl_at1', 'W·5702 LR', (240, 240, 234), K_, 'A'), ('pl_hu0', 'AE KL-418', (240, 240, 234), K_, 'H'), ('pl_hu1', 'NRT-706', (240, 240, 234), K_, 'H'), ('pl_it0', 'GX 418 RT', (240, 240, 234), K_, 'I'), ('pl_it1', 'FB 902 KM', (240, 240, 234), K_, 'I'), ('pl_gb0', 'HX19 KPD', (240, 240, 234), K_, ''), ('pl_gb1', 'BK68 TLN', (240, 200, 30), K_, ''), ('pl_lu0', 'KF 4182', (244, 190, 20), K_, 'L'), ('pl_lu1', 'RB 7706', (244, 190, 20), K_, 'L')): nplate(*q)
 # ---- walls painted from pavement to roof
 import math
-def mural(n, w, h, fn, mw): im, d = new(w, h); fn(im, d); put(n, wear(im, .45, len(items)), mw, 146)
+def mural(n, w, h, fn, mw): im, d = new(w, h); fn(im, d); put(n, wear(im, .10, len(items)), mw, 146)
 def octo(im, d):
     d.rectangle((0, 0, 1499, 1199), fill=(18, 70, 110, 255)); [d.arc((x, y, x + 180, y + 90), 200, 340, fill=(60, 140, 170, 255), width=9) for y in range(20, 1200, 90) for x in range(-60 + (y // 90 % 2) * 90, 1500, 180)]
     for i in range(8):

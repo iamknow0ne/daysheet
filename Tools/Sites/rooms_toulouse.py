@@ -156,7 +156,7 @@ with on('office', 'E', 21.35): office_set(1.6, 22)
 # the mother's kitchen: everybody at her table
 St.room = 'resto'
 with on('resto', 'W', 26.4): kitchen_line(2.9, True, True, 24, 'steel')
-dining(13.1, 24.35, 90, 6, tw=2.4, table='wooden_table_02', chairs=['painted_wooden_chair_01', 'chair_cafe', 'dining_chair_02', 'chair_cafe2'], seed=31, ccol='none'); dining(13.1, 26.75, 90, 4, tw=1.7, table='wooden_table_02', chairs=['painted_wooden_chair_01', 'chair_cafe', 'chair_cafe2'], seed=32, ccol='none')
+dining(13.0, 24.8, 90, 6, tw=2.4, table='wooden_table_02', chairs=['painted_wooden_chair_01', 'chair_cafe', 'dining_chair_02', 'chair_cafe2'], seed=31, ccol='none'); dining(13.0, 26.87, 90, 4, tw=1.7, table='wooden_table_02', chairs=['painted_wooden_chair_01', 'chair_cafe', 'chair_cafe2'], seed=32, ccol='none')
 [spot('resto', x, 0, z, r, 'stand', 'breakfast lunch dinner snack hang meeting') for x, z, r in ((11.7, 25.4, 260), (11.7, 26.2, 270), (11.8, 27.2, 270), (12.0, 23.0, 200))]
 with on('resto', 'S', 11.4):
     with obj('buffetm'): box('timber_dark', 0, 0, -.22, 1.7, .92, .40, .008); box('marble', 0, .92, -.23, 1.8, .04, .48, .008)
@@ -173,7 +173,7 @@ with obj('reams', col='box'):                                                   
 sign('papier', 11.2, 2.2, 31.294, (0, 0, -1), 1.5)
 with on('dressing', 'E', 29.75): sofa('sofa_03', 0, -.52, 0, 3, s=.84)
 with on('dressing', 'S', 12.4): mirror_table(0, 2.8, 2)
-with on('dressing', 'N', 13.0): sofa('sofa_02', 0, -.44, 0, 2, s=.86)
+with on('dressing', 'N', 12.45): sofa('sofa_02', 0, -.44, 0, 2, s=.86)
 put('CoffeeTable_01', 13.0, 0, 29.8, 0, (.62, .85, .7), room='dressing'); coffee_mess(13.0, 29.8, .445, 121, 5, .2)
 with on('dressing', 'W', 30.5): snack_table(0, 1.1, seed=59)
 for x, z, ry, o in ((10.85, 30.2, -90, 'snack water beer coffee'), (10.85, 30.65, -90, 'water beer snack coffee'), (10.9, 29.1, 80, 'warmup stretch call_home'), (11.8, 29.9, 100, '')): spot('dressing', x, 0, z, ry, 'stand', o)

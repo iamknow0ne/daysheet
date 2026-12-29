@@ -14,4 +14,10 @@ if [ -z "$(git rev-parse -q --verify refs/published || true)" ]; then
   git ls-tree -r -l $tree | while IFS=$'\t' read -r meta path; do set -- $meta; printf '%s %s 0\t%s\n' $1 $3 "$path" >> .git/publish.list.$n; sum=$((sum+$4)); [ $sum -gt 500000000 ] && { n=$((n+1)); sum=0; }; true; done
   for l in $(ls .git/publish.list.* | sort -t. -k4 -n); do git update-index --index-info < $l; t=$(git write-tree); [ $t = $tree ] || step $t "Day Sheet, part $(( ${l##*.} + 1 ))"; done
 fi
+# The same for a later push with much in it: what changed goes up in portions, the last step makes the tree complete.
+if [ -n "$(git rev-parse -q --verify refs/published || true)" ]; then
+  export GIT_INDEX_FILE="$PWD/.git/publish.part"; rm -f "$GIT_INDEX_FILE" .git/publish.new.*; git read-tree refs/published; sum=0; n=0
+  while IFS=$'\t' read -r meta path; do set -- $meta; [ "$2" = 000000 ] && continue; z=$(git cat-file -s $4); printf '%s %s 0\t%s\n' $2 $4 "$path" >> .git/publish.new.$n; sum=$((sum+z)); [ $sum -gt 400000000 ] && { n=$((n+1)); sum=0; }; true; done < <(git diff-tree -r --no-renames refs/published $tree)
+  if [ $n -gt 0 ]; then for k in $(seq 0 $((n-1))); do git update-index --add --index-info < .git/publish.new.$k; t=$(git write-tree); step $t "$1 (part $((k+1)))"; done; fi
+fi
 step $tree "$1"; echo PUSHED

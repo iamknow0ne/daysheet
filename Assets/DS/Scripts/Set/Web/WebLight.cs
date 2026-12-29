@@ -25,7 +25,7 @@ namespace DS
         public static float Glow => Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.35f, .8f, Daylight.Night));
     }
 
-    // The eye of the browser version. There is no meter for the finished picture, so it reads the baked light in front of it and opens or closes slowly, by the same rule as on the Mac.
+    // The eye of the browser version: opens and closes slowly, by the same rule as on the Mac. It goes by WebMeter; until that has seen something (the first moment in a new town), it feels its way through the baked light in front of it.
     public class WebEye : MonoBehaviour
     {
         public static WebEye It; public static float ev = 6, fixedEv = float.NaN; static readonly Vector4[] L = new Vector4[12], inA = new Vector4[4], inB = new Vector4[4]; float to = 6; bool first = true; Camera cam; int look;
@@ -34,7 +34,7 @@ namespace DS
         WebLight town, bus;
 
         public static WebEye On(Camera c) { if (It != null) return It; It = c.gameObject.AddComponent<WebEye>(); return It; }
-        void Awake() { It = this; cam = GetComponent<Camera>(); RenderPipelineManager.beginCameraRendering += Before; Noise(); Empty(); } void OnDestroy() { RenderPipelineManager.beginCameraRendering -= Before; if (It == this) It = null; }
+        WebMeter meter; void Awake() { It = this; meter = WebMeter.Make(); cam = GetComponent<Camera>(); RenderPipelineManager.beginCameraRendering += Before; Noise(); Empty(); } void OnDestroy() { RenderPipelineManager.beginCameraRendering -= Before; meter?.Dispose(); if (It == this) It = null; }
 
         // Smooth noise for dirt, wear and wet ground: r one step a texel, g four octaves of it, both without a seam.
         static void Noise()
@@ -59,7 +59,7 @@ namespace DS
             var site = Site.Now; for (int i = 0; i < 4; i++) { bool on = site != null && site.indoor != null && i < site.indoor.Length; inA[i] = on ? site.indoor[i].min : Vector3.one * 9999; inB[i] = on ? site.indoor[i].max : Vector3.one * 9999; } Shader.SetGlobalVectorArray(InA, inA); Shader.SetGlobalVectorArray(InB, inB);
             var h = town != null ? town.hall : new Bounds(Vector3.one * 9999, Vector3.zero); Shader.SetGlobalVector(Hal, h.min); Shader.SetGlobalVector(Hbl, h.max);
             var p = cam.transform.position; bool inHall = h.Contains(p); show = Mathf.MoveTowards(show, inHall ? WebAir.show : 0, Time.deltaTime * 2); Shader.SetGlobalVector(Shw, new Vector4(WebAir.show, WebAir.smoke, 0, 0)); Shader.SetGlobalVector(Fogi, new Vector4(WebAir.fill.r, WebAir.fill.g, WebAir.fill.b, show));
-            Peek(p, cam.transform, first ? Looks : 3); if (--look <= 0) { look = 4; to = Mathf.Lerp(Meter(p, cam.transform.forward), WebAir.ev, show); } if (first && Time.timeSinceLevelLoad > .5f) { ev = to; first = false; } float speed = to < ev ? 1.4f : 3f; ev = Mathf.Lerp(ev, to, 1 - Mathf.Exp(-speed * Time.deltaTime)); if (!float.IsNaN(fixedEv)) ev = fixedEv;
+            meter?.Fetch(); bool sees = !first && Time.unscaledTime - WebMeter.At < 1.5f; if (!sees) Peek(p, cam.transform, first ? Looks : 3); if (--look <= 0) { look = 4; to = Mathf.Lerp(Meter(p, cam.transform.forward), WebAir.ev, show); } if (first && Time.timeSinceLevelLoad > .5f) { ev = to; first = false; } float speed = to < ev ? 1.4f : 3f; ev = Mathf.Lerp(ev, to, 1 - Mathf.Exp(-speed * Time.deltaTime)); if (!float.IsNaN(fixedEv)) ev = fixedEv;
         }
         float show;
 
@@ -79,7 +79,7 @@ namespace DS
         float Back(Vector3 p, Vector3 n) { if (bus != null && bus.volume != null && bus.volume.Has(p - bus.transform.position)) return Sum(bus, p, n, BusLight.Set(p - bus.transform.position), true); if (town != null && town.volume != null) return Sum(town, p, n, Where(p), false); return VenueLights.Lum(Daylight.Sky) * .3f; }
         float Meter(Vector3 p, Vector3 f)
         {
-            System.Array.Copy(seen, order, Looks); System.Array.Sort(order); float sum = 0; int from = Looks / 4, to_ = Looks - 2; for (int i = from; i < to_; i++) sum += order[i]; float mean = sum / (to_ - from); nits = Mathf.Pow(2, mean); float e = eyes.Evaluate(Mathf.Clamp(mean + 3, -6, 16)), extra = 0; var v = VenueLights.It;
+            float mean; if (!first && Time.unscaledTime - WebMeter.At < 1.5f) mean = WebMeter.Read; else { System.Array.Copy(seen, order, Looks); System.Array.Sort(order); float sum = 0; int from = Looks / 4, to_ = Looks - 2; for (int i = from; i < to_; i++) sum += order[i]; mean = sum / (to_ - from); } nits = Mathf.Pow(2, mean); float e = eyes.Evaluate(Mathf.Clamp(mean + 3, -6, 16)), extra = 0; var v = VenueLights.It;
             if (v != null) foreach (var a in v.airs) { if (a.volume == null) continue; var b = a.volume.GetComponent<BoxCollider>(); if (b != null && b.bounds.Contains(p)) { extra = VenueLights.Ev(a, House.State); break; } } return Mathf.Clamp(e - extra + bias - Daylight.compensation, .2f, 14.5f);
         }
         int Where(Vector3 p) { if (town.hall.Contains(p)) return 2; if (Site.Now != null && Site.Now.indoor != null) foreach (var b in Site.Now.indoor) if (b.Contains(p)) return 1; return 0; }
@@ -91,7 +91,7 @@ namespace DS
         // Every camera has its own eye: the pass photographer's corner far below the world is always lit the same.
         void Before(ScriptableRenderContext c, Camera who)
         {
-            bool studio = who.transform.position.y < -1000; float e = studio ? 8.6f : ev; Shader.SetGlobalVector(Ev, new Vector4(1 / (1.2f * Mathf.Pow(2, e)), e, 0, 0)); Shader.SetGlobalVector(Fli, studio ? new Vector4(95, 100, 108, 1) : Vector4.zero);
+            bool studio = who.transform.position.y < -1000; float e = studio ? 8.6f : ev; if (who == cam) meter?.Ask(cam, e); Shader.SetGlobalVector(Ev, new Vector4(1 / (1.2f * Mathf.Pow(2, e)), e, 0, 0)); Shader.SetGlobalVector(Fli, studio ? new Vector4(95, 100, 108, 1) : Vector4.zero);
         }
     }
 }

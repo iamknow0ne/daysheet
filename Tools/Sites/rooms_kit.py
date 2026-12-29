@@ -408,7 +408,7 @@ def outside_of(rects, x0, x1, z0, z1):
     return out
 def finish_site():
     """Works out what each room throws back, who sees whose lamps, and writes the meshes and the list of things."""
-    sp = Plan.spec; ex = St.extra; lum = {}; airs = []; sights = []; ids = []
+    true_shapes(); sp = Plan.spec; ex = St.extra; lum = {}; airs = []; sights = []; ids = []
     for l in ex['lights']: lum.setdefault(l['room'], {}).setdefault(l['group'], 0); lum[l['room']][l['group']] += l['lumen']
     for r in Plan.rooms:
         if r.id not in ids: ids.append(r.id)
@@ -449,11 +449,33 @@ def write_own_mats():
     rows = {k: v for k, v in MATS.items() if k not in KNOWN}; f = OUT + '/Mesh/mats.json'; keep = [m for m in (json.load(open(f))['mats'] if os.path.exists(f) else []) if m['name'] not in rows]      # what another house added stays
     json.dump(dict(mats=keep + [dict(name=k, tex=v.get('tex', ''), size=list(v['size']) if isinstance(v.get('size'), (list, tuple)) else [v.get('size', 1)] * 2, tint=v['tint'], smooth=v['smooth'], metal=v.get('metal', 0), alpha=v.get('alpha', ''), opacity=v.get('opacity', 1), emit=v.get('emit', []), emit_tex=v.get('emit_tex', False), dbl=v.get('double', False), bump=v.get('bump', 1)) for k, v in rows.items()]), open(OUT + '/Mesh/mats.json', 'w'))
 LEAST = dict(stage=11, wings=5, mons=2, pit=20, tiers=15, foh=3, hallbar=6, bar=4, resto=14, kitchen=2, merch=4, corridor=6, dressing=9, dressing2=6, office=3, shower=1, wc_back=2, wc_public=5, stairs=5, box=2, door=4)
+def true_shapes():
+    """One box round several posts would be a wall: what fills less than .6 of its bounds collides by its own shape."""
+    out = []
+    for n, g in St.own:
+        for x in St.nodes:
+            if x['m'] != n or x['col'] != 'box' or x['kind'] or '_window' in n: continue
+            lo, hi = g.bounds(); full = float(np.prod(np.maximum(hi - lo, .02))); v = 0.
+            for ch in g.by.values():
+                for V, _, _, F in ch: a, b, c = V[F[:, 0]] - lo, V[F[:, 1]] - lo, V[F[:, 2]] - lo; v += float(np.einsum('ij,ij->i', a, np.cross(b, c)).sum()) / 6
+            if abs(v) / full < .6: x['col'] = 'mesh'; out.append(n.split('_', 1)[-1])
+    if out: print('TRUE SHAPES', len(out), ', '.join(sorted(set(k.rstrip('0123456789_') for k in out))))
+def seats():
+    """Looks down in front of everybody who sits: there should be a seat under them and, where there is a table, its edge .25 to .45 m ahead."""
+    dg = bpy.context.evaluated_depsgraph_get(); sc = bpy.context.scene; bad = []; n = 0
+    def top(x, y, z, up): ok, loc, *_ = sc.ray_cast(dg, Vector((x, z, y + up)), Vector((0, 0, -1)), distance=up + .2); return loc[2] - y if ok else -9
+    for s in St.extra['spots']:
+        if s['pose'] != 'sit': continue
+        n += 1; x, y, z = s['p']; a = math.radians(s['ry']); fx, fz = math.sin(a), math.cos(a); own = top(x, y, z, .72); edge = next((d for d in np.arange(.02, .84, .02) if .58 < top(x + fx * d, y, z + fz * d, 1.15) < .95), None)
+        if not .28 < own < .66: bad.append('%s seat %.2f at %.1f %.1f' % (s['place'], own, x, z))
+        elif edge is not None and not .22 <= edge <= .48: bad.append('%s edge %.2f at %.1f %.1f' % (s['place'], edge, x, z))
+    print('SEATS %d, not right %d' % (n, len(bad)), '| ' + '; '.join(bad[:14]) if bad else '')
 def verify():
     """Counts places, and looks for people who would stand inside a table."""
     n = {}
     for s in St.extra['spots']: n[s['place']] = n.get(s['place'], 0) + 1
     zs = {z['place'] for z in St.extra['zones']}; few = ['%s %d/%d' % (k, n.get(k, 0), v) for k, v in LEAST.items() if n.get(k, 0) < v]; print('SPOTS', 'too few: ' + ', '.join(few) if few else 'all there', '| no zone:', [k for k in LEAST if k not in zs] or 'none')
+    seats()
     boxes = []
     for x in St.nodes:
         if x['col'] != 'box' or x['m'] not in LIB: continue

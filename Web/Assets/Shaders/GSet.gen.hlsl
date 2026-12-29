@@ -3,6 +3,11 @@
 #ifndef DS_GROUNDS
 #define DS_GROUNDS
 #include "DSSet.gen.hlsl"
+// set by Daylight.cs: the light of the sky on something level. DSSet.hlsl does not know it, so it is declared here, once
+#ifndef DS_SKYLIGHT
+#define DS_SKYLIGHT
+float4 _DSSkyLight;
+#endif
 float2 gslope(float2 p) { const float e = .35; return float2(dnoise(p + float2(e, 0)) - dnoise(p - float2(e, 0)), dnoise(p + float2(0, e)) - dnoise(p - float2(0, e))) / (2 * e); }
 // Smo: x how rough the water is, y how fast it drifts (metres a second along Wear.xy), z smoothness. vertex colour r: near a wall, where the scum gathers
 void SurfWater_float(float3 POS, float3 NRM, float4 VC, float4 Tint, float4 Wear, float4 Smo, out float3 oAlb, out float3 oN, out float Metal, out float Smooth, out float AO, out float3 Emis, out float Alp)

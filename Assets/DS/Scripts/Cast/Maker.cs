@@ -8,7 +8,7 @@ using UnityEngine.Rendering;
 namespace DS.Cast
 {
     // Turns a Look into meshes. The arithmetic can run on any thread (Cut); only Sew touches Unity objects.
-    public static class Maker
+    public static partial class Maker       // MakerWeb.cs: how the browser sews, with a tenth of the memory
     {
         public const int BasePoints = 19158; public static float refHead;
         static Kit kit; static Vector3[] points; static readonly Dictionary<string, int> slider = new Dictionary<string, int>(); static int[] tAt, tI, jAt, jI; static float[] tD, tK, jW; static readonly Dictionary<string, Part> parts = new Dictionary<string, Part>(); static readonly Dictionary<string, (int[] p, int[] i, float[] w, Vector3[] o)> eyes = new Dictionary<string, (int[], int[], float[], Vector3[])>(); static string[] tails;
@@ -108,6 +108,10 @@ namespace DS.Cast
         // how this part moves with each expression
         static void Moves(Cloth c, Part p, Vector3[] P, Vector3[] N)
         {
+#if !DS_HDRP
+            MovesLean(c, p, P, N); return;
+#pragma warning disable 162
+#endif
             var b = c.face; if (b.dv == null) { b.dv = new Vector3[Faces.Length][]; b.dn = new Vector3[Faces.Length][]; } var (at, n) = b.own[b.own.Count - 1]; if (n == 0) return; float s = c.shape.bodyScale;
             for (int f = 0; f < Faces.Length; f++)
             {
@@ -121,7 +125,12 @@ namespace DS.Cast
         // ---------- Unity objects ----------
         public static Mesh Sew(Buffers b, Shape s, string name, bool rigid)
         {
-            if (b.pos.Count == 0) return null; var m = new Mesh { name = name, indexFormat = IndexFormat.UInt32, hideFlags = HideFlags.DontSave }; var bp = Enumerable.Range(0, Rig.Count).Select(i => Matrix4x4.TRS(s.joint[i], s.bind[i], Vector3.one).inverse).ToArray();
+            if (b.pos.Count == 0) return null;
+#if !DS_HDRP
+            return SewLean(b, s, name, rigid);
+#pragma warning disable 162
+#endif
+             var m = new Mesh { name = name, indexFormat = IndexFormat.UInt32, hideFlags = HideFlags.DontSave }; var bp = Enumerable.Range(0, Rig.Count).Select(i => Matrix4x4.TRS(s.joint[i], s.bind[i], Vector3.one).inverse).ToArray();
             if (rigid) { var k = bp[Rig.Head]; for (int i = 0; i < b.pos.Count; i++) { b.pos[i] = k.MultiplyPoint3x4(b.pos[i]); b.nor[i] = k.MultiplyVector(b.nor[i]); Vector4 t = k.MultiplyVector(b.tan[i]); t.w = 1; b.tan[i] = t; } }
             m.SetVertices(b.pos); m.SetNormals(b.nor); m.SetUVs(0, b.uv0); m.SetUVs(1, b.uv1); m.SetUVs(2, b.uv2); m.SetColors(b.col); if (!rigid) { m.boneWeights = b.bone.ToArray(); m.bindposes = bp; } m.subMeshCount = b.mats.Count; var lod = new List<MeshLodRange[]>();
             for (int i = 0; i < b.mats.Count; i++) { var all = new List<int>(); var r = new MeshLodRange[4]; for (int l = 0; l < 4; l++) { r[l] = new MeshLodRange((uint)all.Count, (uint)b.tri[i][l].Count); all.AddRange(b.tri[i][l]); } lod.Add(r); m.SetTriangles(all, i, false); }

@@ -40,7 +40,7 @@ namespace DS.Sim
         void One()
         {
             t++;
-            foreach (var p in people.Values)
+            foreach (var p in people.Values.ToList())
             {
                 if (!p.here) continue;
                 Wear(p);
@@ -97,7 +97,7 @@ namespace DS.Sim
         }
 
         // Is there somewhere they have to be?
-        Item Duty(Person p) => sheet?.items.Where(i => i.act != null && Minute >= i.Start - Lead(p, i) && Minute < i.End && i.Wants(p)).OrderByDescending(i => i.gig).ThenByDescending(i => i.at).FirstOrDefault();
+        Item Duty(Person p) => sheet?.items.Where(i => i.act != null && places[i.place] != null && Minute >= i.Start - Lead(p, i) && Minute < i.End && i.Wants(p)).OrderByDescending(i => i.gig).ThenByDescending(i => i.at).FirstOrDefault();
         int Lead(Person p, Item i) => (int)((p.traits.drive - .45f) * 14) + (int)(places.Walk(p.place, i.place) / footMinute);          // some come early, some do not
         bool Called(Person p) { var d = Duty(p); return d != null && p.doing != d.id; }
 
@@ -149,7 +149,7 @@ namespace DS.Sim
                 if (x.Has("staff") && p.party != Party.House && p.party != Party.Promoter) continue;
                 if (x.zone == "bus" ? !p.sleepsOnBus : rolling && p.sleepsOnBus) continue;            // the bus has left: nobody gets off
                 if (!houseOpen && x.zone != "bus" && x.zone != "street") continue;
-                if (x.zone == "backstage" && (p.party == Party.Crowd)) continue;
+                if (x.zone == "backstage" && (p.party == Party.Crowd)) continue; if (x.zone == "home" && p.party == Party.Local) continue;      /* neighbours do not walk into your kitchen */
                 float c = places.Walk(p.place, x.id) + At(x.id).Count(o => o != p) * 200f / Math.Max(1, x.room) + (At(x.id).Count(o => o != p) >= x.room ? 900 : 0) + R() * 40;
                 if (c < top) { top = c; b = x.id; }
             }
@@ -158,6 +158,7 @@ namespace DS.Sim
 
         public void Start(Person p, Act a, string where, string duty, int length = 0)
         {
+            if (where != null && places[where] == null) where = null;                              // nobody gets off a moving bus
             var was = p.place; if (p.act != null) p.last[p.act] = t; p.act = a.id; p.pose = a.pose; p.doing = duty; p.with = null; int walk = places.Walk(p.place, where);
             if (length <= 0) length = R(a.min, a.max);
             if (where != null && where != p.place) { p.heading = where; p.arrive = t + Math.Max(1, (int)((walk + 30) / footMinute)); p.until = duty != null ? Math.Max(p.arrive + 3, t + length) : p.arrive + length; Moved?.Invoke(p, was); }      // a set ends when it ends, however long the walk to the stage was

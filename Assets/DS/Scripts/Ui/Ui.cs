@@ -29,6 +29,7 @@ namespace DS
         public static void Join(Camera cam) { Boot(); PhoneBody.Attach(cam); }
         public static void ShowTitle() { Boot(); Menu.Title(); }
         public static void ShowDiary() { if (Tour.world != null) Menu.Diary(Tour.world, Tour.me); }
+        public static void ShowLater(bool stay = true) { if (Tour.road != null) Menu.Later(Tour.road, stay); }
         internal enum Said_ { Continue, SaveAndLeave, DiaryClosed, Quit }
         internal static void Fire(Said_ what) { if (what == Said_.Continue) Continue?.Invoke(); else if (what == Said_.SaveAndLeave) SaveAndLeave?.Invoke(); else if (what == Said_.DiaryClosed) DiaryClosed?.Invoke(); else if (Quit != null) Quit(); else Application.Quit(); }
         internal static void Fire(Person p, string band, Love l) => NewTour?.Invoke(p, band, l);

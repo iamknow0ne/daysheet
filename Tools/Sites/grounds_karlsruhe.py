@@ -5,9 +5,10 @@ def clipped(p, seed='0'):
     """a lime tree cut into a box, by order"""
     r = rr(int(seed) + 2); p.cyl((0, -.1, 0), (0, 3.0, 0), .11, 'g_barkd', .09, 8); [p.tube([(0, 2.6, 0), (a * .5, 3.2, b * .5), (a * 1.1, 4.6, b * 1.1)], [.07, .05, .02], 'g_barkd', 5) for a, b in ((1, 1), (-1, 1), (1, -1), (-1, -1), (0, 0))]
     V, F, C = [], [], []
-    for i in range(620):
-        a, b, c = r.uniform(-1.45, 1.45), r.uniform(2.7, 5.1), r.uniform(-1.45, 1.45); k = r.randrange(6); a, b, c = (a if k > 1 else 1.45 * (1 if k else -1) + r.uniform(-.10, .10)), (b if k not in (2, 3) else (5.1 if k == 2 else 2.75) + r.uniform(-.08, .08)), (c if k < 4 else 1.45 * (1 if k == 4 else -1) + r.uniform(-.10, .10)); s = r.uniform(.07, .15); t = r.uniform(0, 6.28); u, v = A((math.cos(t), r.uniform(-.5, .5), math.sin(t))) * s, A((r.uniform(-.6, .6), 1, r.uniform(-.6, .6))) * s; q = A((a, b, c)); n = len(V); V += [tuple(q - u), tuple(q - v), tuple(q + u), tuple(q + v)]; F.append((n, n + 1, n + 2, n + 3)); g = r.uniform(.6, 1.3); C += [(.10 * g, .15 * g, .035 * g, 1)] * 4
-    p.add(V, F, 'g_paint', np.tile((0, .7, .7), (len(V), 1)), 'up', both=True, col=np.array(C), off=(0, 0)); p.sol = [(-.14, .14, 0, 3, -.14, .14)]
+    N = []
+    for i in range(2600):
+        a, b, c = r.uniform(-1.45, 1.45), r.uniform(2.7, 5.1), r.uniform(-1.45, 1.45); k = r.randrange(6); d = r.random() ** 2 * .28; a, b, c = (a if k > 1 else (1.47 - d) * (1 if k else -1)), (b if k not in (2, 3) else (5.12 - d if k == 2 else 2.72 + d)), (c if k < 4 else (1.47 - d) * (1 if k == 4 else -1)); s = r.uniform(.045, .085); q = A((a, b, c)); t = A([r.gauss(0, 1) for _ in range(3)]); t /= np.linalg.norm(t); o = A(((k < 2) * np.sign(a), (k in (2, 3)) * np.sign(b - 3.9), (k > 3) * np.sign(c))) + A([r.gauss(0, .5) for _ in range(3)]); o /= np.linalg.norm(o) + 1e-6; u = np.cross(o, t); u /= np.linalg.norm(u) + 1e-6; w = np.cross(u, o); n = len(V); V += [tuple(q - w * s), tuple(q + u * s * .55 + o * s * .2), tuple(q + w * s * 1.1), tuple(q - u * s * .55 + o * s * .2)]; F.append((n, n + 1, n + 2, n + 3)); g = r.uniform(.55, 1.25) * (1 - d * 1.8); C += [(.075 * g, .125 * g, .028 * g, 1)] * 4; N += [tuple(o)] * 4
+    V_ = np.array(N); p.add(V, F, 'g_paint', V_, 'up', both=True, col=np.array(C), off=(0, 0)); p.sol = [(-.14, .14, 0, 3, -.14, .14)]
 def palace(p, x, z, ry):
     """yellow, symmetrical, with an octagonal tower in the very middle"""
     Y = dict(col=(.74, .56, .24)); m = 'g_stucco3'; w = dict(col=(.86, .82, .70))

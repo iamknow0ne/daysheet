@@ -22,7 +22,7 @@ PW = 'white_plaster'; DW = dict(W=PW, E=PW, S=PW, N=PW)
 room('stairhall', 12.2, 15.3, 32.4, 36.4, F, 4.4, dict(W='pista', E='pista', S='pista', N='pista'), 'tile_red', 'ceil_white', None, ('p_green', .05), .5, 'corridor', 'corridor', ev=.15, shut=True)
 room('corridor', 10.4, 12.0, 32.4, 45.6, F, LC, dict(W=PW, E=PW, S='pista', N='pista'), None, 'ceil_white', None, ('p_green', 1.2), .5, 'corridor', 'corridor', ev=.15)
 room('office', 15.5, 17.6, 32.4, 36.4, 0, 2.5, PW, 'lino_warm', 'ceil_white', 'oak', None, .58, 'office', 'small', .3, ev=.1)
-room('resto', 12.2, 17.6, 36.6, 41.8, F, LC, dict(W='pista', E='pista', S='pista', N='pista'), 'tile_red', 'ceil_white', None, ('lacquer', 1.1), .48, 'resto', 'small', ev=.2)
+room('resto', 12.2, 17.6, 36.6, 41.8, F, LC, dict(W='pista', E='pista', S='pista', N='pista'), 'tile_red', 'ceil_white', None, ('lacquer', 1.1), .62, 'resto', 'small', ev=.2)
 room('kitchen', 12.2, 17.6, 42.0, 45.6, F, LC, 'tile_white', 'tile_floor', 'ceil_white', None, None, .62, 'kitchen', 'small', ev=.2)
 room('corridor', 10.4, 11.95, 34.2, 45.6, UP_, 4.4, dict(DW, N='p_ox'), 'lino_red', 'ceil_white', None, ('p_green', 1.2), .5, 'corridor', 'corridor', ev=.15, name='corridor_u')
 room('wc_back', 10.4, 11.95, 32.4, 34.0, UP_, 4.3, 'tile_green', 'tile_floor', 'ceil_white', None, None, .5, 'wc_back', 'small', .8)
@@ -233,7 +233,7 @@ for x, y, z, ry, p in ((11.7, F, 36.9, 270, 'lean'), (10.75, F, 39.4, 90, 'lean'
 # the dumplings
 St.room = 'resto'; view((12.7, .45, 37), (16.5, -.4, 41.6), 16)
 with at(0, F, 0):
-    for x, z in ((14.0, 38.3), (16.2, 38.3), (14.6, 40.25)): dining(x, z, 0, 4, table='foldtable', chair='chair_cafe', tw=1.6, seed=int(x * 7))
+    for x, z in ((14.0, 38.4), (16.2, 38.4), (14.6, 40.12)): dining(x, z, 0, 4, table='foldtable', chair='chair_cafe', tw=1.6, seed=int(x * 7), cdist=.28)
     dining(16.75, 40.25, 90, 2, table='bistro_wood', chair='chair_cafe', seed=4)
 [spot('resto', x, F, 41.25, 0, 'stand', 'breakfast lunch dinner snack hang meeting') for x in (13.6, 14.3, 15.0)]
 with at(0, F + .985, 0): things([('plates', 13.5, 41.9, 0), ('bowls', 13.8, 41.9, 0), ('chafe_chicken', 14.6, 41.9, 0)], 0, room='resto')
@@ -243,7 +243,7 @@ with on('resto', 'S', 13.3):
 [spot('bar', x, F, z, r, p, 'coffee beer water snack', (13.3, F + 1.1, 36.6)) for x, z, r, p in ((12.6, 37.3, 180, 'lean'), (13.1, 37.3, 180, 'stand'), (13.6, 37.3, 180, 'stand'), (14.55, 36.95, 250, 'lean'))]
 zone('bar', 12.2, 14.8, F - .1, LC, 36.6, 37.55, 'small')
 with obj('restowall', col='none', shadow=False): sign('menu', 12.206, F + 1.75, 40.6, (1, 0, 0), .55); sign('dump', 15.75, F + 1.62, 41.794, (0, 0, -1), .34, -2); sign('tv6', 15.2, F + 1.85, 36.606, (0, 0, 1), .001)
-for x, z in ((14.0, 38.3), (16.2, 38.3), (14.6, 40.25), (16.7, 40.25)): lamp('shade', x, LC - .005, z, 'resto', 700, 2600, 4.5, drop=.5, shadow=x == 14.6, s=.8)
+for x, z in ((14.0, 38.3), (16.2, 38.3), (14.6, 40.25), (16.7, 40.25)): lamp('shade', x, LC - .005, z, 'resto', 1500, 2550, 6.5, drop=.5, shadow=x == 14.6, s=.8)
 St.room = 'kitchen'
 with on('kitchen', 'N', 14.6): kitchen_line(4.2, True, True, 12)
 with on('kitchen', 'S', 14.3): put('kit_table', 0, 0, -.37, 0); things([('stockpot', -.4, -.38, 0), ('salad', .1, -.38, 0), ('wooden_cutting_board', .5, -.36, 6)], .91)

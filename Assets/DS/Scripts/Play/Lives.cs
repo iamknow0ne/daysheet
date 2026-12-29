@@ -26,7 +26,7 @@ namespace DS
         void Update()
         {
             // While somebody waits for your answer, the day waits too.
-            if (w == null || Tour.paused) return; bool asked = Tour.road.story.now != null; carry += Time.deltaTime * (asked ? .2f : Tour.speed) / Tour.secondsPerMinute; int n = Mathf.Min((int)carry, 40); carry -= n;
+            if (w == null || Tour.paused || Sites.Between) return; bool asked = Tour.road.story.now != null; carry += Time.deltaTime * (asked ? .2f : Tour.speed) / Tour.secondsPerMinute; int n = Mathf.Min((int)carry, 40); carry -= n;
             for (int i = 0; i < n; i++) { Tour.road.Step(); Doings.Tick(); Flow.It?.Minute(); if (Doings.Now == null && Tour.speed > 1 && Flow.It != null && !Flow.It.waiting) Tour.speed = 1; }
             foreach (var p in w.people.Values) if (!p.isPlayer && !bodies.ContainsKey(p.id)) { var n_ = Body(p); bodies[p.id] = n_; n_.gameObject.SetActive(p.here); if (p.here) Snap(p); break; }      /* the crew of the next house, one a frame */
             foreach (var p in w.people.Values) if (!p.isPlayer && bodies.TryGetValue(p.id, out var a) && a.gameObject.activeSelf != p.here) { a.gameObject.SetActive(p.here); if (p.here) Snap(p); else Leave(p); }
@@ -55,7 +55,9 @@ namespace DS
         }
 
         // Another town: every place is another place now.
-        public void Rehome() { foreach (var s in at.Values) if (s != null) s.user = null; at.Clear(); foreach (var id in bodies.Keys.Where(k => !w.people.ContainsKey(k)).ToList()) { if (bodies[id] != null) Destroy(bodies[id].gameObject); bodies.Remove(id); gone.Remove(id); } foreach (var p in w.people.Values) { if (p.isPlayer || !p.here) continue; if (p.heading != null) { p.place = p.heading; p.heading = null; } if (bodies.ContainsKey(p.id)) Snap(p); } }
+        // Those whose house we have left are taken off the stage, or every town would leave ten bodies behind.
+        public void Bury() { foreach (var id in bodies.Keys.Where(k => !w.people.ContainsKey(k)).ToList()) { if (bodies[id] != null) Destroy(bodies[id].gameObject); bodies.Remove(id); gone.Remove(id); if (at.TryGetValue(id, out var s)) { if (s != null) s.user = null; at.Remove(id); } } }
+        public void Rehome() { foreach (var s in at.Values) if (s != null) s.user = null; at.Clear(); Bury(); foreach (var p in w.people.Values) { if (p.isPlayer || !p.here) continue; if (p.heading != null) { p.place = p.heading; p.heading = null; } if (bodies.ContainsKey(p.id)) Snap(p); } }
 
         static bool Has(string place) => Spot.All.Any(s => s.place == place);
         // Where somebody goes who leaves what we can see, and where they come back from.

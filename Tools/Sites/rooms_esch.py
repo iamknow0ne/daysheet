@@ -177,10 +177,10 @@ def drapes(x0, x1, z, m, seed):
         w = x1 - x0 + 1.3; box(m, z - .05, 2.46, (x0 + x1) / 2, .16, .26, w, .03); [lathe('goldp', [(0, 0), (.016, .02), (.012, .07), (0, .08)], z - .13, 2.38, x0 - .6 + i * .11, 6) for i in range(int(w / .11))]; box('goldp', z - .135, 2.46, (x0 + x1) / 2, .012, .025, w, .003); [tube('goldp', [(z - .02, 1.05, a - .32), (z - .12, .98, a), (z - .02, 1.05, a + .32)], .014, 7, .06) for a in (x0 - .22, x1 + .22)]
 St.room = 'dressing'; drapes(39.55, 41.45, 19.5, 'heavy', 3)
 with on('dressing', 'E', 40.5): sofa('sofa_03', 0, -.72, 0, 3, s=.92)
-with on('dressing', 'S', 18.0): mirror_table(0, 2.6, 2)
-with on('dressing', 'N', 18.2): sofa('sofa_02', 0, -.44, 0, 2, s=.9)
+with on('dressing', 'S', 17.55): mirror_table(0, 2.5, 2)
+with on('dressing', 'N', 17.9): sofa('sofa_02', 0, -.44, 0, 2, s=.9)
 put('CoffeeTable_01', 17.6, 0, 40.55, 90, (.62, .85, .7), room='dressing', col='none'); coffee_mess(17.6, 40.55, size('CoffeeTable_01')[1] * .85, 201, 5, .2)
-with on('dressing', 'N', 16.55): snack_table(0, 1.1, seed=97)
+with on('dressing', 'N', 16.5): snack_table(0, .95, seed=97)
 for x, z, ry, o in ((16.3, 41.35, 0, 'snack water beer coffee'), (16.85, 41.35, 0, 'water beer snack coffee'), (16.6, 40.3, 60, 'warmup stretch call_home'), (17.0, 39.9, 100, '')): spot('dressing', x, 0, z, ry, 'stand', o)
 sign('lettre', 19.594, 1.55 + .1, 42.0, (-1, 0, 0), .26, 2) if False else sign('lettre', 19.28, 1.55, 42.294, (0, 0, -1), .30, 2); lamp('globe', 17.7, 2.795, 40.5, 'dressing', 1400, 2600, 6, drop=.55, shadow=True)
 St.room = 'dressing2'; drapes(43.1, 44.9, 19.5, 'heavy2', 5)

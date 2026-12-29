@@ -41,7 +41,7 @@ namespace DS
         static void Cam() { foreach (var c in FindObjectsByType<Camera>(FindObjectsSortMode.None)) if (c != Camera.main && c.targetTexture == null) c.enabled = false; }
 
         // Five in the morning: the page of the day that ends, then the next city.
-        int paged = -1; void Page(Stop s) { if (paged == Tour.world.Day) return; paged = Tour.world.Day; setPlayed = checkPlayed = false; SaveFile.Write(true); Ui.ShowDiary(); }
+        int paged = -1; void Page(Stop s) { if (paged == Tour.world.Day) return; paged = Tour.world.Day; setPlayed = checkPlayed = false; SaveFile.Write(true); if (Flow.It.Gone || s.kind == "festival" || Tour.road.After > 1) return; Ui.ShowDiary(); }      /* at home nobody writes a diary */
 
         void Update()
         {

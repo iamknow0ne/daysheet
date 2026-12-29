@@ -27,7 +27,7 @@ namespace DS
 
         void Update()
         {
-            if (Tour.paused) return; float dt = Time.deltaTime; if (!locked) Turn(dt);
+            if (Tour.paused || Sites.Between) return; float dt = Time.deltaTime; if (!locked) Turn(dt);
             if (Keys.view.WasPressedThisFrame() && !locked) eyes = eyes == Eyes.First ? Eyes.Shoulder : Eyes.First;
             if (seat != null) { if (!locked && (Keys.back.WasPressedThisFrame() || Keys.Move.sqrMagnitude > .5f)) Rise(); }
             else Walk(dt);

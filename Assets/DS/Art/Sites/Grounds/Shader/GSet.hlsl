@@ -29,7 +29,8 @@ void SurfGPane_float(float3 POS, float3 NRM, float4 UV, float4 VC, float4 Tint, 
 #if DS_PREVIEW
     oAlb = Tint.rgb; oN = NRM; Metal = 0; Smooth = .9; AO = 1; Emis = 0; Alp = 1;
 #else
-    float3 gN = normalize(NRM), V = -normalize(POS - _WorldSpaceCameraPos), T = normalize(cross(float3(0, 1, 0), gN)); float id = frac(VC.r * 7.31 + VC.g * 3.17 + Room.w), id2 = frac(id * 17.31), id3 = frac(id * 91.7), id4 = frac(id * 53.13), id5 = frac(id * 31.37); bool shop = Room.z > .5; float2 p = UV.xy; float3 d = float3(dot(-V, T), -V.y, max(dot(-V, -gN), .02));
+    float3 gN = normalize(NRM), V = -normalize(POS - _WorldSpaceCameraPos), T = abs(gN.y) > .98 ? float3(1, 0, 0) : normalize(cross(float3(0, 1, 0), gN));      // a pane's upper or lower edge has no sideways: one such pixel in the mirror probe whitened a whole town
+    float id = frac(VC.r * 7.31 + VC.g * 3.17 + Room.w), id2 = frac(id * 17.31), id3 = frac(id * 91.7), id4 = frac(id * 53.13), id5 = frac(id * 31.37); bool shop = Room.z > .5; float2 p = UV.xy; float3 d = float3(dot(-V, T), -V.y, max(dot(-V, -gN), .02));
     float3 size = shop ? float3(4.6, 3.1, Room.y) : float3(3.4, 2.75, Room.y), q = float3(p.x + (shop ? 0 : (id2 - .5) * 1.2), p.y + (shop ? .5 : .55), 0); float dx = abs(d.x) < 1e-4 ? 1e-4 : d.x, dy = abs(d.y) < 1e-4 ? 1e-4 : d.y, tx = ((dx > 0 ? size.x * .5 : -size.x * .5) - q.x) / dx, ty = ((dy > 0 ? size.y : 0) - q.y) / dy, tz = size.z / d.z, t = min(tx, min(ty, tz)); float3 r = q + d * t;
     float3 c = lerp(float3(.42, .36, .28), id2 < .4 ? float3(.26, .32, .30) : id2 < .7 ? float3(.44, .28, .20) : float3(.44, .42, .38), id3), face = float3(0, 0, -1);
     if (t == ty) { c = dy > 0 ? float3(.55, .53, .50) : float3(.16, .10, .06) * (.7 + .5 * dnoise(float2(r.x * 9, r.z * 1.2))); face = float3(0, dy > 0 ? -1 : 1, 0); }

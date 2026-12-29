@@ -16,7 +16,7 @@ namespace DS.WebEd
     public static class BuildWeb
     {
         const string Made = "Assets/Made/Files/", Scene = "Assets/Scenes/Game.unity";
-        public static void Run() { var a = Environment.GetCommandLineArgs(); Setup.Run(); bool ok = true; if (!a.Contains("-ds.pageonly")) ok = Packets(); if (ok && !a.Contains("-ds.packetsonly")) ok = Page(a.Contains("-ds.dev")); if (!ok) EditorApplication.Exit(4); }
+        public static void Run() { var a = Environment.GetCommandLineArgs(); Setup.Run(); bool ok = true; if (!a.Contains("-ds.pageonly")) { ok = Packets(a.Contains("-ds.phone")); if (a.Contains("-ds.phone")) { EditorUserBuildSettings.webGLBuildSubtarget = WebGLTextureSubtarget.DXT; if (!ok) EditorApplication.Exit(4); return; } } if (ok && !a.Contains("-ds.packetsonly")) ok = Page(a.Contains("-ds.dev")); if (!ok) EditorApplication.Exit(4); }
 
         // One scene with nothing in it but an eye.
         public static void Stage()
@@ -28,11 +28,11 @@ namespace DS.WebEd
         }
 
         // Which files travel together. The names inside are the ones the scripts ask for ("Show/Gear/Guitar7").
-        static bool Packets()
+        static bool Packets(bool phone)
         {
-            string to = "Build/packets"; Directory.CreateDirectory(to); var l = new List<AssetBundleBuild>(); void Add(string name, params string[] what) { var f = what.SelectMany(w => Directory.Exists(Made + w) ? Directory.GetFiles(Made + w, "*", SearchOption.AllDirectories) : File.Exists(Made + w) ? new[] { Made + w } : new string[0]).Where(x => !x.EndsWith(".meta") && !x.EndsWith(".DS_Store")).Select(x => x.Replace('\\', '/')).ToArray(); if (f.Length == 0) return; l.Add(new AssetBundleBuild { assetBundleName = name, assetNames = f, addressableNames = f.Select(x => Path.ChangeExtension(x.Substring(Made.Length), null)).ToArray() }); }
-            Add("cast", "Cast"); Add("bus", "Set/Bus.prefab"); Add("show", "Show/Gear", "Show/Mat", "Show/Fx", "Show/Shots", "Show/Bed", "Show/Music"); Add("paris", "Set/Street.prefab", "Set/Venue.prefab", "Play/Nav.asset"); if (Directory.Exists(Made + "Sites")) foreach (var f in Directory.GetFiles(Made + "Sites", "*.prefab")) { string id = Path.GetFileNameWithoutExtension(f); Add(id, "Sites/" + id + ".prefab", "Sites/" + id + "_nav.asset"); }
-            var m = BuildPipeline.BuildAssetBundles(to, l.ToArray(), BuildAssetBundleOptions.UncompressedAssetBundle | BuildAssetBundleOptions.StrictMode, BuildTarget.WebGL); if (m == null) { Debug.Log("WEB packets FAILED"); return false; } foreach (var b in l) Debug.Log("WEB packet " + b.assetBundleName + " " + (new FileInfo(to + "/" + b.assetBundleName).Length / 1048576f).ToString("0.0") + " MB"); return true;
+            EditorUserBuildSettings.webGLBuildSubtarget = phone ? WebGLTextureSubtarget.ASTC : WebGLTextureSubtarget.DXT; string to = phone ? "Build/phone" : "Build/packets"; Directory.CreateDirectory(to); var l = new List<AssetBundleBuild>(); void Add(string name, params string[] what) { var f = what.SelectMany(w => Directory.Exists(Made + w) ? Directory.GetFiles(Made + w, "*", SearchOption.AllDirectories) : File.Exists(Made + w) ? new[] { Made + w } : new string[0]).Where(x => !x.EndsWith(".meta") && !x.EndsWith(".DS_Store")).Select(x => x.Replace('\\', '/')).ToArray(); if (f.Length == 0) return; l.Add(new AssetBundleBuild { assetBundleName = name, assetNames = f, addressableNames = f.Select(x => Path.ChangeExtension(x.Substring(Made.Length), null)).ToArray() }); }
+            Add("cast", "Cast/small.asset", "Cast/crowd.asset"); Add("wear", "Cast/parts", "Cast/kit.bytes", "Cast/motion.bytes"); if (phone) { var c = l[0]; for (int i = 0; i < c.assetNames.Length; i++) { string q = c.assetNames[i].Replace(Made, Goods.Phone); if (File.Exists(q)) c.assetNames[i] = q; } l[0] = c; } Add("bus", "Set/Bus.prefab"); Add("show", "Show/Gear", "Show/Mat", "Show/Fx", "Show/Shots", "Show/Bed", "Show/Music"); Add("paris", "Set/Street.prefab", "Set/Venue.prefab", "Play/Nav.asset"); if (Directory.Exists(Made + "Sites")) foreach (var f in Directory.GetFiles(Made + "Sites", "*.prefab")) { string id = Path.GetFileNameWithoutExtension(f); Add(id, "Sites/" + id + ".prefab", "Sites/" + id + "_nav.asset"); }
+            var m = BuildPipeline.BuildAssetBundles(to, l.ToArray(), BuildAssetBundleOptions.UncompressedAssetBundle | BuildAssetBundleOptions.StrictMode, BuildTarget.WebGL); if (m == null) { Debug.Log("WEB packets FAILED"); return false; } foreach (var b in l) Debug.Log("WEB packet " + (phone ? "for phones " : "") + b.assetBundleName + " " + (new FileInfo(to + "/" + b.assetBundleName).Length / 1048576f).ToString("0.0") + " MB"); return true;
         }
 
         static bool Page(bool dev)

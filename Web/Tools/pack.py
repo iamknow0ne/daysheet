@@ -5,10 +5,10 @@ from concurrent.futures import ThreadPoolExecutor
 W = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); os.chdir(W); S = 'Site'; MOST = 90 << 20; M = '../Assets/DS/'; V = time.strftime('%Y%m%d%H%M')
 def pack(a, b):
     """a file, gzipped, in as many parts as it needs; what has not changed since last time is not packed again"""
-    os.makedirs('Build/zip', exist_ok=True); note = 'Build/zip/' + os.path.basename(b) + '.json'; st = os.stat(a); key = [st.st_size, st.st_mtime_ns]
+    Z = 'Build/zip/' + ('phone/' if '/phone/' in b else ''); os.makedirs(Z, exist_ok=True); note = Z + os.path.basename(b) + '.json'; st = os.stat(a); key = [st.st_size, st.st_mtime_ns]
     try:
         j = json.load(open(note))
-        if j['key'] == key and all(os.path.exists('Build/zip/' + n) for n in j['names']): return [shutil.copy('Build/zip/' + n, os.path.join(os.path.dirname(b), n)) and n for n in j['names']], j['size']
+        if j['key'] == key and all(os.path.exists(Z + n) for n in j['names']): return [shutil.copy(Z + n, os.path.join(os.path.dirname(b), n)) and n for n in j['names']], j['size']
     except (OSError, ValueError, KeyError): pass
     c = zlib.compressobj(9, zlib.DEFLATED, 31); n = k = 0; names = []; out = None; base = os.path.basename(b)
     with open(a, 'rb') as f:
@@ -17,23 +17,26 @@ def pack(a, b):
             while z:
                 if out is None or n >= MOST:
                     if out: out.close()
-                    names.append(base + (f'.{k}' if k else '')); out = open('Build/zip/' + names[-1], 'wb'); k += 1; n = 0
+                    names.append(base + (f'.{k}' if k else '')); out = open(Z + names[-1], 'wb'); k += 1; n = 0
                 p = z[:MOST - n]; out.write(p); n += len(p); z = z[len(p):]
             if not d: break
-    out.close(); size = sum(os.path.getsize('Build/zip/' + q) for q in names); json.dump(dict(key=key, names=names, size=size), open(note, 'w')); return [shutil.copy('Build/zip/' + q, os.path.join(os.path.dirname(b), q)) and q for q in names], size
+    out.close(); size = sum(os.path.getsize(Z + q) for q in names); json.dump(dict(key=key, names=names, size=size), open(note, 'w')); return [shutil.copy(Z + q, os.path.join(os.path.dirname(b), q)) and q for q in names], size
 if __name__ == '__main__':
-    shutil.rmtree(S, ignore_errors=True); [os.makedirs(S + d) for d in ('/game', '/packets', '/page', '/licences')]; open(S + '/.nojekyll', 'w').close(); src = 'Build/web/Build'; j = {'first': 0, 'packets': {}, 'sizes': {}}; jobs = []
+    shutil.rmtree(S, ignore_errors=True); [os.makedirs(S + d) for d in ('/game', '/packets', '/phone', '/page', '/licences')]; open(S + '/.nojekyll', 'w').close(); src = 'Build/web/Build'; j = {'first': 0, 'packets': {}, 'phone': {}, 'sizes': {}}; jobs = []
     for f in sorted(os.listdir(src)):
         e = f.split('.', 1)[1]; k = {'data': 'data', 'wasm': 'code', 'framework.js': 'framework', 'loader.js': 'loader'}.get(e)
         if k: jobs.append((k, f'{src}/{f}', f'{S}/game/daysheet.{e}.gz'))
     for f in sorted(os.listdir('Build/packets')):
         if '.' not in f and f != 'packets': jobs.append(('packet ' + f, 'Build/packets/' + f, f'{S}/packets/{f}.gz'))
+    for f in sorted(os.listdir('Build/phone')) if os.path.isdir('Build/phone') else []:
+        if '.' not in f and f != 'phone': jobs.append(('phone ' + f, 'Build/phone/' + f, f'{S}/phone/{f}.gz'))
     with ThreadPoolExecutor(4) as ex: done = list(ex.map(lambda q: pack(q[1], q[2]), jobs))
     for (k, a, b), (names, size) in zip(jobs, done):
         d = os.path.basename(os.path.dirname(b)); l = [d + '/' + n for n in names]; print(f'{k:16s} {os.path.getsize(a) / 1e6:7.1f} -> {size / 1e6:6.1f} MB')
         if k.startswith('packet '): j['packets'][k[7:]] = l; j['sizes'][k[7:]] = size
+        elif k.startswith('phone '): j['phone'][k[6:]] = l
         else: j[k] = l; j['first'] += size
-    json.dump(j, open(S + '/files.json', 'w')); print(f'first picture after {j["first"] / 1e6:.1f} MB, form with people after {(j["first"] + j["sizes"].get("cast", 0)) / 1e6:.1f} MB, Paris playable after {(j["first"] + sum(j["sizes"].get(n, 0) for n in ("cast", "bus", "show", "paris"))) / 1e6:.1f} MB')
+    json.dump(j, open(S + '/files.json', 'w')); print(f'first picture after {j["first"] / 1e6:.1f} MB, form with people after {(j["first"] + j["sizes"].get("cast", 0) + j["sizes"].get("wear", 0)) / 1e6:.1f} MB, Paris playable after {(j["first"] + sum(j["sizes"].get(n, 0) for n in ("cast", "wear", "bus", "show", "paris"))) / 1e6:.1f} MB')
     open(S + '/index.html', 'w').write(open('Assets/WebGLTemplates/DaySheet/index.html').read().replace("V='0'", f"V='{V}'"))
     from fontTools import subset
     F = M + 'Art/Ui/Fonts/'; fonts = json.load(open('Tools/page/fonts.json'))

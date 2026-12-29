@@ -132,7 +132,7 @@ with obj('blacks', room='wings', col='none'):
 with obj('wingblack', room='wings', col='box'): box('void', -5.4, 1.2, 40.33, 2.5, 2.3, .03, 0)
 with obj('wingblack', room='wings', col='box'): box('void', 8.3, 1.2, 40.33, 4.4, 2.3, .03, 0)
 for i in range(11): put('barrier', XC - 5.0 + i, 0, 38.8, 0, room='hall')
-for z in (24.6, 27.4, 32.0, 34.8): put('bench_wood', X1 - .45, 0, z, 90, (1.5, 1, 1), room='hall'); [spot('tiers', X1 - .5, 0, z + d, 270, 'sit', '', (XC, 2.6, 43)) for d in (-.5, .5)]
+for z in (24.6, 27.4, 32.0, 34.8): put('bench_wood', X1 - .45, 0, z, 90, (1.5, 1, 1), room='hall'); [spot('tiers', X1 - .45, 0, z + d, 270, 'sit', '', (XC, 2.6, 43)) for d in (-.5, .5)]
 for x, z in ((C0, 24.5), (C1, 24.5), (C1, 28.7), (C1, 32.9)):                     # a round table grows around every other column
     with obj('coltable', col='box'): cyl('timber_dark', x, 1.06, z, .46, .05, 32, .01); cyl('blk_metal', x, 1.0, z, .20, .06, 20)
     put('beer', x + .3, 1.11, z - .1, 0, room='hall', col='none')

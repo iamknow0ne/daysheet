@@ -13,7 +13,7 @@ TEXTURE3D(_DSTv0); TEXTURE3D(_DSTv1); TEXTURE3D(_DSTv2); TEXTURE3D(_DSTv3); TEXT
 float4 _DSWeather, _DSNight, _DSBus, _DSLm[16], _DSBunk[16];
 #endif
 float DSLum(float3 c) { return dot(c, float3(.2126, .7152, .0722)); }
-bool DSIn(float3 p, float4 a, float4 b) { return all(p > a.xyz) && all(p < b.xyz); }
+float DSIn(float3 p, float4 a, float4 b) { float3 u = step(a.xyz, p) * step(p, b.xyz); return u.x * u.y * u.z; }
 
 struct Surf { float3 alb, N, emis; float metal, smooth, ao, alpha, wrap, spec; };
 struct V2F
@@ -27,24 +27,25 @@ struct V2F
     UNITY_VERTEX_INPUT_INSTANCE_ID
 };
 
-// What hangs in the air at a point. Returns which set of rooms it belongs to: 0 outside, 1 rooms, 2 hall, 3 the bus
-int DSAir(float3 P, out float3 amb, out float3 grad, out float sky)
+// What hangs in the air at a point. Returns which set of rooms it belongs to: 0 outside, 1 rooms, 2 hall, 3 the bus.
+// Which set it is stays a float, worked out without a branch: whole numbers set inside an if get lost on the way to GLSL, and people in a room were lit by the sun.
+float DSAir(float3 P, out float3 amb, out float3 grad, out float sky)
 {
     if (_DSFlat.w > .5) { amb = _DSFlat.rgb; grad = float3(0, .35, .25); sky = 0; return 1; }
-    float3 b = (P - _DSBvA.xyz) * _DSBvB.xyz, t = (P - _DSTvA.xyz) * _DSTvB.xyz; float4 a, x, y, z; float4 l[4]; int set = 0;
-    if (all(b > 0) && all(b < 1))
+    float3 b = (P - _DSBvA.xyz) * _DSBvB.xyz, t = (P - _DSTvA.xyz) * _DSTvB.xyz; float4 a, x, y, z, l0, l1, l2, l3; float3 bi = step(0, b) * step(b, 1), ti = step(0, t) * step(t, 1);
+    float inBus = bi.x * bi.y * bi.z, inTown = ti.x * ti.y * ti.z, hall = DSIn(P, _DSHallA, _DSHallB), room = saturate(DSIn(P, _DSInA[0], _DSInB[0]) + DSIn(P, _DSInA[1], _DSInB[1]) + DSIn(P, _DSInA[2], _DSInB[2]) + DSIn(P, _DSInA[3], _DSInB[3])), part = max(room, hall * 2);
+    if (inBus > .5)
     {
         a = SAMPLE_TEXTURE3D_LOD(_DSBv0, sampler_DSTv0, b, 0); x = SAMPLE_TEXTURE3D_LOD(_DSBv1, sampler_DSTv0, b, 0); y = SAMPLE_TEXTURE3D_LOD(_DSBv2, sampler_DSTv0, b, 0); z = SAMPLE_TEXTURE3D_LOD(_DSBv3, sampler_DSTv0, b, 0);
-        float3 q = P - _DSBus.xyz; int d = q.y < 2.18 ? 4 : q.x > 4.8 ? 8 : 0; l[0] = _DSLm[d]; l[1] = _DSLm[d + 1]; l[2] = _DSLm[d + 2]; l[3] = 0; set = 3; sky = 0;
+        float3 q = P - _DSBus.xyz; float down = step(q.y, 2.18), rear = (1 - down) * step(4.8, q.x), up = 1 - down - rear; l0 = _DSLm[0] * up + _DSLm[4] * down + _DSLm[8] * rear; l1 = _DSLm[1] * up + _DSLm[5] * down + _DSLm[9] * rear; l2 = _DSLm[2] * up + _DSLm[6] * down + _DSLm[10] * rear; l3 = 0; part = 3; sky = 0;
     }
-    else if (all(t > 0) && all(t < 1))
+    else if (inTown > .5)
     {
         a = SAMPLE_TEXTURE3D_LOD(_DSTv0, sampler_DSTv0, t, 0); x = SAMPLE_TEXTURE3D_LOD(_DSTv1, sampler_DSTv0, t, 0); y = SAMPLE_TEXTURE3D_LOD(_DSTv2, sampler_DSTv0, t, 0); z = SAMPLE_TEXTURE3D_LOD(_DSTv3, sampler_DSTv0, t, 0);
-        if (DSIn(P, _DSHallA, _DSHallB)) set = 2; else for (int i = 0; i < 4; i++) if (DSIn(P, _DSInA[i], _DSInB[i])) set = 1;
-        l[0] = _DSL[set * 4]; l[1] = _DSL[set * 4 + 1]; l[2] = _DSL[set * 4 + 2]; l[3] = _DSL[set * 4 + 3]; sky = set == 0 ? saturate(a.x * 1.3) : 0;
+        float s0 = step(part, .5), s2 = step(1.5, part), s1 = 1 - s0 - s2; l0 = _DSL[0] * s0 + _DSL[4] * s1 + _DSL[8] * s2; l1 = _DSL[1] * s0 + _DSL[5] * s1 + _DSL[9] * s2; l2 = _DSL[2] * s0 + _DSL[6] * s1 + _DSL[10] * s2; l3 = _DSL[3] * s0 + _DSL[7] * s1 + _DSL[11] * s2; sky = s0 * saturate(a.x * 1.3);
     }
     else { amb = _DSL[0].rgb * .5; grad = float3(0, .6, 0); sky = .7; return 0; }
-    amb = a.x * l[0].rgb + a.y * l[1].rgb + a.z * l[2].rgb + a.w * l[3].rgb; float4 w = float4(DSLum(l[0].rgb), DSLum(l[1].rgb), DSLum(l[2].rgb), DSLum(l[3].rgb)); grad = float3(dot(x, w), dot(y, w), dot(z, w)) / max(dot(a, w), 1e-5); return set;
+    amb = a.x * l0.rgb + a.y * l1.rgb + a.z * l2.rgb + a.w * l3.rgb; float4 w = float4(DSLum(l0.rgb), DSLum(l1.rgb), DSLum(l2.rgb), DSLum(l3.rgb)); grad = float3(dot(x, w), dot(y, w), dot(z, w)) / max(dot(a, w), 1e-5); return part;
 }
 
 float3 DSSkyAt(float3 d) { float up = saturate(d.y); float3 c = lerp(_DSSkyM.rgb, _DSSkyT.rgb, pow(up, .55)); return lerp(_DSSkyB.rgb, c, smoothstep(-.12, .02, d.y)); }
@@ -91,7 +92,7 @@ V2F DSVertPlace(APlace v)
 #endif
     o.grad = float4(clamp(g, -1.4, 1.4), 1);
 #ifdef DS_LOOSE
-    o.amb = float4(a * max(.1, 1 + dot(g, o.N.xyz)), s); o.grad.w = 1; int set = DSAir(o.P, a, g, s); o.N.w = set;       // things that move: doors, curtains, gear
+    o.amb = float4(a * max(.1, 1 + dot(g, o.N.xyz)), s); o.grad.w = 1; o.N.w = DSAir(o.P, a, g, s);       // things that move: doors, curtains, gear
 #endif
     return o;
 }

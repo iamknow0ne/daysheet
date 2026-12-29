@@ -153,7 +153,7 @@ with obj('bannister', col='mesh'):                                              
 with obj('stairwall', col='none', shadow=False): [sign('poster%d' % i, X1 - .006, F / 2 + y, z, (-1, 0, 0), .5, r) for i, y, z, r in ((0, 1.6, 2.9, 1), (4, 1.7, 3.6, -1), (3, 2.5, 5.0, 1), (1, 3.0, 5.8, 0))]; sign('mind', 5.106, F / 2 + 1.6, 3.2, (1, 0, 0), .46)
 lamp('globe', 6.35, 7.595, 4.6, 'foyer', 1700, 2450, 8, drop=1.7, shadow=True); St.room = 'lobby'; lamp('globe', 3.6, 3.595, 5.2, 'foyer', 1200, 2450, 6, drop=.8, shadow=True); put(relit('bulkhead_x', 'foyer', 2500), 6.3, 3.595, 7.8, 0, 1, room='stairfoot', col='none', rx=-90); light('stairfoot', 'point', 6.3, 2.9, 7.8, 'foyer', 500, 2500, 4)
 with on('lobby', 'W', 6.95): box_set('box', 1.3, z=-.88)
-zone('box', 2.3, 4.0, -.1, 3.4, 5.9, 8.2, 'small'); sign('box', 2.306, 2.3, 6.95, (1, 0, 0), .7); put('exit', 4.0, 2.55, 2.46, 180, room='lobby', col='none'); sign('up', 4.894, 2.0, 6.6, (-1, 0, 0), .62); sign('pub', 2.306, 2.45, 4.3, (1, 0, 0), .8); sign('evac', 4.894, 1.6, 5.4, (-1, 0, 0), .34); [sign('poster%d' % i, 4.894, 1.65, z, (-1, 0, 0), .5, r) for i, z, r in ((2, 3.6, 1), (5, 4.3, -1))]; guards(4.0, 2.0, -1, 2.6); print('stair'); redraw()
+zone('box', 2.3, 4.0, -.1, 3.4, 5.9, 8.2, 'small'); sign('box', 2.306, 2.3, 6.95, (1, 0, 0), .7); put('exit', 4.0, 2.55, 2.46, 180, room='lobby', col='none'); sign('up', 4.894, 2.0, 6.6, (-1, 0, 0), .62); sign('pub', 2.306, 2.45, 4.3, (1, 0, 0), .8); sign('evac', 4.894, 1.6, 5.4, (-1, 0, 0), .34); [sign('poster%d' % i, 4.894, 1.65, z, (-1, 0, 0), .5, r) for i, z, r in ((2, 3.6, 1), (5, 4.3, -1))]; guards(4.0, 2.0, -1, 1.3); print('stair'); redraw()
 # ================================================================ the pub
 view((1.4, 1.65, 3.2), (-4, 1.0, 11), 14); St.room = 'resto'
 with obj('pubbeams', col='none'): [box('veneer_red', -2.25, 3.08, z, 8.7, .22, .18, .012) for z in np.arange(4.0, 13.2, 2.1)]
@@ -212,7 +212,7 @@ St.room = 'dressing2'                                                           
 with on('dressing2', 'N', -4.0):
     with obj('kitchenette', col='box'): box('p_mint', 0, 0, -.28, 2.6, .86, .54, .006); box('marble', 0, .86, -.29, 2.66, .035, .60, .006); [box('p_white', -.975 + i * .65, .10, -.556, .61, .70, .016, .004) for i in range(4)]; [cyl('chrome', -.76 + i * .65, .7, -.572, .012, .02, 10, .002, 'z') for i in range(4)]; box('p_mint', 0, 1.45, -.17, 2.6, .62, .34, .006); [box('p_white', -.975 + i * .65, 1.48, -.345, .61, .56, .016, .004) for i in range(4)]
     put('sink', .7, .895, -.06, 0, (.8, .6, .8), col='none'); put('tap', .7, .92, -.06, 0, col='none'); things([('vintage_electric_kettle', -.9, -.28, 30), ('mugs', -.55, -.26, 0), ('mugs', -.25, -.28, 90), ('radio', .15, -.2, 10)], .897); sign('tea', -.6, 1.24, -.004, (0, 0, -1), .4, 1)
-with on('dressing2', 'W', 21.9): sofa('painted_wooden_sofa', 0, -.42, 0, 2, 'dressing2')
+with on('dressing2', 'W', 21.9): put('painted_wooden_sofa', 0, 0, -.42, 0, .84, col='box'); [spot('dressing2', u, 0, -.62, 180, 'sit') for u in (-.45, .45)]
 with on('dressing2', 'S', -4.4): mirror_table(0, 1.9, 1, 'dressing2', kind='plain', lum=500, place='dressing2')
 put('fridge_small', -1.55, 0, 24.05, 0, room='dressing2'); [spot('dressing2', x, 0, z, r, 'stand', o) for x, z, r, o in ((-4.6, 23.2, 0, 'coffee water snack'), (-3.6, 23.2, 0, 'coffee water snack'), (-2.6, 21.6, 260, ''), (-3.4, 20.9, 230, ''))]; lamp('shade', -3.9, 2.695, 21.8, 'dressing2', 1100, 2600, 5.5, drop=.45, shadow=True)
 St.room = 'wc_back'

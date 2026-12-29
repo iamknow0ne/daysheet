@@ -162,18 +162,18 @@ ST.update(
     neustadt=dict(ST['grund'], cols=((.86, .70, .50), (.74, .60, .50), (.62, .66, .60), (.88, .80, .62), (.70, .50, .42), (.58, .56, .54)), floors=(3, 4), tags=True, dorm=.5, balc=.1),
     smichov=dict(ST['czech'], cols=((.95, .88, .68), (.72, .84, .68), (.96, .78, .62), (.88, .90, .84), (.95, .92, .80)), floors=(4, 4), balc=.15, rise=3.4),
     wien=dict(ST['grund'], wall='g_stucco', cols=((.86, .80, .64), (.78, .76, .70), (.90, .84, .72)), floors=(3, 4), dorm=.2),
-    pest=dict(ST['kreuz'], cols=((.52, .46, .38), (.60, .52, .40), (.46, .44, .40), (.64, .50, .36), (.40, .37, .33)), floors=(3, 4), gf=4.6, fh=3.9, win=(1.2, 2.5), kind='cross', around=('ped', 'hood', 'frame'), w=(14., 19.), roof='gable', rise=2.4, balc=.7, dorm=0),
+    pest=dict(ST['kreuz'], cols=((.52, .46, .38), (.60, .52, .40), (.46, .44, .40), (.64, .50, .36), (.40, .37, .33)), floors=(3, 4), gf=4.6, fh=3.9, win=(1.2, 2.5), kind='cross', around=('ped', 'hood', 'frame'), w=(14., 19.), roof='gable', rise=2.4, balc=.7, dorm=0, scar=9, figures=True),
     allgaeu=dict(ST['swiss'], cols=((.97, .95, .90), (.95, .88, .72), (.90, .92, .88)), floors=(1, 2), rise=4.2, w=(9., 12.)),
     mars=dict(wall='g_stucco3', cols=((.96, .90, .78), (.94, .78, .58), (.90, .66, .50), (.96, .86, .64), (.88, .82, .74)), painted=0, pc=(), w=(6.5, 10.), floors=(2, 4), gf=3.2, fh=2.95, win=(.95, 1.75), kind='small', around=('frame', None), shut=0, roof='gable', rm=('g_tiles',), rise=1.7, dorm=0, doors=((.10, .055, .03), (.03, .10, .14), (.05, .09, .06)), dk=('panel', 'planks'), band=False, deep=9.5, shutters=((.16, .34, .42), (.28, .40, .32), (.42, .40, .34), (.10, .20, .34))),
-    toul=dict(wall='g_brickd', cols=((1.0, .60, .46), (.98, .54, .42), (.94, .62, .50), (1.0, .68, .54)), painted=.12, pc=((.94, .84, .74), (.92, .72, .62)), w=(5.5, 9.), floors=(2, 3), gf=3.4, fh=3.0, win=(1.0, 1.95), kind='fr', around=('lintel', 'key', 'frame'), shut=0, roof='gable', rm=('g_tiles',), rise=1.6, dorm=0, doors=((.14, .30, .40), (.10, .06, .04), (.20, .26, .30)), dk=('panel', 'planks'), band=True, deep=10., shutters=((.40, .56, .66), (.34, .50, .62), (.52, .62, .64))),
-    bord=dict(wall='g_stucco3', cols=((.94, .84, .64), (.90, .80, .60), (.96, .88, .70), (.84, .74, .56), (.70, .64, .54)), painted=0, pc=(), w=(7., 11.), floors=(2, 3), gf=4.0, fh=3.5, win=(1.15, 2.35), kind='fr', around=('ped', 'key', 'hood'), shut=0, roof='mansard', rm=('g_slate',), rise=2.4, dorm=.6, doors=((.05, .10, .08), (.03, .05, .10), (.12, .03, .03), (.04, .04, .04)), dk=('panel', 'oval'), band=True, deep=10., balc=.6),
+    toul=dict(wall='g_brickp', cols=((1.0, .98, .96), (.96, .86, .82), (.92, .96, .96), (1.0, .92, .84)), painted=.12, pc=((.94, .84, .74), (.92, .72, .62)), w=(5.5, 9.), floors=(2, 3), gf=3.4, fh=3.0, win=(1.0, 1.95), kind='fr', around=('lintel', 'key', 'frame'), shut=0, roof='gable', rm=('g_tiles',), rise=1.6, dorm=0, doors=((.14, .30, .40), (.10, .06, .04), (.20, .26, .30)), dk=('panel', 'planks'), band=True, deep=10., shutters=((.40, .56, .66), (.34, .50, .62), (.52, .62, .64))),
+    bord=dict(wall='g_stucco3', cols=((.94, .84, .64), (.90, .80, .60), (.96, .88, .70), (.84, .74, .56), (.70, .64, .54)), painted=0, pc=(), w=(7., 11.), floors=(2, 3), gf=4.0, fh=3.5, win=(1.15, 2.35), kind='fr', around=('ped', 'key', 'hood'), shut=0, roof='mansard', rm=('g_slate',), rise=2.4, dorm=.6, doors=((.05, .10, .08), (.03, .05, .10), (.12, .03, .03), (.04, .04, .04)), dk=('panel', 'oval'), band=True, deep=10., balc=.6, masks=True),
     brit=dict(wall='g_brickd', cols=((.78, .46, .38), (.70, .40, .33), (.84, .56, .42), (.66, .44, .38)), painted=.16, pc=((.90, .88, .82), (.72, .78, .82), (.86, .78, .66)), w=(4.4, 5.6), floors=(1, 2), gf=3.0, fh=2.8, win=(1.1, 1.7), kind='sash', around=('lintel', 'soldier', 'frame'), shut=0, roof='gable', rm=('g_slate',), rise=2.8, dorm=.12, doors=((.30, .03, .03), (.03, .10, .07), (.03, .06, .16), (.45, .30, .03), (.02, .02, .022)), dk=('panel', 'oval'), band=False, deep=9.),
     lux=dict(wall='g_stucco3', cols=((.94, .78, .66), (.78, .86, .80), (.94, .90, .72), (.80, .84, .92), (.90, .72, .70), (.92, .90, .86)), painted=0, pc=(), w=(5.4, 7.4), floors=(1, 2), gf=3.2, fh=2.95, win=(1.15, 1.75), kind='tilt', around=('frame', 'key'), shut=.45, roof='gable', rm=('g_slate',), rise=2.8, dorm=.5, doors=((.12, .06, .03), (.40, .40, .39), (.05, .08, .06)), dk=('panel', 'glass', 'oval'), band=True, deep=9.),
     fan=dict(ST['block'], cols=((.94, .84, .56), (.92, .88, .76), (.86, .82, .70), (.96, .90, .66)), floors=(3, 3), gf=3.6, fh=3.1, win=(1.15, 1.75), kind='cross', around=('frame',), shut=0, band=True, w=(14., 18.), roof='mansard', rise=2.8, dorm=.5, shutters=((.30, .34, .30), (.38, .30, .22))),
     schwab=dict(ST['block'], cols=((.88, .80, .64), (.80, .74, .66), (.90, .86, .76), (.74, .72, .68)), floors=(2, 4), balc=.5),
     )
 ST.update(
-    lorr=dict(ST['bord'], wall='g_stucco2', cols=((.80, .78, .70), (.72, .71, .66), (.86, .82, .70), (.66, .66, .64)), w=(6.5, 9.5), roof='mansard', rm=('g_slate',), around=('key', 'hood', 'ped'), balc=.35))
+    lorr=dict(ST['bord'], masks=False, wall='g_stucco2', cols=((.80, .78, .70), (.72, .71, .66), (.86, .82, .70), (.66, .66, .64)), w=(6.5, 9.5), roof='mansard', rm=('g_slate',), around=('key', 'hood', 'ped'), balc=.35))
 SHOPC = ((.03, .06, .05), (.10, .02, .02), (.04, .05, .08), (.12, .08, .05), (.02, .02, .022), (.45, .43, .38))
 def shopfront(h, a, b, H_, col, name=None, lit=True, shut=False, awn=None, pane='g_pane_cafe', board=.62, door=None, k=1):
     """glass from knee to lintel, a board with the name, awning, roller shutter. door: x of a glass door"""
@@ -194,9 +194,9 @@ def shopfront(h, a, b, H_, col, name=None, lit=True, shut=False, awn=None, pane=
 def house(name, M, L, style, seed, ground='flat', floors=None, sign_=None, block=None, col=None, roof=None, awn=None, back=False, deep=None, shut=False, doorx=None, **over):
     """one house of a street"""
     s = dict(ST[style], **over); r = random.Random(seed * 31 + 7); p = P('h_' + name, block or 'row_' + name[:2]); h = H(p, M, seed); wm = s['wall']; wc = col or r.choice(s['cols']); paint = not col and r.random() < s['painted']
-    if paint: wm, wc = ('g_brickw' if s['wall'] in ('g_brick', 'g_brickd') else wm), r.choice(s['pc'])
+    if paint: wm, wc = ('g_brickw' if s['wall'] in ('g_brick', 'g_brickd', 'g_brickp') else wm), r.choice(s['pc'])
     j = .92 + .16 * r.random(); wc = c3(wc, j); fl = floors if floors is not None else r.randint(*s['floors']); gf, fh = s['gf'] + r.uniform(-.12, .12), s['fh'] + r.uniform(-.08, .08); ww, wh = s['win']; n = max(1 if L < 4 else 2, int(round(L / (ww + (1.05 if ww < 1.6 else 1.0))))); n = min(n, max(1, int(L / (ww + .45)))); xs = [L * (i + .5) / n for i in range(n)]; top = gf + fl * fh; tc = WHITE if not paint else c3(wc, 1.04); dc = r.choice(s['doors']); ar = r.choice(s['around']); D = deep or s['deep']; fc = WHITE if r.random() < .8 else r.choice(((.30, .18, .10), (.12, .13, .14)))
-    rev = dict(rm='g_trim' if ar in ('harpe', 'frame', 'ped', 'hood') else wm, rc=tc if ar in ('harpe', 'frame', 'ped', 'hood') else wc); seg = s['wall'] in ('g_brick', 'g_brickd') and r.random() < .35 and ar in ('soldier', 'lintel')
+    rev = dict(rm='g_trim' if ar in ('harpe', 'frame', 'ped', 'hood') else wm, rc=tc if ar in ('harpe', 'frame', 'ped', 'hood') else wc); seg = s['wall'] in ('g_brick', 'g_brickd', 'g_brickp') and r.random() < .35 and ar in ('soldier', 'lintel')
     holes = []; gh = []; di = r.choice((0, n - 1)) if doorx is None else doorx
     for k in range(fl):
         hh = wh * (1 if k == 0 or not s['band'] else .92); y = gf + k * fh + (fh - hh) * .52
@@ -238,10 +238,22 @@ def house(name, M, L, style, seed, ground='flat', floors=None, sign_=None, block
     if s.get('balc') and r.random() < s['balc'] + .2:
         for k in range(1 if r.random() < .5 else 0, fl):
             for i in ([n // 2] if n % 2 else [1, n - 2]): balcony(h, xs[i], gf + k * fh + .02, 1.9, .95)
-    rk = roof or s['roof']; dorm = [(x, 1.15) for x in xs if r.random() < s['dorm']] if rk != 'flat' else []; h.roof(L, top, rk, D, s['rise'] * r.uniform(.9, 1.1), r.choice(s['rm']) if rk == 'gable' else 'g_tiles' if r.random() < .6 else 'g_slate', c3((1, 1, 1), r.uniform(.8, 1)), gm=wm if wm in ('g_brick', 'g_brickd', 'g_brickw') else 'gable_w', gc=c3(wc, .85) if wm != 'g_stucco' else (.8, .8, .78), dorm=dorm[:3], chim=2 if L < 10 else 3)
+    rk = roof or s['roof']; dorm = [(x, 1.15) for x in xs if r.random() < s['dorm']] if rk != 'flat' else []; h.roof(L, top, rk, D, s['rise'] * r.uniform(.9, 1.1), r.choice(s['rm']) if rk == 'gable' else 'g_tiles' if r.random() < .6 else 'g_slate', c3((1, 1, 1), r.uniform(.8, 1)), gm=wm if wm in ('g_brick', 'g_brickd', 'g_brickw', 'g_brickp') else 'gable_w', gc=c3(wc, .85) if wm != 'g_stucco' else (.8, .8, .78), dorm=dorm[:3], chim=2 if L < 10 else 3)
     with h.at(): p.quad((0, .003, -.4), (0, .003, .01), (L, .003, .01), (L, .003, -.4), 'g_conc', both=True, col=(.5, .5, .5))      # no hole to look into behind a recessed door
     h.pipe(.12, top - .2, 0 if L < 10 else .0); r.random() < .6 and h.cable(0, L, gf - .3 + r.uniform(-.1, .1), .06); h.dirt_things(L, gh, wc)
     if s.get('tags'): tags(h, L, gh, r, seed)
+    if s.get('scar'):      # plaster that has let go, only where there is wall
+        r3 = random.Random(seed * 7 + 5); all_ = [q[:4] for q in holes] + [q[:4] for q in gh]; done_ = 0
+        for i in range(60):
+            if done_ >= s['scar']: break
+            w, hh = r3.uniform(.35, 1.1), r3.uniform(.3, 1.2); x, y = r3.uniform(w, L - w), r3.uniform(.9, top - 1.4)
+            if any(x + w * .55 > q[0] - .22 and x - w * .55 < q[1] + .22 and y + hh * .55 > q[2] - .22 and y - hh * .55 < q[3] + (.75 if q[2] > .1 else 1.1) for q in all_) or abs(y - gf) < hh * .6 + .15: continue
+            done_ += 1; an = np.linspace(0, 6.283, 15, endpoint=False); q = [r3.uniform(.55, 1.0) for _ in an]
+            with h.at():
+                for k, z, mm, cc in ((1.12, .010, 'g_stucco2', (.42, .38, .32)), (1.0, .016, 'g_brick', (.46, .30, .24))): V = [(x, y, z)] + [(x + math.cos(a) * w * .5 * u * k, y + math.sin(a) * hh * .5 * u * k, z) for a, u in zip(an, q)]; p.add(V, [(0, j + 1, (j + 1) % 15 + 1) for j in range(15)], mm, None, 'box', both=True, col=cc, off=(0, 0))
+    if s.get('masks'): [put('mask.%d' % ((seed + i) % 3), 0, 0, 0, s=.82, M=M @ T((q[0] + q[1]) / 2, q[3] + .27, .05), solid=False, shadow=False) for i, q in enumerate(gh) if not (ground in ('shop', 'garage') and i == 0) and q[3] + .7 < gf]
+    if s.get('figures') and n > 2 and seed % 2 == 0:
+        for i in range(n - 1): (i + seed // 2) % 2 == 0 and put('figure.%d' % (i % 2), 0, 0, 0, M=M @ T((xs[i] + xs[i + 1]) / 2, gf + .62, .03), solid=False)
     if back and gate: backside(M, L, D, top, wm, wc, seed, p)
     elif back: backside(M, L, D, top, wm, wc, seed, p)
     ry = math.degrees(math.atan2(M[0, 2], M[2, 2]))

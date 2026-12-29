@@ -14,8 +14,8 @@ def cs(x, to=300, quiet=False):
     for turn in range(3):
         if os.path.exists(F): os.remove(F)
         ds('hold', '8'); a = ds('cs', 'System.IO.File.WriteAllText("Tools/Sites/tmp/began.txt", ""); string r; try { r = "" + (%s); } catch (System.Exception e) { r = "FAILED " + e; } System.IO.File.WriteAllText("Tools/Sites/tmp/job.txt", r); return "done";' % x, str(to)); s0 = time.time()
-        if 'error' in a.lower() and not os.path.exists(F): quiet or print('the editor says', a[-260:], flush=True); quiet or sys.exit(2); return
-        while not os.path.exists(F) and time.time() - s0 < (8 if 'done' in a or not a else 60): time.sleep(.4)
+        if 'error' in a.lower() and 'timed out' not in a and not os.path.exists(F): quiet or print('the editor says', a[-260:], flush=True); quiet or sys.exit(2); return
+        while not os.path.exists(F) and time.time() - s0 < (170 if 'timed out' in a else 8 if 'done' in a or not a else 60): time.sleep(.4)
         if os.path.exists(F): break
     time.sleep(.2); quiet or print('%4d s' % (time.time() - t), open(F).read()[:1800] if os.path.exists(F) else 'no answer ' + a[-300:], flush=True)
 os.makedirs(P + '/Tools/Sites/tmp', exist_ok=True)
@@ -35,6 +35,9 @@ def job(a):
         finally: cs('DS.Ed.GroundsEye.Shut()'); tick(2)
     elif a and a[0] == 'join':
         for i in a[1:]: cs('DS.Ed.Sites.Join("%s")' % i); cs('DS.Ed.GroundsEye.Lost("%s")' % i)
+    elif a and a[0] == 'mirror':
+        # mirror munich leipzig 690: what the mirror probe of each place sees at that minute
+        for i in a[1:-1]: [(cs('DS.Ed.GroundsEye.Tick()', quiet=True), time.sleep(.5)) for _ in range(2)]; cs('DS.Ed.GroundsEye.Open("%s")' % i); cs('DS.Ed.GroundsEye.Hour(%s, 0)' % a[-1]); time.sleep(.6); [(cs('DS.Ed.GroundsEye.Warm()', quiet=True), time.sleep(.5)) for _ in range(5)]; cs('DS.Ed.GroundsEye.Mirrors()'); cs('DS.Ed.GroundsEye.Shut()')
     elif a and a[0] == 'do':
         for x in a[1:]: cs(x)
 # several jobs in one turn, with a + between them; the editor goes to the others after four minutes at the latest

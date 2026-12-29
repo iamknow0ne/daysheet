@@ -28,13 +28,13 @@ Shader "DS/Skin" {
    V2F Vert(ABody v)
    {
        V2F o = (V2F)0; UNITY_SETUP_INSTANCE_ID(v); Place(v); o.P = TransformObjectToWorld(v.p); o.pos = TransformWorldToHClip(o.P); o.N.xyz = TransformObjectToWorldNormal(v.n); o.T = float4(TransformObjectToWorldDir(v.t.xyz), v.t.w * GetOddNegativeScale()); o.uv = v.uv; o.uv1 = v.uv1; o.uv2 = v.uv2; o.vc = v.c;
-       float3 a, g; float s; int set = DSAir(o.P + o.N.xyz * .08, a, g, s); o.amb = float4(a, s); o.grad = float4(clamp(g, -1.4, 1.4), 0); o.N.w = set; return o;
+       float3 a, g; float s; o.N.w = DSAir(o.P + o.N.xyz * .08, a, g, s); o.amb = float4(a, s); o.grad = float4(clamp(g, -1.4, 1.4), 0); return o;
    }
    float4 Frag(V2F i, bool front : SV_IsFrontFace) : SV_Target
    {
-       Surf s = (Surf)0; s.spec = 1; s.alpha = 1; s.ao = 1; float cut = .5; float3 POS = i.P, NRM = normalize(i.N.xyz), TAN = normalize(i.T.xyz), BIT = cross(NRM, TAN) * i.T.w; float4 VC = i.vc; int ids = (int)(i.N.w + .5);
+       Surf s = (Surf)0; s.spec = 1; s.alpha = 1; s.ao = 1; float cut = .5; float3 POS = i.P, NRM = normalize(i.N.xyz), TAN = normalize(i.T.xyz), BIT = cross(NRM, TAN) * i.T.w; float4 VC = i.vc; float ids = i.N.w;
        float sss; DSSkin_float(POS, NRM, TAN, BIT, i.uv, i.uv1, i.uv2, VC, true, ARR(_HeadA, sampler_HeadA), ARR(_HeadN, sampler_HeadA), ARR(_BodyA, sampler_HeadA), ARR(_BodyN, sampler_HeadA), TWOS(_Region0, sampler_Region0), TWOS(_Region1, sampler_Region0), TWOS(_Pore, sampler_Pore), TWOS(_Stubble, sampler_Pore), TWOS(_Ink, sampler_Pore), _Tone, _Sheet, _Hair, _Beard, _Life, _Sweat, s.alb, s.N, s.smooth, s.ao, s.metal, sss); s.wrap = .55 * sss; s.spec = .7; s.alb = pow(max(s.alb, 1e-4), .96); s.smooth *= .82;
-       return DSShade(s, i, ids == 0 && _DSFlat.w < .5);
+       return DSShade(s, i, ids < .5 && _DSFlat.w < .5);
    }
    ENDHLSL }
   Pass { Name "ShadowCaster" Tags { "LightMode"="ShadowCaster" } ColorMask 0 Cull Off

@@ -38,6 +38,35 @@ namespace DS.Ed
             }
             Directory.CreateDirectory("Captures"); File.WriteAllBytes("Captures/" + file + ".jpg", pic.EncodeToJPG(84)); UnityEngine.Object.DestroyImmediate(pic); return file + " " + views.Length;
         }
+        // What the mirror of the street has seen: how bright it is, and every point of it that is no number (one such pixel, once blurred, whitens each rough surface of the town), with what stands there.
+        public static string Mirrors()
+        {
+            string r = ""; foreach (var q in UnityEngine.Object.FindObjectsByType<HDAdditionalReflectionData>(FindObjectsSortMode.None))
+            {
+                if (q.GetComponent<StreetMirror>() == null || q.transform.root.name != "site_open") continue; var t = q.realtimeTexture; if (t == null) { r += "no picture; "; continue; } var a = AsyncGPUReadback.Request(t, 0, 0, t.width, 0, t.height, 0, 6, UnityEngine.Experimental.Rendering.GraphicsFormat.R32G32B32A32_SFloat); a.WaitForCompletion(); if (a.hasError) { r += "cannot be read; "; continue; }
+                int w = t.width, bad = 0; double sum = 0; float top = 0; string where = ""; for (int f = 0; f < 6; f++)
+                {
+                    var d = a.GetData<Vector4>(f); for (int i = 0; i < d.Length; i++)
+                    {
+                        float l = Mathf.Max(d[i].x, Mathf.Max(d[i].y, d[i].z)); if (l < 65500) { sum += l; top = Mathf.Max(top, l); continue; }
+                        if (bad++ > 5) continue; float u = 2 * (i % w + .5f) / w - 1, v = 2 * (i / w + .5f) / w - 1; foreach (float s in new[] { -1f, 1f }) { float y = v * s; var n = f == 0 ? new Vector3(1, y, -u) : f == 1 ? new Vector3(-1, y, u) : f == 2 ? new Vector3(u, 1, -y) : f == 3 ? new Vector3(u, -1, y) : f == 4 ? new Vector3(u, y, 1) : new Vector3(-u, y, -1); where += (s < 0 ? " (" : " or (") + At(q.transform.position, n.normalized) + ")"; } where += " " + l.ToString("0") + ",";
+                    }
+                }
+                r += q.transform.parent.name.Replace("(Clone)", "") + " mean " + (sum / (6 * w * w)).ToString("0") + " top " + top.ToString("0") + ", no numbers: " + bad + where + "; ";
+            }
+            return r;
+        }
+        // The thing a ray from here meets first, and the material it is made of.
+        static System.Reflection.MethodInfo hits; static string At(Vector3 o, Vector3 n)
+        {
+            hits ??= typeof(HandleUtility).GetMethod("IntersectRayMesh", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static); if (hits == null) return "no way to look"; string best = "nothing"; float near = 1e9f; var ray = new Ray(o, n);
+            foreach (var m in UnityEngine.Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None))
+            {
+                var f = m.GetComponent<MeshFilter>(); if (!m.enabled || f == null || f.sharedMesh == null || !m.bounds.IntersectRay(ray, out float d0) || d0 > near) continue; var x = new object[] { ray, f.sharedMesh, m.transform.localToWorldMatrix, null }; if (!(bool)hits.Invoke(null, x)) continue; var h = (RaycastHit)x[3]; if (h.distance >= near || h.distance < .01f) continue; near = h.distance; best = m.name + " ?";
+                for (int k = 0; k < f.sharedMesh.subMeshCount; k++) { var b = f.sharedMesh.GetSubMesh(k); if (h.triangleIndex * 3 >= b.indexStart && h.triangleIndex * 3 < b.indexStart + b.indexCount && k < m.sharedMaterials.Length && m.sharedMaterials[k] != null) best = m.name + " " + m.sharedMaterials[k].name + " normal " + h.normal.ToString("0.00"); }
+            }
+            return best + (near < 1e8f ? " at " + (o + n * near).ToString("0.00") : " towards " + n.ToString("0.00"));
+        }
         // Compiles every pass of our own shaders, also those the editor has not needed yet, and says what is wrong with them.
         public static string Passes() => string.Join(" | ", new[] { "DS/GWater", "DS/GPane" }.Select(n => { var sh = Shader.Find(n); if (sh == null) return n + " missing"; var m = new Material(sh); for (int i = 0; i < m.passCount; i++) ShaderUtil.CompilePass(m, i, true); int c = m.passCount; UnityEngine.Object.DestroyImmediate(m); return n + ": " + c + " passes, " + string.Join("; ", ShaderUtil.GetShaderMessages(sh).Select(q => q.severity + " " + q.message + " " + q.file + ":" + q.line).Distinct()); }));
         // After Sites.Join: every place nobody can walk to, by name, with where it is.

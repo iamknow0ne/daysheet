@@ -107,7 +107,7 @@ def umbrella(p, seed='0'):
     """an umbrella pine: a bare stem, a flat cloud"""
     r = rr(int(seed) + 11); H_ = r.uniform(9, 12); p.tube([(0, -.1, 0), (.15, H_ * .4, .1), (-.1, H_ * .74, 0)], [.24, .18, .13], 'g_barkd', 8)
     for i in range(9): a = i * .698; e = (math.cos(a) * r.uniform(1.6, 3.2), H_ * r.uniform(.90, .98), math.sin(a) * r.uniform(1.6, 3.2)); p.tube([(-.1, H_ * .72, 0), (e[0] * .5, H_ * .82, e[2] * .5), e], [.09, .06, .03], 'g_barkd', 5)
-    for i in range(22): a = i * 2.4; q = 3.3 * math.sqrt((i + .5) / 22); x, z = math.cos(a) * q, math.sin(a) * q; y = H_ * .98 + .9 * (1 - (q / 3.4) ** 2); w = r.uniform(.8, 1.25); C = [[(x + math.cos(b) * w * (1 if j % 2 else .7), y - .22 - .12 * (j % 2), z + math.sin(b) * w * (1 if j % 2 else .7)) for j, b in enumerate(np.linspace(0, 6.283, 12, endpoint=False))], [(x + math.cos(b) * w * .45, y + .42, z + math.sin(b) * w * .45) for b in np.linspace(0, 6.283, 12, endpoint=False)], [(x + math.cos(b) * .05, y + .62, z + math.sin(b) * .05) for b in np.linspace(0, 6.283, 12, endpoint=False)]]; p.ring(C, 'g_needle', col=(r.uniform(.7, 1.1),) * 3, both=True)
+    for i in range(38): a = i * 2.4; q = 3.3 * math.sqrt((i + .5) / 38); x, z = math.cos(a) * q, math.sin(a) * q; y = H_ * .98 + .9 * (1 - (q / 3.4) ** 2); w = r.uniform(.6, .95); C = [[(x + math.cos(b) * w * (1 if j % 2 else .7), y - .22 - .12 * (j % 2), z + math.sin(b) * w * (1 if j % 2 else .7)) for j, b in enumerate(np.linspace(0, 6.283, 12, endpoint=False))], [(x + math.cos(b) * w * .45, y + .42, z + math.sin(b) * w * .45) for b in np.linspace(0, 6.283, 12, endpoint=False)], [(x + math.cos(b) * .05, y + .62, z + math.sin(b) * .05) for b in np.linspace(0, 6.283, 12, endpoint=False)]]; p.ring(C, 'g_needle', col=(r.uniform(.7, 1.1),) * 3, both=True)
     p.sol = [(-.25, .25, 0, 3, -.25, .25)]
 def onward(style, sd, ZF=-10.4, tops=(12, 16), x=62, w=11, L=110, up=0., seed=3, m='road', shut=True, step=13, zb=2, zf=None, pave='g_slabs', close=False, zn=60):
     """the end of the street where it goes on past the crossing, uphill if it likes. sd: which end"""
@@ -130,16 +130,19 @@ def stand(p, s_='s_wurst', m_='m_wurst', c='r'):
     """a food stand of sheet metal with a big lit hatch to -z, 4 m wide"""
     q = dict(col=dict(r=(.46, .05, .04), g=(.05, .20, .12), y=(.60, .42, .05), b=(.05, .14, .32), w=(.62, .60, .56), n=(.20, .10, .05))[c]); p.box((0, .55, .9), (4.0, 1.1, 2.3), 'g_paint', **q); p.box((0, .56, -.262), (3.9, .10, .012), 'g_paint', col=(.7, .7, .66)); [p.box((sx * 1.93, 1.75, .9), (.14, 1.4, 2.3), 'g_paint', **q) for sx in (-1, 1)]; p.box((0, 1.75, 2.0), (4.0, 1.4, .1), 'g_paint', **q); p.box((0, 2.55, .85), (4.3, .22, 2.8), 'g_paint', col=(.55, .55, .52))
     p.quad((1.86, 1.12, .12), (-1.86, 1.12, .12), (-1.86, 2.42, .12), (1.86, 2.42, .12), 'g_pane_cafe', uv=(-1.86, .3, 1.86, 1.6), col=(.3, .4, 0, 1)); p.box((0, 1.10, -.42), (4.1, .05, .42), 'g_galva'); p.box((0, 2.40, -.95), (4.0, .04, 1.5), 'g_paint', rot=R('x', 12), **q); [p.tube([(sx * 1.85, 1.9, -.22), (sx * 1.85, 2.3, -1.5)], .016, 'g_galva', 5) for sx in (-1, 1)]; p.box((0, 2.44, -.35), (3.6, .05, .09), 'g_lampwarm')
-    p.box((0, 2.98, -.36), (3.7, .66, .12), 'g_paint', col=c3(q['col'], .35)); k = props.pr(s_); sign(p, s_, T(0, 2.98, -.425) @ R('y', 180), min(3.5 / k[4], .60 / k[5]), True); sign(p, m_, T(-1.5, 1.78, .108) @ R('y', 180), .82, True)
+    p.box((0, 3.36, -.36), (3.7, .68, .12), 'g_paint', col=c3(q['col'], .35)); [p.box((sx * 1.5, 2.86, -.34), (.07, .6, .07), 'g_galva') for sx in (-1, 1)]; k = props.pr(s_); sign(p, s_, T(0, 3.36, -.425) @ R('y', 180), min(3.5 / k[4], .60 / k[5]), True); sign(p, m_, T(-1.5, 1.78, .108) @ R('y', 180), .82, True)
     [p.lathe([(.035, 0), (.035, .14), (.012, .19), (.012, .23)], 'g_paint', 8, T(.6 + .13 * i, 1.125, -.42), col=((.45, .04, .03), (.55, .38, .04), (.10, .05, .02))[i % 3]) for i in range(4)]; p.box((1.55, 1.24, -.42), (.24, .22, .2), 'g_galva'); p.cyl((1.1, 2.6, 1.2), (1.1, 3.5, 1.2), .10, 'g_galva', seg=10); p.sol = [(-2.05, 2.05, 0, 3, -.62, 2.05)]
 def ivy(name, M, x0, x1, h, n=900, seed=1, block='yard', y0=0):
-    """leaves on a wall, thick at the foot, ragged at the top"""
-    r = rr(seed); p = P(name, block); V, F, N, C = [], [], [], []
-    top = lambda x: h * (.55 + .45 * float(noise(np.array([[x * .6, seed * 2.1]]), seed)[0]) * 1.5)
+    """leaves on a wall, thick at the foot, ragged at the top: each leaf three points and a fold, hanging a little off the wall, in shoots"""
+    r = rr(seed); p = P(name, block); V, F, C, N = [], [], [], []; n = int(n * 2.6)
+    xs = np.linspace(x0, x1, 160); tp = h * (.45 + .75 * noise(np.stack([xs * .7, 0 * xs + seed * 2.1], -1), seed)); lf = [(0, -.5), (.30, -.42), (.52, -.05), (.24, .06), (0, .62), (-.24, .06), (-.52, -.05), (-.30, -.42)]
     with p.at(M):
         for i in range(n):
-            x = r.uniform(x0, x1); t = r.random() ** .8; y = y0 + t * min(h, top(x)); s = r.uniform(.10, .22); a = r.uniform(0, 6.28); z = .03 + .16 * r.random() * (1 - t * .5); c = r.uniform(.6, 1.2); u = (math.cos(a) * s, math.sin(a) * s); tl = r.uniform(-.06, .10); b = len(V); V += [(x - u[0], y - u[1], z), (x + u[1] * .8, y - u[0] * .8, z + tl), (x + u[0], y + u[1], z + .04), (x - u[1] * .8, y + u[0] * .8, z + tl)]; F.append((b, b + 1, b + 2, b + 3)); C += [(.035 * c, .085 * c, .022 * c, 1)] * 4
-        p.add(V, F, 'g_paint', np.tile((0, .35, .94), (len(V), 1)), 'up', both=True, col=np.array(C), off=(0, 0))
+            x = r.uniform(x0, x1); top = min(h, float(np.interp(x, xs, tp))); y = y0 + top * r.random() ** .75; s = r.uniform(.055, .115); a = r.uniform(-.9, .9); z = .02 + .13 * r.random() ** 1.6 * (1 - .5 * y / h); c = r.uniform(.45, 1.15) * (.75 + z * 2.5); tl = r.uniform(.1, .5); b = len(V); ca, sa = math.cos(a), math.sin(a)
+            for k, (u, v) in enumerate(lf): V.append((x + (u * ca - v * sa) * s, y - (u * sa + v * ca) * s, z + abs(u) * s * .35 - v * s * tl)); C.append((.045 * c * (1.25 if k == 0 else 1), .085 * c, .022 * c, 1)); N.append((u * .5, .45, .8))
+            F += [(b, b + 1, b + 2, b + 3), (b, b + 3, b + 4, b + 5), (b, b + 5, b + 6, b + 7)]
+        p.add(V, F, 'g_paint', np.array(N) / np.linalg.norm(np.array(N), axis=1, keepdims=True), 'up', both=True, col=np.array(C), off=(0, 0))
+        for i in range(int((x1 - x0) * 3)): x = r.uniform(x0, x1); top = min(h, float(np.interp(x, xs, tp))); p.tube(curve([(x, y0, .02), (x + r.uniform(-.2, .2), y0 + top * .4, .03), (x + r.uniform(-.4, .4), y0 + top * .9, .015)], 3), .012, 'g_barkd', 4)
     p.done(draw=False)
 def paintwall(name, a, b, h, m='g_brick', col=(.56, .38, .32), prints=(), side=1, cap='g_conc'):
     """a long wall along x from a to b=(x, z) with murals on the side that looks to -z (1) or +z (-1). prints: (name, x, size)"""
@@ -147,8 +150,9 @@ def paintwall(name, a, b, h, m='g_brick', col=(.56, .38, .32), prints=(), side=1
 @maker
 def figure(p, k='0'):
     """a stone woman on a bracket, holding up more than she should. She stands against a wall and looks along +z"""
-    m = 'g_stucco3'; c = dict(col=(.50, .45, .38)); s = 1 if k == '0' else -1; p.lathe([(.02, -.75), (.16, -.62), (.34, -.30), (.40, -.10), (.46, 0), (.01, 0)], m, 12, T(0, 0, .22), **c); p.lathe([(.36, 0), (.33, .35), (.25, .85), (.27, 1.05), (.20, 1.28), (.27, 1.50), (.24, 1.66), (.09, 1.74), (.08, 1.82)], m, 12, T(0, 0, .24), **c); p.lathe([(.01, 1.80), (.10, 1.84), (.135, 1.95), (.12, 2.06), (.01, 2.13)], m, 10, T(.02 * s, 0, .27), **c); p.lathe([(.12, 2.02), (.17, 2.05), (.15, 2.12), (.01, 2.16)], m, 10, T(.02 * s, 0, .23), **c)
-    p.tube([(s * .24, 1.60, .24), (s * .46, 1.78, .30), (s * .40, 2.14, .26), (s * .16, 2.26, .24)], [.085, .07, .06, .05], m, 7, **c); p.tube([(-s * .24, 1.60, .24), (-s * .38, 1.28, .36), (-s * .16, 1.10, .46)], [.085, .07, .05], m, 7, **c); p.box((0, 2.34, .22), (.72, .14, .5), m, **c); [p.tube([(x, .05, .52 - abs(x) * .3), (x * .8, .8, .44 - abs(x) * .2), (x * .5, 1.05, .44)], .03, m, 5, **c) for x in (-.24, -.12, .02, .14, .25)]
+    m = 'g_stucco3'; c = dict(col=(.62, .56, .46)); s = 1 if k == '0' else -1; p.lathe([(.02, -.55), (.10, -.46), (.24, -.22), (.27, -.06), (.31, 0), (.01, 0)], m, 12, T(0, 0, .16), **c); fold = lambda y, w, d, n=22: [(math.cos(a) * w * (1 + .10 * math.sin(a * 9 + y * 2)), y, .17 + math.sin(a) * d * (1 + .10 * math.sin(a * 9 + y * 2))) for a in np.linspace(0, 6.283, n, endpoint=False)]
+    p.ring([fold(0, .20, .15), fold(.35, .17, .13), fold(.72, .165, .12), fold(.92, .19, .13), fold(1.08, .13, .10), fold(1.18, .14, .105), fold(1.38, .205, .13), fold(1.50, .17, .10), fold(1.56, .055, .055), fold(1.66, .05, .05)], m, **c); p.lathe([(.01, 1.62), (.075, 1.66), (.098, 1.76), (.09, 1.84), (.01, 1.90)], m, 12, T(.02 * s, 0, .19), **c); p.lathe([(.10, 1.78), (.125, 1.83), (.10, 1.90), (.01, 1.93)], m, 10, T(.02 * s, 0, .15), **c); p.lathe([(.01, 0), (.05, .02), (.05, .06), (.01, .08)], m, 8, T(.02 * s, 1.86, .06), **c)
+    p.tube([(s * .18, 1.42, .17), (s * .36, 1.58, .20), (s * .30, 1.90, .18), (s * .10, 2.0, .17)], [.055, .045, .04, .03], m, 7, **c); p.tube([(-s * .18, 1.42, .17), (-s * .27, 1.16, .24), (-s * .10, 1.02, .31)], [.055, .045, .03], m, 7, **c); p.box((0, 2.06, .16), (.56, .12, .36), m, **c); [p.tube([(x, .04, .32 - abs(x) * .3), (x * .8, .6, .29 - abs(x) * .2), (x * .4, 1.0, .29)], .014, m, 5, **c) for x in (-.13, -.05, .04, .12)]
 def scars(name, M, L, y0, y1, n, seed=1, m='g_brick', col=(.46, .30, .24), block=None, rim=(.42, .38, .32)):
     """where the plaster has let go: ragged patches of the brick under it"""
     r = rr(seed); p = P(name, block or 'scars')
@@ -189,8 +193,8 @@ def scooters(x0, x1, z, n, ry=0, seed=1):
 def mask(p, k='0'):
     """a carved face over a door: old man, young woman, or something from the sea"""
     k = int(k); c = dict(col=(.80, .72, .56)); m = 'g_stucco3'; p.lathe([(.01, -.30), (.13, -.24), (.20, -.08), (.21, .08), (.16, .22), (.01, .27)], m, 14, T(0, 0, .04), **c); p.box((0, .0, .245), (.05, .15, .06), m, r=.02, seg=2, **c); [p.lathe([(.01, -.02), (.045, 0), (.01, .02)], m, 8, T(s * .085, .055, .205) @ R('x', 90), **c) for s in (-1, 1)]; [p.box((s * .085, .105, .21), (.11, .03, .05), m, rot=R('z', -s * 10), **c) for s in (-1, 1)]; p.box((0, -.13, .215), (.11, .025, .04), m, **c)
-    n = 11
-    for i in range(n): a = math.pi * (1.0 + 1.0 * i / (n - 1)) if k == 0 else math.pi * (i / (n - 1)) if k == 1 else 6.283 * i / n; L = (.26, .20, .24)[k]; p.tube([(math.cos(a) * .15, math.sin(a) * .2, .12), (math.cos(a + .2) * (.15 + L * .5), math.sin(a + .2) * (.2 + L * .5), .10), (math.cos(a) * (.15 + L), math.sin(a) * (.2 + L), .05)], [.045, .04, .012], m, 6, **c)
+    n = 15; r_ = (.12, .10, .12)[k]
+    for i in range(n): a = math.pi * (1.02 + .96 * i / (n - 1)) if k == 0 else math.pi * (-.12 + 1.24 * i / (n - 1)) if k == 1 else 6.283 * i / n; w = .06 * math.sin(i * 2.3); p.tube([(math.cos(a) * .17, math.sin(a) * .22, .10), (math.cos(a + .25) * (.17 + r_ * .6), math.sin(a + .25) * (.22 + r_ * .6), .10 + w * .3), (math.cos(a + .1 + w) * (.17 + r_ * 1.25), math.sin(a + .1 + w) * (.22 + r_ * 1.25), .05)], [.036, .030, .010], m, 6, **c)
 def palms(L): [put('palm.%d' % (i % 3), x, 0, z, i * 70, s) for i, (x, z, s) in enumerate(L)]
 @maker
 def gull(p):
@@ -219,14 +223,15 @@ def arches(name, x0, x1, z, side, h=8.6, bay=8.4, D=11, fill=(), col=(.52, .32, 
             if k == 'open':
                 if f.get('back'): p.quad((c - R_, 0, -D), (c + R_, 0, -D), (c + R_, h, -D), (c - R_, h, -D), 'g_brick', both=True, off=(0, 0), col=c3(col, .6))
                 continue
-            zb = -.7; m2, c2 = ('g_brick', c3(col, .9)) if k == 'brick' else ('g_wood', f.get('col', r.choice(((.20, .28, .24), (.34, .12, .10), (.16, .20, .30), (.34, .34, .32))))); hd = 2.9 if k != 'brick' else sp; ys = max(hd, sp)
+            p.quad((c - R_, .003, -.72), (c + R_, .003, -.72), (c + R_, .003, .02), (c - R_, .003, .02), 'g_conc', both=True, col=(.42, .41, .39))
+            zb = -.7; m2, c2 = ('g_brick', c3(col, .9)) if k == 'brick' else ('g_plank', f.get('col', r.choice(((.20, .28, .24), (.34, .12, .10), (.16, .20, .30), (.34, .34, .32))))); hd = 2.9 if k != 'brick' else sp; ys = max(hd, sp)
             for a, q in zip(an, an[1:]):
                 xa, ya, xb, yb = c + math.cos(a) * R_, sp + math.sin(a) * R_, c + math.cos(q) * R_, sp + math.sin(q) * R_
                 if max(ya, yb) > ys + .01: p.quad((xa, ys, zb), (xa, max(ya, ys), zb), (xb, max(yb, ys), zb), (xb, ys, zb), m2, both=True, off=(0, 0), col=c2)
             if sp > hd: p.quad((c - R_, hd, zb), (c + R_, hd, zb), (c + R_, sp, zb), (c - R_, sp, zb), m2, both=True, off=(0, 0), col=c2)
             if k == 'brick': p.quad((c - R_, 0, zb), (c + R_, 0, zb), (c + R_, sp, zb), (c - R_, sp, zb), 'g_brick', both=True, off=(0, 0), col=c2); f.get('art') and sign(p, f['art'], T(c, min(2.7, h * .36), zb + .012), f.get('k', .7)); continue
             if k == 'shutter': p.quad((c - R_, 0, zb), (c + R_, 0, zb), (c + R_, hd, zb), (c - R_, hd, zb), 'g_brick', both=True, off=(0, 0), col=c3(col, .85)); w = R_ - .5; H_.slats(c - w, c + w - 1.3, .02, hd - .1, zb + .05, r.choice(((.10, .20, .34), (.36, .36, .34), (.34, .06, .05), (.08, .22, .16))), .11); p.box((c + w - .45, 1.05, zb + .05), (.86, 2.1, .06), 'g_paint', col=(.10, .11, .12)); r.random() < .6 and sign(p, r.choice(('g_t0', 'g_t4', 'g_t8', 'g_t9', 'g_p1', 'g_p4')), T(c - .6, 1.2, zb + .085), .8)
-            else: shopfront(H(p, M @ T(0, 0, zb + .1), seed + i), c - R_ + .1, c + R_ - .1, 2.5, c2, None, lit=True, door=c + R_ - 1.2, pane=f.get('pane', 'g_pane_cafe'))
+            else: shopfront(H(p, T(0, 0, zb + .1), seed + i), c - R_ + .1, c + R_ - .1, 2.5, c2, None, lit=True, door=c + R_ - 1.2, pane=f.get('pane', 'g_pane_cafe'))
             if f.get('sign'): q = props.pr(f['sign']); bw = min(2 * R_ - .4, 5.6); p.box((c, hd + .55, zb + .20), (bw, .95, .12), 'g_paint', col=(.03, .04, .05)); sign(p, f['sign'], T(c, hd + .55, zb + .265), min((bw - .3) / q[4], .85 / q[5]), True)
             p.box((c, hd + 1.35, zb + .35), (.3, .12, .5), 'lampbody')
         p.box((L / 2, h + .12, .06), (L, .30, .5), 'stone', col=(.66, .62, .55)); p.box((L / 2, h + .25 + parapet / 2, -.18), (L, parapet, .36), 'g_brick', col=col, off=(0, 0)); p.box((L / 2, h + .3 + parapet, -.18), (L, .12, .52), 'stone', col=(.66, .62, .55)); deck and p.box((L / 2, h + .05, -D / 2), (L, .3, D), 'g_conc', col=(.6, .58, .55))
@@ -243,3 +248,15 @@ def narrowboat(p, c='r'):
     [p.box((x, 1.92, z), (.30, .24, .34), 'claypot') for x, z in ((-.5, 2.0), (.5, 2.9), (-.4, -1.0))]; [p.box((x, 2.12, z), (.36, .24, .4), 'g_paint', col=(.04, .10, .03)) for x, z in ((-.5, 2.0), (.5, 2.9), (-.4, -1.0))]; p.cyl((.45, 1.8, -3.4), (.45, 2.35, -3.4), .08, 'g_paint', seg=9, col=(.05, .05, .05)); p.box((0, 1.84, 1), (.1, .08, 5), 'g_wood')
 @maker
 def lockgate(p): p.box((0, -.2, 0), (4.4, 3.2, .3), 'g_wood', col=(.32, .30, .26)); p.box((2.6, 1.5, 0), (9.4, .34, .36), 'g_wood', col=(.10, .10, .10)); p.box((7.1, 1.5, 0), (.5, .36, .38), 'g_paint', col=(.7, .7, .66)); [p.box((x, .9, .22), (.12, 1.3, .1), 'g_paint', col=(.06, .06, .06)) for x in (-1.2, .4)]
+def village(name, x0, x1, z, side, seed, style='allgaeu', tops=(5.5, 8.5), gap=(4, 11), back=9, y=0, w=(8, 12)):
+    """houses that stand each for itself, some a little further back"""
+    r = rr(seed); s = ST[style]; p = P('vil_' + name, 'far_' + name, 'Prop', False); x = x0
+    while x < x1 - 7: W = min(r.uniform(*w), x1 - x); M, L = face(x, x + W, z + side * r.uniform(0, back), side); far_house(p, M @ T(0, y, 0), L, r.uniform(*tops), s['wall'], c3(r.choice(s['cols']), r.uniform(.88, 1.04)), seed * 11 + int(x), rm=r.choice(s['rm']), rise=s['rise'] * r.uniform(.8, 1.05), deep=s['deep']); x += W + r.uniform(*gap)
+    p.done(draw=False)
+def alps(name, x0, x1, z, depth, h, y0=-2, seed=3, snow=.42, n=150, m=16, sun=(-.55, .55, .62), rock=(.20, .235, .29), haze=(.50, .55, .61), fade=.42):
+    """real mountains: a field of ridges, lit once and for all, snow where it is high and not too steep. z is the side towards us, depth goes away from it"""
+    U, V = np.meshgrid(np.linspace(0, 1, n), np.linspace(0, 1, m), indexing='ij'); X = x0 + (x1 - x0) * U; Z = z + depth * V; H_ = 0 * U; a = 1.; f = 2.2 * (x1 - x0) / 1800; asp = abs(depth) / (x1 - x0)
+    for o in range(5): q = noise(np.stack([(U * f + V * .13 * o) * 3.1 + 7 * o, V * f * asp * 3.4 + seed * 3.3 + o], -1), seed + o); H_ += a * (1 - np.abs(2 * q - 1) * 1.55); a *= .52; f *= 2.05
+    H_ = (H_ - H_.min()) / (H_.max() - H_.min()); env = np.clip(V * 2.6, 0, 1) ** .8 * np.clip(np.minimum(U, 1 - U) * 7, 0, 1) ** .7 * (.62 + .38 * noise(np.stack([U * 5, 0 * U + seed], -1), seed + 11)); Y = y0 + h * H_ ** 1.25 * env
+    gx = np.gradient(Y, axis=0) / ((x1 - x0) / n); gz = np.gradient(Y, axis=1) / (depth / m); N = np.stack([-gx, 0 * gx + 1, -gz], -1); N /= np.linalg.norm(N, axis=-1, keepdims=True); L = A(sun, float); L[2] *= -np.sign(depth); L /= np.linalg.norm(L); lit = np.clip((N * L).sum(-1), 0, 1); t = (Y - y0) / h; sn = np.clip((t - snow + (noise(np.stack([U * 40, V * 12], -1), seed + 5) - .5) * .22) / .10, 0, 1) * np.clip((N[..., 1] - .30) / .25, .25, 1); C = A(rock)[None, None] * (.55 + .75 * lit)[..., None]; C = C * (1 - sn[..., None]) + A((.80, .83, .88))[None, None] * (.50 + .55 * lit)[..., None] * sn[..., None]; fd = (fade + .35 * (1 - np.clip(t * 2.2, 0, 1)))[..., None]; C = C * (1 - fd) + A(haze)[None, None] * fd
+    i = (np.arange(n - 1)[:, None] * m + np.arange(m - 1)[None]).ravel(); F = np.stack([i, i + 1, i + m + 1, i + m], -1); p = P(name, 'far', 'Prop', False); P3 = np.stack([X, Y, Z], -1).reshape(-1, 3); p.add(P3, F, 'g_far', N.reshape(-1, 3), 'box', col=np.concatenate([np.clip(C, 0, 1).reshape(-1, 3), np.ones((n * m, 1))], 1), both=True); p.done(draw=False)

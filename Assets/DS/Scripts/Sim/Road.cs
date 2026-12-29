@@ -26,7 +26,7 @@ namespace DS.Sim
         public Dictionary<string, Person> met = new Dictionary<string, Person>();     // everyone we ever worked with, with what they remember
         public Dictionary<string, List<string>> houses = new Dictionary<string, List<string>>(); // who works in which room
         public List<string> freelance = new List<string>(), Mates = new List<string>(); public Dictionary<string, int> birthdays = new Dictionary<string, int>();
-        public float euros = 212.4f, kitty = -4000, fans = .5f, name, perHead = 9, lastHouse; public bool thrift; public string over; int endDay = -1; Stop none;
+        public float euros = 212.4f, kitty = -4000, fans = .5f, name, perHead = 9, lastHouse; public bool thrift; public string over; int endDay = -1; Stop none; public int chapter;       /* 0 on tour, 1 at home, 2 the summer, 3 all of it is over */
 
         public event Action<Stop> Morning;                       // a new day has begun: load its venue
         public event Action<string> Finished;                    // the player's tour is over: "end" or "home"
@@ -39,8 +39,8 @@ namespace DS.Sim
             var r = new Road { band = band, w = Maroquinerie.Start(seed, player, band), route = Route.Spring(), at = 2 }; var w = r.w; r.none = r.route[2]; w.dayNumber = r.Day;
             foreach (var s in r.route) if (s.kind == "club" && s.sold == 0) { float full = (s.date.DayOfWeek == DayOfWeek.Friday || s.date.DayOfWeek == DayOfWeek.Saturday ? .74f : .5f) + (w.R() - .4f) * .6f; s.sold = Math.Min(s.cap, (int)(s.cap * M.Clamp(full, .22f, 1))); }
             r.route[2].sold = w.show.sold; r.route[r.route.Count - 1].sold = 471; r.Fit(w.sheet);
-            foreach (var p in w.people.Values) if (p.onTour) { r.Of(p); if (!p.isPlayer) r.Mates.Add(p.id); }
-            foreach (var p in w.people.Values.Where(p => p.party == Party.House || p.party == Party.Promoter || p.party == Party.Local)) { r.met[p.id] = p; r.In("La Maroquinerie", p.id); } r.freelance.AddRange(new[] { "lucile", "diane", "yanis" });
+            foreach (var p in w.people.Values.ToList()) if (p.onTour) { r.Of(p); if (!p.isPlayer) r.Mates.Add(p.id); }
+            foreach (var p in w.people.Values.Where(p => p.party == Party.House || p.party == Party.Promoter || p.party == Party.Local).ToList()) { r.met[p.id] = p; r.In("La Maroquinerie", p.id); } r.freelance.AddRange(new[] { "lucile", "diane", "yanis" });
             if (w.people.TryGetValue("gareth", out var g)) g.dry = true;      // eleven years without a drink. Nobody makes a thing of it
             var born = w.people.Values.Where(p => p.sleepsOnBus && !p.isPlayer && p.role != Role.Driver).OrderBy(p => w.R()).Take(3).ToList(); int[] days = { w.R(6, 12), w.R(14, 21), w.R(24, 32) }; for (int i = 0; i < born.Count; i++) r.birthdays[born[i].id] = days[i];
             r.story = new Story(r); r.phone = new Phone(r) { love = love ?? r.Invent() }; Arcs.Begin(r); r.phone.LastNight(); w.Began += r.Entrance; return r;
@@ -64,7 +64,7 @@ namespace DS.Sim
 
         public void Pay(Person p, float e) { if (p.isPlayer) euros += e; else p.home.money = M.Clamp(p.home.money + e / 900); }
         public void Toward(string id, Person me, float like, float respect, float trust = 0, float strain = 0) { if (w.people.TryGetValue(id, out var p) && p != me) Social.Leave(w, p, me, like, respect, trust, strain, like * .2f); }
-        public void Crewed(Person me, float like, float respect) { foreach (var p in w.people.Values.Where(p => p.party == Party.Crew && p != me)) Social.Leave(w, p, me, like, respect, 0, 0, 0); }
+        public void Crewed(Person me, float like, float respect) { foreach (var p in w.people.Values.Where(p => p.party == Party.Crew && p != me).ToList()) Social.Leave(w, p, me, like, respect, 0, 0, 0); }
         public float House(Person me, int back) => lastHouse;
         // How well somebody is held by the people around them: their three best bonds, and yours.
         public float Toward(Person p) { var l = w.people.Values.Where(o => o != p && o.sleepsOnBus).Select(o => p.To(o.id).Warm).OrderByDescending(x => x).Take(3).ToList(); var me = w.Player; return (l.Count > 0 ? l.Average() : 0) * .55f + (me != null ? (p.To(me.id).Warm + Math.Max(0, p.To(me.id).respect) * .4f) * .45f : 0); }
@@ -89,7 +89,7 @@ namespace DS.Sim
         // Sleep, slowly. A parked bunk is worth most of a bed, a moving one less, and drink spoils both.
         void Ten()
         {
-            foreach (var p in w.people.Values)
+            foreach (var p in w.people.Values.ToList())
             {
                 if (!p.sleepsOnBus && !p.isPlayer) continue; var x = Of(p); x.debt = Math.Min(25, x.debt + 7.5f * (1 - x.debt / 36) / 144); if (!p.here) { x.debt = Math.Max(0, x.debt - (w.Minute < 720 || p.role == Role.Driver ? .14f : 0)); continue; }
                 if (p.act == "sleep" || p.act == "nap") { float q = w.places[p.place]?.zone == "bus" ? Rolling ? .82f : .95f : 1.12f; x.debt = Math.Max(0, x.debt - q * (p.body.drunk > .3f ? .75f : 1) / 6 * 1.06f); }
@@ -99,7 +99,7 @@ namespace DS.Sim
 
         void Hour()
         {
-            int away = Day; foreach (var p in w.people.Values)
+            int away = Day; foreach (var p in w.people.Values.ToList())
             {
                 if (!p.sleepsOnBus && !p.isPlayer) continue; var x = Of(p); if (p.here && p.act != "sleep") x.Sample(p.mood);
                 p[Need.Sleep] = Math.Max(p[Need.Sleep], p.act == "sleep" ? 0 : Math.Min(.55f, x.debt * .026f)); if (endDay < 0) p.home.missing = Math.Max(p.home.missing, Math.Min(.7f, away * (.006f + .012f * Noise(p.id, "home")) * (p.home.partner != null || p.home.kids ? 1.15f : .8f)));
@@ -110,7 +110,7 @@ namespace DS.Sim
         // Tonight does not happen (and perhaps tomorrow neither): doctor's orders, or worse.
         public int cancelled; static readonly string[] gig = { "set", "set_foh", "set_ld", "set_mon", "set_bl", "set_tm", "photo", "warmup", "soundcheck", "sc_foh", "sc_mon", "sc_bl", "linecheck", "lc_foh", "lc_mon", "sc_support", "scs_h", "sc_local", "scl_h", "press", "local", "lo_h", "lo_l", "change1", "support", "su_h", "su_l", "change2", "sell", "sweep", "box", "guard", "pour", "doors", "settle", "merchset" };
         public void Cancel(int shows) { cancelled += shows; if (endDay < 0 && Stop.kind == "club" && Stop.good == 0 && w.sheet?.Get("set") is Item s && w.Minute < s.Start) Drop(); }
-        void Drop() { cancelled--; Stop.good = -1; w.sheet.items.RemoveAll(i => Array.IndexOf(gig, i.id) >= 0); foreach (var p in w.people.Values) if (Array.IndexOf(gig, p.doing) >= 0) { p.doing = null; p.until = w.t; } w.Note("show", null, "No show in " + City + " tonight."); }
+        void Drop() { cancelled--; Stop.good = -1; w.sheet.items.RemoveAll(i => Array.IndexOf(gig, i.id) >= 0); foreach (var p in w.people.Values.ToList()) if (Array.IndexOf(gig, p.doing) >= 0) { p.doing = null; p.until = w.t; } w.Note("show", null, "No show in " + City + " tonight."); }
 
         // ---------------------------------------------------------------- the show
 
@@ -121,7 +121,7 @@ namespace DS.Sim
             float strain = 0; int n = 0; foreach (var x in b) foreach (var y in b) if (x != y) { strain += x.To(y.id).strain; n++; } if (n > 0) strain /= n;
             float q = M.Clamp(.14f + tight * .36f + voice * .2f + room * .14f - sleep * .16f - strain * .25f - drunk * .15f + (w.R() - .5f) * .38f, .05f, 1); Stop.good = q; fans = M.Clamp(fans + (q - .5f) * .05f);
             foreach (var p in b) { var x = Of(p); x.Conf((q - .52f) * .12f); x.Tight(phase == Phase.Wall ? .004f : .016f); p.mood = M.Clamp(p.mood + (q - .5f) * .22f); Story.Wear(p, "hands", -.05f); Story.Wear(p, "back", -.058f); Story.Wear(p, "ears", -.012f); if (p.role == Role.Vocals) Story.Wear(p, "voice", p.body.health < .82f ? -.21f : -.15f); }
-            foreach (var p in w.people.Values.Where(p => p.party == Party.Crew && p.here)) { p.mood = M.Clamp(p.mood + (q - .5f) * .1f); Story.Wear(p, "back", -.03f); }
+            foreach (var p in w.people.Values.Where(p => p.party == Party.Crew && p.here).ToList()) { p.mood = M.Clamp(p.mood + (q - .5f) * .1f); Story.Wear(p, "back", -.03f); }
             w.Note("show", null, q > .74f ? "A very good show in " + City + "." : q > .5f ? "A decent show in " + City + "." : "A hard show in " + City + ".");
         }
 
@@ -129,7 +129,7 @@ namespace DS.Sim
 
         void Dawn()
         {
-            Night(); if (endDay >= 0) { if (w.places["home_bed"] == null) Home(); else Morning?.Invoke(Stop); return; }
+            Night(); if (endDay >= 0) { if (w.places["home_bed"] == null) Home(); else AtHome(); return; }
             if (at + 1 >= route.Count) { Over("end"); return; }
             bool hotel = Stop.kind == "off" && Stop.hotel; Leave(); at++; none = Stop; w.dayNumber = Day; fromHotel = hotel; Begin();
         }
@@ -149,8 +149,8 @@ namespace DS.Sim
             moving = !fromHotel && s.arrive > 301; w.sheet = Route.Sheet(s, Tonight == s ? null : Tonight, rng, opener); w.show = w.sheet.show; w.places = moving ? Route.Moving() : Venue();
             if (moving) { int left = s.arrive - 300; w.sheet.items.Add(new Item { id = "drive_in", title = "On the road", at = 300, dur = left, place = "bus_cab", act = "drive", who = new[] { Role.Driver } }); }
             if (club) Hire(opener);
-            foreach (var p in w.people.Values.Where(p => p.onTour)) { var x = Of(p); if (x.away > 0 && --x.away == 0 && !p.here) Back(p); if (p.here) Settle(p, fromHotel ? "hotel_room" : "bus_bunks"); }
-            if (club) foreach (var p in w.people.Values.Where(p => p.onTour && p.party == Party.Crew && p.here)) if (p.act == "sleep") p.until = w.t + Math.Max(5, M.At("09:20") + rng.Next(0, 25) - w.Minute);
+            foreach (var p in w.people.Values.Where(p => p.onTour).ToList()) { var x = Of(p); if (x.away > 0 && --x.away == 0 && !p.here) Back(p); if (p.here) Settle(p, fromHotel ? "hotel_room" : "bus_bunks"); }
+            if (club) foreach (var p in w.people.Values.Where(p => p.onTour && p.party == Party.Crew && p.here).ToList()) if (p.act == "sleep") p.until = w.t + Math.Max(5, M.At("09:20") + rng.Next(0, 25) - w.Minute);
             if (cancelled > 0 && s.kind == "club") Drop(); Morning?.Invoke(s);
         }
 
@@ -168,14 +168,14 @@ namespace DS.Sim
         void Depart()
         {
             var me = w.Player; bool fetched = me != null && me.here && w.places[me.heading ?? me.place]?.zone != "bus"; moving = true; w.places = Route.Moving();
-            foreach (var p in w.people.Values.Where(p => p.here)) { if (!p.onTour) { p.here = false; p.heading = null; p.doing = null; continue; } if (p.heading != null && w.places[p.heading] == null) p.heading = null; if (w.places[p.place] == null) { p.place = "bus_front"; p.doing = null; p.with = null; p.act = "idle"; p.until = w.t; } }
-            if (fetched) { Crewed(me, -.04f, -.08f); foreach (var p in w.people.Values.Where(p => p.role == Role.TourManager && p.onTour)) Social.Leave(w, p, me, -.05f, -.12f, -.04f, .08f, 0); } Leaves?.Invoke(fetched);
+            foreach (var p in w.people.Values.Where(p => p.here).ToList()) { if (!p.onTour) { p.here = false; p.heading = null; p.doing = null; continue; } if (p.heading != null && w.places[p.heading] == null) p.heading = null; if (w.places[p.place] == null) { p.place = "bus_front"; p.doing = null; p.with = null; p.act = "idle"; p.until = w.t; } }
+            if (fetched) { Crewed(me, -.04f, -.08f); foreach (var p in w.people.Values.Where(p => p.role == Role.TourManager && p.onTour).ToList()) Social.Leave(w, p, me, -.05f, -.12f, -.04f, .08f, 0); } Leaves?.Invoke(fetched);
         }
 
         // The bus stops. The town appears around it.
         void Arrive()
         {
-            moving = false; w.places = Venue(); bool off = Stop.kind == "off"; foreach (var p in w.people.Values.Where(p => p.here)) { if (w.places[p.place] == null) { bool asleep = p.act == "sleep" || p.act == "nap"; p.place = off ? asleep && Stop.hotel ? "hotel_lobby" : "hotel_lobby" : "bus_front"; p.heading = null; p.doing = null; p.until = w.t; if (asleep) p.act = "idle"; } }
+            moving = false; w.places = Venue(); bool off = Stop.kind == "off"; foreach (var p in w.people.Values.Where(p => p.here).ToList()) { if (w.places[p.place] == null) { bool asleep = p.act == "sleep" || p.act == "nap"; p.place = off ? asleep && Stop.hotel ? "hotel_lobby" : "hotel_lobby" : "bus_front"; p.heading = null; p.doing = null; p.until = w.t; if (asleep) p.act = "idle"; } }
             Morning?.Invoke(Stop);
         }
 
@@ -196,14 +196,14 @@ namespace DS.Sim
         {
             int m = w.Minute; w.houseOpen = Stop.kind != "club" || fromHotel || endDay >= 0 || m >= Math.Max(M.At("09:30"), Stop.arrive) && m < M.At("01:20"); if (endDay >= 0) { HomeHours(m); return; } if (Stop.kind == "off") { Driver(m); return; }
             string At(Role r) { switch (r) { case Role.HouseManager: return "09:30"; case Role.HouseSound: return "09:45"; case Role.Stagehand: return "09:52"; case Role.HouseLight: return "10:30"; case Role.Cook: return "10:15"; case Role.Runner: return "11:00"; case Role.PromoterRep: return "12:30"; case Role.LocalMusician: return "16:30"; case Role.Bar: return "17:30"; case Role.Door: return "18:00"; default: return "19:15"; } }
-            if (m >= 560 && m <= M.At("19:20") && !moving) foreach (var p in w.people.Values) if (!p.onTour && !p.here && m == Math.Max(M.At(At(p.role)), Stop.arrive + 5)) { p.here = true; p.place = p.role == Role.Cook ? "kitchen" : "door"; p.until = w.t; p.act = "idle"; }
-            if (m == M.At("00:30")) foreach (var p in w.people.Values.Where(p => p.here && !p.onTour && p.role != Role.HouseManager)) p.here = false; if (m == M.At("01:10")) foreach (var p in w.people.Values.Where(p => p.here && !p.onTour)) p.here = false; Driver(m);
+            if (m >= 560 && m <= M.At("19:20") && !moving) foreach (var p in w.people.Values.ToList()) if (!p.onTour && !p.here && m == Math.Max(M.At(At(p.role)), Stop.arrive + 5)) { p.here = true; p.place = p.role == Role.Cook ? "kitchen" : "door"; p.until = w.t; p.act = "idle"; }
+            if (m == M.At("00:30")) foreach (var p in w.people.Values.Where(p => p.here && !p.onTour && p.role != Role.HouseManager).ToList()) p.here = false; if (m == M.At("01:10")) foreach (var p in w.people.Values.Where(p => p.here && !p.onTour).ToList()) p.here = false; Driver(m);
         }
 
         // Legal rest: the driver goes to a hotel once the bus is parked, and comes back at half past eleven at night.
         public void Driver(int m)
         {
-            foreach (var p in w.people.Values) if (p.role == Role.Driver && p.onTour)
+            foreach (var p in w.people.Values.ToList()) if (p.role == Role.Driver && p.onTour)
                 {
                     if (p.here && m == Math.Max(M.At("07:15"), Stop.arrive + 15) && !moving) { p.here = false; p.heading = null; p.doing = null; }
                     if (!p.here && m == M.At("23:30") && !(Stop.kind == "off" && Stop.hotel) && w.places["bus_cab"] != null && Of(p).away == 0) Rested(p);
@@ -258,7 +258,7 @@ namespace DS.Sim
         public void Off(Person p, int days)
         {
             p.here = false; p.heading = null; p.doing = null; Of(p).away = days + 1; var f = Route.House(new Stop { city = "Mannheim", country = "Germany", venue = "" }, w.rng, false, new HashSet<string>(met.Keys.Concat(w.people.Keys))).First(x => x.role == Role.HouseSound);
-            f.role = p.role; f.party = p.party; f.band = p.band; f.onTour = f.sleepsOnBus = true; f.bunk = p.bunk; f.place = "bus_front"; f.here = true; w.people[f.id] = f; Friend(f.id); standIn = f.id; standFor = p.id; foreach (var o in w.people.Values.Where(o => o.onTour && o != f)) { f.To(o.id).introduced = o.To(f.id).introduced = true; f.To(o.id).known = o.To(f.id).known = .12f; }
+            f.role = p.role; f.party = p.party; f.band = p.band; f.onTour = f.sleepsOnBus = true; f.bunk = p.bunk; f.place = "bus_front"; f.here = true; w.people[f.id] = f; Friend(f.id); standIn = f.id; standFor = p.id; foreach (var o in w.people.Values.Where(o => o.onTour && o != f).ToList()) { f.To(o.id).introduced = o.To(f.id).introduced = true; f.To(o.id).known = o.To(f.id).known = .12f; }
         }
         string standIn, standFor;
         void Back(Person p)
@@ -273,17 +273,38 @@ namespace DS.Sim
 
         void Over(string how)
         {
-            over = how; foreach (var a in arcs.Values.Where(a => a.end == null).ToList()) a.end = "unknown"; endDay = w.Minute == 300 ? w.Day - 1 : w.Day; Leave(); none = new Stop { id = "home", venue = "Home", city = w.Player?.home.city ?? "Home", country = "France", kind = "home", date = Stop.date.AddDays(1) }; at = route.Count; Finished?.Invoke(how); if (w.Minute == 300) Home(); else if (w.Player != null) w.Player.here = false;
+            chapter = Stop.kind == "festival" ? 3 : 1; over = how; foreach (var a in arcs.Values.Where(a => a.end == null).ToList()) a.end = "unknown"; endDay = w.Minute == 300 ? w.Day - 1 : w.Day; Leave(); none = new Stop { id = "home", venue = "Home", city = w.Player?.home.city ?? "Home", country = "France", kind = "home", date = Stop.date.AddDays(1) }; at = route.Count; Finished?.Invoke(how); if (w.Minute == 300) Home(); else if (w.Player != null) w.Player.here = false;
         }
 
         // Your own flat, and one person in it who has got used to it without you.
         void Home()
         {
-            w.places = Route.Flat(); w.sheet = new DaySheet { show = new Show { city = Stop.city, venue = "Home", kind = "home", date = "" }, busCall = 2000, curfew = 2000 }; w.show = null; foreach (var p in w.people.Values.Where(p => p.onTour && !p.isPlayer)) { p.here = false; p.heading = null; p.doing = null; met[p.id] = p; }
-            var me = w.Player; if (me != null) { me.here = true; me.place = "home_hall"; me.act = "idle"; me.heading = null; me.doing = null; if (me.home.partner != null && !w.people.ContainsKey("partner")) w.people["partner"] = new Person { id = "partner", name = me.home.partner, role = Role.Partner, party = Party.Home, sleepsOnBus = true, look = new Look { woman = phone.love.gender == 1 }, place = "home_kitchen", mood = me.home.partnerMood, traits = new Traits { warmth = .65f } }; }
-            Morning?.Invoke(Stop);
+            w.places = Route.Flat(); Today(); foreach (var p in w.people.Values.Where(p => p.onTour && !p.isPlayer).ToList()) { p.here = false; p.heading = null; p.doing = null; met[p.id] = p; }
+            var me = w.Player; if (me != null) { me.here = true; me.place = "home_street"; me.act = "idle"; me.heading = null; me.doing = null; if (me.home.partner != null && !w.people.ContainsKey("partner")) w.people["partner"] = new Person { id = "partner", name = me.home.partner, role = Role.Partner, party = Party.Home, sleepsOnBus = true, look = new Look { woman = phone.love.gender == 1 }, place = "home_kitchen", mood = me.home.partnerMood, traits = new Traits { warmth = .65f } }; }
+            void Near(string id, string name, string nick, int age, bool woman, Role role, string place, string manner, float warmth) { if (!w.people.ContainsKey(id)) w.people[id] = new Person { id = id, name = name, nick = nick, age = age, from = "Paris", role = role, party = Party.Local, speaks = new[] { "fr", "en" }, manner = manner, traits = new Traits { warmth = warmth, drive = .6f, wit = .5f, nerve = .7f }, home = new Home { city = "Paris", partnerMood = .7f }, look = new Look { seed = id[0] * 977 + age, woman = woman, age = age }, place = place }; }
+            Near("near_shop", "Farida Meziane", "", 46, true, Role.Merch, "home_shop", "Has run the till for nineteen years. Knows what everybody eats and says nothing.", .6f); Near("near_cafe", "Joël Quentin", "", 57, false, Role.Bar, "home_cafe", "Café owner. Reads the paper aloud. Remembers what you drink.", .7f); Near("near_stairs", "Odette Vasseur", "", 78, true, Role.Friend, "home_street", "Neighbour from the second floor. Waters your plant when nobody is in.", .8f);
+            HomeHours(w.Minute); Morning?.Invoke(Stop);
         }
-        void HomeHours(int m) { if (!w.people.TryGetValue("partner", out var p)) return; bool work = Weekday < 6 && m >= M.At("08:40") && m < M.At("18:10"); if (p.here == work) { p.here = !work; p.place = "home_hall"; p.act = "idle"; p.until = w.t; p.heading = null; } }
+
+        // A day without a day sheet. The shop and the café have hours; you do not.
+        void Today()
+        {
+            w.sheet = new DaySheet { show = new Show { city = Stop.city, venue = "Home", kind = "home", date = Date.ToString("d MMMM yyyy", System.Globalization.CultureInfo.InvariantCulture) }, busCall = 2000, curfew = 2000 }; w.show = w.sheet.show;
+            w.sheet.items.Add(new Item { id = "till", title = "", at = 510, dur = 720, place = "home_shop", act = "sell", who = new[] { Role.Merch } }); w.sheet.items.Add(new Item { id = "zinc", title = "", at = 450, dur = 720, place = "home_cafe", act = "pour", who = new[] { Role.Bar } });
+        }
+
+        // Three days with nothing in them go by at once. After a week the phone rings; in June there is a field.
+        void AtHome()
+        {
+            if (chapter == 1 && After == 4) { w.t += 3 * 1440; foreach (var x in toll.Values) x.debt = Math.Max(0, x.debt - 5); foreach (var p in w.people.Values.ToList()) if (p.here) { p[Need.Food] = Math.Min(p[Need.Food], .4f); p[Need.Wash] = Math.Min(p[Need.Wash], .3f); p[Need.Toilet] = Math.Min(p[Need.Toilet], .4f); p.until = Math.Max(p.until, w.t); } }
+            if (chapter == 1 && After >= 8) { if (over == "end") { Festival(new DateTime(Date.Year, 6, 12), w.R() < .4f); chapter = 2; return; } chapter = 3; Finished?.Invoke("later"); }
+            Today(); Morning?.Invoke(Stop);
+        }
+        void HomeHours(int m)
+        {
+            void Open(string id, int from, int to) { if (w.people.TryGetValue(id, out var o) && o.here != (m >= from && m < to)) { o.here = !o.here; o.heading = null; o.doing = null; o.act = "idle"; o.until = w.t; o.place = id == "near_shop" ? "home_shop" : id == "near_cafe" ? "home_cafe" : "home_street"; } }
+            Open("near_shop", 510, 1230); Open("near_cafe", 450, 1170); Open("near_stairs", 600, 760); if (!w.people.TryGetValue("partner", out var p)) return; bool work = Weekday < 6 && m >= M.At("08:40") && m < M.At("18:10"); if (p.here == work) { p.here = !work; p.place = "home_hall"; p.act = "idle"; p.until = w.t; p.heading = null; }
+        }
 
         // ---------------------------------------------------------------- months later
 
@@ -303,7 +324,7 @@ namespace DS.Sim
         // One festival day, with whoever is still around: the band, a skeleton crew, and people you have met before working the stages.
         public void Festival(DateTime date, bool storm)
         {
-            Skip(date); endDay = -1; over = null; route.Add(Route.Field(date, storm)); at = route.Count - 1; none = Stop; fromHotel = false; w.people.Remove("partner"); foreach (var id in Mates) if (met.TryGetValue(id, out var p) || w.people.TryGetValue(id, out p)) { bool gone = arcs.TryGetValue(id, out var a) && (a.end != null && (a.end.StartsWith("leaves") || a.end == "office" || a.end == "farewell" || a.end == "a_few_knew" || a.end == "nobody_knew" || a.end == "not_again" || a.end == "goes_back")); if (gone && w.R() < .6f && p.role != Role.Driver) { w.people.Remove(id); met[id] = p; p.onTour = false; p.sleepsOnBus = false; if (p.party == Party.Crew || p.party == Party.Band) { p.party = Party.House; p.role = Role.HouseSound; Friend(id); } continue; } if (p.party == Party.Support) { w.people.Remove(id); p.onTour = p.sleepsOnBus = false; continue; } p.onTour = p.sleepsOnBus = true; p.here = true; p.place = "bus_bunks"; p.act = "sleep"; p.until = w.t + w.R(120, 300); w.people[id] = p; }
+            Skip(date); endDay = -1; over = null; route.Add(Route.Field(date, storm)); at = route.Count - 1; none = Stop; fromHotel = false; foreach (var id in new[] { "partner", "near_shop", "near_cafe", "near_stairs" }) w.people.Remove(id); foreach (var id in Mates) if (met.TryGetValue(id, out var p) || w.people.TryGetValue(id, out p)) { bool gone = arcs.TryGetValue(id, out var a) && (a.end != null && (a.end.StartsWith("leaves") || a.end == "office" || a.end == "farewell" || a.end == "a_few_knew" || a.end == "nobody_knew" || a.end == "not_again" || a.end == "goes_back")); if (gone && w.R() < .6f && p.role != Role.Driver) { w.people.Remove(id); met[id] = p; p.onTour = false; p.sleepsOnBus = false; if (p.party == Party.Crew || p.party == Party.Band) { p.party = Party.House; p.role = Role.HouseSound; Friend(id); } continue; } if (p.party == Party.Support) { w.people.Remove(id); p.onTour = p.sleepsOnBus = false; continue; } p.onTour = p.sleepsOnBus = true; p.here = true; p.place = "bus_bunks"; p.act = "sleep"; p.until = w.t + w.R(120, 300); w.people[id] = p; }
             var me = w.Player; if (me != null) { me.here = true; me.onTour = me.sleepsOnBus = true; me.place = "bus_bunks"; me.act = "sleep"; me.until = w.t + 240; } Begin(); story.opening = false;
         }
 

@@ -116,7 +116,7 @@ with obj('balken', col='none'): [box('wood_dark', -.5, 3.02, z, 10.2, .27, .18, 
 with on('foyer', 'N', -2.75): bar_set(5.1, 'p_ox', 'oak', panel='boards', back='shelves', backmat='wood_dark', pend='shade', pendy=1.85, drop=.8, taps=3, workers=2, n=8, k=2400, seed=33, foot='brass', lum=800, fridge=False)
 sign('drinks', .42, 1.8, 24.994, (0, 0, -1), .52); zone('hallbar', X0, .4, -.1, 3.2, 21.6, 23.6, 'small'); zone('hallbar', -4.3, .4, -.1, 3.2, 23.6, 25.0, 'small')
 things([('stockpot', -5.2, 24.75, 0), ('bowls', -4.85, 24.8, 0)], .95, room='foyer'); [spot('kitchen', x, 0, 24.35, 180, 'work', o) for x, o in ((-5.15, 'cook'), (-4.6, ''))]; zone('kitchen', X0, -4.3, -.1, 3.2, 23.6, 25.0, 'small')
-CH = ['painted_wooden_chair_01', 'chair_cafe', 'painted_wooden_chair_02', 'chair_cafe2', 'SchoolChair_01', 'chair_cafe', 'dining_chair_02']; k = 0
+CH = ['painted_wooden_chair_01', 'chair_cafe', 'painted_wooden_chair_01', 'chair_cafe2', 'SchoolChair_01', 'chair_cafe', 'dining_chair_02']; k = 0
 for t, (x, z) in enumerate(((-3.3, 18.0), (-3.3, 20.7), (-1.1, 18.0), (-1.1, 20.7))):
     put('chesstable', x, 0, z, 0, room='foyer'); put('chessmen', x, 0, z, t * 90, room='foyer', col='none')
     for dx, dz, ry in ((0, -.74, 0), (0, .74, 180), (-.74, 0, 90), (.74, 0, 270)): put(CH[k % 7], x + dx, 0, z + dz, ry + 180 + jit(9), room='foyer', col='none'); spot('resto', x + dx, 0, z + dz, ry, 'sit'); k += 1

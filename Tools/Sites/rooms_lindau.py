@@ -174,7 +174,7 @@ for x, y, z, ry, p in ((15.4, 0, 24.62, 0, 'sit'), (16.2, 0, 24.62, 0, 'sit'), (
 St.room = 'resto'; view((12.2, 1.65, 28.3), (16.4, .8, 34.6), 16)
 with at(15.1, 0, 31.1, 90):
     with obj('tafel20', room='resto'): box('timber', 0, .70, 0, 6.0, .06, .92, .01); [(box('timber_dark', x, 0, 0, .12, .70, .70, .008), box('timber_dark', x, 0, 0, .14, .08, .86, .008)) for x in (-2.6, 0, 2.6)]; box('timber_dark', 0, .22, 0, 5.3, .08, .06, .006)
-    k = 0; q = random.Random(20); CH = ['chair_cafe', 'painted_wooden_chair_01', 'chair_cafe2', 'painted_wooden_chair_02', 'SchoolChair_01', 'chair_cafe', 'dining_chair_02']
+    k = 0; q = random.Random(20); CH = ['chair_cafe', 'painted_wooden_chair_01', 'chair_cafe2', 'painted_wooden_chair_01', 'SchoolChair_01', 'chair_cafe', 'dining_chair_02']
     for s in (-1, 1):
         for i in range(9): x = -2.64 + i * .66; put(CH[(k * 5) % 7], x, 0, s * .74, (180 if s < 0 else 0) + q.uniform(-10, 10), room='resto', col='none'); spot('resto', x, 0, s * .72, 0 if s < 0 else 180, 'sit'); k += 1
     for s in (-1, 1): put(CH[k % 7], s * 3.3, 0, 0, 90 * s, room='resto', col='none'); spot('resto', s * 3.28, 0, 0, -90 * s, 'sit'); k += 1

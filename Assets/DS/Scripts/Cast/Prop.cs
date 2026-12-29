@@ -12,9 +12,11 @@ namespace DS.Cast
         public void Hold(Transform i, Transform l, Transform r) { inst = i; left = l; right = r; if (i) { i.SetParent(h.puppet.bone[Rig.Upper], false); Hang(i); foreach (var kv in made) if (kv.Key == "guitar" || kv.Key == "bass") kv.Value.SetActive(false); } }
         static void Hang(Transform i) { i.localPosition = new Vector3(.03f, -.36f, .17f); i.localRotation = Quaternion.Euler(8, 0, 0); }
 
+        string clip = ""; float board = -1, edge, hungry, looked;       // board: height of the table in front, above the floor
         public void For(string clip)
         {
-            string k = clip == "phone" || clip == "sitphone" || clip == "lieph" || clip == "call" || clip == "film" ? "phone" : clip == "hold" || clip == "drink" ? h.who.act == "coffee" ? "cup" : "can" : clip == "smoke" ? "cigarette" : clip == "sing" || clip == "scream" ? "mic" : clip == "drums" ? "sticks" : clip == "guitar" || clip == "bass" ? clip : "";
+            if (clip != this.clip) { this.clip = clip; looked = 0; hungry = Random.value * 7; }
+            string k = clip == "phone" || clip == "sitphone" || clip == "lieph" || clip == "call" || clip == "film" ? "phone" : clip == "hold" || clip == "drink" ? h.who.act == "coffee" ? "cup" : "can" : clip == "smoke" ? "cigarette" : clip == "sing" || clip == "scream" ? "mic" : clip == "drums" ? "sticks" : clip == "siteat" ? "fork" : clip == "guitar" || clip == "bass" ? clip : "";
             if (k == now) return; now = k; if (cur) cur.SetActive(false); cur = null; if (k == "" || inst && (k == "guitar" || k == "bass")) { if (inst) inst.gameObject.SetActive(k != ""); return; } if (!made.TryGetValue(k, out cur) || !cur) made[k] = cur = (k == "guitar" || k == "bass" ? Real(k) : null) ?? Build(k); cur.SetActive(true); if (k == "sticks") Drums();
         }
         static Material M(Color c, float s, float m = 0, float e = 0) { var x = new Material(Res.Lit) { hideFlags = HideFlags.DontSave }; x.SetColor("_BaseColor", c); x.SetFloat("_Smoothness", s); x.SetFloat("_Metallic", m); if (e > 0) { x.SetColor("_EmissiveColor", new Color(.75f, .85f, 1) * e); } return x; }
@@ -28,6 +30,7 @@ namespace DS.Cast
                 case "phone": T().localPosition = new Vector3(.085f, -.022f, .01f); P(PrimitiveType.Cube, Vector3.zero, new Vector3(.146f, .008f, .070f), dark); P(PrimitiveType.Cube, new Vector3(0, -.0043f, 0), new Vector3(.138f, .0006f, .064f), glow); break;
                 case "can": T().localPosition = new Vector3(.075f, -.045f, .0f); P(PrimitiveType.Cylinder, Vector3.zero, new Vector3(.064f, .060f, .064f), metal, new Vector3(90, 0, 0)); P(PrimitiveType.Cylinder, Vector3.zero, new Vector3(.0646f, .048f, .0646f), dark, new Vector3(90, 0, 0)); break;
                 case "cup": T().localPosition = new Vector3(.075f, -.045f, .0f); P(PrimitiveType.Cylinder, Vector3.zero, new Vector3(.074f, .048f, .074f), paper, new Vector3(90, 0, 0)); break;
+                case "fork": T().localPosition = new Vector3(.105f, -.030f, .012f); P(PrimitiveType.Cube, new Vector3(-.01f, 0, 0), new Vector3(.150f, .0035f, .007f), metal); P(PrimitiveType.Cube, new Vector3(.085f, 0, 0), new Vector3(.045f, .0035f, .020f), metal); break;
                 case "cigarette": T().localPosition = new Vector3(.135f, -.008f, .012f); P(PrimitiveType.Cylinder, Vector3.zero, new Vector3(.0075f, .034f, .0075f), paper, new Vector3(0, 0, 25)); break;
                 case "mic": T().localPosition = new Vector3(.070f, -.034f, .02f); P(PrimitiveType.Cylinder, new Vector3(0, 0, -.03f), new Vector3(.034f, .085f, .034f), dark, new Vector3(90, 0, 0)); P(PrimitiveType.Sphere, new Vector3(0, 0, .078f), new Vector3(.052f, .052f, .058f), metal); break;
                 case "sticks": T().SetParent(h.transform, false); first = P(PrimitiveType.Cylinder, Vector3.zero, new Vector3(.0145f, .20f, .0145f), wood).transform; second = P(PrimitiveType.Cylinder, Vector3.zero, new Vector3(.0145f, .20f, .0145f), wood).transform; break;
@@ -53,8 +56,9 @@ namespace DS.Cast
         void Drums() { var k = GameObject.Find("DrumKit"); if (!k) { snare = null; return; } snare = Find(k.transform, Kit[0]); hat = Find(k.transform, Kit[1]); ride = Find(k.transform, Kit[2]); crash = Find(k.transform, Kit[3]); tom = Find(k.transform, Kit[4]); if (snare && (snare.position - h.transform.position).sqrMagnitude > 2.5f) snare = null; }
 
         // instruments steer the hands: left on the neck, right over the strings, sticks on the skins
-        public void Hands(ref Pose p, Transform root)
+        public void Hands(ref Pose p, Transform root, float talk = 0)
         {
+            if (clip == "siteat" || clip == "sit" || clip == "sitback") { Table(ref p, root, talk); return; }
             bool g = now == "guitar" || now == "bass", d = now == "drums" && snare; w = Mathf.MoveTowards(w, g || d ? 1 : 0, Time.deltaTime * 2.5f); if (w < .01f || !(g || d)) return; float beat = Crowd.phase; var inv = Quaternion.Inverse(root.rotation); var o = root.position; Vector3 In(Vector3 q) => inv * (q - o); p.gripL = p.gripR = w;
             if (d)
             {
@@ -64,6 +68,19 @@ namespace DS.Cast
             var L = inst ? left : gl; var R = inst ? right : gr; if (!L || !R) return; var neck = inv * (L.position - R.position).normalized; var face = inv * (inst ? inst.forward : cur.transform.forward); if (cur && cur.name != "guitar" && cur.name != "bass") face = Vector3.forward; var up = Vector3.ProjectOnPlane(Vector3.up, neck).normalized; strum = Mathf.Sin(beat * Mathf.PI * (now == "bass" ? 2 : 4)); float quiet = h.who.act == "play" || Crowd.energy > .05f ? 1 : .35f, slideN = (Mathf.PerlinNoise(Mathf.Floor(beat / 2) * .37f, h.who.look.seed % 30) - .55f) * .26f; slid = Mathf.Lerp(slid, slideN, 1 - Mathf.Exp(-9 * Time.deltaTime));
             // the palm lies under the neck, the fingers come round to the strings; the other wrist floats over the bridge
             p.handL = In(L.position) + neck * slid - up * .060f + face * .012f; p.turnL = Grip(-1, (up * .86f + neck * .25f + face * .25f).normalized, -face); p.handR = In(R.position) - neck * .070f + up * (.050f + .030f * strum * quiet) + face * .040f; p.turnR = Grip(1, (neck * .80f - up * .52f - face * .12f).normalized, -face); p.curlL = .46f + .10f * Mathf.PerlinNoise(Time.time * 6, 1); p.curlR = .42f;
+        }
+        // At a table the hands lie on it, and food goes from the plate to the mouth. Without a table they lie on the knees.
+        void Table(ref Pose p, Transform root, float talk)
+        {
+            if (Time.time > looked)
+            {
+                looked = Time.time + 2.5f + Random.value; board = -1; int m = 1 << Layer.Prop | 1 << Layer.Ground | 1; for (float z = .20f; z < .56f && board < 0; z += .06f) if (Physics.Raycast(root.position + root.forward * z + Vector3.up * 1.25f, Vector3.down, out var at, .75f, m, QueryTriggerInteraction.Ignore)) { float y = at.point.y - root.position.y; if (y > .60f && y < 1.0f) { board = y; edge = z; } }
+            }
+            bool eats = clip == "siteat"; float want = board > 0 ? 1 - talk * .75f : eats ? 1 - talk * .75f : 0; w = Mathf.MoveTowards(w, want, Time.deltaTime * 1.8f); if (w < .01f) return; var inv = Quaternion.Inverse(root.rotation); var head = inv * (h.head.position - root.position); float y0 = (board > 0 ? board : head.y - .62f) + .035f, z0 = (board > 0 ? edge : .16f) + .11f, sway = Mathf.Sin(Time.time * .6f + h.who.look.seed % 9) * .012f;
+            p.gripL = p.gripR = w; p.handL = new Vector3(-.17f + sway, y0, z0); p.turnL = Grip(-1, new Vector3(.45f, -.05f, .89f).normalized, Vector3.down); p.curlL = .22f; var rest = new Vector3(.17f - sway, y0, z0); var flat = Grip(1, new Vector3(-.45f, -.05f, .89f).normalized, Vector3.down); if (!eats) { p.handR = rest; p.turnR = flat; p.curlR = .25f; return; }
+            // seven seconds a bite: gather, lift, chew
+            hungry += Time.deltaTime; float t = hungry % 7.2f, up = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(1.9f, 2.7f, t)) * (1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(3.1f, 3.9f, t))), stir = t < 1.9f ? Mathf.Sin(t * 7) * .02f : 0; var plate = new Vector3(.10f + stir, y0 + .055f, z0 + .06f); var mouth = head + new Vector3(.105f, -.105f, .185f);
+            p.handR = Vector3.Lerp(plate, mouth, up) + Vector3.forward * (Mathf.Sin(up * Mathf.PI) * .05f); p.turnR = Quaternion.Slerp(Grip(1, new Vector3(-.35f, -.45f, .82f).normalized, new Vector3(-.5f, -.8f, 0).normalized), Grip(1, new Vector3(-.62f, .22f, -.75f).normalized, new Vector3(-.7f, -.1f, .7f).normalized), up); p.curlR = .55f;
         }
         float slid, upL, upR; Vector3 tipL, tipR;
         static float Stroke(float x) { x -= Mathf.Floor(x); return x < .18f ? x / .18f * .55f : x < .62f ? Mathf.Lerp(.55f, 1, (x - .18f) / .44f) : 1 - Mathf.Pow((x - .62f) / .38f, 2.2f); }   // 0 on the skin, 1 at the top

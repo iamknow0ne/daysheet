@@ -207,7 +207,7 @@ def mirror_table(x, w=2.6, n=2, circ='mirror', mat='wood_counter', y=.74, lum=13
         if kind == 'mirror_bulbs': put('mirror_bulbs', u, y + .24, -.03, 0, col='none')
         else:
             with obj('mirror', col='none'): box('mirror', u, y + .25, -.012, .7, .9, .012, .001); box(relit_mat(circ, k), u, y + 1.2, -.05, .72, .035, .05, .005)
-        put(seat[i % len(seat)], u, 0, -.98, jit(20), col='none'); spots and spot(place, u, 0, -.98, 0, 'sit', '', (u, 1.4, -.1))
+        put(seat[i % len(seat)], u, 0, -.88, jit(20), col='none'); spots and spot(place, u, 0, -.88, 0, 'sit', '', (u, 1.4, -.1))
     light('mirror', 'point', x, y + .75, -.55, circ, lum, k, 4.5); q = random.Random(int(x * 10) + n)
     for i, p in enumerate(('gaffer', 'medical_tape', 'can_kola', 'mug', 'laptop_daw', 'pet', 'can_volt')): put(p, x - w * .45 + w * .9 * (i + .5) / 7, y + .05, -.26 + q.uniform(-.1, .1), q.uniform(-20, 20), col='none')
 def relit_mat(circ, k): return 'L.%s.%d' % (circ, k)
@@ -250,7 +250,7 @@ def buffet(w=3.6, seed=1, hot=('chafe_dal', 'chafe_veg'), place='resto', cloth='
     if menu:
         with obj('menuboard', col='none'): sign('menu', 0, 1.75, -.02, (0, 0, -1), .62); box('wood_dark', 0, 1.32, -.010, .68, .88, .018, .004)
     m = max(2, int(w / .9)); [spot(place, -w / 2 + w * (i + .5) / m, 0, -1.25, jit(6), 'stand', 'breakfast lunch dinner coffee snack hang meeting') for i in range(m)]
-def dining(x, z, ry=0, n=4, table='foldtable', chair='chair_cafe', place='resto', tw=None, stuff=True, seed=0, ends=False, chairs=None, s=1, cdist=.24, ccol='box'):
+def dining(x, z, ry=0, n=4, table='foldtable', chair='chair_cafe', place='resto', tw=None, stuff=True, seed=0, ends=False, chairs=None, s=1, cdist=.33, ccol='box'):
     """A table with chairs on both long sides and places at them."""
     sz = size(table); w = tw or sz[0]; q = random.Random(seed + int(x * 7 + z * 13)); d = sz[2]
     with at(x, 0, z, ry):

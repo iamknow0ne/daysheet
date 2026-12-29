@@ -43,7 +43,7 @@ namespace DS.Sim
         // Seconds on foot between two places, by the shortest way.
         public int Walk(string a, string b)
         {
-            if (a == b || a == null || b == null) return 0;
+            if (a == b || a == null || b == null) return 0; if (!all.ContainsKey(a) || !all.ContainsKey(b)) return 600;
             if (memo.TryGetValue((a, b), out int d)) return d;
             var dist = new Dictionary<string, int> { [a] = 0 }; var hop = new Dictionary<string, string>(); var open = new List<string> { a };
             while (open.Count > 0)

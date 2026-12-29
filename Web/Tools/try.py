@@ -6,6 +6,12 @@ Pictures go to Web/Captures. URL=... another address. BR=webkit Safari's engine.
 import asyncio, os, sys, time
 from playwright.async_api import async_playwright
 W = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); C = W + '/Captures/'; os.makedirs(C, exist_ok=True); a = sys.argv[1:]; mode = a.pop(0) if a and a[0] in ('desk', 'laptop', 'phone', 'tall') else 'desk'
+# counts what the page holds: Unity's own memory, pictures and corners on the graphics chip
+COUNT = r'''(()=>{ const mem=[],G=WebAssembly.Memory; WebAssembly.Memory=function(o){ const m=new G(o); mem.push(m); return m; }; WebAssembly.Memory.prototype=G.prototype; const grab=r=>{ for(const e of Object.values((r.instance||r).exports||{})) if(e instanceof G) mem.push(e); return r; }; const I=WebAssembly.instantiate; WebAssembly.instantiate=async function(...a){ return grab(await I.apply(this,a)); }; const J=WebAssembly.instantiateStreaming; if(J) WebAssembly.instantiateStreaming=async function(...a){ return grab(await J.apply(this,a)); };
+const P=WebGL2RenderingContext.prototype,S=new Map(),B=new Map(); let ts=0,bs=0,peak=0; const cur=(g,t)=>g.getParameter({3553:32873,32879:32874,35866:35869,34067:34068}[t>=34069&&t<=34074?34067:t]); const bpp=f=>({33321:1,33323:2,33325:2,34842:8,34836:16,33189:2,33190:4,35056:4,36012:4,33776:.5,33777:.5,33778:1,33779:1,35916:.5,35917:.5,35918:1,35919:1,36492:1,36493:1,37808:1,37812:.45,37815:.25,37840:1,37844:.45,37847:.25}[f]??4); const put=(M,k,v)=>{ const o=M.get(k)||0; M.set(k,v); peak=Math.max(peak,ts+bs+v-o); return v-o; }; const w=(n,f)=>{ const o=P[n]; P[n]=function(...a){ f(this,a); return o.apply(this,a); }; };
+w('texStorage2D',(g,[t,l,f,x,y])=>{ let s=0; for(let i=0;i<l;i++) s+=Math.max(1,x>>i)*Math.max(1,y>>i); ts+=put(S,cur(g,t),s*bpp(f)*(t==34067?6:1)); }); w('texStorage3D',(g,[t,l,f,x,y,z])=>{ let s=0; for(let i=0;i<l;i++) s+=Math.max(1,x>>i)*Math.max(1,y>>i)*z; ts+=put(S,cur(g,t),s*bpp(f)); }); w('texImage2D',(g,a)=>{ if(a[1]==0&&a.length>=9) ts+=put(S,cur(g,a[0]),a[3]*a[4]*bpp(a[2])); }); w('compressedTexImage2D',(g,a)=>{ const k=cur(g,a[0]),n=a[6]&&a[6].byteLength||a[6]||0; ts+=put(S,k,(a[1]==0?0:S.get(k)||0)+n); }); w('deleteTexture',(g,[t])=>{ if(t&&S.has(t)){ ts-=S.get(t); S.delete(t); } });
+w('bufferData',(g,a)=>{ const k=g.getParameter({34962:34964,34963:34965,35345:35368,35982:35983,36662:36662,36663:36663,35051:35053,35052:35055}[a[0]]); bs+=put(B,k,typeof a[1]=='number'?a[1]:(a.length>3&&a[4]?a[4]*(a[1].BYTES_PER_ELEMENT||1):a[1]?.byteLength||0)); }); w('deleteBuffer',(g,[t])=>{ if(t&&B.has(t)){ bs-=B.get(t); B.delete(t); } });
+window.kept=()=>{ const M=x=>Math.round(x/1048576); return `unity ${M(Math.max(0,...mem.map(m=>m.buffer.byteLength)))} MB, pictures ${M(ts)}, corners ${M(bs)}, graphics peak ${M(peak)}, page ${M((performance.memory||{}).usedJSHeapSize||0)}`; }; })();'''
 SIZE = dict(desk=(1920, 1080), laptop=(1440, 810), phone=(844, 390), tall=(390, 844))[mode]
 async def main():
     async with async_playwright() as p:
@@ -17,7 +23,7 @@ async def main():
             if any(w in s for w in ('memorysetup', 'Physics::Module', 'EXT_', 'GL_')): return
             k = s[:80]; seen[k] = seen.get(k, 0) + 1
             if seen[k] < 3: print(f'{time.time() - t0:6.1f} {s[:700]}', flush=True)
-        pg.on('console', lambda m: note(m.type + ' ' + m.text.replace('\n', ' < '))); pg.on('pageerror', lambda e: note('PAGEERROR ' + str(e))); pg.on('requestfailed', lambda r: note('FAILED ' + r.url)); pg.on('crash', lambda *_: (note('CRASH'), crashed.__setitem__(0, 1))); await pg.goto(os.environ.get('URL', 'http://127.0.0.1:8930/'))
+        pg.on('console', lambda m: note(m.type + ' ' + m.text.replace('\n', ' < '))); pg.on('pageerror', lambda e: note('PAGEERROR ' + str(e))); pg.on('requestfailed', lambda r: note('FAILED ' + r.url)); pg.on('crash', lambda *_: (note('CRASH'), crashed.__setitem__(0, 1))); await pg.add_init_script(COUNT); await pg.goto(os.environ.get('URL', 'http://127.0.0.1:8930/'))
         async def say(t): await pg.evaluate("t=>{window.dsSaid='';game.SendMessage('ask','Say',t)}", t)
         async def answer(sec=60):
             for _ in range(int(sec * 5)):
@@ -59,6 +65,6 @@ async def main():
             elif k == 'js': print('   js', await pg.evaluate(v), flush=True)
             elif k == 'times': print('   ', await pg.evaluate('JSON.stringify(window.dsTimes)'), flush=True)
             elif k == 'fps': print('   fps', await pg.evaluate("s=>new Promise(ok=>{const t=[];let l=0,e=performance.now()+s*1000;const f=n=>{if(l)t.push(n-l);l=n;n<e?requestAnimationFrame(f):ok((()=>{t.sort((a,b)=>a-b);const m=t.reduce((a,b)=>a+b,0)/t.length;return (1000/m).toFixed(1)+' (middle '+t[t.length>>1].toFixed(1)+' ms, worst twentieth '+t[Math.floor(t.length*.95)].toFixed(1)+' ms)'})())};requestAnimationFrame(f)})", float(v)), flush=True)
-            elif k == 'heap': print('   heap MB', await pg.evaluate("(()=>{const m=game.Module;const h=m.HEAPU8||m.HEAP8;return h?Math.round(h.buffer.byteLength/1048576):(performance.memory?'js '+Math.round(performance.memory.usedJSHeapSize/1048576):'?')})()"), flush=True)
+            elif k == 'heap': print('    MEMORY', v, await pg.evaluate('kept()'), flush=True)
         await b.close()
 asyncio.run(main())
