@@ -45,7 +45,7 @@ namespace DS.Ed
             arr.Apply(false, true); return arr;
         }
 
-        static readonly (string n, bool srgb)[] Single = { ("region0", false), ("region1", false), ("pore", false), ("stubble", false), ("hair", false), ("lash", false), ("ink", false), ("teeth", true), ("tongue", true), ("sclera", true), ("iris_brown", true), ("iris_hazel", true), ("iris_blue", true), ("iris_green", true), ("iris_grey", true), ("iris_dark", true) };
+        static readonly (string n, bool srgb)[] Single = { ("region0", false), ("region1", false), ("pore", false), ("stubble", false), ("hair", false), ("hair2", false), ("lash", false), ("ink", false), ("teeth", true), ("tongue", true), ("sclera", true), ("iris_brown", true), ("iris_hazel", true), ("iris_blue", true), ("iris_green", true), ("iris_grey", true), ("iris_dark", true) };
 
         // the loose textures and the materials
         public static string Small()

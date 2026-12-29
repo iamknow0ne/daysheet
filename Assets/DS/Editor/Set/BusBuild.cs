@@ -89,8 +89,8 @@ namespace DS.Ed
             foreach (var z in new[] { -.95f, -.52f, .52f, .95f }) Stand(t, "bus_bunks", "sit", -5.60f, FU, z, -90);
             Stand(t, "bus_rear", "sit", 6.58f, FU, -.45f, -90); Stand(t, "bus_rear", "sit", 6.58f, FU, .45f, -90); Stand(t, "bus_rear", "sit", 6.58f, FU, 0, -90); foreach (var x in new[] { 5.60f, 6.08f }) { Stand(t, "bus_rear", "sit", x, FU, -.92f, 0); Stand(t, "bus_rear", "sit", x, FU, .92f, 180); }
             foreach (var z in new[] { -.99f, -.58f, .58f, .99f }) { Stand(t, "bus_front", "sit", -3.18f, FL, z, 90); Stand(t, "bus_front", "sit", -1.78f, FL, z, -90); }
-            Stand(t, "bus_front", "stand", .86f, FL, .30f, 90); Stand(t, "bus_front", "stand", -4.3f, FL, .42f, 90);
-            Stand(t, "bus_galley", "stand", -1.05f, FL, -.24f, 180); Stand(t, "bus_galley", "stand", -.45f, FL, -.24f, 180); Stand(t, "bus_galley", "stand", -.55f, FL, .32f, 0);
+            Stand(t, "bus_front", "stand", 1.64f, FL, .12f, -90); Stand(t, "bus_front", "stand", -4.45f, FL, .58f, 180);      // never in front of a door
+            Stand(t, "bus_galley", "stand", -1.05f, FL, -.36f, 180); Stand(t, "bus_galley", "stand", -.45f, FL, -.36f, 180); Stand(t, "bus_galley", "stand", -.55f, FL, .43f, 0);
             Stand(t, "bus_wc", "stand", .74f, FL, -.52f, 180); Stand(t, "bus_cab", "drive", -5.90f, FL, -.62f, -90);
         }
 

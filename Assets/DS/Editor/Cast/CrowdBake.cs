@@ -18,7 +18,7 @@ namespace DS.Ed
         static Look Who(int i)
         {
             var r = new System.Random(i * 977 + 5); string P(params string[] a) => a[r.Next(a.Length)]; bool w = i % 5 < 2;
-            return new Look { seed = 5000 + i * 37, woman = w, age = 19 + r.Next(28), height = (w ? 1.66f : 1.78f) + ((float)r.NextDouble() - .5f) * .14f, weight = .3f + .45f * (float)r.NextDouble(), skin = P("light", "light", "olive", "light", "tan", "dark", "brown"), hair = w ? P("long", "bob", "long", "bun", "short", "undercut") : P("short", "messy", "buzz", "short", "long", "fade", "curly"), hairColour = P("brown", "black", "brown", "blond", "red", "black"), beard = w ? "none" : P("none", "stubble", "short", "none", "full"), top = P("tee_black", "tee_band", "hoodie_black", "tee_black", "longsleeve_black", "shirt_black"), legs = P("jeans_black", "jeans_denim", "cargo_black"), shoes = "skate" };
+            return new Look { seed = 5000 + i * 37, woman = w, age = 19 + r.Next(28), height = (w ? 1.66f : 1.78f) + ((float)r.NextDouble() - .5f) * .14f, weight = .3f + .45f * (float)r.NextDouble(), skin = P("light", "light", "olive", "light", "tan", "dark", "brown"), hair = w ? P("long", "bob", "long", "bun", "short", "undercut") : P("short", "messy", "grey_short", "short", "long", "fade", "curly"), hairColour = P("brown", "black", "brown", "blond", "red", "black"), beard = w ? "none" : P("none", "stubble", "short", "none", "full"), top = P("tee_black", "tee_band", "hoodie_black", "tee_black", "longsleeve_black", "shirt_black"), legs = P("jeans_black", "jeans_denim", "cargo_black"), shoes = "skate" };
         }
 
         public static string Go()
@@ -27,7 +27,7 @@ namespace DS.Ed
             var tex = new Texture2D(Rig.Count * 3, Fans * Clips * Frames, TextureFormat.RGBAHalf, false, true) { name = "bones", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp }; var px = new Color[tex.width * tex.height]; book.meshes = new Mesh[Fans]; string log = "";
             for (int i = 0; i < Fans; i++) { Maker.Preload(Who(i)); var c = Maker.Cut(Who(i)); book.meshes[i] = Sew(c, Who(i), i); Poses(c.shape, i, px, tex.width); AssetDatabase.AddObjectToAsset(book.meshes[i], book); log += book.meshes[i].vertexCount / 1000 + "k/" + book.meshes[i].GetLod(0, 0).indexCount / 3 + "/" + book.meshes[i].GetLod(0, 2).indexCount / 3 + " "; }
             tex.SetPixels(px); tex.Apply(false, true); book.bones = tex; AssetDatabase.AddObjectToAsset(tex, book); var small = Resources.Load<CastSheets>("Cast/small"); var heads = Resources.Load<CastSheets>("Cast/heads"); var m = new Material(AssetDatabase.LoadAssetAtPath<Shader>("Assets/DS/Art/Cast/Shaders/Crowd.shadergraph")) { name = "Crowd" };
-            m.SetTexture("_HeadA", heads.a); m.SetTexture("_Cards", small.tex.First(t => t.name == "hair")); m.SetTexture("_Bones", tex); m.SetFloat("_AlphaCutoffEnable", 1); m.SetFloat("_DoubleSidedEnable", 1); m.SetFloat("_DoubleSidedNormalMode", 2); m.enableInstancing = true; HDMaterial.ValidateMaterial(m); book.material = m; AssetDatabase.AddObjectToAsset(m, book); EditorUtility.SetDirty(book); AssetDatabase.SaveAssetIfDirty(book); return log;
+            m.SetTexture("_HeadA", heads.a); m.SetTexture("_Cards", small.tex.First(t => t.name == "hair2")); m.SetTexture("_Bones", tex); m.SetFloat("_AlphaCutoffEnable", 1); m.SetFloat("_DoubleSidedEnable", 1); m.SetFloat("_DoubleSidedNormalMode", 2); m.enableInstancing = true; HDMaterial.ValidateMaterial(m); book.material = m; AssetDatabase.AddObjectToAsset(m, book); EditorUtility.SetDirty(book); AssetDatabase.SaveAssetIfDirty(book); return log;
         }
 
         // one material, one submesh; what each point is made of is written in its colour
@@ -44,7 +44,7 @@ namespace DS.Ed
                     {
                         if (!map.TryGetValue(v, out int at))
                         {
-                            map[v] = at = pos.Count; pos.Add(b.pos[v]); nor.Add(b.nor[v]); var u = b.uv0[v]; uv.Add(new Vector4(u.x, u.y, kind, kind == 0 ? sheet.x : m == "top" ? 1 : 0)); var w = b.bone[v]; float s = Mathf.Max(w.weight0 + w.weight1, 1e-4f); bone.Add(new Vector4(w.boneIndex0, w.boneIndex1, w.weight0 / s, w.weight1 / s)); id.Add(new Vector4(fan, 0, 0, 0)); float ao = kind == 3 ? b.col[v].b / 255f : b.uv1[v].w; if (kind == 0 && Beard(l, b.uv1[v])) t = skin * .62f; else if (kind == 0) t = skin;
+                            map[v] = at = pos.Count; pos.Add(b.pos[v]); nor.Add(b.nor[v]); var u = b.uv0[v]; if (m == "beard" || m == "brow") { u.x = .75f + Mathf.Repeat(u.x, 1) * .25f; u.y = Mathf.Clamp(u.y, 0, .99f) * .25f; } uv.Add(new Vector4(u.x, u.y, kind, kind == 0 ? sheet.x : m == "top" ? 1 : 0)); var w = b.bone[v]; float s = Mathf.Max(w.weight0 + w.weight1, 1e-4f); bone.Add(new Vector4(w.boneIndex0, w.boneIndex1, w.weight0 / s, w.weight1 / s)); id.Add(new Vector4(fan, 0, 0, 0)); float ao = kind == 3 ? b.col[v].b / 255f : b.uv1[v].w; if (kind == 0 && Beard(l, b.uv1[v])) t = skin * .62f; else if (kind == 0) t = skin;
                             col.Add(new Color(Mathf.Sqrt(t.r), Mathf.Sqrt(t.g), Mathf.Sqrt(t.b), ao));
                         }
                         lod[L].Add(at);
