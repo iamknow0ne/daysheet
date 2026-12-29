@@ -5,5 +5,6 @@ cd "$(dirname "$0")/.."; set -e; URL=https://github.com/iamknow0ne/daysheet.git;
 [ -f Web/Site/files.json ] && [ -f Web/Site/game/daysheet.wasm.gz ] || { echo "no site"; exit 1; }
 big=$(find Web/Site -size +95M); [ -z "$big" ] || { echo "too big: $big"; exit 1; }
 rm -f "$GIT_INDEX_FILE"; cd Web/Site; last=""
-for part in "packets/[a-c]*" "packets/[d-r]*" "packets/s*" "."; do git add -f -- $part 2>/dev/null || true; t=$(git write-tree); new=$(git commit-tree $t ${last:+-p $last} -m "$1"); git -c http.postBuffer=524288000 push -q -f "$URL" $new:refs/heads/gh-pages; last=$new; echo "up: $(git ls-files | wc -l) files"; done
+for part in "packets/[a-c]*" "packets/[d-r]*" "packets/s*" "."; do git add -f -- $part 2>/dev/null || true; t=$(git write-tree); new=$(git commit-tree $t ${last:+-p $last} -m "$1"); git -c http.postBuffer=524288000 push -q -f "$URL" $new:refs/uploads/pages; last=$new; echo "up: $(git ls-files | wc -l) files"; done
+git push -q -f "$URL" $last:refs/heads/gh-pages      # only now, in one stroke: nobody meets half a site
 echo ONLINE
