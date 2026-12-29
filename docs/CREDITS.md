@@ -11,7 +11,10 @@ Hair: MakeHuman (short, bob, ponytail, long: CC0) and its community, from https:
 - CC0: hair 01 and 02 by culturalibre, blunt bobs by toigo, hair bun by rehmanpolanski, unkempt French braid by Elvaerwyn
 - CC BY: braided rows by Elvaerwyn
 - Curls: made for this game
-Movements: Universal Animation Library 1 and 2 by Quaternius (https://quaternius.com), CC0. Close-up cloth: Poly Haven, CC0.
+Walking, running, stopping, turning, stepping aside and standing: recordings of real people, put on our skeleton, straightened, cut and indexed for this game (Tools/Cast/mocap.py):
+- The 100STYLE Dataset by Ian Mason (https://www.ianxmason.com/100style/), CC BY 4.0
+- Motion capture by the Advanced Computing Center for the Arts and Design (ACCAD), The Ohio State University, Open Motion Project (https://accad.osu.edu/research/motion-lab/mocap-system-and-data), CC BY 3.0
+Other movements: Universal Animation Library 1 and 2 by Quaternius (https://quaternius.com), CC0. Close-up cloth: Poly Haven, CC0.
 Clothes under Creative Commons Attribution, changed (smoothed, prints and colours removed), from https://static.makehumancommunity.org/assets/assetpacks.html:
 - Hooded sweat jacket, male tank shirt, ladies tank, short trousers by Elvaerwyn (CC BY)
 - Male trousers 1, biker boots, knitted hat 01, patrol cap by Mindfront (CC BY 4.0)

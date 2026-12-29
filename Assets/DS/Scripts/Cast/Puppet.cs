@@ -35,7 +35,7 @@ namespace DS.Cast
             bone[b].localPosition = Quaternion.Inverse(shape.bind[Rig.Head]) * (middle - shape.joint[Rig.Head]); shape.offset[b] = bone[b].localPosition; g.transform.localPosition = new Vector3(0, 0, -Wardrobe.BallMiddle * s); return bone[b];
         }
         // how much detail: 0 at conversation distance, 3 across the hall
-        int detail = -2; public void Detail(int l) { if (l == detail) return; detail = l; if (face) face.forceMeshLod = (short)l; if (body) body.forceMeshLod = (short)l; if (hair) hair.forceMeshLod = (short)l; }
+        int detail = -2; public void Detail(int l) { if (l == detail) return; detail = l; if (face) face.forceMeshLod = (short)l; if (body) body.forceMeshLod = (short)l; /* hair is cards: with fewer of them somebody is bald on one side */ if (hair) hair.forceMeshLod = 0; }
         public void Free() { foreach (var o in mine) if (o) Object.DestroyImmediate(o); mine.Clear(); if (root) Object.DestroyImmediate(root); }
         public void Set(string expression, float v) { int i = System.Array.FindIndex(Maker.Faces, f => f.n == expression); if (i >= 0 && face) face.SetBlendShapeWeight(i, v * 100); }
     }

@@ -26,7 +26,10 @@ namespace DS
         public abstract void Speak(float seconds, AudioSource voice);           // moves the mouth; voice may be null
         public abstract void Feel(string face);                                 // neutral, smile, laugh, tired, annoyed, sad, focus, surprised
         public abstract void Show(bool visible);
-        public virtual void Aside(Vector3 by) { }                               // leans out of somebody's way for a moment
+        public virtual void Aside(Vector3 by) { }                               // makes room for somebody for a moment
+        public virtual void Bump(Vector3 push, float how) { }                   // somebody ran into them; how: 0 to 1
+        // the player's body: how it moves now, what is wanted of it, which way it faces and should face (degrees); hv, hf: how fast it answers; loose: how far the picture may stray
+        public virtual void Drive(Vector3 v, Vector3 a, Vector3 want, float face, float spin, float to, float hv, float hf, float loose) { }
     }
 
     public static class Make

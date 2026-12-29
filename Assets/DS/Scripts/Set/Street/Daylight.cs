@@ -133,7 +133,7 @@ namespace DS
 #if DS_HDRP
             sunData.angularDiameter = Mathf.Lerp(9, 1.2f, Smooth(3000, 12000, lux)); sunData.volumetricDimmer = .6f;
             clouds.opacity.Override(Mathf.Lerp(a.cloud, b.cloud, k) * (1 - .4f * rain) * (1 - .45f * summer)); clouds.layerA.tint.Override(Color.white); clouds.layerA.exposure.Override(0); clouds.layerA.ambientProbeDimmer.Override(1);
-            fog.meanFreePath.Override(Mathf.Lerp(a.haze, b.haze, k) / (1 + 1.6f * rain)); grade.postExposure.Override(compensation); grade.saturation.Override(Mathf.Lerp(-6, -1, Night) - 4 * rain);
+            fog.meanFreePath.Override(Mathf.Lerp(a.haze, b.haze, k) / (1 + 1.6f * rain)); grade.postExposure.Override(compensation + .45f * (1 - Night));      /* a grey day is grey, not dusk */  grade.saturation.Override(Mathf.Lerp(-6, -1, Night) - 4 * rain);
 #else
             Air(top, mid, low, Mathf.Lerp(a.haze, b.haze, k) / (1 + 1.6f * rain), Mathf.Lerp(a.cloud, b.cloud, k) * (1 - .4f * rain));
 #endif

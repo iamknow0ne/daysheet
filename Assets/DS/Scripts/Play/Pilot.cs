@@ -12,17 +12,20 @@ namespace DS
     public class Pilot : MonoBehaviour
     {
         public static Pilot It; public static bool locked;                     // locked: something else has the controls (phone, talk, a job)
-        public static Eyes eyes = Eyes.First; public static float fov = 68, shoulderFov = 52, mouse = .085f, pad = 150, headMove = 1;
+        public static Eyes eyes = Eyes.First; public static float fov = 68, shoulderFov = 54, mouse = .085f, pad = 150, headMove = 1;
         public Actor body; public Spot seat; public string pose = "stand"; public Transform cam; public float yaw, pitch;
 
         CharacterController cc; Vector3 speed; float eye = 1.64f, tall = 1.76f, stand = 1.76f, step, stepped, boom = 1.7f, sink, blend; Camera view; Vector3 seatEye; float seatYaw; Vector3 leaveTo;
         public bool Free => seat == null && pose == "stand";
         public Vector3 Eye => transform.position + Vector3.up * eye;
         public Vector3 Facing => Quaternion.Euler(0, yaw, 0) * Vector3.forward;
+        // Over the shoulder the camera and the body are two things: you look where you like, and the body turns to where it goes.
+        public bool Third => eyes == Eyes.Shoulder && squeeze < .5f && seat == null; float face, spin, faceTo, blocked, quiet, fall; Vector3 legs, acc, wish, bodyAt, against, moves; static Vector3 Flat(Vector3 v) { v.y = 0; return v; } static float Way(Vector3 d) => Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg;
+        public Vector3 Aim => Third ? (cam.forward + Quaternion.Euler(0, face, 0) * Vector3.forward * .9f).normalized : cam.forward;
 
         void Awake()
         {
-            It = this; cc = GetComponent<CharacterController>(); cc.radius = .19f; cc.stepOffset = .34f; cc.slopeLimit = 52; cc.skinWidth = .02f; gameObject.layer = Layer.Actor; view = Camera.main; cam = view.transform;
+            It = this; path = new NavMeshPath(); cc = GetComponent<CharacterController>(); cc.radius = .19f; cc.stepOffset = .34f; cc.slopeLimit = 52; cc.skinWidth = .02f; gameObject.layer = Layer.Actor; view = Camera.main; cam = view.transform;
         }
         public void Fit(Person p) { tall = stand = p.look.height; }
         // Inside the bus everything is narrower: so is what others bump into of you.
@@ -39,19 +42,25 @@ namespace DS
         void Turn(float dt)
         {
             var m = Keys.look.ReadValue<Vector2>() * mouse; var s = Keys.stick.ReadValue<Vector2>(); s *= s.magnitude; m += new Vector2(s.x, s.y * .7f) * (pad * dt);
-            yaw += m.x; pitch = Mathf.Clamp(pitch - m.y, -78, 78);
+            yaw += m.x; pitch = Mathf.Clamp(pitch - m.y, -78, Third ? 62 : 78); if (m.sqrMagnitude > .0004f) quiet = 0; else quiet += dt;
+            // left alone, the camera drifts round behind you; never while you are coming towards it
+            if (Third && !Going && quiet > 1.6f && legs.magnitude > .7f) { float off = Mathf.DeltaAngle(yaw, Way(legs)), k = Mathf.Abs(Mathf.Sin(off * Mathf.Deg2Rad)) * Mathf.Clamp01((quiet - 1.6f) / 1.5f); yaw += Mathf.Clamp(off, -60, 60) * (1 - Mathf.Exp(-.85f * k * dt)); pitch = Mathf.Lerp(pitch, 7, 1 - Mathf.Exp(-.35f * Mathf.Clamp01((quiet - 1.6f) / 1.5f) * dt)); }
             if (seat != null) { float away = Mathf.DeltaAngle(seatYaw, yaw), most = pose == "lie" ? 100 : 115; yaw = seatYaw + Mathf.Clamp(away, -most, most); }
         }
 
         void Walk(float dt)
         {
             var i = locked ? Vector2.zero : Vector2.ClampMagnitude(Keys.Move, 1); if (Going) { if (locked || i.y < -.3f || Mathf.Abs(i.x) > .75f && !walked) Halt(); else { Follow(dt); Duck(dt); return; } }
-            bool tight = Aboard(transform.position); cc.radius = tight ? .14f : .19f; float tired = Tour.me != null ? Tour.me[Need.Sleep] : 0;
-            float v = (Keys.brisk.IsPressed() ? 2.9f : 1.55f) * (1 - tired * .15f); var want = Quaternion.Euler(0, yaw, 0) * new Vector3(i.x, 0, i.y) * v; float asked = want.magnitude; if (tight && i.y > .3f) { var w = Ways.Into(transform.position, want); if (w != null) { w.Take(true); if (Going) return; } } want = Bend(want, tight);
-            var flat = Vector3.MoveTowards(new Vector3(speed.x, 0, speed.z), want, dt * (want.sqrMagnitude < .01f ? 14 : 9)); speed = new Vector3(flat.x, cc.isGrounded ? -2 : speed.y - 9.81f * dt, flat.z);
-            var was = transform.position; cc.Move((speed + (locked ? Vector3.zero : Elbow(asked > .2f))) * dt); float gone = Vector3.Distance(new Vector3(was.x, 0, was.z), new Vector3(transform.position.x, 0, transform.position.z));
+            bool tight = Aboard(transform.position), third = Third; cc.radius = tight ? .14f : .19f; float tired = Tour.me != null ? Tour.me[Need.Sleep] : 0;
+            float v = (Keys.brisk.IsPressed() || Keys.sprint) ? tight ? 1.8f : 3.1f : 1.5f; if (!third) v *= i.y < -.1f ? .68f : Mathf.Lerp(1, .82f, Mathf.Abs(i.x)); v *= 1 - tired * .15f; var want = Quaternion.Euler(0, yaw, 0) * new Vector3(i.x, 0, i.y) * v; float asked = want.magnitude;
+            if (tight && i.y > .3f) { var w = Ways.Into(transform.position, want); if (w != null) { w.Take(true); if (Going) return; } } want = Bend(want, tight);
+            // a body has weight: it takes a step to get going, half a step to stop
+            var go = Vector3.zero; Spring.Move(ref go, ref legs, ref acc, want, asked < .05f ? .10f : third ? .15f : .11f, dt); fall = cc.isGrounded ? -2 : fall - 9.81f * dt; var was = transform.position; cc.Move(go + (Vector3.up * fall + (locked ? Vector3.zero : Elbow(asked > .2f))) * dt);
+            var real = Flat(transform.position - was) / Mathf.Max(dt, .001f); float gone = real.magnitude * dt; bool wall = asked > .3f && real.magnitude < asked * .4f; blocked = wall ? blocked + dt : 0; if (legs.magnitude > .3f && real.magnitude < legs.magnitude * .75f) { legs = Vector3.Lerp(legs, real, 1 - Mathf.Exp(-18 * dt)); acc *= .5f; }
+            wish = blocked > .12f ? real.magnitude < .3f ? Vector3.zero : Vector3.ClampMagnitude(real, .6f) : want; if (asked > .3f && Vector3.Dot(want.normalized, against) < .8f) { against = want.normalized; blocked = 0; } moves = blocked > .12f ? real : legs; speed = new Vector3(legs.x, fall, legs.z);     // in front of a wall one stands, one does not march on the spot
+            if (third) { if (want.magnitude > .25f) faceTo = Way(want); else if (locked && Talk.Open && Lives.It.Of(Talk.Who) is Actor o && o.isActiveAndEnabled && (o.transform.position - transform.position).sqrMagnitude < 16) faceTo = Way(o.transform.position - transform.position); } else if (legs.magnitude > .15f || Mathf.Abs(Mathf.DeltaAngle(face, yaw)) > 45) faceTo = yaw; Spring.Turn(ref face, ref spin, faceTo, third ? legs.magnitude > 2 ? .13f : .155f : .08f, dt);
             if (asked > .6f && gone < asked * dt * .35f) { held += dt; if (held > .22f) { held = -.9f; Push(want / Mathf.Max(want.magnitude, .01f)); } } else if (held > 0) held = 0; else held = Mathf.Min(0, held + dt);
-            step += gone; if (step - stepped > .72f) { stepped = step; Ev.SoundAt?.Invoke("step", transform.position); }
+            step += gone; if (step - stepped > (legs.magnitude > 2.2f ? 1.05f : .72f)) { stepped = step; Ev.SoundAt?.Invoke("step", transform.position); }
             Duck(dt);
         }
 
@@ -73,12 +82,17 @@ namespace DS
             for (int i = 0; i < n; i++) { var u = doors[i].GetComponentInParent<IUse>(); bool shut = u is BusDoor b ? b.Shut && b.Can : u is VenueDoor q && !q.IsOpen; if (!shut) continue; var to = u.Point - transform.position; to.y = 0; float k = Vector3.Dot(to.normalized, d) - to.magnitude * .2f; if (k > top) { top = k; best = u; } } best?.Use();
         }
 
-        // Nobody stands like a wall: whoever is in your way leans aside, and you slip past.
+        // Nobody stands like a wall: whoever is in your way hears you coming and makes room. Run into them, and both of you feel it.
         Vector3 Elbow(bool walking)
         {
-            var push = Vector3.zero; if (Lives.It == null) return push;
-            foreach (var a in Lives.It.bodies.Values) { if (!a.isActiveAndEnabled) continue; var d = transform.position - a.transform.position; if (Mathf.Abs(d.y) > .8f) continue; d.y = 0; float m = d.magnitude; if (m > .62f) continue; var away = m > .02f ? d / m : transform.right; if (walking) { var side = Vector3.Cross(Vector3.up, Facing); a.Aside(side * (Vector3.Dot(side, -away) >= 0 ? .24f : -.24f)); } if (m < .40f) push += away * ((.40f - m) * (walking ? 1.2f : 2.5f)); }
-            return Vector3.ClampMagnitude(push, .4f);
+            var push = Vector3.zero; if (Lives.It == null) return push; var to = legs.sqrMagnitude > .04f ? legs.normalized : Facing; float pace_ = legs.magnitude;
+            foreach (var a in Lives.It.bodies.Values)
+            {
+                if (!a.isActiveAndEnabled) continue; var d = transform.position - a.transform.position; if (Mathf.Abs(d.y) > .8f) continue; d.y = 0; float m = d.magnitude; if (m > 1.5f) continue; var away = m > .02f ? d / m : transform.right; float ahead = -Vector3.Dot(d, to); var side = Vector3.Cross(Vector3.up, to); float beside = -Vector3.Dot(d, side);
+                if (walking && !a.Walking && (m < .62f || ahead > 0 && ahead < .5f + pace_ * .6f && Mathf.Abs(beside) < .48f)) a.Aside(side * ((beside >= 0 ? 1 : -1) * Mathf.Clamp(.58f - Mathf.Abs(beside), .12f, .36f)));
+                if (m > .44f) continue; push += away * ((.44f - m) * (walking ? 2.2f : 2.8f)); float into = Vector3.Dot(legs, -away); if (into > 1.0f) { float how = Mathf.Clamp01(into / 3); a.Bump(-away, how); if (body != null) body.Bump(away, how * .7f); legs += away * (into * .6f); acc = Vector3.zero; Ev.SoundAt?.Invoke("bump", transform.position); }
+            }
+            return Vector3.ClampMagnitude(push, .8f);
         }
 
         // Low ceilings: the upper deck of a bus is 1.70 m. Only the eyes bend down for them; the feet go where they like.
@@ -93,8 +107,8 @@ namespace DS
         }
 
         // ---------- going somewhere by yourself: down the stairs, off the bus, to where a finger points ----------
-        readonly NavMeshPath path = new NavMeshPath(); Vector3[] way; int next; float still, end; bool rail, walked; float? after;
-        public bool Going => way != null; public void Halt() { way = null; pace = 0; if (rail) { rail = false; cc.enabled = true; speed = Vector3.zero; } }
+        NavMeshPath path; Vector3[] way; int next; float still, end; bool rail, walked; float? after;
+        public bool Going => way != null; public void Halt() { way = null; pace = 0; if (rail) { rail = false; cc.enabled = true; speed = legs = acc = Vector3.zero; } }
         // rail: along the line itself, past every edge. Only for ways that are always open.
         public bool GoTo(Vector3 to, bool rail = false, float? face = null, bool walking = false)
         {
@@ -119,7 +133,7 @@ namespace DS
         void Follow(float dt)
         {
             if (rail) { Ride(dt); return; }
-            var d = way[next] - transform.position; d.y = 0; while (d.magnitude < (next == way.Length - 1 ? .06f : .14f)) { if (++next >= way.Length) { Halt(); speed = Vector3.zero; return; } d = way[next] - transform.position; d.y = 0; } if (Time.time > end) { Halt(); return; }
+            var d = way[next] - transform.position; d.y = 0; while (d.magnitude < (next == way.Length - 1 ? .06f : .14f)) { if (++next >= way.Length) { Halt(); speed = legs = acc = Vector3.zero; return; } d = way[next] - transform.position; d.y = 0; } if (Time.time > end) { Halt(); return; }
             float turn = Mathf.DeltaAngle(yaw, Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg); if (d.magnitude > .12f) yaw += turn * (1 - Mathf.Exp(-5.5f * dt)); bool stairs = NavMesh.SamplePosition(transform.position + d.normalized * .5f, out var f, .5f, -1) && f.position.y < transform.position.y - .12f; pitch = Mathf.Lerp(pitch, stairs ? 24 : 3, 1 - Mathf.Exp(-3 * dt));
             float v = Mathf.MoveTowards(new Vector2(speed.x, speed.z).magnitude, 1.5f * Mathf.Lerp(1, .3f, Mathf.Abs(turn) / 100), dt * 5); var go = d.normalized * v; var was = transform.position;
             cc.Move((go + Vector3.down * 2 + Elbow(true)) * dt);
@@ -151,7 +165,7 @@ namespace DS
         {
             if (seat == null) return; var s = seat; seat = null; if (s.user == Tour.me) s.user = null; bool lay = pose == "lie"; pose = "stand"; var p = leaveTo;
             if (lay || (p - s.transform.position).sqrMagnitude > 9) p = Beside(s); up = 0; upFrom = cam.position; upTurn = cam.rotation;
-            transform.position = p; cc.enabled = true; speed = Vector3.zero; seen = p; if (body != null) body.Pose("stand", "idle"); Doings.Stop();
+            transform.position = p; cc.enabled = true; speed = legs = acc = Vector3.zero; seen = p; level = p.y; if (body != null) body.Pose("stand", "idle"); Doings.Stop();
             if (lay && Tour.road != null && Tour.road.story.now?.sit.id == "wake") Tour.road.story.Pass();      // you are up: that was that
             if (lay) { pitch = 4; stand = Mathf.Min(tall, 1.62f); var c = BusLight.It != null && Tour.me != null ? s.GetComponentInParent<BusBunk>() : null; if (c != null) { if (c.curtain != null) c.curtain.Pull(true); yaw = BusLight.It.transform.eulerAngles.y - 90; if (!shown && Tour.road != null && Tour.road.Day <= 4) { shown = true; Ev.Hint?.Invoke(Say.T("The stairs are ahead of you, on the left.", "L'escalier est devant toi, à gauche."), 5); } } else { var d = p - s.transform.position; yaw = Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg; } }
         }
@@ -166,15 +180,41 @@ namespace DS
             return s.transform.position + s.transform.right * .7f;
         }
 
+        Vector3 pivot, pivotV; float level, side, runs, outs, tightFor, lift, liftTo; readonly System.Collections.Generic.HashSet<Actor> gone = new System.Collections.Generic.HashSet<Actor>();
         void LateUpdate()
         {
-            if (body != null && seat == null) { body.transform.position = transform.position; float turn = eyes == Eyes.First || speed.sqrMagnitude > .1f ? 1 : .15f; body.transform.rotation = Quaternion.Slerp(body.transform.rotation, Quaternion.Euler(0, yaw, 0), Time.deltaTime * 9 * turn); }
-            blend = Mathf.MoveTowards(blend, eyes == Eyes.Shoulder ? 1 : 0, Time.deltaTime * 2.6f); squeeze = Mathf.MoveTowards(squeeze, boom < (squeeze > .5f ? 1.25f : .85f) ? 1 : 0, Time.deltaTime * 2.5f); float b = Mathf.SmoothStep(0, 1, blend) * (1 - Mathf.SmoothStep(0, 1, squeeze)); sink = Mathf.MoveTowards(sink, 1, Time.deltaTime * 1.6f);
-            var rot = Quaternion.Euler(pitch, yaw, 0); var head = seat != null ? seat.transform.position + Quaternion.Euler(0, seatYaw, 0) * seatEye : transform.position + Vector3.up * eye;
-            if (seat == null) head += Gait(); else if (sink < 1) head = Vector3.Lerp(cam.position, head, Mathf.SmoothStep(0, 1, sink));
-            var from = head + Vector3.up * .02f; var arm = rot * new Vector3(.42f, .06f, -1.75f); float far = arm.magnitude; if (Physics.SphereCast(from, .14f, arm / far, out var h, far, 1 << Layer.Ground | 1 << Layer.Prop, QueryTriggerInteraction.Ignore)) far = Mathf.Max(.25f, h.distance - .03f);
-            boom = far < boom ? far : Mathf.MoveTowards(boom, far, Time.deltaTime * 2.2f); cam.position = Vector3.Lerp(head + rot * new Vector3(0, .02f, cc.radius < .16f ? .03f : .07f), from + arm.normalized * boom, b);
-            cam.rotation = rot * Sway(); if (up < 1 && seat == null) { up = Mathf.Min(1, up + Time.deltaTime * 1.5f); float k = Mathf.SmoothStep(0, 1, up); cam.position = Vector3.Lerp(upFrom, cam.position, k); cam.rotation = Quaternion.Slerp(upTurn, cam.rotation, k); } view.fieldOfView = Mathf.Lerp(fov, shoulderFov, b); if (body != null) body.Show(b > .35f && boom > .55f);
+            float dt = Time.deltaTime; if ((transform.position - bodyAt).sqrMagnitude > 1) { face = faceTo = yaw; spin = 0; level = transform.position.y; } bodyAt = transform.position;
+            if (seat == null)
+            {
+                if (Going) { legs = moves = Flat(speed); acc = Vector3.zero; wish = legs; faceTo = legs.sqrMagnitude > .05f && Third ? Way(legs) : yaw; Spring.Turn(ref face, ref spin, faceTo, .12f, dt); } else if (Tour.paused || Sites.Between) legs = moves = wish = acc = Vector3.zero;
+                if (body != null) { body.transform.SetPositionAndRotation(transform.position, Quaternion.Euler(0, face, 0)); body.Drive(moves, moves == legs ? acc : Vector3.zero, wish, face, spin, faceTo, .15f, Third ? .155f : .08f, Third ? .15f : .03f); }
+            }
+            else { face = faceTo = body != null ? body.transform.eulerAngles.y : yaw; spin = 0; legs = acc = wish = Vector3.zero; }
+            blend = Mathf.MoveTowards(blend, eyes == Eyes.Shoulder ? 1 : 0, dt * 2.6f); /* a lamp post in the way is no reason to change the view; a corridor is */ tightFor = Mathf.Clamp(tightFor + (boom < (squeeze > .5f ? 1.20f : .80f) ? dt : -dt * 1.5f), 0, .5f); squeeze = Mathf.MoveTowards(squeeze, tightFor > (squeeze > .5f ? .02f : .45f) ? 1 : 0, dt * 2.5f); float b = Mathf.SmoothStep(0, 1, blend) * (1 - Mathf.SmoothStep(0, 1, squeeze)); sink = Mathf.MoveTowards(sink, 1, dt * 1.6f);
+            // steps are climbed by the feet; the eyes go up a slope
+            level = Mathf.Abs(level - transform.position.y) > .6f ? transform.position.y : Mathf.Lerp(level, transform.position.y, 1 - Mathf.Exp(-12 * dt));
+            var rot = Quaternion.Euler(pitch, yaw, 0); var head = seat != null ? seat.transform.position + Quaternion.Euler(0, seatYaw, 0) * seatEye : new Vector3(transform.position.x, level + eye, transform.position.z);
+            var hub = head - Vector3.up * .10f; if (seat == null) head += Gait(); else if (sink < 1) head = Vector3.Lerp(cam.position, head, Mathf.SmoothStep(0, 1, sink));
+            lift = Mathf.Lerp(lift, liftTo, 1 - Mathf.Exp(-3.5f * dt)); var over = Quaternion.Euler(Mathf.Min(pitch + lift * b, 80), yaw, 0); var shot = Shoulder(hub, over, dt); rot = Quaternion.Slerp(rot, over, b); cam.position = Vector3.Lerp(head + rot * new Vector3(0, .02f, cc.radius < .16f ? .03f : .07f), shot, b);
+            cam.rotation = rot * Sway(); if (up < 1 && seat == null) { up = Mathf.Min(1, up + dt * 1.5f); float k = Mathf.SmoothStep(0, 1, up); cam.position = Vector3.Lerp(upFrom, cam.position, k); cam.rotation = Quaternion.Slerp(upTurn, cam.rotation, k); } view.fieldOfView = Mathf.Lerp(fov, shoulderFov + runs * 5, b); if (body != null) body.Show(b > .35f && boom > .55f); Unblock(b, shot);
+        }
+
+        // The camera over the shoulder: it follows a little late, keeps off the walls before it touches them, comes in fast and goes out slowly.
+        static readonly float[] Whiskers = { -26, -13, 13, 26 };
+        Vector3 Shoulder(Vector3 hub, Quaternion rot, float dt)
+        {
+            if ((hub - pivot).sqrMagnitude > 2.2f) { pivot = hub; pivotV = Vector3.zero; } Spring.To(ref pivot, ref pivotV, hub, .055f, dt); int m = 1 << Layer.Ground | 1 << Layer.Prop; runs = Mathf.Lerp(runs, Mathf.Clamp01((legs.magnitude - 1.7f) / 1.2f), 1 - Mathf.Exp(-3 * dt));
+            var right = Quaternion.Euler(0, yaw, 0) * Vector3.right; float s = .36f; if (Physics.SphereCast(pivot, .12f, right, out var h, s, m, QueryTriggerInteraction.Ignore)) s = Mathf.Max(0, h.distance - .02f); side = Mathf.Lerp(side, s, 1 - Mathf.Exp(-(s < side ? 16 : 3) * dt)); var from = pivot + right * side; var back = rot * Vector3.back; float len = Mathf.Lerp(2.2f, 2.75f, runs), hard = len, soft = len;
+            if (Physics.SphereCast(from, .15f, back, out h, len, m, QueryTriggerInteraction.Ignore)) hard = Mathf.Max(.2f, h.distance - .02f); foreach (float a in Whiskers) if (Physics.Raycast(from, Quaternion.Euler(0, a, 0) * back, out h, len, m, QueryTriggerInteraction.Ignore)) soft = Mathf.Min(soft, Mathf.Lerp(len, h.distance, .75f * (1 - Mathf.Abs(a) / 36)));
+            // something right behind you, and the sky above it: the camera climbs and looks down
+            if (hard < 1.35f && pitch < 45) { float best = hard; float to = 0; for (int i = 1; i < 4 && best < 1.6f; i++) { float up_ = i * 14; var b2 = Quaternion.Euler(pitch + up_, yaw, 0) * Vector3.back; float d2 = Physics.SphereCast(from, .15f, b2, out h, len, m, QueryTriggerInteraction.Ignore) ? h.distance - .02f : len; if (d2 > best + .25f) { best = d2; to = up_; } } liftTo = to; } else if (hard > 1.9f) liftTo = Mathf.MoveTowards(liftTo, 0, dt * 25);
+            float far = Mathf.Min(hard, soft); if (far < boom) { boom = Mathf.Lerp(boom, far, 1 - Mathf.Exp(-9 * dt)); outs = .25f; } else if ((outs -= dt) <= 0) boom = Mathf.Lerp(boom, far, 1 - Mathf.Exp(-2.6f * dt)); if (boom > hard) boom = Mathf.Lerp(boom, hard, 1 - Mathf.Exp(-45 * dt)); return from + back * boom + Vector3.up * (.05f * boom);
+        }
+        // Whoever stands between the camera and you is not drawn; their shadow stays.
+        void Unblock(float b, Vector3 eye_)
+        {
+            if (Lives.It == null || Jobs.Now != null) return; bool on = b > .6f && seat == null; if (!on && gone.Count == 0) return; var d = eye_ - pivot; float len = d.magnitude; if (len < .1f) return; d /= len;
+            foreach (var a in Lives.It.bodies.Values) { if (a == null) continue; bool hide = false; if (on && a.isActiveAndEnabled && Mathf.Abs(a.transform.position.y - transform.position.y) < .8f) { var q = a.transform.position + Vector3.up * 1.45f - pivot; float t = Vector3.Dot(q, d); bool was = gone.Contains(a); hide = t > .3f && t < len + .30f && (q - d * t).magnitude < (was ? .34f : .27f) || (a.head.position - eye_).sqrMagnitude < (was ? .55f : .40f); } if (hide == gone.Contains(a)) continue; if (hide) gone.Add(a); else gone.Remove(a); a.Show(!hide); }
         }
 
         // The small rise and fall of walking; nothing that makes anyone seasick.

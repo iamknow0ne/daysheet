@@ -19,7 +19,7 @@ namespace DS
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void Go()
         {
-            var a = Environment.GetCommandLineArgs(); int i = Array.IndexOf(a, "-ds.remote"); if (i < 0 || i + 1 >= a.Length || Application.isEditor) return;
+            var a = Environment.GetCommandLineArgs(); int i = Array.IndexOf(a, "-ds.remote"); if (i < 0 || i + 1 >= a.Length) return;
             dir = a[i + 1]; Directory.CreateDirectory(dir); SaveFile.dir = dir; Application.runInBackground = true; var g = new GameObject("Remote"); DontDestroyOnLoad(g); g.AddComponent<Remote>();
             Application.logMessageReceived += (m, s, t) => { if (t == LogType.Exception || t == LogType.Error) File.AppendAllText(dir + "/errors.txt", m + "\n" + s + "\n"); };
         }
@@ -58,6 +58,20 @@ namespace DS
                 // like a player: push the stick (sideways, forward, seconds), turn the head (degrees), press E
                 case "push": { var q = a.Split(' ').Select(x => float.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray(); Keys.thumb = new Vector2(q[0], q[1]); yield return new WaitForSeconds(q[2]); Keys.thumb = Vector2.zero; } break;
                 case "turn": { var q = a.Split(' ').Select(x => float.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray(); Pilot.It.yaw += q[0]; if (q.Length > 1) Pilot.It.pitch = q[1]; yield return new WaitForSeconds(.15f); } break;
+                case "hold": yield return new WaitForSeconds(float.Parse(a, System.Globalization.CultureInfo.InvariantCulture)); break;       // game time, so that it works while filming
+                case "run": Keys.sprint = a != "off"; break;
+                case "film": { var q = a.Split(' '); Film.Go(dir, q[0], float.Parse(q[1], System.Globalization.CultureInfo.InvariantCulture), q.Length > 2 ? int.Parse(q[2]) : 640, q.Length > 3 ? int.Parse(q[3]) : 360); } break;
+                case "cut": while (Film.Rolling) yield return null; yield return null; said.AppendLine(File.ReadAllText(dir + "/" + a + "/said.txt")); break;
+                case "beside": { var q = a.Split(' '); var who = q[0] == "me" ? Pilot.It.body : Lives.It.bodies[q[0]]; float N(int k, float d) => q.Length > k ? float.Parse(q[k], System.Globalization.CultureInfo.InvariantCulture) : d; Film.Beside(who, N(1, 90), N(2, 3.2f), N(3, 1.1f)); } break;
+                case "tripod": { var q = a.Split(' ').Select(x => float.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray(); var o = Pilot.It.transform.position; Film.Stand(o + Quaternion.Euler(0, Pilot.It.yaw, 0) * new Vector3(q[0], q[1], q[2]), o + Quaternion.Euler(0, Pilot.It.yaw, 0) * new Vector3(q[3], q[4], q[5]), q.Length > 6 ? q[6] : 55); } break;
+                case "mine": Film.Eyes(); break;
+                case "cross": { var q = a.Split(' '); said.AppendLine(Film.Cross(int.Parse(q[0]), float.Parse(q[1], System.Globalization.CultureInfo.InvariantCulture))); } break;
+                case "who": foreach (var h in Cast.Human.all.OrderBy(h => (h.transform.position - Pilot.It.transform.position).sqrMagnitude).Take(14)) said.AppendLine(h.State + " at " + h.transform.position.ToString("0.0")); break;
+                case "warp": { var q = a.Split(' ').Select(x => float.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray(); if (Pilot.It.seat != null) Pilot.It.Rise(); var feet = Pilot.It.GetComponent<CharacterController>(); feet.enabled = false; var at = new Vector3(q[0], q[1], q[2]); if (UnityEngine.AI.NavMesh.SamplePosition(at, out var h, 1.5f, -1)) at = h.position; Pilot.It.transform.position = at + Vector3.up * .03f; Pilot.It.yaw = q[3]; Pilot.It.pitch = 5; feet.enabled = true; Tour.road.story.hold = true; said.AppendLine("at " + at.ToString("0.0")); } break;
+                case "sewn": for (float t0 = Time.realtimeSinceStartup; Time.realtimeSinceStartup - t0 < 60 && Cast.Human.all.Any(h => h.State.StartsWith("NOT"));) yield return null; said.AppendLine(Cast.Human.all.Count(h => h.State.StartsWith("NOT")) + " still unsewn"); break;
+                case "group": { var q = a.Split(' ').Select(x => float.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray(); said.AppendLine(Film.Group((int)q[0], q[1], q[2])); } break;
+                case "road": foreach (var h in Cast.Human.all.Where(h => h.Walking)) said.AppendLine(h.transform.position.ToString("0.0") + " " + h.Road); break;
+                case "send": { var q = a.Split(' '); var who = Lives.It.bodies[q[0]]; var s = Spot.All.Where(x => x.place == q[1] && x.user == null && (q.Length < 3 || x.pose == q[2])).OrderBy(x => (x.transform.position - who.transform.position).sqrMagnitude).FirstOrDefault(); if (s == null) said.AppendLine("no spot"); else { who.Go(s.transform.position, s.transform.rotation, () => who.Pose(s.pose, "idle")); said.AppendLine("to " + s.transform.position.ToString("0.0") + " " + s.pose); } } break;
                 case "press": said.AppendLine("E: " + (Hands.prompt ?? "nothing")); Pilot.It.GetComponent<Hands>()?.Press(); if (Pilot.It.GetComponent<Hands>() == null) FindAnyObjectByType<Hands>()?.Press(); yield return new WaitForSeconds(.2f); { float t = Time.time; while (Pilot.It.Going && Time.time - t < 30) yield return null; } break;
                 case "walk": BenchWalk.Go(a); while (BenchWalk.busy) yield return null; said.AppendLine(BenchWalk.log); break;
                 case "mind": said.AppendLine(Host.State + " | " + (Mind.It as Living)?.log); break;
@@ -71,7 +85,11 @@ namespace DS
                 case "skip": { var q = a.Split(' '); int days = q.Length > 1 ? int.Parse(q[1]) : 0, n = 0; var w = Tour.world; int want = M.At(q[0]), left = ((want - w.Minute) % 1440 + 1440) % 1440, goal = w.t + (left == 0 ? 1440 : left) + days * 1440; Tour.road.story.hold = true; do { Lives.It.Skip(1); n++; if (Tour.road.story.now != null) Tour.road.story.Leave(); if (n % 60 == 0) yield return null; } while (n < 40 * 1440 && w.t < goal); Tour.road.story.hold = false; yield return new WaitForSecondsRealtime(4); said.AppendLine(w.Clock + " day " + Tour.road.Day + " " + Tour.road.Stop.city + ", " + Sites.Id + ", " + Tour.me.place); } break;
                 case "air": said.AppendLine(Bench.Air()); break;
                 case "save": SaveFile.Write(true); said.AppendLine("saved " + SaveFile.Exists); break;
-                case "quit": File.WriteAllText(dir + "/said.txt", said + "bye\n"); Application.Quit(); break;
+                case "quit": File.WriteAllText(dir + "/said.txt", said + "bye\n"); Application.Quit();
+#if UNITY_EDITOR
+                    UnityEditor.EditorApplication.Exit(0);
+#endif
+                    break;
                 default: said.AppendLine("? " + c); break;
             }
         }

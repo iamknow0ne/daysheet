@@ -58,7 +58,8 @@ namespace DS.Cast
         // instruments steer the hands: left on the neck, right over the strings, sticks on the skins
         public void Hands(ref Pose p, Transform root, float talk = 0)
         {
-            if (clip == "siteat" || clip == "sit" || clip == "sitback") { Table(ref p, root, talk); return; }
+            if (clip == "siteat" || clip == "sit" || clip == "sitback") { Table(ref p, root, talk); Keep(p); return; }
+            if (w > .01f && now != "guitar" && now != "bass" && now != "drums") { w = Mathf.MoveTowards(w, 0, Time.deltaTime * 3); p.gripL = p.gripR = w; p.handL = keepL; p.handR = keepR; p.turnL = keepTL; p.turnR = keepTR; p.curlL = p.curlR = .25f; return; }      // hands leave the table, they do not vanish from it
             bool g = now == "guitar" || now == "bass", d = now == "drums" && snare; w = Mathf.MoveTowards(w, g || d ? 1 : 0, Time.deltaTime * 2.5f); if (w < .01f || !(g || d)) return; float beat = Crowd.phase; var inv = Quaternion.Inverse(root.rotation); var o = root.position; Vector3 In(Vector3 q) => inv * (q - o); p.gripL = p.gripR = w;
             if (d)
             {
@@ -87,7 +88,7 @@ namespace DS.Cast
         void Stick(float s, Vector3 tip, float up, out Unity.Mathematics.float3 hand, out Unity.Mathematics.quaternion turn)
         { var to = new Vector3(s * .16f, 0, .06f) - tip; to.y = 0; to = to.normalized; var at = tip + to * .335f + Vector3.up * (.055f + .15f * up); hand = at; var dir = (tip + Vector3.up * (.02f + .20f * up) - at).normalized; turn = Grip(s, dir, (Vector3.down + new Vector3(-s * .25f, 0, 0)).normalized); }
         static Quaternion Grip(float s, Vector3 fingers, Vector3 palm) { var x = fingers * s; var y = -Vector3.ProjectOnPlane(palm, x).normalized; return Quaternion.LookRotation(Vector3.Cross(x, y), y); }
-        float w;
+        float w; Unity.Mathematics.float3 keepL, keepR; Unity.Mathematics.quaternion keepTL, keepTR; void Keep(in Pose p) { if (w < .01f) return; keepL = p.handL; keepR = p.handR; keepTL = p.turnL; keepTR = p.turnR; }
         public void Tick(float dt)
         {   // the sticks point at what they hit
             if (now != "drums" || !cur) return; for (int i = 0; i < 2; i++) { var b = h.puppet.bone[(i == 0 ? Rig.R : Rig.L) + Rig.Hand]; float s = i == 0 ? 1 : -1; var grip = b.TransformPoint(new Vector3(s * .075f, -.030f, .005f)); var tip = snare ? (i == 0 ? tipR : tipL) + Vector3.up * (.012f + .20f * (i == 0 ? upR : upL)) : grip + b.TransformDirection(new Vector3(s, .1f, .3f)); var d = (tip - grip).normalized; var t = i == 0 ? first : second; if (t) { t.position = grip + d * .135f; t.up = d; } }

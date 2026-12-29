@@ -68,8 +68,37 @@ namespace DS.Cast
         {
             var c = new Cloth { shape = new Shape(look) }; var s = c.shape; var wear = Closet.For(look); var hidden = new bool[BasePoints]; foreach (var (p, _) in wear) if (p?.hides != null) for (int i = 0; i < BasePoints; i++) hidden[i] |= p.hides[i];
             Put(c, parts["body"], "skin", hidden, Where.Split); Put(c, parts["teeth"], "teeth", null, Where.Face); Put(c, parts["tongue"], "tongue", null, Where.Face); Put(c, parts["lash"], "lash", null, Where.Face); Put(c, Find(look.woman ? "brow_f" : "brow_m"), "brow", null, Where.Face);
-            var beard = Closet.Beard(look); if (beard != null) Put(c, Find(beard), "beard", null, Where.Face); var hair = Closet.Hair(look); if (hair != null) { var h = Find(hair); c.hairRigid = Rigid(h); float brim = c.shape.eyeL.y + .030f; Put(c, h, "hair", null, Where.Hair, null, Closet.Hat(look) ? brim : 9); }
-            foreach (var (p, mat) in wear) if (p != null) Put(c, p, mat, null, Where.Body, Under(p, mat, wear)); return c;
+            var beard = Closet.Beard(look); if (beard != null) Put(c, Find(beard), "beard", null, Where.Face); var hair = Closet.Hair(look); if (hair != null) { var h = Find(hair); c.hairRigid = false;      /* bent with the face, or it comes a frame late when they walk */ float brim = c.shape.eyeL.y + .030f; Put(c, h, "hair", null, Where.Hair, null, Closet.Hat(look) ? brim : 9); }
+            foreach (var (p, mat) in wear) if (p != null) Put(c, p, mat, null, Where.Body, Under(p, mat, wear)); int leg = 0; foreach (var (p, mat) in wear) if (p != null) { leg++; if (mat == "legs") break; } Tuck(c, wear.Any(w => w.Item1 != null && w.Item2 == "legs") ? leg : 0); return c;
+        }
+        // Skin under cloth and hair is drawn in a little. Seen from further off, with fewer triangles, or in the middle of a long step, it would come through: bald patches, holes in the trousers.
+        static void Tuck(Cloth c, int leg)
+        {
+            var skull = c.shape.joint[Rig.Head] + Vector3.up * .09f; float ear = c.shape.eyeL.y - .05f; int split = c.body.own.Count > 0 ? c.body.own[0].n : 0;
+            In(new Net(c.hair.pos, 0, c.hair.pos.Count, .035f), .0065f, .012f, true); In(new Net(c.body.pos, split, c.body.pos.Count - split, .045f), .011f, .024f, false);
+            void In(Net net, float depth, float side, bool scalp)
+            {
+                if (net.n <= 0) return; foreach (var b in new[] { c.face, c.body })
+                {
+                    if (b.own.Count == 0 || scalp && b == c.body) continue; var (at, count) = b.own[0];
+                    for (int i = at; i < at + count; i++) { var v = b.pos[i]; var m = b.nor[i]; if (scalp && (v.y < ear || Vector3.Dot(m, (v - skull).normalized) < .35f)) continue; if (net.Over(v, m, side)) b.pos[i] = v - m * depth; }
+                }
+            }
+            if (leg > 0 && leg < c.body.own.Count)
+            {   // inside trousers, round the hips, there is nobody to be seen
+                float hip = c.shape.joint[Rig.Hips].y; var b = c.body; var (at, count) = b.own[0]; var under = new bool[count]; var net = new Net(b.pos, split, b.pos.Count - split, .045f); for (int i = 0; i < count; i++) { var v = b.pos[at + i]; under[i] = v.y < hip + .16f && v.y > hip - .30f && net.Near(v); }
+                int skin = b.mats.IndexOf("skin"); if (skin >= 0) for (int l = 0; l < 4; l++) { var t = b.tri[skin][l]; int w = 0; bool U(int v) => v >= at && v < at + count && under[v - at]; for (int q = 0; q < t.Count; q += 3) { if (U(t[q]) && U(t[q + 1]) && U(t[q + 2])) continue; t[w] = t[q]; t[w + 1] = t[q + 1]; t[w + 2] = t[q + 2]; w += 3; } t.RemoveRange(w, t.Count - w); }
+            }
+        }
+        // points in boxes, so that a neighbour is found without asking everybody
+        class Net
+        {
+            public readonly int n; readonly List<Vector3> p; readonly int from; readonly float r; readonly int[] head = new int[8192], next;
+            public Net(List<Vector3> points, int from, int n, float r) { p = points; this.from = from; this.n = n; this.r = r; next = new int[Mathf.Max(0, n)]; for (int i = 0; i < 8192; i++) head[i] = -1; for (int i = 0; i < n; i++) { var v = p[from + i]; int k = Cell(G(v.x), G(v.y), G(v.z)); next[i] = head[k]; head[k] = i; } }
+            int G(float v) => Mathf.FloorToInt(v / r); static int Cell(int x, int y, int z) => (x * 73856093 ^ y * 19349663 ^ z * 83492791) & 8191;
+            public bool Near(Vector3 v) { int a = G(v.x), b = G(v.y), c = G(v.z); for (int x = -1; x < 2; x++) for (int y = -1; y < 2; y++) for (int z = -1; z < 2; z++) for (int k = head[Cell(a + x, b + y, c + z)]; k >= 0; k = next[k]) if ((p[from + k] - v).sqrMagnitude < r * r) return true; return false; }
+            // is there something above this skin, looking along its normal?
+            public bool Over(Vector3 v, Vector3 m, float side) { int a = G(v.x), b = G(v.y), c = G(v.z); for (int x = -1; x < 2; x++) for (int y = -1; y < 2; y++) for (int z = -1; z < 2; z++) for (int k = head[Cell(a + x, b + y, c + z)]; k >= 0; k = next[k]) { var d = p[from + k] - v; float h = Vector3.Dot(d, m); if (h > -.008f && h < r && (d - m * h).sqrMagnitude < side * side) return true; } return false; }
         }
         // what another garment covers is left out, or it would poke through: trousers under a hanging hem, a shirt under a hoodie
         static Func<Vector3, bool> Under(Part p, string mat, List<(Part, string)> wear)

@@ -18,6 +18,7 @@ namespace DS.Cast
 
         public void Begin(Puppet q, Person w)
         { p = q; who = w; int n = Maker.Faces.Length; want = new float[n]; now = new float[n]; sent = new float[n]; if (open < 0) { funnel = I("funnel"); pucker = I("pucker"); stretch = I("stretch"); press = I("press"); bl = I("blinkL"); br = I("blinkR"); wide = I("wide"); raise = I("raise"); open = I("open"); } nextBlink = Time.time + Random.value * 4; Feel("neutral"); }
+        float glance; public void Glance(float s) => glance = Time.time + s;
         public void Speak(float s, AudioSource v) { until = Time.time + s; start = Time.time; voice = v; }
         public void Feel(string f) { mood = f != null && Moods.ContainsKey(f) ? f : "neutral"; moodUntil = Time.time + 7; Fill(); }
         void Fill() { if (want == null) return; System.Array.Clear(want, 0, want.Length); foreach (var (n, v) in Moods[mood]) want[I(n)] += v; float tired = who[Need.Sleep]; float lids = .07f + tired * .22f + who.look.seed % 5 * .012f; if (mood != "surprised") { want[bl] = Mathf.Max(want[bl], lids); want[br] = Mathf.Max(want[br], lids + .01f); } want[I("smile")] += Mathf.Max(0, who.mood - .6f) * .25f; want[I("frown")] += Mathf.Max(0, .4f - who.mood) * .4f; }
@@ -25,7 +26,7 @@ namespace DS.Cast
         // the head turns towards what matters; called before the body is posed
         public void Aim(Human h, float dt, ref Pose pose)
         {
-            Vector3 to; float w; if (at) { to = at.position; w = .85f; } else { if (Time.time > wanderNext) { wanderNext = Time.time + Random.Range(2.5f, 8f); wander = new Vector3(Random.Range(-.9f, .9f), Random.Range(-.35f, .10f), 1.4f); } to = h.transform.TransformPoint(wander + Vector3.up * 1.6f); w = h.Moving ? .25f : .35f; }
+            var at = this.at ? this.at : Time.time < glance && Human.me && Human.me != h ? Human.me.head : null; Vector3 to; float w; if (at) { to = at.position; w = .85f; } else { if (Time.time > wanderNext) { wanderNext = Time.time + Random.Range(2.5f, 8f); wander = new Vector3(Random.Range(-.9f, .9f), Random.Range(-.35f, .10f), 1.4f); } to = h.transform.TransformPoint(wander + Vector3.up * 1.6f); w = h.Moving ? .25f : .35f; }
             string c = Moves.last; var d = to - p.bone[Rig.Head].position; var l = Quaternion.Inverse(h.transform.rotation) * d; if (at && l.z < -.25f * l.magnitude) w = .3f; if (!at && Busy(h)) w = 0; lookW = Mathf.MoveTowards(lookW, w, dt * 1.8f); aim = Vector3.Slerp(aim, l.normalized, 1 - Mathf.Exp(-5.5f * dt)); pose.look = aim; pose.lookW = lookW; target = to; sees = at || !Busy(h);
         }
         static bool Busy(Human h) => h.who.pose == "lie" || h.who.pose == "play" || h.who.act == "scroll" || h.who.act == "sleep"; float lookW; Vector3 aim = Vector3.forward, target; bool sees;

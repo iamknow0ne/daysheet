@@ -57,6 +57,6 @@ if __name__ == '__main__':
     a, b = sys.argv[1:3]; s0 = s1 = 0; most = []
     for r, _, q in os.walk(a):
         for f in sorted(q):
-            if not f.endswith('.bytes') or f == 'motion.bytes': continue
+            if not f.endswith('.bytes') or f in ('motion.bytes', 'walks.bytes'): continue
             x = os.path.join(r, f); y = os.path.join(b, os.path.relpath(x, a)); h, m, d = load(x); [lean(d, p) for p in m['parts']]; save(y, h, m, d); s0 += os.path.getsize(x); s1 += os.path.getsize(y); most += [(p['verts'], p['name'], p.get('lods')) for p in m['parts']]
     print('kit: %.0f MB became %.0f MB; most corners: %s' % (s0 / 1e6, s1 / 1e6, sorted(most, reverse=True)[:12]))
