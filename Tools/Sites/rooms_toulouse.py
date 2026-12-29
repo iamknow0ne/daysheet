@@ -1,6 +1,6 @@
 """Connexion Live, Toulouse: an old printing house of pink brick. The bar is at street level, its front set with lead type, lamps made of ink rollers; in the middle of its floor a pane of glass through which one looks at the heads of the crowd. A wide stair goes down under brick arches to the hall. Beside the stage the paper store is a dressing room, and next to it the owner's mother cooks."""
 view((1, -.75, 18), (1, 0, 34), 18); X0, X1, Z1_, XC, F = -5.6, 7.6, 37.6, 1.0, -2.4; BZ0, BZ1, HZ, TOP = 2.4, 15.6, 15.9, 3.0; PK, WP, ST = 'brick_pink', 'white_plaster', 'stone_warm'; Plan.deep = -2.7
-mats(dict(brick_pink=_t('cream_brick', 1.7, (1.02, .56, .42), (0, .4)), brick_pink_d=_t('cream_brick', 1.7, (.62, .32, .25), (0, .4)), stone_warm=_t('concrete_wall_008', 2.5, (1.35, 1.20, .98), (0, .35)), pastel=_c((.42, .58, .74), (.3, .55)), ink=_c((.03, .03, .035), (.6, .9)), lead=_t('steel', .5, (.46, .46, .48), (0, .5)), floorglass=dict(tint=[.50, .58, .56], smooth=[.96, .96], alpha='glass', opacity=.10)))
+mats(dict(brick_pink=_t('cream_brick', 1.7, (.92, .64, .52), (0, .4)), brick_pink_d=_t('cream_brick', 1.7, (.56, .36, .29), (0, .4)), stone_warm=_t('concrete_wall_008', 2.5, (1.35, 1.20, .98), (0, .35)), pastel=_c((.42, .58, .74), (.3, .55)), ink=_c((.03, .03, .035), (.6, .9)), lead=_t('steel', .5, (.46, .46, .48), (0, .5)), floorglass=dict(tint=[.50, .58, .56], smooth=[.96, .96], alpha='glass', opacity=.10)))
 with part('roller_x'):                                                           # an ink roller, opened along one side, with a tube in it
     cyl('ink', -.58, 0, 0, .075, 1.16, 24, .004, 'x') if False else tube('ink', [(-.58, 0, 0), (.58, 0, 0)], .072, 22, 0); box(L('x', 2600), 0, -.082, 0, 1.06, .020, .055, .004); [tube('brass', [(s * .58, 0, 0), (s * .70, 0, 0)], .030, 14, 0) for s in (-1, 1)]; [tube('steel', [(s * .66, .02, 0), (s * .66, .60, 0)], .007, 6, 0) for s in (-1, 1)]
 def roller(x, y, z, circ, ry=0, lm=700, k=2600, shadow=False, room=None, rng=5):
@@ -67,6 +67,7 @@ with obj('hallback', room='hall', layer='Ground', col='mesh'): face(PK, 'z', HZ 
 with obj('glassfloor', layer='Ground', col='mesh', shadow=False): box('floorglass', (GF[0] + GF[1]) / 2, -.05, (GF[2] + GF[3]) / 2, GF[1] - GF[0] - .02, .045, GF[3] - GF[2] - .02, 0)
 with obj('glasssteel', col='none'): [box('ink', x, -.17, (GF[2] + GF[3]) / 2, .06, .12, GF[3] - GF[2], .004) for x in np.linspace(GF[0] + .03, GF[1] - .03, 7)]; [box('ink', (GF[0] + GF[1]) / 2, -.17, z, GF[1] - GF[0], .12, .06, .004) for z in (GF[2] + .03, (GF[2] + GF[3]) / 2, GF[3] - .03)]; [box('brass', (GF[0] + GF[1]) / 2, -.004, z, GF[1] - GF[0] + .1, .010, .05, .001) for z in GF[2:]]; [box('brass', x, -.004, (GF[2] + GF[3]) / 2, .05, .010, GF[3] - GF[2] + .1, .001) for x in GF[:2]]
 with obj('barbeams', col='none'): [box('timber_dark', 1, 3.22, z, 13.2, .26, .20, .012) for z in np.arange(3.6, 15.4, 2.0)]
+with obj('stairgapwall', layer='Ground', col='none'): quad(PK, (X0, -.33, SV[2] - .3), (X0, -.33, HZ + .3), (X0, .001, HZ + .3), (X0, .001, SV[2] - .3), (1, 0, 0))      # the thickness of the floor, seen from the stair
 with obj('stairrail', col='mesh'): railing('ink', [(SV[1] + .06, BZ1 - .05), (SV[1] + .06, SV[2] - .06)], 0, 1.02, 'bars', 1.4)
 with at((X0 + SV[1]) / 2, F, HZ, 180): stair(SV[1] - X0 - .06, 14, 2.4 / 14, .29, ST, side=PK, nose='brass', rails=(-1, 1), rail='ink')
 with on('foyer', 'E', 7.4): bar_set(7.4, 'timber_dark', 'oak', back='shelves', backmat='timber_dark', pend=None, taps=3, workers=3, n=9, k=2600, seed=103, foot='brass', h=1.1, lum=800)
@@ -171,9 +172,9 @@ with obj('reams', col='box'):                                                   
     q = random.Random(12)
     for k in range(2): [box('timber_dark', 10.5 + i * 1.1, .02 + k * .62, 31.08, 1.04, .03, .36, .004) for i in range(2)]; [box(q.choice(['p_cream', 'p_white', 'p_cream', 'p_pink', 'pastel']), 10.15 + i * .36 + q.uniform(-.02, .02), .05 + k * .62 + j * .095, 31.08, .31, .09, .30, .003) for i in range(6) for j in range(q.choice([2, 4, 5, 5]))]
 sign('papier', 11.2, 2.2, 31.294, (0, 0, -1), 1.5)
-with on('dressing', 'E', 29.75): sofa('sofa_03', 0, -.52, 0, 3, s=.84)
+with on('dressing', 'E', 29.45): sofa('sofa_03', 0, -.52, 0, 3, s=.82)
 with on('dressing', 'S', 12.4): mirror_table(0, 2.8, 2)
-with on('dressing', 'N', 12.45): sofa('sofa_02', 0, -.44, 0, 2, s=.86)
+with on('dressing', 'N', 13.15): sofa('sofa_02', 0, -.44, 0, 2, s=.8)
 put('CoffeeTable_01', 13.0, 0, 29.8, 0, (.62, .85, .7), room='dressing'); coffee_mess(13.0, 29.8, .445, 121, 5, .2)
 with on('dressing', 'W', 30.5): snack_table(0, 1.1, seed=59)
 for x, z, ry, o in ((10.85, 30.2, -90, 'snack water beer coffee'), (10.85, 30.65, -90, 'water beer snack coffee'), (10.9, 29.1, 80, 'warmup stretch call_home'), (11.8, 29.9, 100, '')): spot('dressing', x, 0, z, ry, 'stand', o)

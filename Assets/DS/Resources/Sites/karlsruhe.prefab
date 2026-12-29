@@ -31,7 +31,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 110194535133850120}
-  - {fileID: 2942072930497202001}
+  - {fileID: 2894191804301147690}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4349804185246151948
@@ -51,6 +51,7 @@ MonoBehaviour:
   city: Karlsruhe
   show: 1
   front: {x: 0, y: 0.9, z: 31.4}
+  turn: 0
   width: 8.8
   depth: 5.8
   head: 3.3
@@ -288,7 +289,7 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8f75dae87ab1142049812bfa4f05cb49, type: 3}
---- !u!4 &2942072930497202001 stripped
+--- !u!4 &2894191804301147690 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4999922722509375457, guid: 8f75dae87ab1142049812bfa4f05cb49, type: 3}
   m_PrefabInstance: {fileID: 7874956424577825227}

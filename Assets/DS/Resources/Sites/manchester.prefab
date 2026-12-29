@@ -31,7 +31,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6995410775422978846}
-  - {fileID: 5843776325835072372}
+  - {fileID: 6695104021716574018}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2470247967703051403
@@ -51,6 +51,7 @@ MonoBehaviour:
   city: Manchester
   show: 1
   front: {x: -0.5, y: -0.3, z: 21.4}
+  turn: 0
   width: 8.4
   depth: 5.6
   head: 3
@@ -331,7 +332,7 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a5a5021a42c834cda9737db35565842f, type: 3}
---- !u!4 &5843776325835072372 stripped
+--- !u!4 &6695104021716574018 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7486497684669832098, guid: a5a5021a42c834cda9737db35565842f, type: 3}
   m_PrefabInstance: {fileID: 4254960844241306848}

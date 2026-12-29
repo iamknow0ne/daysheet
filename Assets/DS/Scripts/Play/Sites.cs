@@ -32,7 +32,12 @@ namespace DS
         public static string For(Stop s, bool moving)
         {
             if (moving && Built("road")) return "road"; if (s.kind == "off") { string h = s.city.ToLowerInvariant() + "_hotel"; return Built(h) ? h : Built("arnhem_hotel") ? "arnhem_hotel" : "paris"; } if (s.kind == "festival") return Built("field") ? "field" : "paris"; if (s.kind == "home") return Built("home") ? "home" : "paris";
-            if (Of.TryGetValue(s.venue, out var l)) foreach (var id in l.Split(' ')) if (Built(id)) return id; return "paris";
+            if (Of.TryGetValue(s.venue, out var l)) foreach (var id in l.Split(' ')) if (Built(id)) return id;
+#if !DS_HDRP
+            // the browser does not have every town yet: a club of the north for the others, never the street of La Maroquinerie
+            foreach (var id in (s.country == "Germany" || s.country == "Switzerland" || s.country == "Austria" ? "arnhem ghent lille" : s.cap % 2 == 0 ? "ghent lille arnhem" : "lille arnhem ghent").Split(' ')) if (Built(id)) return id;
+#endif
+            return "paris";
         }
 
         // The scene comes with Paris in it. Its sky belongs to every town.

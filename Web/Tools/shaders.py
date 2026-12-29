@@ -137,6 +137,7 @@ if __name__ == '__main__':
     R = [('_Tint', one), ('_Smo', '.2,.6,1,0')]; FR = [('_Tile', 1), ('_Kind', 0), ('_NStr', 1)]; road = 'SurfRoad_float(i.P, N, i.uv, i.vc, %s, _Tint, _Tile, _Kind, _NStr, _Smo, %s);' % (ABC, OUTS)
     write('Road', R, FR, road, shadow=False); write('Paint', R, FR, road, cut=True, shadow=False, queue='AlphaTest', offset='Offset -1, -1')
     write('Pane', [('_Tint', one), ('_Room', '.4,3,0,0')], [('_Tile', 1)], 'SurfPane_float(i.P, N, i.uv, i.vc, _Tint, _Room, %s);' % OUTS, tex=False, shadow=False)
+    write('GPane', [('_Tint', one), ('_Room', '.4,3,0,0')], [('_Tile', 1)], 'SurfGPane_float(i.P, N, i.uv, i.vc, _Tint, _Room, %s);' % OUTS, tex=False, shadow=False, inc='GSet.gen.hlsl')
     write('Water', [('_Tint', one), ('_Wear', zero), ('_Smo', '.2,.6,.95,0')], [('_Tile', 1)], 'SurfWater_float(i.P, N, i.vc, _Tint, _Wear, _Smo, %s);' % OUTS, tex=False, shadow=False, inc='GSet.gen.hlsl')
     IN = [('_Tint', one), ('_Glow', zero), ('_Wear', zero), ('_Smo', '.2,.6,1,0'), ('_Lm', '0,0,0,0')]; FI = [('_Tile', 1), ('_NStr', 1)]; inn = 'SurfInWeb(i.P, N, T, B, i.uv, i.vc, _Tint, _Tile, _NStr, _Smo, _Wear, _Glow, _Lm, %s);' % OUTS
     for n, c in (('In', False), ('InCut', True)): write(n, IN, FI, inn, cut=c, queue='AlphaTest' if c else 'Geometry', out='false', extra='#include "InSurf.hlsl"', defs='#define DS_FROMSET\n #define DS_BUSLIGHT', cull='0' if c else '2')

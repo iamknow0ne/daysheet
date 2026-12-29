@@ -19,7 +19,7 @@ Part.box = thin
 # ---------------------------------------------------------------- the site
 class G: id = ''; spec = {}; mesh = {}; order = []; lib = {}; nodes = []; solids = []; spots = []; zones = []; lamps = []; lights = []; queue = []; probe = None; movers = []
 def begin(id, wipe=True):
-    G.id = id; G.spec = json.load(open(GT + 'specs/%s.json' % id)); G.mesh = {}; G.order = []; G.nodes = []; G.solids = []; G.spots = []; G.zones = []; G.lamps = []; G.lights = []; G.queue = []; G.movers = []; G.probe = None; kit.rnd.seed(7)
+    G.id = id; G.spec = json.load(open(GT + 'specs/%s.json' % id)); G.mesh = {}; G.order = []; G.nodes = []; G.solids = []; G.spots = []; G.zones = []; G.lamps = []; G.lights = []; G.queue = []; G.movers = []; G.probe = None; G.hours = []; G.mist = []; kit.rnd.seed(7)
     if wipe:
         for c in list(bpy.data.collections):
             for o in list(c.objects): bpy.data.objects.remove(o)
@@ -85,7 +85,9 @@ def wall_solid(a, b, h, d=.2, y=0):
     a, b = A(a, float), A(b, float); e = b - a; c = (a + b) / 2; G.solids.append(dict(c=[round(float(c[0]), 3), y + h / 2, round(float(c[1]), 3)], s=[round(float(np.hypot(*e)), 3), h, d], ry=round(-math.degrees(math.atan2(e[1], e[0])), 2), g=0))
 def spot(place, x, z, yaw=0, pose='stand', only='', look=None, y=0): G.spots.append(dict(place=place, p=[round(float(v), 3) for v in (x, y, z)], ry=round(float(yaw), 1), pose=pose, only=only, look=list(map(float, look)) if look else []))
 def zone(place, x0, x1, z0, z1, y0=-.4, y1=9, room='street', quiet=0): G.zones.append(dict(place=place, lo=[x0, y0, z0], hi=[x1, y1, z1], room=room, quiet=quiet))
-def light(name, x, y, z, lumen, colour=(1, .74, .46), rng=6, aim=None, angle=120, inner=50, night=False): G.lights.append(dict(n=name, p=[x, y, z], lumen=lumen, colour=list(colour), range=rng, aim=list(aim) if aim else [], angle=angle, inner=inner, night=night))
+def light(name, x, y, z, lumen, colour=(1, .74, .46), rng=6, aim=None, angle=120, inner=50, night=False, **into):
+    """into: indoors=True, cd=candela, and from/to in minutes: a light with shadows that falls through a window into a room"""
+    G.lights.append(dict(into, n=name, p=[x, y, z], lumen=lumen, colour=list(colour), range=rng, aim=list(aim) if aim else [], angle=angle, inner=inner, night=night))
 SODIUM, LEDW = (1, .54, .20), (1, .80, .60)
 def lamp(kind, x, z, ry=0, y=0, lumen=7500, colour=SODIUM, rng=24, shadow=False, led=False):
     """a street lamp of the library. Its maker leaves the place of the bulb in LAMPS. ry 0: the arm points to +z"""
@@ -133,11 +135,11 @@ def kerbs(x0, x1, z, s, m='kerb', h=.0, w=.14, drop=()):
     for x in np.arange(x0 + .5, x1, 1.0):
         lo = any(a < x < b for a, b in drop); p.box((x, -.075 + h - (.09 if lo else 0), z + s * w / 2), (.988, .16, w), m, r=.016, seg=1, off=(x * .37, 0), col=(.90 + .16 * rnd.random(),) * 3)
     p.done(draw=False)
-def cut(x0, x1, z0, z1):
-    """this rectangle without the footprints of the building, which has floors of its own"""
+def cut(x0, x1, z0, z1, holes=None):
+    """this rectangle without the footprints of the building, which has floors of its own. holes: (x0, x1, z0, z1) of your own instead"""
     L = [(x0, x1, z0, z1)]
-    for b in (G.spec.get('building') or []):
-        a0, a1, c0, c1 = b['r']; N = []
+    for r_ in ([b['r'] for b in (G.spec.get('building') or [])] if holes is None else holes):
+        a0, a1, c0, c1 = r_; N = []
         for p0, p1, q0, q1 in L:
             if a1 <= p0 + .02 or a0 >= p1 - .02 or c1 <= q0 + .02 or c0 >= q1 - .02: N.append((p0, p1, q0, q1)); continue
             m0, m1 = max(p0, a0), min(p1, a1); N += [q for q in ((p0, m0, q0, q1), (m1, p1, q0, q1), (m0, m1, q0, c0), (m0, m1, c1, q1)) if q[1] - q[0] > .02 and q[3] - q[2] > .02]
@@ -148,7 +150,7 @@ def pavement(x0, x1, z0, z1, m='pave', y=0, walls=None, name=None, col=None, dx=
 
 def finish(size=True):
     items = [(n, join(q['L'])) for n, q in G.mesh.items()]; b = write_gnd(GA + 'Mesh/%s.gnd' % G.id, items); grounds_mats.write(GA + 'Mesh/mats.json')
-    blocks = [dict(m=n, layer=G.mesh[n]['layer'], shadow=G.mesh[n]['shadow']) for n, _ in items]; json.dump(dict(id=G.id, blocks=blocks, nodes=G.nodes, solids=G.solids, spots=G.spots, zones=G.zones, lamps=G.lamps, lights=G.lights, queue=[dict(v=q) for q in G.queue], movers=G.movers, probe=G.probe or [0, 2.2, -4, 110, 30, 90]), open(GA + 'Mesh/%s.json' % G.id, 'w'))
+    blocks = [dict(m=n, layer=G.mesh[n]['layer'], shadow=G.mesh[n]['shadow']) for n, _ in items]; json.dump(dict(id=G.id, blocks=blocks, nodes=G.nodes, solids=G.solids, spots=G.spots, zones=G.zones, lamps=G.lamps, lights=G.lights, queue=[dict(v=q) for q in G.queue], movers=G.movers, hours=G.hours, mist=G.mist, probe=G.probe or [0, 2.2, -4, 110, 30, 90]), open(GA + 'Mesh/%s.json' % G.id, 'w'))
     t = sum(len(d['T']) for _, d in items); u = sum(len(G.lib[n['m']]['d']['T']) for n in G.nodes if ':' not in n['m']); print('%s: %d blocks %dk triangles %.1f MB, %d things %dk triangles, %d solids, %d spots, %d lamps' % (G.id, len(items), t / 1000, b / 1e6, len(G.nodes), u / 1000, len(G.solids), len(G.spots), len(G.lamps)))
 def sign(p, n, M, k=1, lit=False, lift=.004, col=(1, 1, 1)):
     """a print of our own sheet or of rue Boyer's, lying in the xy plane of M"""

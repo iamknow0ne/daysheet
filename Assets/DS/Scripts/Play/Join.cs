@@ -13,7 +13,7 @@ namespace DS
 
         void Awake()
         {
-            It = this; Ui.Join(Camera.main); Ui.Prompt = () => Pilot.locked || Happening.Open ? null : Hands.prompt; Ui.PromptAt = () => Hands.point; Options(); Opt.Changed += Options; Hooks.Sky = m => Daylight.Set(m, Rain(m)); Roofs(); Site.Changed += s => { if (It == this) Roofs(); };
+            It = this; Ui.Join(Camera.main); Ui.Prompt = () => Pilot.locked || Happening.Open ? null : Hands.prompt; Ui.PromptAt = () => Hands.point; Options(); Opt.Changed += Options; Hooks.Sky = m => Daylight.Set(Season(m), Rain(m)); Roofs(); Site.Changed += s => { if (It == this) Roofs(); };
             Ui.DiaryClosed += () => Flow.It.Night(); Ui.NewTour += New; Ui.Continue += Carry; Ui.SaveAndLeave += () => { SaveFile.Write(true); Quit(); }; Ui.Quit += Quit; Ui.Saved = Line; Doings.Started += Started; Safe.StopForToday = () => { SaveFile.Write(true); Quit(); };
         }
         // Where it does not rain: the bus, the passage, the rooms along the courtyard, and everything below ground.
@@ -76,6 +76,12 @@ namespace DS
         void Run(string j, Action<float> done) { if (Jobs.Now != null || !Jobs.All.TryGetValue(j, out var make)) return; asked = j; if (Pilot.It.seat != null && j != "strings" && j != "shower") Pilot.It.Rise(); if (j == "soundcheck") Flow.It.Put(Lives.Mark(Tour.me)); if (Phone.Up) Phone.Lower(); make().Begin(q => { asked = null; done(Mathf.Clamp01(q)); }); }
 
         // One weather for the day, the same for everybody: from the date, not from a coin.
-        static float Rain(float minute) { int d = Tour.road != null ? Tour.road.Day : 3; float a = Mathf.PerlinNoise(d * 3.7f, minute / 170f), dry = d % 3 == 0 ? .52f : .66f; return Mathf.Clamp01((a - dry) * 4); }
+        // The sky was painted for Paris on 12 March, sun up 07:07, down 18:52. Five weeks later the evenings are long, Berlin goes dark before Bordeaux, and in June there is light until ten.
+        static float Season(float m)
+        {
+            var r = Tour.road; if (r == null) return m; var s = r.Stop; int n = r.Date.DayOfYear; bool isles = s.country == "United Kingdom" || s.country == "England"; float lon = s.lon == 0 ? 2.35f : (float)s.lon, length = 60 * (12.2f + 4.1f * Mathf.Sin(2 * Mathf.PI * (n - 80) / 365f)), noon = 720 + ((isles ? 0 : 15) - lon) * 4 + 6 + (n >= 87 && n < 304 ? 60 : 0), up = noon - length / 2, down = noon + length / 2;
+            Daylight.clock = m; Daylight.tilt = 23.4f * Mathf.Sin(2 * Mathf.PI * (n - 80) / 365f); Daylight.summer = Mathf.InverseLerp(105, 158, n) * Mathf.InverseLerp(300, 250, n); return m < up ? m / up * 427 : m < down ? 427 + (m - up) / (down - up) * 705 : 1132 + (m - down) / (1440 - down) * 308;
+        }
+        static float Rain(float minute) { int d = Tour.road != null ? Tour.road.Day : 3; float a = Mathf.PerlinNoise(d * 3.7f, minute / 170f), dry = Tour.road != null && Tour.road.Stop.kind == "festival" ? Tour.road.Stop.rain ? .42f : 2 : d % 3 == 0 ? .52f : .66f; return Mathf.Clamp01((a - dry) * 4); }
     }
 }

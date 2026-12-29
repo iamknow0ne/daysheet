@@ -1,6 +1,6 @@
 """Kulturfabrik, Esch-sur-Alzette: a slaughterhouse that became clean, rich and a little unsure of itself. One goes in through the cold store, past a door as thick as an arm. The cattle hall has a saw-tooth roof, white tiles to the shoulder and all its overhead rails and hooks, painted gold. Signs come in three languages with corrections in pen. A bistro with tablecloths feeds the bands, there are three showers, and the curtains in the dressing rooms are so good that somebody wrote them a letter."""
 view((0, 1.65, 18), (0, 2.6, 40), 20); X0, X1, HZ0, HZ1, XC, VY, PY = -9.6, 9.6, 17.2, 45.6, 0, 6.3, 8.5; ED, DK, PER = 37.2, 1.0, 4.8; TW, LW, OB = 'tile_white', 'limewash', 'brick_ochre'
-mats(dict(limewash=_t('painted_plaster_wall', 2.6, (.96, .93, .86), (0, .3)), brick_ochre=_t('cream_brick', 1.7, (1.0, .84, .58), (0, .4)), sandst=_t('concrete_wall_008', 2.5, (1.10, .92, .74), (0, .35)), goldp=_c((.78, .52, .14), (.45, .7)), frost=_c((.80, .86, .90), (.1, .35)), enamelw=_c((.82, .82, .78), (.45, .7)), slabfloor=_t('concrete_floor_worn_001', 2.4, (.74, .74, .72), (.1, .5)), heavy=_t('velvet', .5, (.06, .22, .20), (0, .25)), heavy2=_t('velvet', .5, (.46, .28, .06), (0, .25)), linen=_c((.84, .82, .77), (0, .2)), oakp=_t('oak_veneer_01', 1.4, (1, .92, .8), (.2, .5))))
+mats(dict(limewash=_t('painted_plaster_wall', 2.6, (.96, .93, .86), (0, .3)), brick_ochre=_t('cream_brick', 1.7, (1.0, .84, .58), (0, .4)), sandst=_t('concrete_wall_008', 2.5, (1.10, .92, .74), (0, .35)), goldp=_c((.88, .66, .20), (.5, .72)), frost=_c((.80, .86, .90), (.1, .35)), enamelw=_c((.82, .82, .78), (.45, .7)), slabfloor=_t('concrete_floor_worn_001', 2.4, (.74, .74, .72), (.1, .5)), heavy=_t('velvet', .5, (.06, .22, .20), (0, .25)), heavy2=_t('velvet', .5, (.46, .28, .06), (0, .25)), linen=_c((.84, .82, .77), (0, .2)), oakp=_t('oak_veneer_01', 1.4, (1, .92, .8), (.2, .5))))
 # ---- plan: the cattle hall and the cold store in front of it
 room('foyer', -4.0, 4.0, 12.4, 16.8, 0, 3.3, dict(W=TW, E=TW, S=TW, N=TW), 'tile_floor', 'frost', None, None, .55, '', 'small', ev=.2)
 room('shop', X0, -4.2, 12.4, 16.8, 0, 3.3, dict(W=LW, E=TW, S=LW, N=LW), 'slabfloor', 'ceil_white', None, ('tile_white', 1.6), .5, '', 'small', ev=.16)
@@ -62,7 +62,7 @@ with obj('sawtooth', layer='Ground', col='none'):
     for a, b in TEETH:
         e = min(b, HZ1); ye = VY + (PY - VY) * (b - e) / (b - a); quad('boards_white', (X0, PY, a), (X1, PY, a), (X1, ye, e), (X0, ye, e), (0, -(b - a), -(PY - VY)), [(0, a), (19.2, a), (19.2, e), (0, e)]); [St.geo.add(LW, [(x, VY, a), (x, PY, a), (x, ye, e), (x, VY, e)], [(s, 0, 0)] * 4, [(a, VY), (a, PY), (e, ye), (e, VY)], [[0, 1, 2], [0, 2, 3]]) for x, s in ((X0, 1), (X1, -1))]
         quad(LW, (X0, VY, a + .01), (X1, VY, a + .01), (X1, VY + .55, a + .01), (X0, VY + .55, a + .01), (0, 0, 1)); Plan.panes.append(dict(p=[0, 7.6, round(a + .4, 3)], d=[0, 0, 1], size=[18.6, 1.6], share=.30, room='hall', area=18.6 * 1.6))
-with obj('sawglass', col='none', shadow=False): [quad('L.sky.46', (X0, VY + .55, a + .012), (X1, VY + .55, a + .012), (X1, PY, a + .012), (X0, PY, a + .012), (0, 0, 1)) for a, b in TEETH]
+with obj('sawglass', col='none', shadow=False): [quad('L.sky.24', (X0, VY + .55, a + .012), (X1, VY + .55, a + .012), (X1, PY, a + .012), (X0, PY, a + .012), (0, 0, 1)) for a, b in TEETH]
 with obj('sawbars', col='none'): [[box('white_paint', x, VY + .55, a + .035, .045, PY - VY - .55, .04, 0) for x in np.linspace(X0 + .02, X1 - .02, 20)] + [box('white_paint', 0, y, a + .035, 19.2, .05, .05, 0) for y in (VY + .53, VY + 1.36)] for a, b in TEETH]
 with obj('castcolumns', col='box'): [cyl('enamelw', s * CX, 0, z, .115, 5.9, 18, .004) for s in (-1, 1) for z in CZ]
 with obj('castdress', col='none'):
@@ -165,7 +165,7 @@ with obj('restocurtains', col='none'): [curtain('heavy2', a, b, .06, 2.62, .16, 
 sign('menu', 15.906, 1.8, 33.2, (1, 0, 0), .46); sign('crochet2', 16.65, 1.75, 34.594, (0, 0, -1), .7); [lamp('globe', x, 2.895, z, 'resto', 900, 2650, 5, drop=.55, shadow=x < 17.5, s=.9) for x, z in ((17.0, 32.4), (18.7, 32.4))]
 St.room = 'kitchen'
 with on('kitchen', 'N', 17.75): kitchen_line(3.6, True, False, 57, 'steel')
-with on('kitchen', 'S', 16.55): put('fridge_small', 0, 0, -.31, 0)
+with on('kitchen', 'S', 19.2): put('fridge_small', 0, 0, -.31, 0)
 lamp('panel', 17.75, 2.895, 35.7, 'kitchen', 1700, 3700, 5, shadow=True)
 St.room = 'office'
 with on('office', 'N', 17.9): office_set(1.8, 59)

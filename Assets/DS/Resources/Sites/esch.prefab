@@ -31,7 +31,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3266455067556945877}
-  - {fileID: 8828892070850874650}
+  - {fileID: 4833770982968647033}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1922572602252236601
@@ -51,6 +51,7 @@ MonoBehaviour:
   city: Esch-sur-Alzette
   show: 1
   front: {x: 0, y: 1, z: 37.2}
+  turn: 0
   width: 10
   depth: 7
   head: 3.7
@@ -347,7 +348,7 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d34473c8904d64cecad5f37e4be62e67, type: 3}
---- !u!4 &8828892070850874650 stripped
+--- !u!4 &4833770982968647033 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8822763828729230941, guid: d34473c8904d64cecad5f37e4be62e67, type: 3}
   m_PrefabInstance: {fileID: 4135925053004835620}

@@ -18,9 +18,9 @@ namespace DS.Ed
         [Serializable] class Pos { public string place, pose, only; public float[] p, look; public float ry; }
         [Serializable] class Vol { public string place, room; public float[] lo, hi; public float quiet; }
         [Serializable] class Post { public int node; public float[] p, colour; public float ry, lumen, range; public bool shadow; public string bulb, lit; }
-        [Serializable] class Glim { public string n; public float[] p, colour, aim; public float lumen, range, angle, inner; public bool night; }
+        [Serializable] class Glim { public string n; public float[] p, colour, aim; public float lumen, range, angle, inner, cd, from, to; public bool night, indoors; }
         [Serializable] class Row { public float[] v; } [Serializable] class Num { public string n; public float x; } [Serializable] class Move { public string n, kind; public float[] p; public float ry; public Row[] way; public Num[] k; }
-        [Serializable] class File_ { public string id; public Block[] blocks; public Node[] nodes; public Wall[] solids; public Pos[] spots; public Vol[] zones; public Post[] lamps; public Glim[] lights; public Row[] queue; public Move[] movers; public float[] probe; }
+        [Serializable] class File_ { public string id; public Block[] blocks; public Node[] nodes; public Wall[] solids; public Pos[] spots; public Vol[] zones; public Post[] lamps; public Glim[] lights; public Row[] queue; public Move[] movers; public float[] probe; public Hours.Rule[] hours; public Mist[] mist, calm; } [Serializable] class Mist { public float[] lo, hi; public float free; }
         const string Art = GroundsMats.Art; static readonly Dictionary<string, (Mesh mesh, string[] mats, Vector3 pivot)> lib = new Dictionary<string, (Mesh, string[], Vector3)>();
         static Vector3 V(float[] a) => new Vector3(a[0], a[1], a[2]);
 
@@ -57,6 +57,17 @@ namespace DS.Ed
             foreach (var s in d.spots) { var p = SetKit.Stand(places, s.place, s.pose, s.p[0], s.p[1], s.p[2], s.ry, s.only); if (s.look.Length == 3) { var o = new GameObject("look").transform; o.SetParent(places, false); o.localPosition = V(s.look); o.SetParent(p.transform, true); p.look = o; } }
             if (d.queue.Length > 0) { var line = Under(t, "Queue"); for (int i = 0; i < d.queue.Length; i++) { var o = new GameObject("queue_" + i).transform; o.SetParent(line, false); o.localPosition = new Vector3(d.queue[i].v[0], d.queue[i].v[1], d.queue[i].v[2]); o.localRotation = Quaternion.Euler(0, d.queue[i].v[3], 0); } }
             Mirror(t, d.probe);
+            if (d.hours != null && d.hours.Length > 0) root.AddComponent<Hours>().rules = d.hours.ToList();
+            var haze = (d.mist ?? new Mist[0]).Concat(d.calm ?? new Mist[0]).ToArray(); if (haze.Length > 0)      // dust in the air of a room: what makes a ray of sun a thing one can see
+            {
+                string f = Art + "Mesh/" + id + "_mist.asset"; AssetDatabase.DeleteAsset(f); var keep = ScriptableObject.CreateInstance<VolumeProfile>(); AssetDatabase.CreateAsset(keep, f);
+                foreach (var m in haze)
+                {
+                    var p = ScriptableObject.CreateInstance<VolumeProfile>(); p.name = m.free > 0 ? "mist" : "calm"; AssetDatabase.AddObjectToAsset(p, keep); if (m.free > 0) { var fog = p.Add<Fog>(); fog.enabled.Override(true); fog.enableVolumetricFog.Override(true); fog.meanFreePath.Override(m.free); fog.baseHeight.Override(60); fog.maximumHeight.Override(120); fog.albedo.Override(new Color(1, .97f, .92f)); fog.anisotropy.Override(.45f); fog.globalLightProbeDimmer.Override(0); fog.depthExtent.Override(9); fog.hideFlags = HideFlags.HideInHierarchy; AssetDatabase.AddObjectToAsset(fog, keep); } else { var ssr = p.Add<ScreenSpaceReflection>(); ssr.enabled.Override(false); ssr.enabledTransparent.Override(false); ssr.hideFlags = HideFlags.HideInHierarchy; AssetDatabase.AddObjectToAsset(ssr, keep); }
+                    var g = new GameObject(m.free > 0 ? "mist" : "calm"); g.transform.SetParent(t, false); g.transform.localPosition = (V(m.lo) + V(m.hi)) / 2; var q = g.AddComponent<BoxCollider>(); q.isTrigger = true; q.size = V(m.hi) - V(m.lo); var v = g.AddComponent<Volume>(); v.isGlobal = false; v.blendDistance = 0; v.priority = 30; v.sharedProfile = p;
+                }
+                EditorUtility.SetDirty(keep);
+            }
             var made = PrefabUtility.SaveAsPrefabAsset(root, Art + id + ".prefab"); UnityEngine.Object.DestroyImmediate(root); AssetDatabase.SaveAssets();
             return $"{id}: {d.blocks.Length} blocks, {d.nodes.Length} things, {tris / 1000}k triangles, {made.GetComponentsInChildren<Spot>(true).Length} spots, {made.GetComponentsInChildren<Zone>(true).Length} zones, {d.lamps.Length} lamps, {d.queue.Length} in the queue; {string.Join(" ", d.spots.GroupBy(s => s.place).Select(g => g.Key + " " + g.Count()))}";
         }
@@ -89,6 +100,8 @@ namespace DS.Ed
             var u = SetKit.Lamp(home, l.n, V(l.p), l.aim.Length == 3 ? LightType.Spot : LightType.Point, l.lumen, l.range, Daylight.Outside, new Color(l.colour[0], l.colour[1], l.colour[2])); u.GetComponent<HDAdditionalLightData>().fadeDistance = 60;
             if (l.aim.Length == 3) { u.transform.localRotation = Quaternion.LookRotation(V(l.aim), Mathf.Abs(l.aim[1]) > .95f ? Vector3.forward : Vector3.up); u.spotAngle = l.angle; u.innerSpotAngle = l.inner; }
             if (l.night) { var c = u.gameObject.AddComponent<StreetLamp>(); c.lamp = u; u.enabled = false; }
+            if (!l.indoors) return; /* light from the street that falls into a room, and draws the window there */ var h = u.GetComponent<HDAdditionalLightData>(); h.lightlayersMask = (UnityEngine.Rendering.HighDefinition.RenderingLayerMask)(Daylight.Outside | Daylight.HallWalls | Daylight.HallBodies); u.shadows = LightShadows.Soft; h.SetShadowResolutionOverride(true); h.SetShadowResolution(2048); h.shadowNearPlane = .2f; h.shadowFadeDistance = 40; h.volumetricDimmer = 1; u.shapeRadius = .03f; if (l.aim.Length != 3) { /* what the lit floor throws back */ u.shadows = LightShadows.None; h.affectSpecular = false; h.volumetricDimmer = 0; u.shapeRadius = .5f; } u.lightUnit = LightUnit.Candela; u.intensity = l.cd;
+            if (l.to > l.from) { var w = u.gameObject.AddComponent<WindowSun>(); w.lamp = u; w.from = l.from; w.to = l.to; w.full = l.cd; }
         }
         static void Mirror(Transform t, float[] b)
         {

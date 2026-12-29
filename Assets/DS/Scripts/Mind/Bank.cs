@@ -19,7 +19,7 @@ namespace DS.Brain
         // paragraphs: a line is a whole exchange, its turns joined by a tab.
         public Bank(string text, bool paragraphs = false)
         {
-            again = paragraphs ? 1300 : 120; Block b = null; var turn = new List<string>(); void Flush() { if (turn.Count > 0 && b != null) { b.lines.Add(string.Join("\t", turn)); Count += turn.Count; turn.Clear(); } }
+            again = paragraphs ? 14400 : 120; Block b = null; var turn = new List<string>(); void Flush() { if (turn.Count > 0 && b != null) { b.lines.Add(string.Join("\t", turn)); Count += turn.Count; turn.Clear(); } }
             foreach (var raw in (text ?? "").Split('\n'))
             {
                 var s = raw.Trim(); if (s.StartsWith("//")) continue; if (s == "") { Flush(); continue; }
@@ -35,7 +35,7 @@ namespace DS.Brain
 
         static bool Has(HashSet<string> t, string n) { if (n.IndexOf('|') < 0) return t.Contains(n); foreach (var x in n.Split('|')) if (t.Contains(x)) return true; return false; }
 
-        // The best lines are drawn more often, never the same one twice within three days by the same person, nor within two hours by anybody (a whole exchange: once a day).
+        // The best lines are drawn more often, never the same one twice within three days by the same person, nor within two hours by anybody (a whole exchange: once in ten days).
         public string Pick(string kind, HashSet<string> tags, string who, int now)
         {
             string best = null; float top = -1; Block from = null;
@@ -46,8 +46,9 @@ namespace DS.Brain
                     if (far && round < 2 && Array.IndexOf(b.need, "far") < 0 || foreign && round < 2 && !b.need.Any(n => n[0] == '@' || n == "foreign")) continue; if (Array.IndexOf(b.kinds, kind) < 0 || !b.need.All(n => Has(tags, n)) || b.not.Any(n => Has(tags, n))) continue;
                     foreach (var l in b.lines)
                     {
-                        if (round == 0 && ((used.TryGetValue(who + l, out int t) && now - t < 4320) || (used.TryGetValue(l, out t) && now - t < 120))) continue;
-                        float v = (float)rng.NextDouble() * 4 + b.fit; if (v > top) { top = v; best = l; from = b; }
+                        if (round == 0 && ((used.TryGetValue(who + l, out int t) && now - t < 4320) || (used.TryGetValue(l, out t) && now - t < again))) continue;
+                        float v = (float)rng.NextDouble() * 4 + b.fit; if (round > 0) { int old = Math.Min(now - (used.TryGetValue(l, out int g) ? g : now - 99999), 99999); if (again > 1000 && old < 2880) continue; v += old / 1440f; }      /* everything said before: then what was said longest ago */
+                        if (v > top) { top = v; best = l; from = b; }
                     }
                 }
             if (best != null) { used[who + best] = now; used[best] = now; } return best;

@@ -60,7 +60,7 @@ with obj('lockerdress', col='none', shadow=False):
 [sign('num%d' % (i + 1), x0 + .25 + i * .5 - .06 - (0 if b else 0), .13 + 3 * .485 + .30, 18.049, (0, 0, -1), .11) for b, x0 in ((0, -8.2),) for i in range(6)]; sign('schloss', -5.0 + .55, 1.7, FZ1 - .006, (0, 0, -1), .42); zone('box', .0, 4.2, -.1, 3.6, FZ0, 16.6, 'small')
 with on('foyer', 'S', 2.6 + .4): box_set('box', 1.5, desk='kit_table' if False else 'foldtable', z=-1.0)
 sign('big_kasse', 4.194, 2.9, 15.4, (-1, 0, 0), 1.7); sign('big_wc', 4.194, 2.75, 17.6, (-1, 0, 0), .9); sign('big_halle', -1.0, 3.18, FZ1 - .006, (0, 0, -1), 2.6)
-with on('foyer', 'W', 16.4): merch_set(3.4, lampy=2.5)
+with on('foyer', 'W', 16.65): merch_set(2.6, lampy=2.5)
 zone('merch', X0, -5.8, -.1, 3.6, FZ0, 18.0, 'small'); sign('big_merch', X0 + .006, 3.05, 16.4, (1, 0, 0), 2.0)
 with obj('foyerlines', col='none', shadow=False): line((-8.0, 3.78, 15.4), (3.6, 3.78, 17.6), 'foyer'); line((-8.0, 3.78, 17.4), (3.6, 3.78, 15.4), 'foyer'); line((3.6, 3.78, 17.6), (4.19, 3.70, 17.72), 'foyer')
 for x, z, sh in ((-6.0, 16.4, 0), (-2.2, 16.5, 1), (1.8, 16.5, 0)): light('foyerline', 'point', x, 3.3, z, 'foyer', 1200, 4000, 6.5, shadow=bool(sh))

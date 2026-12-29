@@ -31,7 +31,7 @@ namespace DS
         // On a bus somebody always leaves the light on downstairs.
         void Hour()
         {
-            if (byHand) return; float h = Daylight.minute / 60, evening = Mathf.Clamp01((h - 16.5f) * .8f) + (h < 5 ? 1 : 0); lamps[0] = h > 17 || h < 2 ? .6f : h > 6 && h < 13 ? .45f : .25f; lamps[1] = Mathf.Max(Mathf.Clamp01(evening), h > 6 && h < 12.5f ? .6f : .35f); lamps[2] = Mathf.Max(Mathf.Clamp01(evening) * .8f, .4f);
+            if (byHand) return; float h = Daylight.Clock / 60, evening = Mathf.Clamp01((h - 16.5f) * .8f) + (h < 5 ? 1 : 0); lamps[0] = h > 17 || h < 2 ? .6f : h > 6 && h < 13 ? .45f : .25f; lamps[1] = Mathf.Max(Mathf.Clamp01(evening), h > 6 && h < 12.5f ? .6f : .35f); lamps[2] = Mathf.Max(Mathf.Clamp01(evening) * .8f, .4f);
         }
 
         public void Refresh() { stale = true; Shader.SetGlobalVector(BusId, transform.position); LateUpdate(); }

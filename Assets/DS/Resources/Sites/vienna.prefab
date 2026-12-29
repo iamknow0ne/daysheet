@@ -51,6 +51,7 @@ MonoBehaviour:
   city: Vienna
   show: 1
   front: {x: 1, y: 1.2, z: 40.2}
+  turn: 0
   width: 10
   depth: 7
   head: 3.7

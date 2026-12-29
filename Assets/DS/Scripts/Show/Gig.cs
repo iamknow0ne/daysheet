@@ -68,6 +68,6 @@ namespace DS
 
         // One instrument at a time, a few hits, a pause.
         int line; static readonly string[] Lines = { "kick", "kick", "snare", "snare", "t1", "t2", "t4", "hat", "crash1", "bass", "chug", "chord", "riff", "clean", "seq", "vox" };
-        void Line() { Ev.SoundAt?.Invoke("shot_" + Lines[line % Lines.Length], Backline.Front + new Vector3(0, 1, 2)); if (UnityEngine.Random.value < .35f) line++; }
+        void Line() { Ev.SoundAt?.Invoke("shot_" + Lines[line % Lines.Length], Site.At(0, 1, 2)); if (UnityEngine.Random.value < .35f) line++; }
     }
 }

@@ -23,6 +23,8 @@ namespace DS
         public static Color Sky { get; private set; }                          // light of the open sky, nits
         public static Color Street { get; private set; }                       // what comes in through a window: sky by day, sodium by night, nits
         public static Vector2 soft = new Vector2(0, 0);                         // traced light inside the bus: x bumps off, y softening
+        public static float clock = -1, tilt = -3.6f;                         // what the watch says, for shops (the sky has its own time); how high the sun gets, by the date
+        public static float Clock => clock < 0 ? minute : clock; public static float summer;                                           // 0 a grey March, 1 a day in June: higher sun, less cloud
         public static float compensation;                                      // for the options screen, in stops
         [Range(0, 1440)] public float editMinute = 690; [Range(0, 1)] public float editRain;
 
@@ -67,7 +69,7 @@ namespace DS
         public static void Dress(Transform root, uint layer) { root.GetComponentsInChildren(true, dressed); foreach (var r in dressed) r.renderingLayerMask = layer; dressed.Clear(); }
         static readonly List<Renderer> dressed = new List<Renderer>();
 
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void Clear() { It = null; minute = 690; rain = 0; Wet = .75f; compensation = 0; }
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void Clear() { It = null; minute = 690; rain = 0; Wet = .75f; compensation = summer = 0; clock = -1; tilt = -3.6f; }
 
         void OnEnable() { It = this; Build(); lastMinute = -99; }
 #if DS_HDRP
@@ -78,7 +80,7 @@ namespace DS
         void Update()
         {
             if (!Application.isPlaying) { minute = editMinute; rain = editRain; Wet = Mathf.Max(.75f, rain); }
-            else { float to = rain > .02f ? 1 : .72f; Wet = Mathf.MoveTowards(Wet, to, Time.deltaTime * (to > Wet ? .03f : .002f)); }
+            else { float to = rain > .02f ? 1 : .72f; if (summer > .5f && rain <= .02f) to = .12f; Wet = Mathf.MoveTowards(Wet, to, Time.deltaTime * (to > Wet ? .03f : .002f)); }
             Shader.SetGlobalVector(WeatherId, new Vector4(Wet, rain, Time.time, .22f + .3f * rain));
             if (Mathf.Abs(minute - lastMinute) > .4f || Mathf.Abs(rain - lastRain) > .01f || Mathf.Abs(Wet - lastWet) > .02f) Apply();
             if (fall != null) { bool on = rain > .01f; if (fall.enabled != on) fall.enabled = on; var c = Camera.main; if (on && c != null) fall.transform.position = c.transform.position; }
@@ -127,10 +129,10 @@ namespace DS
             sky.top.Override(top); sky.middle.Override(mid); sky.bottom.Override(low);
 #endif
             Sky = (top + mid) * .5f; Night = 1 - Smooth(-.3f, 2.4f, Mathf.Log10(Mathf.Max(Lum(Sky), 1e-3f)));
-            float lux = Mathf.Lerp(a.lux, b.lux, k) * Mathf.Pow(1 - rain, 2); sun.color = Color.Lerp(a.sun, b.sun, k); sun.intensity = Mathf.Max(lux, .001f); sun.enabled = lux > .05f; Aim();
+            float lux = Mathf.Lerp(a.lux, b.lux, k) * Mathf.Pow(1 - rain, 2) * (1 + 3.2f * summer); sun.color = Color.Lerp(a.sun, b.sun, k); sun.intensity = Mathf.Max(lux, .001f); sun.enabled = lux > .05f; Aim();
 #if DS_HDRP
             sunData.angularDiameter = Mathf.Lerp(9, 1.2f, Smooth(3000, 12000, lux)); sunData.volumetricDimmer = .6f;
-            clouds.opacity.Override(Mathf.Lerp(a.cloud, b.cloud, k) * (1 - .4f * rain)); clouds.layerA.tint.Override(Color.white); clouds.layerA.exposure.Override(0); clouds.layerA.ambientProbeDimmer.Override(1);
+            clouds.opacity.Override(Mathf.Lerp(a.cloud, b.cloud, k) * (1 - .4f * rain) * (1 - .45f * summer)); clouds.layerA.tint.Override(Color.white); clouds.layerA.exposure.Override(0); clouds.layerA.ambientProbeDimmer.Override(1);
             fog.meanFreePath.Override(Mathf.Lerp(a.haze, b.haze, k) / (1 + 1.6f * rain)); grade.postExposure.Override(compensation); grade.saturation.Override(Mathf.Lerp(-6, -1, Night) - 4 * rain);
 #else
             Air(top, mid, low, Mathf.Lerp(a.haze, b.haze, k) / (1 + 1.6f * rain), Mathf.Lerp(a.cloud, b.cloud, k) * (1 - .4f * rain));
@@ -146,7 +148,7 @@ namespace DS
         // Where the sun is over Paris; the moon stands in for it at night. North lies up the street (-X) and a little towards the far side.
         void Aim()
         {
-            float lat = 48.87f * Mathf.Deg2Rad, dec = -3.6f * Mathf.Deg2Rad, h = (minute / 60 - 13.0f) * 15 * Mathf.Deg2Rad, el = Mathf.Asin(Mathf.Sin(lat) * Mathf.Sin(dec) + Mathf.Cos(lat) * Mathf.Cos(dec) * Mathf.Cos(h)), az = Mathf.PI + Mathf.Atan2(Mathf.Sin(h), Mathf.Cos(h) * Mathf.Sin(lat) - Mathf.Tan(dec) * Mathf.Cos(lat));
+            float lat = 48.87f * Mathf.Deg2Rad, dec = tilt * Mathf.Deg2Rad, h = (minute / 60 - 13.0f) * 15 * Mathf.Deg2Rad, el = Mathf.Asin(Mathf.Sin(lat) * Mathf.Sin(dec) + Mathf.Cos(lat) * Mathf.Cos(dec) * Mathf.Cos(h)), az = Mathf.PI + Mathf.Atan2(Mathf.Sin(h), Mathf.Cos(h) * Mathf.Sin(lat) - Mathf.Tan(dec) * Mathf.Cos(lat));
             if (el < .035f) { if (Night > .5f) { el = .75f; az = 2.2f; } else el = .035f; } float q = az - 35 * Mathf.Deg2Rad; var d = new Vector3(-Mathf.Cos(q) * Mathf.Cos(el), Mathf.Sin(el), Mathf.Sin(q) * Mathf.Cos(el)); sun.transform.rotation = Quaternion.LookRotation(-d);
         }
 

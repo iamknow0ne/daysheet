@@ -51,6 +51,7 @@ MonoBehaviour:
   city: Stuttgart
   show: 1
   front: {x: 0.5, y: 1, z: 37.6}
+  turn: 0
   width: 9.6
   depth: 6.2
   head: 3.9

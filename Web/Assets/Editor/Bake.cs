@@ -40,7 +40,7 @@ namespace DS.WebEd
             int n = P.Length; var sum = new float4[n]; var cnt = new float[n]; for (int go = 0; go < 5; go++)
             {
                 bool any = false; Array.Clear(sum, 0, n); Array.Clear(cnt, 0, n); for (int i = 0; i < T.Length; i += 3) for (int k = 0; k < 3; k++) { int a = T[i + k], b = T[i + (k + 1) % 3]; if (bad[b] == 0) { sum[a] += light[b]; cnt[a]++; } if (bad[a] == 0) { sum[b] += light[a]; cnt[b]++; } }
-                for (int i = 0; i < n; i++) if (cnt[i] > 0) { if (bad[i] != 0) { light[i] = sum[i] / cnt[i]; bad[i] = 0; any = true; } else if (go == 0) light[i] = light[i] * .7f + sum[i] / cnt[i] * .3f; } if (!any && go > 0) break;
+                for (int i = 0; i < n; i++) if (cnt[i] > 0) { if (bad[i] != 0) { light[i] = sum[i] / cnt[i]; bad[i] = 0; any = true; } else if (go < 2) light[i] = light[i] * .5f + sum[i] / cnt[i] * .5f; } if (!any && go > 1) break;
             }
         }
         // The air: for a grid of points, light all round and the direction it comes from (four numbers each: all round, x, y, z)

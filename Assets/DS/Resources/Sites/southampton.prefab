@@ -31,7 +31,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5236362287318782758}
-  - {fileID: 4399554900698984377}
+  - {fileID: 5032331090492067352}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2115274987899535578
@@ -51,6 +51,7 @@ MonoBehaviour:
   city: Southampton
   show: 1
   front: {x: 0.5, y: 4.8, z: 23.4}
+  turn: 0
   width: 8.2
   depth: 5.6
   head: 2.45
@@ -279,7 +280,7 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 56272fbd1a0c4428185be8174d7ef7fa, type: 3}
---- !u!4 &4399554900698984377 stripped
+--- !u!4 &5032331090492067352 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6465009117829381281, guid: 56272fbd1a0c4428185be8174d7ef7fa, type: 3}
   m_PrefabInstance: {fileID: 2048643036280173241}

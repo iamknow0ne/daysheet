@@ -12,6 +12,7 @@ U = '/Applications/Unity/Hub/Editor/6000.5.1f1/Unity.app/Contents/MacOS/Unity'; 
 GIVE = {'6e4ae4064600d784cac1e41a9e6f2e59': 'Lit', 'c4edd00ff2db5b24391a4fcb1762e459': 'Glass'}
 for a, b in dict(DSIn='In', DSInCut='InCut', DSOut='Out', DSOutCut='OutCut', DSRoad='Road', DSPaint='Paint', DSPane='Pane').items(): GIVE[re.search(r'guid: (\w+)', open(M + 'DS/Art/Set/BusShader/' + a + '.shadergraph.meta').read())[1]] = b
 GIVE[re.search(r'guid: (\w+)', open(M + 'DS/Art/Sites/Grounds/Shader/GWater.shadergraph.meta').read())[1]] = 'Water'
+GIVE[re.search(r'guid: (\w+)', open(M + 'DS/Art/Sites/Grounds/Shader/GPane.shadergraph.meta').read())[1]] = 'GPane'
 SKIP = ('.cs', '.shadergraph', '.hlsl', '.shader', '.asmdef')
 def guids():
     g = {}
@@ -48,6 +49,8 @@ def copy(roots, g):
         if newer(p, q) or newer(p + '.meta', q + '.meta'):
             n += 1; clone(p + '.meta', q + '.meta')
             if ext == '.mat' and text:
+                s = re.search(r'm_Shader: \{fileID: -?\d+, guid: (\w+), type: 3\}', text)
+                if s and s[1] not in GIVE and '/TMP/' not in p: print('!! NO SHADER HERE FOR', os.path.basename(p), '(it will be pink):', os.path.basename(g.get(s[1], s[1])))
                 t = re.sub(r'm_Shader: \{fileID: -?\d+, guid: (\w+), type: 3\}', lambda m: 'm_Shader: {fileID: 4800000, guid: %s, type: 3}' % ours(GIVE[m[1]]) if m[1] in GIVE else m[0], text); t = re.sub(r'  m_ValidKeywords:\n(  - .*\n)+', '  m_ValidKeywords: []\n', t); t = re.sub(r'  disabledShaderPasses:\n(  - .*\n)+', '  disabledShaderPasses: []\n', t); os.makedirs(os.path.dirname(q), exist_ok=True)
                 if os.path.exists(q): os.remove(q)
                 open(q, 'w', encoding='utf8').write(t); st = os.stat(p); os.utime(q, (st.st_atime, st.st_mtime))

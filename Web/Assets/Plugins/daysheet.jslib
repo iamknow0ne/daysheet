@@ -3,6 +3,8 @@ mergeInto(LibraryManager.library, {
   DSGet: function (name) { var n = UTF8ToString(name); if (window.dsGet) window.dsGet(n); },
   DSReady: function () { if (window.dsReady) window.dsReady(); },
   DSList: function () { var s = window.dsList ? window.dsList() : '', n = lengthBytesUTF8(s) + 1, p = _malloc(n); stringToUTF8(s, p, n); return p; },
+  // from the page's shelf into the files the game can open. They stay in the browser's memory, not in the game's
+  DSLay: function (name) { var n = UTF8ToString(name), say = function (t) { window.game.SendMessage('Packets', 'Laid', t); }; window.dsBlob(n).then(function (b) { return b.arrayBuffer(); }).then(function (a) { if (!FS.analyzePath('/packets').exists) FS.mkdir('/packets'); FS.writeFile('/packets/' + n, new Uint8Array(a), { canOwn: true }); say(n); }).catch(function (e) { console.error('packet', n, e); say(''); }); },
   DSForget: function (name) { if (window.dsForget) window.dsForget(UTF8ToString(name)); },
   DSSay: function (text) { window.dsSaid = UTF8ToString(text); },
   DSTouch: function () { return (window.matchMedia && matchMedia('(pointer: coarse)').matches) || navigator.maxTouchPoints > 1 && !matchMedia('(pointer: fine)').matches ? 1 : 0; },

@@ -19,7 +19,7 @@ namespace DS
             if (polite > 0 && Camera.main != null) { var q = transform.InverseTransformPoint(Camera.main.transform.position); if (q.z > 0 && q.z < speed * 1.6f + 4 && Mathf.Abs(q.x) < 1.7f && q.y > -1 && q.y < 4) want = q.z < 5 ? 0 : Mathf.Min(want, (q.z - 4) * .8f); }
             v = Mathf.MoveTowards(v, want, dt * (want < v ? 7 : .9f)); gone += v * dt; transform.localPosition = Vector3.Lerp(from, to, gone / way);
             var c = Camera.main; if (c != null) { float d = Vector3.Distance(c.transform.position, transform.position); Loud = Mathf.Clamp01(1 - d / 90) * Mathf.Clamp01(v / speed); if (Near == null || Loud > Near.Loud) Near = this; }
-            if (gone >= way) { bool late = Daylight.minute > 60 && Daylight.minute < 280; wait = (late ? nightEvery : every) * Random.Range(.7f, 1.3f); Show(false); }
+            if (gone >= way) { bool late = Daylight.Clock > 60 && Daylight.Clock < 280; wait = (late ? nightEvery : every) * Random.Range(.7f, 1.3f); Show(false); }
         }
     }
 }

@@ -74,7 +74,8 @@ float4 DSShade(Surf s, V2F i, bool outside)
 #endif
     c += s.emis; float d = distance(P, _WorldSpaceCameraPos);
     if (_DSFlat.w < .5) { if (outside) c = lerp(DSSkyAt(float3(-V.x, max(-V.y, .02), -V.z)) * lerp(.42, .85, saturate(d / 260)), c, exp(-max(d - 6, 0) * _DSHaze.x)); c = lerp(c, _DSFog.rgb, (1 - exp(-d / 34 * _DSShow.y)) * _DSFog.w); }
-    return float4(min(c * _DSEv.x, 200), s.alpha);
+    c *= _DSEv.x; if (i.grad.w < .5) { float l = DSLum(c); c *= l > .42 ? (.42 + (l - .42) / (1 + (l - .42) * 1.6)) / l : 1; }      // skin and white shirts in a patch of sun: film holds them back, and so do we
+    return float4(min(c, 200), s.alpha);
 }
 
 // ---------- corners of places: normal.w says which set (-1 outside, 0 rooms, 1 hall), uv1 the four baked sources

@@ -10,12 +10,13 @@ python3 Tools/ds.py hold 5 || exit 3
 if [ "$1" = build ]; then shift; say "((System.Func<string>)(() => { foreach (var f in System.IO.Directory.GetFiles(\"Assets/DS/Scripts\", \"*.asmdef\", System.IO.SearchOption.AllDirectories)) UnityEditor.AssetDatabase.ImportAsset(f, UnityEditor.ImportAssetOptions.ForceUpdate); return \"looked at the asmdefs\"; }))()"; python3 Tools/ds.py build || { python3 Tools/ds.py release; exit 1; }; fi
 for s in "$@"; do
   [ $(( $(date +%s) - T0 )) -gt 2400 ] && { echo "too long, stopped before $s"; break; }
-  k=${s%%:*}; r=${s#*:}; id=${r%%:*}
+  k=${s%%:*}; r=${s#*:}; id=${r%%:*}; id=${id%%,*}
   case $k in
     make) say "DS.Ed.RoomsBuild.One(\"$id\")";;
     look) a=0; b=99; [ "$r" != "$id" ] && { q=${r#*:}; a=${q%%:*}; b=${q##*:}; }; say "DS.Ed.RoomsEye.Hide()" || continue; frames 5; say "DS.Ed.RoomsEye.Open(\"$id\")"; frames 4; say "DS.Ed.RoomsEye.Run(\"$id\",$a,$b)"; say "DS.Ed.RoomsEye.Clear()"; sleep 1;;
     walk) say "DS.Ed.RoomsEye.Hide()" || continue; sleep 1; say "DS.Ed.RoomsEye.Open(\"$id\",false)"; say "DS.Ed.RoomsEye.Walk()"; say "DS.Ed.RoomsEye.Clear()";;
-    join) say "DS.Ed.RoomsEye.Shut()"; say "DS.Ed.Sites.Join(\"$id\")";;
+    join) say "DS.Ed.RoomsEye.Hide()" | tail -c 260; frames 2; say "DS.Ed.Sites.Join(\"$id\")";;   # somebody's open preview at the same place would block every way
+    cost) IFS=, read -r _ A B C D E F <<< "$r"; say "DS.Ed.RoomsEye.Hide()" | tail -c 60; frames 5; say "DS.Ed.RoomsEye.Open(\"$id\")"; frames 4; for q in "\"doors\", 1160" "\"show\", 1290"; do say "DS.Ed.RoomsEye.Cost($q, new UnityEngine.Vector3(${A}f,${B}f,${C}f), new UnityEngine.Vector3(${D}f,${E}f,${F}f))"; done; say "DS.Ed.RoomsEye.Clear()"; sleep 1;;
     cs) say "$r";;
   esac
 done

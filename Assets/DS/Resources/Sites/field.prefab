@@ -51,6 +51,7 @@ MonoBehaviour:
   city: Saint-Nolff
   show: 1
   front: {x: 3, y: 1.6, z: 46}
+  turn: 180
   width: 16
   depth: 11
   head: 6

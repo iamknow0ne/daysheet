@@ -14,7 +14,17 @@ namespace DS
         public Color[] tint = new Color[12];                                    // set * 4 + source; sets: 0 outside, 1 rooms, 2 hall
         [Serializable] public class Share { public int set, source; public string circuit; public float part; } public Share[] shares = new Share[0];
         public static WebLight Town, Bus;
-        void OnEnable() { if (bus) Bus = this; else Town = this; } void OnDisable() { if (Bus == this) Bus = null; if (Town == this) Town = null; }
+        void OnEnable() { if (bus) Bus = this; else { Town = this; Sort(); } } void OnDisable() { if (Bus == this) Bus = null; if (Town == this) Town = null; }
+
+        // What cannot be seen from where the camera is, is not drawn: the street from the hall, the cellar from the street. The merged pieces end in a letter that says where they belong: o outside, i rooms, h hall, d below the ground.
+        readonly System.Collections.Generic.List<Renderer>[] parts = { new System.Collections.Generic.List<Renderer>(), new System.Collections.Generic.List<Renderer>(), new System.Collections.Generic.List<Renderer>(), new System.Collections.Generic.List<Renderer>() }; readonly bool[] seen = { true, true, true, true }; float next; bool cellar; public static bool all;
+        void Sort() { foreach (var l in parts) l.Clear(); foreach (var r in GetComponentsInChildren<MeshRenderer>(true)) { if (r.transform.parent == null || r.transform.parent.name != "walls") continue; string n = r.name; int i = n.LastIndexOf(' '); if (i < 0 || i + 1 >= n.Length) continue; int k = "oihd".IndexOf(n[i + 1]); if (k >= 0) parts[k].Add(r); } cellar = parts[3].Count > 0 && hall.max.y < 1.5f; for (int k = 0; k < 4; k++) seen[k] = true; next = 0; }
+        void Update()
+        {
+            if (bus || Time.unscaledTime < next || Camera.main == null) return; next = Time.unscaledTime + .15f; var p = Camera.main.transform.position; var site = Site.Now; bool inHall = hall.Contains(p), inBus = Bus != null && Bus.volume != null && Bus.volume.Has(p - Bus.transform.position), room = inHall; if (site != null && site.indoor != null && !inBus) foreach (var b in site.indoor) room |= b.Contains(p); bool below = cellar && p.y < -1.2f, far = !room && Mathf.Sqrt(hall.SqrDistance(p)) > 14;
+            See(0, all || !below && !(inHall && WebAir.show > .5f)); See(1, all || !(below && inHall)); See(2, all || !far); See(3, all || !cellar || room);
+        }
+        void See(int k, bool on) { if (seen[k] == on) return; seen[k] = on; foreach (var r in parts[k]) if (r != null) r.forceRenderingOff = !on; }
 
         // How bright a source is in a set of rooms, 0 to 1: the mean of its circuits, by how much light each gives.
         public float Level(int set, int source)
@@ -59,13 +69,13 @@ namespace DS
             var site = Site.Now; for (int i = 0; i < 4; i++) { bool on = site != null && site.indoor != null && i < site.indoor.Length; inA[i] = on ? site.indoor[i].min : Vector3.one * 9999; inB[i] = on ? site.indoor[i].max : Vector3.one * 9999; } Shader.SetGlobalVectorArray(InA, inA); Shader.SetGlobalVectorArray(InB, inB);
             var h = town != null ? town.hall : new Bounds(Vector3.one * 9999, Vector3.zero); Shader.SetGlobalVector(Hal, h.min); Shader.SetGlobalVector(Hbl, h.max);
             var p = cam.transform.position; bool inHall = h.Contains(p); show = Mathf.MoveTowards(show, inHall ? WebAir.show : 0, Time.deltaTime * 2); Shader.SetGlobalVector(Shw, new Vector4(WebAir.show, WebAir.smoke, 0, 0)); Shader.SetGlobalVector(Fogi, new Vector4(WebAir.fill.r, WebAir.fill.g, WebAir.fill.b, show));
-            meter?.Fetch(); bool sees = !first && Time.unscaledTime - WebMeter.At < 1.5f; if (!sees) Peek(p, cam.transform, first ? Looks : 3); if (--look <= 0) { look = 4; to = Mathf.Lerp(Meter(p, cam.transform.forward), WebAir.ev, show); } if (first && Time.timeSinceLevelLoad > .5f) { ev = to; first = false; } float speed = to < ev ? 1.4f : 3f; ev = Mathf.Lerp(ev, to, 1 - Mathf.Exp(-speed * Time.deltaTime)); if (!float.IsNaN(fixedEv)) ev = fixedEv;
+            meter?.Fetch(); bool sees = !first && Time.unscaledTime - WebMeter.At < 1.5f; if (!sees) Peek(p, cam.transform, first ? Looks : 3); if (hold && !first) look = 4; if (--look <= 0) { look = 4; to = Mathf.Lerp(Meter(p, cam.transform.forward), WebAir.ev, show); } if (first && Time.timeSinceLevelLoad > .5f) { ev = to; first = false; } float speed = to < ev ? 1.4f : 3f; ev = Mathf.Lerp(ev, to, 1 - Mathf.Exp(-speed * Time.deltaTime)); if (!float.IsNaN(fixedEv)) ev = fixedEv;
         }
         float show;
 
         // What a camera would measure looking this way, in stops, bent by the same curve as Daylight's: a night stays a night.
         static readonly AnimationCurve eyes = new AnimationCurve(new Keyframe(-6, -1.0f, 0, .3f), new Keyframe(0, 1.1f, .5f, .5f), new Keyframe(3, 3.1f, .72f, .72f), new Keyframe(7, 6.7f, .92f, .92f), new Keyframe(12, 11.7f, .97f, .97f), new Keyframe(16, 15.6f, 1, 1));
-        public static float nits, bias = 0;
+        public static float nits, bias = 0; public static bool hold;       // hold: something lies in front of the eye (the phone): do not go by the picture now
         // Two dozen looks into the room, a few a frame, more of them near the middle: what does each surface throw back? The mean is taken in stops, so that a window does not turn the room black.
         const int Looks = 24; readonly float[] seen = new float[Looks]; int turn; static readonly float[] order = new float[Looks];
         void Peek(Vector3 p, Transform eye, int n)

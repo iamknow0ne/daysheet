@@ -51,6 +51,7 @@ MonoBehaviour:
   city: Lindau
   show: 1
   front: {x: 1, y: 0.9, z: 33.6}
+  turn: 0
   width: 8.4
   depth: 5.8
   head: 3.4

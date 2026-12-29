@@ -73,7 +73,7 @@ namespace DS.Ed
         public static string Lost(string id)
         {
             var o = UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/DS/Resources/Sites/" + id + ".prefab")); UnityEngine.AI.NavMesh.RemoveAllNavMeshData(); var h = UnityEngine.AI.NavMesh.AddNavMeshData(AssetDatabase.LoadAssetAtPath<UnityEngine.AI.NavMeshData>("Assets/DS/Resources/Sites/" + id + "_nav.asset")); string r = id + ": ";
-            var S = o.GetComponentsInChildren<Spot>(true); var f = S.First(x => x.place == "street"); UnityEngine.AI.NavMesh.SamplePosition(f.transform.position, out var a, 1.5f, -1); var path = new UnityEngine.AI.NavMeshPath();
+            var S = o.GetComponentsInChildren<Spot>(true); var f = (S.FirstOrDefault(x => x.place == "street") ?? S.First(x => x.place == "home_street")); UnityEngine.AI.NavMesh.SamplePosition(f.transform.position, out var a, 1.5f, -1); var path = new UnityEngine.AI.NavMeshPath();
             foreach (var s in S) { bool near = UnityEngine.AI.NavMesh.SamplePosition(s.pose == "lie" ? Pilot.Beside(s) : s.transform.position, out var b, 1.2f, -1); if (near && UnityEngine.AI.NavMesh.CalculatePath(a.position, b.position, -1, path) && path.status == UnityEngine.AI.NavMeshPathStatus.PathComplete) continue; r += s.place + " " + s.pose + " " + s.transform.position.ToString("0.0") + (near ? " island at " + b.position.ToString("0.0") : " nothing near") + "; "; }
             UnityEngine.AI.NavMesh.RemoveNavMeshData(h); UnityEngine.Object.DestroyImmediate(o); return r;
         }

@@ -92,7 +92,7 @@ namespace DS
             float full = Crowd.Inside, up = Crowd.cheer, near = Where == Room.Hall ? 1 : Where == Room.Stage ? .85f : Where == Room.Stairs ? .4f : Where == Room.Backstage ? .22f : Where == Room.Dressing ? .1f : Where == Room.Court ? .07f : 0, cut = Where == Room.Hall || Where == Room.Stage ? 20000 : Where == Room.Stairs ? 1800 : 600; float loud = Gig.Loud ? .22f : 1;
             float[] v = { full > 0 ? Mathf.Clamp01(1.4f - full * 3) : 0, Mathf.Clamp01(full * 3 - .3f) * Mathf.Clamp01(2 - full * 1.6f), Mathf.Clamp01(full * 2 - .9f), up * Mathf.Clamp01(full * 2) * 1.6f };
             for (int i = 0; i < 4; i++) { float t = v[i] * near * (i < 3 ? loud * .75f : 1) * duck; folk[i].volume = Mathf.MoveTowards(folk[i].volume, t, dt * (i == 3 ? 2.2f : .5f)); if (folk[i].volume > .002f && !folk[i].isPlaying) folk[i].Play(); else if (folk[i].volume <= .002f && folk[i].isPlaying) folk[i].Stop(); folk[i].GetComponent<AudioLowPassFilter>().cutoffFrequency = cut; }
-            if (near > .3f && full > .05f && Time.time > talk) { talk = Time.time + Random.Range(2.5f, 9f) / (1 + up * 6); if (Random.value < .4f + up) Shot("whoo", Backline.Front + new Vector3(Random.Range(-6f, 6), 0, Random.Range(-11f, -2)), false, .3f + up * .5f); }
+            if (near > .3f && full > .05f && Time.time > talk) { talk = Time.time + Random.Range(2.5f, 9f) / (1 + up * 6); if (Random.value < .4f + up) Shot("whoo", Site.At(Random.Range(-6f, 6), 0, Random.Range(-11f, -2)), false, .3f + up * .5f); }
         }
 
         // ---- what you are doing with your hands

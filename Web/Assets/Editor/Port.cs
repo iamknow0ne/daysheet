@@ -16,12 +16,12 @@ namespace DS.WebEd
     // same places, doors, seats and colliders; walls and things merged by material and corner of the house, thinned out, and with their light in the corners of the mesh (Bake.cs).
     public static class Port
     {
-        const string Src = "Assets/Source/", Out = "Assets/Made/"; static int rays = 160; static float dense = 1;
+        const string Src = "Assets/Source/", Out = "Assets/Made/"; static int rays = 96; static float dense = 1.5f;
 
         // ---------- the way in, from the command line
         public static void Run()
         {
-            var a = Environment.GetCommandLineArgs(); int i = Array.IndexOf(a, "-ds.places"); var want = i > 0 ? a[i + 1].Split(',') : new[] { "bus", "paris" }; if (a.Contains("-ds.fast")) { rays = 48; dense = 1.5f; }
+            var a = Environment.GetCommandLineArgs(); int i = Array.IndexOf(a, "-ds.places"); var want = i > 0 ? a[i + 1].Split(',') : new[] { "bus", "paris" }; if (a.Contains("-ds.fast")) { rays = 48; dense = 1.6f; }
             bool ok = true; Setup.Run(); foreach (var w in want) try { One(w); } catch (Exception e) { ok = false; Debug.LogException(e); Debug.Log("WEB FAILED " + w + ": " + e.Message); } AssetDatabase.SaveAssets(); if (!ok) EditorApplication.Exit(3);
         }
         public static void One(string id)
@@ -31,7 +31,7 @@ namespace DS.WebEd
         }
 
         // One mesh in the making: everything of one material in one part of the house.
-        class Chunk { public string name; public Material mat; public readonly List<Vector3> v = new List<Vector3>(), n = new List<Vector3>(); public readonly List<Vector4> t = new List<Vector4>(); public readonly List<Color32> c = new List<Color32>(); public readonly List<Vector2> u = new List<Vector2>(), u1 = new List<Vector2>(); public readonly List<int> f = new List<int>(); public int at; public float4[] light; public bool glow; public Renderer made; }
+        class Chunk { public string name; public Material mat; public readonly List<Vector3> v = new List<Vector3>(), n = new List<Vector3>(); public readonly List<Vector4> t = new List<Vector4>(); public readonly List<Color32> c = new List<Color32>(); public readonly List<Vector2> u = new List<Vector2>(), u1 = new List<Vector2>(); public readonly List<int> f = new List<int>(); public readonly List<bool> pipe = new List<bool>(); public int at; public float4[] light; public bool glow; public Renderer made; }
 
         class House
         {
@@ -45,14 +45,14 @@ namespace DS.WebEd
             {
                 var roots = new List<GameObject>(); Site site; if (id == "paris") { roots.Add(Bring(Src + "Files/Set/Street.prefab")); roots.Add(Bring(Src + "Files/Set/Venue.prefab")); site = new GameObject("site").AddComponent<Site>(); typeof(Sites).GetMethod("Paris", BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, new object[] { site }); hall = new Bounds(new Vector3(1, -1.9f, 28.9f), new Vector3(24.5f, 5.4f, 20.6f)); } else { var g = Bring(Src + "Files/Sites/" + id + ".prefab"); roots.Add(g); site = g.GetComponent<Site>(); if (site.show && site.hall.size.x > 1) hall = site.hall; }
                 if (site.indoor != null) indoor.AddRange(site.indoor); if (indoor.Count > 4) Debug.Log("WEB " + id + " has " + indoor.Count + " indoor boxes; people look at the first four only");
-                foreach (var r in roots) { Count(r, r.name + " before"); Look(r); } foreach (var r in roots) Lamps(r); Fewer(roots); foreach (var r in roots) Take(r.transform); Stand(id != "road"); foreach (var c in chunks.Values) Fine(c); Light(); foreach (var r in roots) Save(r, id == "paris" ? "Set/" + r.name : "Sites/" + id, r == roots[roots.Count - 1]);
+                foreach (var r in roots) { Count(r, r.name + " before"); foreach (var q in r.GetComponentsInChildren<MeshRenderer>(true)) if (q.name == "lid") q.transform.localScale -= new Vector3(.05f, 0, .05f); Look(r); }      /* the black lids over the rooms end exactly in the walls, and flicker through them */ foreach (var r in roots) Lamps(r); Fewer(roots); foreach (var r in roots) Take(r.transform); Stand(id != "road"); int raw0 = chunks.Values.Sum(c => c.v.Count); foreach (var c in chunks.Values) { Weld(c); Fine(c); } Debug.Log("WEB " + id + " corners " + raw0 / 1000 + "k, " + chunks.Values.Sum(c => c.v.Count) / 1000 + "k with those that hold light"); Light(); foreach (var r in roots) Save(r, id == "paris" ? "Set/" + r.name : "Sites/" + id, r == roots[roots.Count - 1]);
                 string nav = Src + (id == "paris" ? "Files/Play/Nav.asset" : "Files/Sites/" + id + "_nav.asset"); if (File.Exists(nav)) { string to = Out + (id == "paris" ? "Files/Play/Nav.asset" : "Files/Sites/" + id + "_nav.asset"); AssetDatabase.DeleteAsset(to); AssetDatabase.CopyAsset(nav, to); }
             }
 
             // ---------- the bus: its light was traced long ago and is only moved from pictures into the corners
             public void Bus()
             {
-                bus = true; var g = Bring(Src + "Files/Set/Bus.prefab"); Count(g, "before"); Look(g); Fewer(new List<GameObject> { g }); Take(g.transform); foreach (var c in chunks.Values) { bool skin = !c.mat.shader.name.StartsWith("DS/In"); if (skin) c.mat = Loose(c.mat); else { Fine(c); Read(c); } c.at = room.Add(c.v, c.n, c.f, Albedo(c.mat), Cut(c.mat)); } room.skyScale = 1 / 3.5f; room.Build(); int k = 0; foreach (var c in chunks.Values) for (int i = 0; i < c.v.Count; i++) { room.light[c.at + i] = c.light != null ? c.light[i] : 0; k++; } Save(g, "Set/Bus", true);
+                bus = true; var g = Bring(Src + "Files/Set/Bus.prefab"); Count(g, "before"); Look(g); Fewer(new List<GameObject> { g }); Take(g.transform); foreach (var c in chunks.Values) { bool skin = !c.mat.shader.name.StartsWith("DS/In"); if (skin) c.mat = Loose(c.mat); else { Weld(c); Fine(c); Read(c); } c.at = room.Add(c.v, c.n, c.f, Albedo(c.mat), Cut(c.mat)); } room.skyScale = 1 / 3.5f; room.Build(); int k = 0; foreach (var c in chunks.Values) for (int i = 0; i < c.v.Count; i++) { room.light[c.at + i] = c.light != null ? c.light[i] : 0; k++; } Save(g, "Set/Bus", true);
             }
 
             // ---------- which things keep a body of their own: what moves, and what some script holds on to
@@ -84,11 +84,11 @@ namespace DS.WebEd
                 {
                     var f = r.GetComponent<MeshFilter>(); if (f == null || f.sharedMesh == null) continue; bool on = true; for (var t = r.transform; t != null; t = t.parent) on &= t.gameObject.activeSelf; if (!r.enabled) on = false; bool mine = own.Contains(r) || !on; int raw = Tris(f.sharedMesh); before += raw; var mesh = Thin(f.sharedMesh);
                     if (mine) { f.sharedMesh = mesh; r.sharedMaterials = r.sharedMaterials.Select(Loose).ToArray(); r.lightProbeUsage = LightProbeUsage.Off; r.reflectionProbeUsage = ReflectionProbeUsage.Off; r.motionVectorGenerationMode = MotionVectorGenerationMode.ForceNoMotion; loose += Tris(mesh); heavy[r.name + (on ? "" : " (off)")] = (heavy.TryGetValue(r.name + (on ? "" : " (off)"), out int hv) ? hv : 0) + Tris(mesh); if (on && !bus) for (int s = 0; s < mesh.subMeshCount; s++) { var m = s < r.sharedMaterials.Length ? r.sharedMaterials[s] : null; if (m != null && !Clear(m)) room.Add(mesh.vertices.Select(r.transform.TransformPoint).ToArray(), Normals(mesh).Select(n => r.transform.TransformDirection(n).normalized).ToArray(), mesh.GetTriangles(s), Albedo(m), Cut(m)); } continue; }
-                    var v = mesh.vertices; var nn = Normals(mesh); var tt = mesh.tangents; var uu = mesh.uv; var u1 = mesh.uv2; var cc = mesh.colors32; var M = r.transform.localToWorldMatrix; bool flip = M.determinant < 0; var mats = r.sharedMaterials;
+                    var v = mesh.vertices; var nn = Normals(mesh); var tt = mesh.tangents; var uu = mesh.uv; var u1 = mesh.uv2; var cc = mesh.colors32; var M = r.transform.localToWorldMatrix; bool flip = M.determinant < 0; var e = Vector3.Scale(mesh.bounds.size, r.transform.lossyScale); e = new Vector3(Mathf.Abs(e.x), Mathf.Abs(e.y), Mathf.Abs(e.z)); bool pipe = e.x + e.y + e.z - Mathf.Max(e.x, Mathf.Max(e.y, e.z)) < .55f; var mats = r.sharedMaterials;
                     for (int s = 0; s < mesh.subMeshCount; s++)
                     {
                         var mat = s < mats.Length ? mats[s] : mats.LastOrDefault(); if (mat == null) continue; var tri = mesh.GetTriangles(s); if (tri.Length == 0) continue; var c = Heap(mat, r.bounds.center); var map = new Dictionary<int, int>();
-                        for (int i = 0; i < tri.Length; i += 3) for (int k = 0; k < 3; k++) { int q = tri[i + (flip ? 2 - k : k)]; if (!map.TryGetValue(q, out int w)) { map[q] = w = c.v.Count; c.v.Add(M.MultiplyPoint3x4(v[q])); c.n.Add(r.transform.TransformDirection(Vector3.Scale(nn[q], Inv(r.transform.lossyScale))).normalized); Vector4 t = tt.Length > q ? tt[q] : new Vector4(1, 0, 0, 1); Vector3 td = r.transform.TransformDirection(t).normalized; c.t.Add(new Vector4(td.x, td.y, td.z, flip ? -t.w : t.w)); c.u.Add(uu.Length > q ? uu[q] : Vector2.zero); if (bus) c.u1.Add(u1.Length > q ? u1[q] : Vector2.zero); c.c.Add(cc.Length > q ? cc[q] : new Color32(255, 255, 255, 255)); } c.f.Add(w); }
+                        for (int i = 0; i < tri.Length; i += 3) { for (int k = 0; k < 3; k++) { int q = tri[i + (flip ? 2 - k : k)]; if (!map.TryGetValue(q, out int w)) { map[q] = w = c.v.Count; c.v.Add(M.MultiplyPoint3x4(v[q])); c.n.Add(r.transform.TransformDirection(Vector3.Scale(nn[q], Inv(r.transform.lossyScale))).normalized); Vector4 t = tt.Length > q ? tt[q] : new Vector4(1, 0, 0, 1); Vector3 td = r.transform.TransformDirection(t).normalized; c.t.Add(new Vector4(td.x, td.y, td.z, flip ? -t.w : t.w)); c.u.Add(uu.Length > q ? uu[q] : Vector2.zero); if (bus) c.u1.Add(u1.Length > q ? u1[q] : Vector2.zero); c.c.Add(cc.Length > q ? cc[q] : new Color32(255, 255, 255, 255)); c.pipe.Add(pipe); } c.f.Add(w); } }
                     }
                     Object.DestroyImmediate(r); Object.DestroyImmediate(f);
                 }
@@ -97,19 +97,19 @@ namespace DS.WebEd
             static Vector3[] Normals(Mesh m) { var n = m.normals; if (n.Length == m.vertexCount) return n; m.RecalculateNormals(); return m.normals; }
             Chunk Heap(Material m, Vector3 p)
             {
-                bool deep = p.y < -.6f, inside = Set(p) > 0; float cell = bus ? 999 : inside ? 11 : 24; string k = m.name + "|" + m.GetEntityId() + "|" + (deep ? "d" : inside ? "i" : "o") + Mathf.FloorToInt(p.x / cell) + "," + Mathf.FloorToInt(p.z / cell); if (chunks.TryGetValue(k, out var c)) return c;
-                chunks[k] = c = new Chunk { name = m.name + (bus ? "" : (deep ? " d" : inside ? " i" : " o") + Mathf.FloorToInt(p.x / cell) + "," + Mathf.FloorToInt(p.z / cell)), mat = m, glow = glows.Contains(m) }; if (!of.TryGetValue(m, out var l)) of[m] = l = new List<Chunk>(); l.Add(c); return c;
+                bool deep = p.y < -.6f, inside = Set(p) > 0; float cell = bus ? 999 : inside ? 11 : 24; string k = m.name + "|" + m.GetEntityId() + "|" + (deep ? "d" : Set(p) == 2 ? "h" : inside ? "i" : "o") + Mathf.FloorToInt(p.x / cell) + "," + Mathf.FloorToInt(p.z / cell); if (chunks.TryGetValue(k, out var c)) return c;
+                chunks[k] = c = new Chunk { name = m.name + (bus ? "" : (deep ? " d" : Set(p) == 2 ? " h" : inside ? " i" : " o") + Mathf.FloorToInt(p.x / cell) + "," + Mathf.FloorToInt(p.z / cell)), mat = m, glow = glows.Contains(m) }; if (!of.TryGetValue(m, out var l)) of[m] = l = new List<Chunk>(); l.Add(c); return c;
             }
 
             // ---------- fewer triangles: a chair does not need five thousand
             Mesh Thin(Mesh m) => thin.TryGetValue(m, out var d) ? d : m;
             void Fewer(List<GameObject> roots)
             {
-                var list = new List<(Mesh m, int most, float fine, float rough)>(); var known = new HashSet<Mesh>(); foreach (var r in roots.SelectMany(q => q.GetComponentsInChildren<MeshRenderer>(true)))
+                var list = new List<(Mesh m, int most, float fine, float rough)>(); var known = new HashSet<Mesh>(); var every = roots.SelectMany(q => q.GetComponentsInChildren<MeshRenderer>(true)).ToList(); var often = every.Select(r => r.GetComponent<MeshFilter>()).Where(f => f != null && f.sharedMesh != null).GroupBy(f => f.sharedMesh).ToDictionary(g => g.Key, g => g.Count()); foreach (var r in every)
                 {
                     var f = r.GetComponent<MeshFilter>(); var m = f != null ? f.sharedMesh : null; if (m == null || !known.Add(m)) continue; int n = Tris(m); if (n < 200) continue; var e = Vector3.Scale(m.bounds.size, r.transform.lossyScale); float size = Mathf.Max(Mathf.Abs(e.x), Mathf.Max(Mathf.Abs(e.y), Mathf.Abs(e.z))), scale = size / Mathf.Max(1e-5f, Mathf.Max(m.bounds.size.x, Mathf.Max(m.bounds.size.y, m.bounds.size.z)));
-                    if (r.sharedMaterials.Any(x => x != null && Cut(x))) { int most = (int)Mathf.Clamp(4000 * size, 480, 72000); if (n > most * 1.25f) thin[m] = Tight(Less(m, most)); continue; }      // leaves
-                    float fine = bus ? .0011f : Mathf.Clamp(.0016f * Mathf.Sqrt(size), .0012f, .012f); list.Add((m, bus ? (int)Mathf.Clamp(4500 * size, 500, 110000) : (int)Mathf.Clamp(size < 3 ? 1100 * size : 2400 * size, 240, 42000), fine / scale, (bus ? .0045f : fine * 6) / scale));
+                    if (r.sharedMaterials.Any(x => x != null && Cut(x))) { int most = (int)Mathf.Clamp(2200 * size, 400, 40000); if (n > most * 1.25f) thin[m] = Tight(Less(m, most)); continue; }      // leaves
+                    float fine = bus ? own.Contains(r) ? .0024f : .0011f : Mathf.Clamp(.0012f * Mathf.Sqrt(size), .001f, .003f), many = Mathf.Pow(often[m], -.3f);      /* flat things lie on walls two millimetres apart: more than that and they flicker */ list.Add((m, bus ? (int)Mathf.Clamp(4500 * size * many, 500, 110000) : (int)Mathf.Clamp((size < 3 ? 1100 * size : 2400 * size) * many, 200, 42000), fine / scale, (bus ? .0045f : size < 3 ? Mathf.Clamp(size * .008f, .003f, .012f) : fine * 3) / scale));
                 }
                 if (list.Count == 0) return; string a = Path.GetFullPath("Temp/few.in"), b = Path.GetFullPath("Temp/few.out"); using (var w = new BinaryWriter(File.Create(a)))
                 {
@@ -121,6 +121,7 @@ namespace DS.WebEd
                 }
                 var tools = Path.GetFullPath("Tools/"); using (var q = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(tools + ".venv/bin/python", "\"" + tools + "few.py\" \"" + a + "\" \"" + b + "\"") { UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true })) { string said = q.StandardOutput.ReadToEnd() + q.StandardError.ReadToEnd(); q.WaitForExit(); Debug.Log("WEB " + id + " few: " + said.Trim()); if (q.ExitCode != 0) throw new Exception("few.py failed"); }
                 using (var z = new BinaryReader(File.OpenRead(b))) foreach (var (m, _, _, _) in list) { var idx = new List<int[]>(); for (int s = 0; s < m.subMeshCount; s++) { var t = new int[z.ReadInt32()]; for (int i = 0; i < t.Length; i++) t[i] = z.ReadInt32(); idx.Add(t); } if (idx.Sum(x => x.Length) / 3 < Tris(m) * .93f) thin[m] = Tight(m, idx); }
+                Debug.Log("WEB " + id + " most triangles after thinning: " + string.Join(", ", often.Select(q => (q.Key.name, n: q.Value, z: Tris(Thin(q.Key)) * q.Value)).OrderByDescending(q => q.z).Take(24).Select(q => q.name + " " + q.n + "x" + q.z / q.n + "=" + q.z / 1000 + "k")) + " | all " + often.Sum(q => (long)Tris(Thin(q.Key)) * q.Value) / 1000 + "k");
             }
             static Mesh Tight(Mesh m) { var l = new List<int[]>(); for (int s = 0; s < m.subMeshCount; s++) l.Add(m.GetTriangles(s)); return Tight(m, l); }
             // the same mesh with other triangles, and without the corners nobody uses any more
@@ -132,14 +133,30 @@ namespace DS.WebEd
             // what the player's feet, hands and eyes need must come through the port whole
             void Count(GameObject g, string when) => Debug.Log("WEB " + id + " " + when + ": " + g.GetComponentsInChildren<Spot>(true).Length + " spots, " + g.GetComponentsInChildren<Zone>(true).Length + " zones, " + g.GetComponentsInChildren<Collider>(true).Length + " colliders (" + g.GetComponentsInChildren<MeshCollider>(true).Length + " of them meshes, " + g.GetComponentsInChildren<MeshCollider>(true).Where(c => c.sharedMesh != null).Sum(c => Tris(c.sharedMesh)) / 1000 + "k triangles), " + g.GetComponentsInChildren<BusDoor>(true).Length + " bus doors, " + g.GetComponentsInChildren<VenueDoor>(true).Length + " doors");
 
+            // ---------- corners that say the same thing become one
+            void Weld(Chunk c)
+            {
+                var known = new Dictionary<(int, int, int, int, int, int, int, int), int>(c.v.Count); var to = new int[c.v.Count]; int n = 0; int R(float x, float k) => Mathf.RoundToInt(x * k);
+                for (int i = 0; i < to.Length; i++)
+                {
+                    var p = c.v[i]; var q = c.n[i]; var u = c.u[i]; var l = bus ? c.u1[i] : Vector2.zero; var k = (R(p.x, 5000), R(p.y, 5000), R(p.z, 5000), R(q.x, 60) * 40000 + R(q.y, 60) * 200 + R(q.z, 60), R(u.x, 2000), R(u.y, 2000), R(l.x, 4096) * 5000 + R(l.y, 4096), c.c[i].r | c.c[i].g << 8 | c.c[i].b << 16 | c.c[i].a << 24); if (known.TryGetValue(k, out int j)) { to[i] = j; continue; }
+                    known[k] = to[i] = n; if (n != i) { c.v[n] = p; c.n[n] = q; c.t[n] = c.t[i]; c.u[n] = u; c.c[n] = c.c[i]; c.pipe[n] = c.pipe[i]; if (bus) c.u1[n] = l; } n++;
+                }
+                void Cut_<T>(List<T> a) { if (a.Count > n) a.RemoveRange(n, a.Count - n); } Cut_(c.v); Cut_(c.n); Cut_(c.t); Cut_(c.u); Cut_(c.c); Cut_(c.pipe); if (bus) Cut_(c.u1); for (int i = 0; i < c.f.Count; i++) c.f[i] = to[c.f[i]];
+                // a batten, a pipe, a rail: a surface of its own that is narrower than a hand. Hardly any light changes across it, and it need not be cut fine
+                var up = new int[n]; for (int i = 0; i < n; i++) up[i] = i; int Top(int i) { while (up[i] != i) i = up[i] = up[up[i]]; return i; } for (int i = 0; i < c.f.Count; i += 3) { int a = Top(c.f[i]); up[Top(c.f[i + 1])] = a; up[Top(c.f[i + 2])] = a; }
+                var area = new float[n]; var lo = new Vector3[n]; var hi = new Vector3[n]; for (int i = 0; i < n; i++) { lo[i] = Vector3.one * 1e9f; hi[i] = -lo[i]; } for (int i = 0; i < c.f.Count; i += 3) area[Top(c.f[i])] += Vector3.Cross(c.v[c.f[i + 1]] - c.v[c.f[i]], c.v[c.f[i + 2]] - c.v[c.f[i]]).magnitude / 2; for (int i = 0; i < n; i++) { int t = Top(i); lo[t] = Vector3.Min(lo[t], c.v[i]); hi[t] = Vector3.Max(hi[t], c.v[i]); }
+                for (int i = 0; i < n; i++) { int t = Top(i); c.pipe[i] = area[t] / Mathf.Max(1e-4f, (hi[t] - lo[t]).magnitude) < (bus ? .09f : .14f); }
+            }
+
             // ---------- long triangles are cut, or there would be no corner to keep a shadow in
             void Fine(Chunk c)
             {
                 if (Clear(c.mat) && !bus || c.mat.name.StartsWith("void")) return; for (int go = 0; go < 7; go++)
                 {
-                    float ease = 1; var mid = new Dictionary<long, int>(); bool any = false; var f = new List<int>(c.f.Count); int Mid(int a, int b) { long k = a < b ? (long)a << 32 | (uint)b : (long)b << 32 | (uint)a; if (mid.TryGetValue(k, out int q)) return q; q = c.v.Count; mid[k] = q; c.v.Add((c.v[a] + c.v[b]) / 2); c.n.Add((c.n[a] + c.n[b]).normalized); var t = (Vector3)(c.t[a] + c.t[b]); c.t.Add(new Vector4(t.x, t.y, t.z, c.t[a].w)); c.u.Add((c.u[a] + c.u[b]) / 2); if (bus) c.u1.Add((c.u1[a] + c.u1[b]) / 2); c.c.Add(Color32.Lerp(c.c[a], c.c[b], .5f)); return q; }
+                    float ease = 1; var mid = new Dictionary<long, int>(); bool any = false; var f = new List<int>(c.f.Count); int Mid(int a, int b) { long k = a < b ? (long)a << 32 | (uint)b : (long)b << 32 | (uint)a; if (mid.TryGetValue(k, out int q)) return q; q = c.v.Count; mid[k] = q; c.v.Add((c.v[a] + c.v[b]) / 2); c.n.Add((c.n[a] + c.n[b]).normalized); var t = (Vector3)(c.t[a] + c.t[b]); c.t.Add(new Vector4(t.x, t.y, t.z, c.t[a].w)); c.u.Add((c.u[a] + c.u[b]) / 2); if (bus) c.u1.Add((c.u1[a] + c.u1[b]) / 2); c.c.Add(Color32.Lerp(c.c[a], c.c[b], .5f)); c.pipe.Add(c.pipe[a]); return q; }
                     bool Long(int a, int b) { var p = (c.v[a] + c.v[b]) / 2; float most = Most(p, c.n[a]); return (c.v[a] - c.v[b]).sqrMagnitude > most * most * ease; }
-                    for (int i = 0; i < c.f.Count; i += 3) { int a = c.f[i], b = c.f[i + 1], d = c.f[i + 2]; ease = Slender(c.v[a], c.v[b], c.v[d]) ? 16 : 1; bool x = Long(a, b), y = Long(b, d), z = Long(d, a); int n = (x ? 1 : 0) + (y ? 1 : 0) + (z ? 1 : 0); if (n == 0) { f.Add(a); f.Add(b); f.Add(d); continue; } any = true; int ab = x ? Mid(a, b) : -1, bd = y ? Mid(b, d) : -1, da = z ? Mid(d, a) : -1; void T(int p, int q, int r) { f.Add(p); f.Add(q); f.Add(r); }
+                    for (int i = 0; i < c.f.Count; i += 3) { int a = c.f[i], b = c.f[i + 1], d = c.f[i + 2]; ease = c.pipe[a] && Slender(c.v[a], c.v[b], c.v[d]) ? 16 : 1; bool x = Long(a, b), y = Long(b, d), z = Long(d, a); int n = (x ? 1 : 0) + (y ? 1 : 0) + (z ? 1 : 0); if (n == 0) { f.Add(a); f.Add(b); f.Add(d); continue; } any = true; int ab = x ? Mid(a, b) : -1, bd = y ? Mid(b, d) : -1, da = z ? Mid(d, a) : -1; void T(int p, int q, int r) { f.Add(p); f.Add(q); f.Add(r); }
                         if (n == 3) { T(a, ab, da); T(ab, b, bd); T(da, bd, d); T(ab, bd, da); } else if (n == 1) { if (x) { T(a, ab, d); T(ab, b, d); } else if (y) { T(b, bd, a); T(bd, d, a); } else { T(d, da, b); T(da, a, b); } } else if (!x) { T(a, b, bd); T(a, bd, da); T(da, bd, d); } else if (!y) { T(b, d, da); T(b, da, ab); T(ab, da, a); } else { T(d, a, ab); T(d, ab, bd); T(bd, ab, b); } }
                     c.f.Clear(); c.f.AddRange(f); if (!any) break;
                 }
@@ -148,7 +165,7 @@ namespace DS.WebEd
             static bool Slender(Vector3 a, Vector3 b, Vector3 c) { float area = Vector3.Cross(b - a, c - a).magnitude, far = Mathf.Max((a - b).magnitude, Mathf.Max((b - c).magnitude, (c - a).magnitude)); return area < far * .13f; }
             float Most(Vector3 p, Vector3 n)
             {
-                if (bus) { var q = p - new Vector3(-16, -.12f, -3.4f); return q.y < 2.18f ? .24f : q.x > -3.1f && q.x < 4.9f ? .13f : .22f; } int s = Set(p + n * .12f); if (s > 0) return (s == 2 ? .42f : .40f) * dense; float far = Mathf.Max(0, Mathf.Abs(p.z + 2) - 12) + Mathf.Max(0, Mathf.Abs(p.x + 6) - 22), up = Mathf.Max(0, p.y - 3.5f); return (.62f + far * .10f + up * .18f) * dense;
+                if (bus) { var q = p - new Vector3(-16, -.12f, -3.4f); return q.y < 2.18f ? .28f : q.x > -3.1f && q.x < 4.9f ? .16f : .27f; } int s = Set(p + n * .12f); if (s > 0) return (s == 2 ? .42f : .40f) * dense; float far = Mathf.Max(0, Mathf.Abs(p.z + 2) - 12) + Mathf.Max(0, Mathf.Abs(p.x + 6) - 22), up = Mathf.Max(0, p.y - 3.5f); return (.62f + far * .10f + up * .18f) * dense;
             }
 
             // ---------- pictures of light, read at the corners. x day, y strips on the floor, z ceiling lamps, w reading lamps
@@ -168,7 +185,7 @@ namespace DS.WebEd
             }
             void Light()
             {
-                foreach (var c in chunks.Values) if (!Clear(c.mat)) c.at = room.Add(c.v, c.n, c.f, Albedo(c.mat), Cut(c.mat)); else c.at = -1; var t = System.Diagnostics.Stopwatch.StartNew(); room.Build(); room.Trace(rays, 3); foreach (var c in chunks.Values) { c.light = new float4[c.v.Count]; if (c.at >= 0) for (int i = 0; i < c.v.Count; i++) c.light[i] = room.light[c.at + i]; } Debug.Log("WEB " + id + " light: " + room.pos.Count + " corners, " + room.alb.Count + " triangles, " + room.lamps.Count + " lamps, " + t.Elapsed.TotalSeconds.ToString("0") + " s");
+                foreach (var c in chunks.Values) if (!Clear(c.mat)) c.at = room.Add(c.v, c.n, c.f, Albedo(c.mat), Cut(c.mat)); else c.at = -1; var t = System.Diagnostics.Stopwatch.StartNew(); room.Build(); if (chunks.Count > 0) room.Trace(rays, 3); else room.Trace(12, 1);      /* the road has nothing that stands still */ foreach (var c in chunks.Values) { c.light = new float4[c.v.Count]; if (c.at >= 0) for (int i = 0; i < c.v.Count; i++) c.light[i] = room.light[c.at + i]; } Debug.Log("WEB " + id + " light: " + room.pos.Count + " corners, " + room.alb.Count + " triangles, " + room.lamps.Count + " lamps, " + t.Elapsed.TotalSeconds.ToString("0") + " s");
                 var sum = new float4[3]; var num = new int[3]; foreach (var c in chunks.Values) for (int i = 0; i < c.v.Count; i += 5) { int s = Set(c.v[i] + c.n[i] * .12f); sum[s] += c.light[i]; num[s]++; } for (int s = 0; s < 3; s++) Debug.Log("WEB " + id + " mean light of " + new[] { "outside", "rooms", "hall" }[s] + " (sky share, then nits: lamps, work, house) " + (sum[s] / math.max(1, num[s])).ToString("0.000", System.Globalization.CultureInfo.InvariantCulture) + " | " + string.Join(" ", shares.Where(q => q.set == s).Select(q => q.circuit + ":" + q.part.ToString("0"))));
                 foreach (var g in room.lamps.GroupBy(q => q.kind)) Debug.Log("WEB " + id + " lamps of kind " + g.Key + ": " + g.Count() + ", power " + g.Min(q => q.power) + " to " + g.Max(q => q.power) + ", reach " + g.Min(q => q.reach) + " to " + g.Max(q => q.reach) + ", size " + g.Max(q => q.w) + " x " + g.Max(q => q.h));
                 for (int i = 0; i < 12; i++) { float l = VenueLights.Lum(tint[i]); tint[i] = l > 1e-4f ? tint[i] / l : new Color(1, .85f, .7f); tint[i].a = 1; }

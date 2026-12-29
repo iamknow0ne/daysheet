@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Plays the site in a browser of its own, without a window, and takes pictures of the page (never of the screen):
   Web/Tools/.venv/bin/python Web/Tools/try.py [desk|laptop|phone|tall] step step ...
-steps:  ready | world | wait:SECONDS | say:COMMAND (as Tools/drive.sh) | state | shot:NAME | key:KEY | down:KEY | up:KEY | click:X,Y | tap:X,Y | touch:N,X,Y | lift:N | move:X,Y | js:CODE | fps:SECONDS | times | heap
+steps:  ready | world | wait:SECONDS | say:COMMAND (as Tools/drive.sh) | state | shot:NAME | key:KEY | down:KEY | up:KEY | click:X,Y | tap:X,Y | touch:N,X,Y | lift:N | move:X,Y | js:CODE | fps:SECONDS | times | heap:WORD | reload
 Pictures go to Web/Captures. URL=... another address. BR=webkit Safari's engine. GPU=soft no graphics chip."""
 import asyncio, os, sys, time
 from playwright.async_api import async_playwright
@@ -63,6 +63,7 @@ async def main():
             elif k == 'touch': n, X, Y = v.split(','); new = n not in fingers; fingers[n] = [float(X), float(Y)]; await touch('touchStart' if new else 'touchMove')
             elif k == 'lift': fingers.pop(v, None); await touch('touchEnd')
             elif k == 'js': print('   js', await pg.evaluate(v), flush=True)
+            elif k == 'reload': await pg.reload(); seen.clear()
             elif k == 'times': print('   ', await pg.evaluate('JSON.stringify(window.dsTimes)'), flush=True)
             elif k == 'fps': print('   fps', await pg.evaluate("s=>new Promise(ok=>{const t=[];let l=0,e=performance.now()+s*1000;const f=n=>{if(l)t.push(n-l);l=n;n<e?requestAnimationFrame(f):ok((()=>{t.sort((a,b)=>a-b);const m=t.reduce((a,b)=>a+b,0)/t.length;return (1000/m).toFixed(1)+' (middle '+t[t.length>>1].toFixed(1)+' ms, worst twentieth '+t[Math.floor(t.length*.95)].toFixed(1)+' ms)'})())};requestAnimationFrame(f)})", float(v)), flush=True)
             elif k == 'heap': print('    MEMORY', v, await pg.evaluate('kept()'), flush=True)

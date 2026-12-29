@@ -51,6 +51,7 @@ MonoBehaviour:
   city: Toulouse
   show: 1
   front: {x: 1, y: -1.6, z: 31.6}
+  turn: 0
   width: 8.4
   depth: 5.6
   head: 3.05

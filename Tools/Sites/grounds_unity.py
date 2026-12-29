@@ -22,7 +22,7 @@ os.makedirs(P + '/Tools/Sites/tmp', exist_ok=True)
 def job(a):
     if a[0] == 'refresh': print('refresh:', ds('build')[-600:], flush=True); a = a[1:]
     if a and a[0] == 'build':
-        for i in a[1:]: cs('DS.Ed.GroundsBuild.All("%s")' % i); i.endswith('_hotel') and cs('DS.Ed.RoomsBuild.One("%s")' % i)
+        for i in a[1:]: cs('DS.Ed.GroundsBuild.All("%s")' % i); (i.endswith('_hotel') or i == 'home') and cs('DS.Ed.RoomsBuild.One("%s")' % i)
     elif a and a[0] == 'look':
         # one call an hour of the day, and a pause before it: the light of the sky needs a few frames to follow
         id = a[1]; v = views(id); ks = a[2] if len(a) > 2 and a[2] != '-' else ''.join(v); mins = [int(m) for m in (a[3] if len(a) > 3 else '630').split(',')]; rain = a[4] if len(a) > 4 else '0'; n = lambda q: ' '.join('%g' % x for x in q); big = len(ks) == 1; ac = 1 if big else 2 if len(ks) <= 4 else 3

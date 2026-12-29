@@ -71,7 +71,7 @@ namespace DS
         {
             if (gone) { told = -1; string where = Sites.For(Tour.road); if (where != Sites.Id) There(where, () => { if (Sites.Load(where)) Lives.It.Rehome(); }); return; } if (Tour.road.After > 0) { told = -1; StartCoroutine(AtHome()); return; }
             Lives.It.Bury(); told = -1; string to = Sites.For(Tour.road); bool stay = Aboard && Tour.world.places["bus_bunks"] != null; if (stay) { bool stops = Sites.Id == "road" && to != "road"; Turn(to, null, stops ? Say.T("The bus has stopped.", "Le bus s'est arrêté.") : null); return; }      // the town changes around the bus while you are having a coffee in it
-            if (Doings.Now != null) Doings.Stop(); if (Pilot.It.seat != null) Pilot.It.Rise(); place = null; There(to, () => { if (Sites.Load(to)) Lives.It.Rehome();
+            if (turning != null) { StopCoroutine(turning); turning = null; } if (Doings.Now != null) Doings.Stop(); if (Pilot.It.seat != null) Pilot.It.Rise(); place = null; There(to, () => { if (Sites.Load(to)) Lives.It.Rehome();
             if (s.kind == "festival") { Wake(); Night(); Ev.Hint?.Invoke(Say.T("June. Somebody has slid a wristband under your curtain.", "Juin. Quelqu'un a glissé un bracelet sous ton rideau."), 6); return; }
             if (Me.place == "bus_bunks" || Tour.world.places["bus_bunks"] == null) Wake(); else if (Tour.world.places[Me.place] != null && Me.place != "street") Drop(Me.place); else Wake(); });
         }

@@ -42,11 +42,11 @@ namespace DS
             float off = Vector3.Distance(ear_.position, Backline.Front + Vector3.up * 1.5f), back = Mathf.InverseLerp(4, 15, off);
             for (int i = 0; i <= N; i++)
             {
-                float v = 0, cut = 22000, blend = 0; Vector3 at = Backline.Front + new Vector3(0, 2.4f, -.4f);
+                float v = 0, cut = 22000, blend = 0; Vector3 at = Site.At(0, 2.4f, -.4f);
                 if (i == N) { if (one) Wall(where, ref v, ref cut); if (one && (hall || stage)) { v = hall ? .9f - back * .2f : .5f; cut = hall ? 16000 : 5200; blend = .4f; } }
                 else if (ear) { v = i == 9 ? Deck.ear[9] * .5f : Deck.ear[i]; if (i == mine) v *= mineLevel; }
-                else if (hall && i != 9) { v = .82f - back * .22f; cut = Mathf.Lerp(20000, 9000, back); blend = .55f; at += new Vector3(i == 5 ? 5 : i == 6 ? -5 : 0, 0, 0); if (i == mine) v *= mineLevel; }
-                else if (stage && i != 9) { v = i == 1 || i == 3 ? .95f : i == 0 || i == 2 ? .75f : .42f; cut = i < 4 ? 20000 : 5200; blend = .85f; at = Backline.Front + onStage[i]; if (i == mine) v *= mineLevel; }
+                else if (hall && i != 9) { v = .82f - back * .22f; cut = Mathf.Lerp(20000, 9000, back); blend = .55f; at += Site.T * new Vector3(i == 5 ? 5 : i == 6 ? -5 : 0, 0, 0); if (i == mine) v *= mineLevel; }
+                else if (stage && i != 9) { v = i == 1 || i == 3 ? .95f : i == 0 || i == 2 ? .75f : .42f; cut = i < 4 ? 20000 : 5200; blend = .85f; at = Backline.Front + Site.T * onStage[i]; if (i == mine) v *= mineLevel; }
                 v *= fade * quiet; vol[i] = Mathf.Lerp(vol[i], v, 1 - Mathf.Exp(-dt * 7)); src[i].volume = vol[i]; src[i].spatialBlend = Mathf.MoveTowards(src[i].spatialBlend, blend, dt * 2); src[i].reverbZoneMix = ear || i == N && one && !hall ? 0 : 1; src[i].transform.position = at; src[i].panStereo = ear ? (i == 5 ? .55f : i == 6 ? -.55f : 0) : i == 5 ? .3f : i == 6 ? -.3f : 0;
                 float c = low[i].cutoffFrequency; c = Mathf.Lerp(c, cut, 1 - Mathf.Exp(-dt * 5)); low[i].cutoffFrequency = c; low[i].enabled = c < 19000;
             }

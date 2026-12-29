@@ -51,6 +51,7 @@ MonoBehaviour:
   city: Budapest
   show: 1
   front: {x: 4.5, y: 0, z: 37.1}
+  turn: 0
   width: 9.4
   depth: 6
   head: 3.45

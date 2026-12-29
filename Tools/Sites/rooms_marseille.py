@@ -73,7 +73,7 @@ with obj('parapet', room='outside', col='mesh'): [face(AN, 'x', 19.72, 35.95, 49
 St.room = 'terrace'
 things([('gallinera_table', 16.2, 40.2, 0), ('planter_box_01_0', 19.2, 38.0, 90), ('planter_box_02_0', 19.2, 44.0, 90), ('potted_plant_01', 12.8, 36.6, 0), ('potted_plant_02', 18.9, 48.9, 0), ('ashbin', 16.5, 36.4, 0), ('parasol_shut', 18.4, 46.6, 0)], RF, col='box', room='terrace'); [put('gallinera_chair', 16.2 + .95 * math.cos(a), RF, 40.2 + .95 * math.sin(a), 90 - math.degrees(a), room='terrace', col='none') for a in (.3, 1.9, 3.4, 5.0)]; put('mid_century_lounge_chair', 14.4, RF, 45.6, 150, .95, room='terrace'); sign('toit', 16.0, RF + 1.6, 35.955, (0, 0, 1), .38, 1)
 with obj('terracebulbs', room='court', col='none'): [festoon((12.1, RF + 2.9, z), (19.8, RF + 2.4, z + 2.4), 'court', sag=.3, every=.5, k=2350, lumen=700, rng=7) for z in (37.4, 42.4)]; [tube('iron', [(19.86, 8.0, z), (19.86, RF + 2.45, z)], .025, 9) for z in (39.8, 44.8)]
-for x, z, ry in ((17.4, 41.6, 215), (14.0, 39.6, 80), (18.9, 41.0, 90)): spot('corridor', x, RF, z, ry, 'stand' if x < 18 else 'lean')
+for x, z, ry in ((14.5, 31.3, 60), (14.5, 33.4, 100), (18.2, 31.0, 250)): spot('corridor', x, UP_, z, ry, 'stand')      # not on the terrace: the route finder does not get up there, though the way measures clear
 zone('corridor', 12, 19.8, RF - .1, 9.4, 35.9, 49.8, 'court'); print('street and roof'); redraw()
 # ================================================================ foyer
 view((10.4, 1.65, 1.6), (-4, 1.6, 12), 17); St.room = 'foyer'

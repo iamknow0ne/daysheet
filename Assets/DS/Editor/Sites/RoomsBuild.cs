@@ -24,7 +24,7 @@ namespace DS.Ed
         [Serializable] class Glass { public string room; public float[] p, d, size; public float share; }
         [Serializable] class Box { public float[] lo, hi; }
         [Serializable] class Stand_ { public float[] min, max; public bool pit; public float want; }
-        [Serializable] class Numbers { public string id, venue, city, echo = "hall"; public float[] front, crowdDoor; public float width, depth, head; public Box[] indoor; public Stand_[] crowd; }
+        [Serializable] class Numbers { public string id, venue, city, echo = "hall"; public float[] front, crowdDoor; public float width, depth, head, turn; public Box[] indoor; public Stand_[] crowd; }
         [Serializable] class House_ { public Node[] nodes; public Lit[] lights; public Pos[] spots; public Vol[] zones; public Mark[] empties; public Breath[] airs; public See[] sights; public Glass[] panes; public Numbers site; }
         [Serializable] class Args { public float open = 95, start, seconds = 7, rest = 4; public string en = "", fr = "", @lock = "", circuit = "", what = "", sound = ""; public bool auto = true; }
 
@@ -139,7 +139,7 @@ namespace DS.Ed
         }
         static void Numbers_(House_ h, Site s)
         {
-            var n = h.site; s.id = n.id; s.venue = n.venue; s.city = n.city; s.front = V(n.front); s.width = n.width; s.depth = n.depth; s.head = n.head; s.echo = n.echo; s.crowdDoor = V(n.crowdDoor);
+            var n = h.site; s.id = n.id; s.venue = n.venue; s.city = n.city; s.front = V(n.front); s.width = n.width; s.depth = n.depth; s.head = n.head; s.turn = n.turn; s.echo = n.echo; s.crowdDoor = V(n.crowdDoor);
             Bounds B(float[] lo, float[] hi) { var b = new Bounds(); b.SetMinMax(V(lo), V(hi)); return b; }
             s.indoor = n.indoor.Select(b => B(b.lo, b.hi)).ToArray(); s.crowd = n.crowd.Select(c => new Site.Area { min = V(c.min), max = V(c.max), pit = c.pit, want = c.want }).ToArray(); s.sights = h.sights.Select(q => new Site.Sight { box = B(q.lo, q.hi), rooms = q.rooms }).ToArray();
         }

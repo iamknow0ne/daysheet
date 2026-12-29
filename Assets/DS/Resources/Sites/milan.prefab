@@ -51,6 +51,7 @@ MonoBehaviour:
   city: Milan
   show: 1
   front: {x: 0.5, y: 1, z: 35.5}
+  turn: 0
   width: 9.2
   depth: 5.9
   head: 3.2

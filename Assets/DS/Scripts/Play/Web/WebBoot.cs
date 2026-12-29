@@ -6,7 +6,6 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using DS.Sim;
 using UnityEngine;
-using UnityEngine.Networking;
 using Object = UnityEngine.Object;
 
 namespace DS
@@ -15,7 +14,7 @@ namespace DS
     public class WebBoot : MonoBehaviour
     {
 #if UNITY_WEBGL && !UNITY_EDITOR
-        [DllImport("__Internal")] static extern void DSGet(string name); [DllImport("__Internal")] static extern void DSReady(); [DllImport("__Internal")] static extern void DSKeep(); [DllImport("__Internal")] static extern void DSLeave(); [DllImport("__Internal")] static extern string DSList(); [DllImport("__Internal")] static extern void DSForget(string name);
+        [DllImport("__Internal")] static extern void DSGet(string name); [DllImport("__Internal")] static extern void DSReady(); [DllImport("__Internal")] static extern void DSKeep(); [DllImport("__Internal")] static extern void DSLeave(); [DllImport("__Internal")] static extern string DSList(); [DllImport("__Internal")] static extern void DSForget(string name); [DllImport("__Internal")] static extern void DSLay(string name);
 #else
         static void DSGet(string name) { It.Got(name + "|file://" + System.IO.Path.GetFullPath("Build/packets/" + name)); } static void DSReady() { } static void DSKeep() { } static void DSLeave() { } static string DSList() => string.Join(",", System.IO.Directory.GetFiles("Build/packets", "*.manifest").Select(System.IO.Path.GetFileNameWithoutExtension)); static void DSForget(string name) { }
 #endif
@@ -43,23 +42,29 @@ namespace DS
         public static IEnumerator Open(string p)
         {
             while (opening) yield return null; if (here.Contains(p)) yield break; bool town = p != "stuff" && Built; if (town && Known("stuff")) yield return Open("stuff"); opening = true; while (!lies.ContainsKey(p)) { if (Lost(p)) { yield return new WaitForSecondsRealtime(3); Fetch(p); } yield return null; }
-            using (var r = UnityWebRequestAssetBundle.GetAssetBundle(lies[p]))
+            // The page lays it into a file system that lives outside the game's own memory, and the bundle is read from there, piece by piece.
+            laid = null; DSLay(p); while (laid != p) { if (laid == "") { lies.Remove(p); asked.Remove(p); opening = false; yield break; } yield return null; }
             {
-                yield return r.SendWebRequest(); if (r.result != UnityWebRequest.Result.Success) { Debug.LogError("packet " + p + ": " + r.error); lies.Remove(p); asked.Remove(p); opening = false; yield break; }
-                var b = DownloadHandlerAssetBundle.GetContent(r); var names = b.GetAllAssetNames(); var mine = of[p] = new List<string>();
+                var r = AssetBundle.LoadFromFileAsync(Lay + p); yield return r; var b = r.assetBundle; if (b == null) { Debug.LogError("packet " + p + " cannot be read"); lies.Remove(p); asked.Remove(p); opening = false; yield break; } var names = b.GetAllAssetNames(); var mine = of[p] = new List<string>();
                 if (p == "stuff") stuff = b; else if (p == "wear" || p == "sound") foreach (var n in names) { string k = n.ToLowerInvariant(); mine.Add(k); shut[k] = (b, n); File(k); }
                 else
                 {
                     var a = b.LoadAllAssetsAsync(); while (!a.isDone) yield return null; foreach (var n in names) { string k = n.ToLowerInvariant(); held[k] = b.LoadAsset(n); mine.Add(k); File(k); }
-                    yield return null; b.Unload(false);
+                    yield return null; b.Unload(false); Bin(p);
                 }
                 here.Add(p);
             }
             opening = false; if (p == "stuff") yield break; lies.Remove(p); asked.Remove(p); DSForget(p); if (town) Wrap();
         }
+        static string laid; public void Laid(string p) => laid = p;
+#if UNITY_WEBGL && !UNITY_EDITOR
+        const string Lay = "/packets/"; static void Bin(string p) { try { System.IO.File.Delete(Lay + p); } catch (Exception e) { Debug.LogWarning("could not throw away " + p + ": " + e.Message); } }
+#else
+        const string Lay = "Build/packets/"; static void Bin(string p) { } static void DSLay(string p) => It.Laid(p);
+#endif
         static void File(string k) { int i = k.LastIndexOf('/'); while (i > 0) { string f = k.Substring(0, i); if (!inside.TryGetValue(f, out var l)) inside[f] = l = new List<string>(); l.Add(k); i = f.LastIndexOf('/'); } }
         // The pictures that all places share lie with the page the whole time and are only unpacked while a place is being opened.
-        static AssetBundle stuff; static void Wrap() { if (stuff != null) stuff.Unload(false); stuff = null; here.Remove("stuff"); }
+        static AssetBundle stuff; static void Wrap() { if (stuff != null) { stuff.Unload(false); Bin("stuff"); } stuff = null; here.Remove("stuff"); }
         // Everything that came in this packet may go. Resources.UnloadUnusedAssets does the rest.
         public static void Drop(string p) { if (!of.TryGetValue(p, out var l)) return; var out_ = new HashSet<string>(l); foreach (var k in l) held.Remove(k); foreach (var f in inside.Values) f.RemoveAll(out_.Contains); of.Remove(p); here.Remove(p); }
         static Object Find(string path, Type t) { string k = path.ToLowerInvariant(); if (held.TryGetValue(k, out var o)) return t.IsInstanceOfType(o) ? o : null; return shut.TryGetValue(k, out var s) ? s.b.LoadAsset(s.n, t) : null; }

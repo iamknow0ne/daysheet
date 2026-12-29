@@ -12,6 +12,8 @@ if __name__ == '__main__':
         global at; a = np.frombuffer(b, kind, n, at); at += a.nbytes; return a
     for _ in range(many):
         nv, ns, most = take('<i4', 3); fine, rough = take('<f4', 2); pos = take('<f4', nv * 3).reshape(-1, 3).copy(); att = take('<f4', nv * 9).reshape(-1, 9).copy(); subs = [take('<u4', take('<i4', 1)[0]).copy() for _ in range(ns)]; every = sum(len(t) for t in subs) or 1
+        # corners that say the same thing are one corner: many of the builders' meshes give every triangle its own three
+        big = float(np.ptp(pos, axis=0).max()) or 1; key = np.concatenate([np.round(pos / big * 60000), np.round(att[:, :3] * 60), np.round(att[:, 3:5] * 2000), np.round(att[:, 5:] * 60)], 1).astype(np.int64); _, first, to = np.unique(key, axis=0, return_index=True, return_inverse=True); rep = first[to.reshape(-1)].astype(np.uint32); subs = [rep[t] for t in subs]
         w = np.array([.0025] * 3 + [.2, .2] + [.004] * 4, np.float32) * min(1, float(fine) / .0012 * .7 + .3)
         for t in subs:
             r = thin(t, pos, att, w, 0, float(fine), False) if len(t) >= 60 else t; goal = max(12, int(most * len(t) / every))

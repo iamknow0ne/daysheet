@@ -12,18 +12,18 @@ namespace DS
     public partial class LightRig : MonoBehaviour       // LightRigWeb.cs: the same for the browser
     {
         public static LightRig It; public static float haze = 1, dim = 1; public readonly List<Lamp> lamps = new List<Lamp>(); public string look = "";
-        struct Beam { public Vector4 a, d, c, g; } readonly Beam[] beams = new Beam[64]; GraphicsBuffer buf; Material mat; Mesh cone; RenderParams rp; static Vector3 D => Site.D; readonly Vector3 c = new Vector3(1, -3.6f, 36) + Site.D;
+        struct Beam { public Vector4 a, d, c, g; } readonly Beam[] beams = new Beam[64]; GraphicsBuffer buf; Material mat; Mesh cone; RenderParams rp; static Vector3 O(float x, float y, float z) => Site.Out(new Vector3(x, y, z)); static Vector3 V(float x, float y, float z) => Site.T * new Vector3(x, y, z); readonly Vector3 c = O(1, -3.6f, 36);
         Light keyL, keyR, backL, backR, wash, strobe, blind, sweepA, sweepB, air; float smoke = .25f; Vector3 fb, bb; Color A, B, W = new Color(1, .93f, .84f); int seed;
 
         void Awake() { It = this; }
         void Start()
         {
-            fb = new Vector3(1, -.445f, 33.98f) + D; bb = new Vector3(1, -.445f, 38.05f) + D; var bars = new List<Transform>(); foreach (var t in FindObjectsByType<Transform>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)) if (t.name == "Rig") bars.Add(t);
-            if (bars.Count >= 2) { bars.Sort((x, y) => x.position.z.CompareTo(y.position.z)); fb = bars[0].position; bb = bars[bars.Count - 1].position; } else Trusses();
-            for (int i = 0; i < 5; i++) Hang(LampKind.Head, "back", i, Lerp(i, 5), bb); for (int i = 0; i < 4; i++) Hang(LampKind.Head, "front", i, Lerp(i, 4) * .82f, fb); for (int i = 0; i < 4; i++) Hang(LampKind.Par, "key", i, (i < 2 ? -1 : 1) * (i % 2 == 0 ? .96f : .42f), fb + Vector3.back * .02f); for (int i = 0; i < 2; i++) Hang(LampKind.Blinder, "blind", i, i == 0 ? -.62f : .62f, fb);
-            float y = Backline.Front.y; float[] fx = { -3.6f, -2.75f, -1.55f, 1.55f, 2.75f, 3.6f }; for (int i = 0; i < 6; i++) Stand(LampKind.Head, "floor", i, fx[i] / 3.6f, new Vector3(1 + D.x + fx[i], y + (Mathf.Abs(fx[i]) < 2 ? 0 : .0f), (i == 0 || i == 5 ? 36.1f : i == 1 || i == 4 ? 38.1f : 38.35f) + D.z));
-            for (int i = 0; i < 4; i++) Stand(LampKind.Bar, "bar", i, new[] { -.8f, -.3f, .3f, .8f }[i], new Vector3(1 + D.x + new[] { -2.3f, -.52f, .52f, 2.3f }[i], y, (i == 1 || i == 2 ? 36.42f : 37.6f) + D.z)); for (int i = 0; i < 2; i++) Stand(LampKind.Strobe, "strobe", i, i == 0 ? -.6f : .6f, new Vector3(1 + D.x + (i == 0 ? -1.95f : 1.95f), y, 38.0f + D.z));
-            var hz = Res.Load<GameObject>("Show/Gear/Hazer"); if (hz != null) Instantiate(hz, new Vector3(4.6f + D.x, y, 38.2f + D.z), Quaternion.Euler(0, 200, 0), transform);
+            fb = O(1, -.445f, 33.98f); bb = O(1, -.445f, 38.05f); var bars = new List<Transform>(); foreach (var t in FindObjectsByType<Transform>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)) if (t.name == "Rig") bars.Add(t);
+            if (bars.Count >= 2) { bars.Sort((x, y) => Site.Local(x.position).z.CompareTo(Site.Local(y.position).z)); fb = bars[0].position; bb = bars[bars.Count - 1].position; } else Trusses();
+            for (int i = 0; i < 5; i++) Hang(LampKind.Head, "back", i, Lerp(i, 5), bb); for (int i = 0; i < 4; i++) Hang(LampKind.Head, "front", i, Lerp(i, 4) * .82f, fb); for (int i = 0; i < 4; i++) Hang(LampKind.Par, "key", i, (i < 2 ? -1 : 1) * (i % 2 == 0 ? .96f : .42f), fb + V(0, 0, -.02f)); for (int i = 0; i < 2; i++) Hang(LampKind.Blinder, "blind", i, i == 0 ? -.62f : .62f, fb);
+            float[] fx = { -3.6f, -2.75f, -1.55f, 1.55f, 2.75f, 3.6f }; for (int i = 0; i < 6; i++) Stand(LampKind.Head, "floor", i, fx[i] / 3.6f, O(1 + fx[i], -3.6f, i == 0 || i == 5 ? 36.1f : i == 1 || i == 4 ? 38.1f : 38.35f));
+            for (int i = 0; i < 4; i++) Stand(LampKind.Bar, "bar", i, new[] { -.8f, -.3f, .3f, .8f }[i], O(1 + new[] { -2.3f, -.52f, .52f, 2.3f }[i], -3.6f, i == 1 || i == 2 ? 36.42f : 37.6f)); for (int i = 0; i < 2; i++) Stand(LampKind.Strobe, "strobe", i, i == 0 ? -.6f : .6f, O(1 + (i == 0 ? -1.95f : 1.95f), -3.6f, 38.0f));
+            var hz = Res.Load<GameObject>("Show/Gear/Hazer"); if (hz != null) Instantiate(hz, O(4.6f, -3.6f, 38.2f), Site.T * Quaternion.Euler(0, 200, 0), transform);
             keyL = Real(LightType.Spot, 62, 12, true); keyR = Real(LightType.Spot, 62, 12, false); backL = Real(LightType.Spot, 70, 20, false); backR = Real(LightType.Spot, 70, 20, false); wash = Real(LightType.Point, 0, 7, false); strobe = Real(LightType.Point, 0, 22, false); blind = Real(LightType.Spot, 110, 18, false); sweepA = Real(LightType.Spot, 16, 24, false); sweepB = Real(LightType.Spot, 16, 24, false); air = Real(LightType.Point, 0, 22, false);
             cone = Cone(); mat = new Material(Shader.Find("DS/Beam") ?? Res.Load<Shader>("Show/Beam")); 
 #if DS_HDRP
@@ -36,10 +36,10 @@ namespace DS
         static float Lerp(int i, int n) => n < 2 ? 0 : i / (n - 1f) * 2 - 1;
 
         // A truss of our own until the house has one.
-        void Trusses() { var t = Res.Load<GameObject>("Show/Gear/Truss"); if (t == null) return; foreach (var b in new[] { fb, bb }) for (int i = -2; i < 2; i++) Instantiate(t, b + new Vector3(i * 2 + 1, .145f, 0), Quaternion.identity, transform); }
+        void Trusses() { var t = Res.Load<GameObject>("Show/Gear/Truss"); if (t == null) return; foreach (var b in new[] { fb, bb }) for (int i = -2; i < 2; i++) Instantiate(t, b + V(i * 2 + 1, .145f, 0), Site.T, transform); }
         Lamp Make_(LampKind k, string g, int i, float s, Vector3 p, Quaternion q) { var pre = Res.Load<GameObject>("Show/Gear/" + (k == LampKind.Head ? "MovingHead" : k == LampKind.Par ? "ParLed" : k == LampKind.Bar ? "LedBar" : k.ToString())); var o = pre != null ? Instantiate(pre, p, q, transform) : new GameObject(k.ToString()); o.transform.SetPositionAndRotation(p, q); o.name = g + i; foreach (var c in o.GetComponentsInChildren<Collider>()) c.enabled = false; foreach (var w in o.GetComponentsInChildren<Renderer>(true)) { w.renderingLayerMask = 1u << 6 | 1u << 7; w.shadowCastingMode = ShadowCastingMode.Off; } var l = new Lamp(k, g, i, s, o); lamps.Add(l); return l; }
-        void Hang(LampKind k, string g, int i, float s, Vector3 bar) => Make_(k, g, i, s, bar + new Vector3(s * 3.35f, 0, 0), Quaternion.Euler(0, 0, 180) * Quaternion.Euler(0, 180, 0));
-        void Stand(LampKind k, string g, int i, float s, Vector3 p) => Make_(k, g, i, s, p, Quaternion.Euler(0, 180, 0));
+        void Hang(LampKind k, string g, int i, float s, Vector3 bar) => Make_(k, g, i, s, bar + V(s * 3.35f, 0, 0), Site.T * Quaternion.Euler(0, 0, 180) * Quaternion.Euler(0, 180, 0));
+        void Stand(LampKind k, string g, int i, float s, Vector3 p) => Make_(k, g, i, s, p, Site.T * Quaternion.Euler(0, 180, 0));
 
         Light Real(LightType t, float angle, float reach, bool shadow)
         {
@@ -139,8 +139,8 @@ namespace DS
 #endif
             foreach (var l in lamps) { if (l.group == "key") { l.want = Mathf.Max(l.want, key); l.colour = kc; l.aim = new Vector3(1 + l.side * 2, -2.6f, 35.6f); } if (l.group == "blind") { l.want = blinders; l.colour = new Color(1, .72f, .42f); l.aim = new Vector3(1 + l.side * 2.5f, -2.6f, 27); } if (l.group == "strobe") { l.want = flash; l.colour = new Color(.9f, .95f, 1); l.aim = l.Home + new Vector3(0, .4f, -3); } }
             Color bc = Color.black, sc = Color.black; float bl = 0, a = 0, b = 0; Lamp s1 = null, s2 = null; foreach (var l in lamps) { if (l.group == "back") { bc += l.colour * l.level; bl += l.level; } if (l.kind != LampKind.Head) continue; if (l.aim.z < 33.2f && l.aim.y < -1) { if (l.level > a) { s2 = s1; b = a; s1 = l; a = l.level; } else if (l.level > b) { s2 = l; b = l.level; } } }
-            if (bl > .001f) bc /= bl; bl /= 5; Set(keyL, fb + new Vector3(-2.9f, 0, -.2f), new Vector3(1.6f, -2.9f, 36) + D, kc, key * 2100); Set(keyR, fb + new Vector3(2.9f, 0, -.2f), new Vector3(.4f, -2.9f, 36) + D, kc, key * 1600); Set(backL, bb + new Vector3(-2, 0, -.1f), new Vector3(1.6f, -4, 32.4f) + D, bc, bl * 5200); Set(backR, bb + new Vector3(2, 0, -.1f), new Vector3(.4f, -4, 32.4f) + D, bc, bl * 5200);
-            Set(wash, new Vector3(1, -2.9f, 38.3f) + D, c, ac, amb * 260); Set(strobe, new Vector3(1, -2.6f, 37.9f) + D, c, new Color(.88f, .94f, 1), flash * 5200); Set(blind, fb + new Vector3(0, .1f, -.3f), new Vector3(1, -4.2f, 26) + D, new Color(1, .72f, .42f), blinders * 5200); Set(air, new Vector3(1, -1.2f, 30) + D, c, ac, amb * 52);
+            if (bl > .001f) bc /= bl; bl /= 5; Set(keyL, fb + V(-2.9f, 0, -.2f), O(1.6f, -2.9f, 36), kc, key * 2100); Set(keyR, fb + V(2.9f, 0, -.2f), O(.4f, -2.9f, 36), kc, key * 1600); Set(backL, bb + V(-2, 0, -.1f), O(1.6f, -4, 32.4f), bc, bl * 5200); Set(backR, bb + V(2, 0, -.1f), O(.4f, -4, 32.4f), bc, bl * 5200);
+            Set(wash, O(1, -2.9f, 38.3f), c, ac, amb * 260); Set(strobe, O(1, -2.6f, 37.9f), c, new Color(.88f, .94f, 1), flash * 5200); Set(blind, fb + V(0, .1f, -.3f), O(1, -4.2f, 26), new Color(1, .72f, .42f), blinders * 5200); Set(air, O(1, -1.2f, 30), c, ac, amb * 52);
             if (s1 != null) Set(sweepA, s1.Eye, s1.Eye + s1.Dir, s1.colour, a * 26000); else sweepA.enabled = false; if (s2 != null) Set(sweepB, s2.Eye, s2.Eye + s2.Dir, s2.colour, b * 26000); else sweepB.enabled = false;
         }
         public static bool draw = true, real = true, shadow = true;

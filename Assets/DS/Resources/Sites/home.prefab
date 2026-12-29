@@ -1,0 +1,267 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3655674356356847937
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6111052632142213371}
+  - component: {fileID: 5790335438227706300}
+  m_Layer: 0
+  m_Name: home
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6111052632142213371
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3655674356356847937}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 631718559638744298}
+  - {fileID: 1313147490204224892}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5790335438227706300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3655674356356847937}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bccc6997828d4f8295788e0b1041cf8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DS.Core::DS.Site
+  id: home
+  venue: Home
+  city: Paris
+  show: 1
+  front: {x: 5.2, y: 0, z: -2}
+  turn: 0
+  width: 8
+  depth: 6
+  head: 3
+  crowd: []
+  crowdDoor: {x: 5.2, y: 0, z: -0.5}
+  queue: []
+  hall:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0, y: 0, z: 0}
+  indoor:
+  - m_Center: {x: 1, y: 8.349999, z: 6.5}
+    m_Extent: {x: 9, y: 8.65, z: 6.5}
+  - m_Center: {x: 17, y: 6.85, z: 6.5}
+    m_Extent: {x: 7, y: 7.15, z: 6.5}
+  sights:
+  - box:
+      m_Center: {x: 5.5, y: 1.635, z: 2.6}
+      m_Extent: {x: 1.6999999, y: 1.935, z: 2.6}
+    rooms: entry mess outside
+  - box:
+      m_Center: {x: 5.5, y: 4.87, z: 8.799999}
+      m_Extent: {x: 1.6999999, y: 5.17, z: 4.2}
+    rooms: home_bath mess outside stairs
+  - box:
+      m_Center: {x: 5.5, y: 4.87, z: 4.25}
+      m_Extent: {x: 1.6999999, y: 1.5999999, z: 0.9499999}
+    rooms: home_hall home_sofa landing mess
+  - box:
+      m_Center: {x: 2.4, y: 4.87, z: 4.5}
+      m_Extent: {x: 1.8, y: 1.5999999, z: 0.9000001}
+    rooms: home_bath home_bed home_hall home_kitchen home_sofa landing mess
+  - box:
+      m_Center: {x: 2.4, y: 4.87, z: 2}
+      m_Extent: {x: 1.8, y: 1.5999999, z: 2}
+    rooms: home_hall home_kitchen home_sofa mess outside
+  - box:
+      m_Center: {x: -1.51, y: 4.87, z: 2.7}
+      m_Extent: {x: 2.59, y: 1.5999999, z: 2.7}
+    rooms: home_bath home_bed home_hall home_kitchen home_sofa landing mess outside
+  - box:
+      m_Center: {x: -5.82, y: 4.87, z: 2.1}
+      m_Extent: {x: 2.1799998, y: 1.5999999, z: 2.1}
+    rooms: home_bed home_hall home_sofa mess outside
+  - box:
+      m_Center: {x: 2.75, y: 4.87, z: 6.4}
+      m_Extent: {x: 1.4499999, y: 1.5999999, z: 1.4000001}
+    rooms: home_bath home_hall home_sofa mess stairs
+  - box:
+      m_Center: {x: -2, y: 1.635, z: 4.35}
+      m_Extent: {x: 6, y: 1.935, z: 4.35}
+    rooms: home_cafe mess outside
+  - box:
+      m_Center: {x: 17, y: 1.5999999, z: 5.35}
+      m_Extent: {x: 7, y: 1.9, z: 5.35}
+    rooms: home_shop mess outside
+  - box:
+      m_Center: {x: 3, y: 14.5, z: -4.5}
+      m_Extent: {x: 33, y: 15.5, z: 4.5}
+    rooms: court entry home_bed home_cafe home_kitchen home_shop home_sofa outside
+      sign stairs
+  - box:
+      m_Center: {x: -19, y: 14.5, z: 6.5}
+      m_Extent: {x: 11, y: 15.5, z: 6.5}
+    rooms: court entry home_bed home_cafe home_kitchen home_shop home_sofa outside
+      sign stairs
+  - box:
+      m_Center: {x: 30, y: 14.5, z: 6.5}
+      m_Extent: {x: 6, y: 15.5, z: 6.5}
+    rooms: court entry home_bed home_cafe home_kitchen home_shop home_sofa outside
+      sign stairs
+  - box:
+      m_Center: {x: 3, y: 14.5, z: 37.5}
+      m_Extent: {x: 33, y: 15.5, z: 24.5}
+    rooms: court entry home_bed home_cafe home_kitchen home_shop home_sofa outside
+      sign stairs
+  echo: small
+--- !u!1001 &7430461038464895122
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6111052632142213371}
+    m_Modifications:
+    - target: {fileID: 4802858302974408240, guid: e4943ce96824c4f0eb7427b2463129de, type: 3}
+      propertyPath: m_Name
+      value: home
+      objectReference: {fileID: 0}
+    - target: {fileID: 6343663002366124564, guid: e4943ce96824c4f0eb7427b2463129de, type: 3}
+      propertyPath: m_BoxSize.x
+      value: 130
+      objectReference: {fileID: 0}
+    - target: {fileID: 6343663002366124564, guid: e4943ce96824c4f0eb7427b2463129de, type: 3}
+      propertyPath: m_BoxSize.y
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 6343663002366124564, guid: e4943ce96824c4f0eb7427b2463129de, type: 3}
+      propertyPath: m_BoxSize.z
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 8441839572878689774, guid: e4943ce96824c4f0eb7427b2463129de, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8441839572878689774, guid: e4943ce96824c4f0eb7427b2463129de, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8441839572878689774, guid: e4943ce96824c4f0eb7427b2463129de, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8441839572878689774, guid: e4943ce96824c4f0eb7427b2463129de, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8441839572878689774, guid: e4943ce96824c4f0eb7427b2463129de, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8441839572878689774, guid: e4943ce96824c4f0eb7427b2463129de, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8441839572878689774, guid: e4943ce96824c4f0eb7427b2463129de, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8441839572878689774, guid: e4943ce96824c4f0eb7427b2463129de, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8441839572878689774, guid: e4943ce96824c4f0eb7427b2463129de, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8441839572878689774, guid: e4943ce96824c4f0eb7427b2463129de, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e4943ce96824c4f0eb7427b2463129de, type: 3}
+--- !u!4 &1313147490204224892 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8441839572878689774, guid: e4943ce96824c4f0eb7427b2463129de, type: 3}
+  m_PrefabInstance: {fileID: 7430461038464895122}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &8216628289100408552
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6111052632142213371}
+    m_Modifications:
+    - target: {fileID: 6325686363806704790, guid: 6d907295315a04f6a8fdce4ac57b9288, type: 3}
+      propertyPath: m_Name
+      value: home
+      objectReference: {fileID: 0}
+    - target: {fileID: 8845917717736753666, guid: 6d907295315a04f6a8fdce4ac57b9288, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8845917717736753666, guid: 6d907295315a04f6a8fdce4ac57b9288, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8845917717736753666, guid: 6d907295315a04f6a8fdce4ac57b9288, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8845917717736753666, guid: 6d907295315a04f6a8fdce4ac57b9288, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8845917717736753666, guid: 6d907295315a04f6a8fdce4ac57b9288, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8845917717736753666, guid: 6d907295315a04f6a8fdce4ac57b9288, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8845917717736753666, guid: 6d907295315a04f6a8fdce4ac57b9288, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8845917717736753666, guid: 6d907295315a04f6a8fdce4ac57b9288, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8845917717736753666, guid: 6d907295315a04f6a8fdce4ac57b9288, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8845917717736753666, guid: 6d907295315a04f6a8fdce4ac57b9288, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 7733537237620606166, guid: 6d907295315a04f6a8fdce4ac57b9288, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 6d907295315a04f6a8fdce4ac57b9288, type: 3}
+--- !u!4 &631718559638744298 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8845917717736753666, guid: 6d907295315a04f6a8fdce4ac57b9288, type: 3}
+  m_PrefabInstance: {fileID: 8216628289100408552}
+  m_PrefabAsset: {fileID: 0}

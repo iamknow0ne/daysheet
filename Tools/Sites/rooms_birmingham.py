@@ -92,19 +92,20 @@ def lace(n, w, h, y=0):
     """n motifs of iron lace, each w wide and h high, along local x."""
     for i in range(n):
         x = (i + .5) * w; tube('lace', [(x - w * .42, y + .03, 0), (x - w * .10, y + h * .20, 0), (x - w * .05, y + h * .48, 0), (x - w * .26, y + h * .62, 0), (x - w * .36, y + h * .46, 0), (x - w * .24, y + h * .36, 0)], .007, 5, .05); tube('lace', [(x + w * .42, y + .03, 0), (x + w * .10, y + h * .20, 0), (x + w * .05, y + h * .48, 0), (x + w * .26, y + h * .62, 0), (x + w * .36, y + h * .46, 0), (x + w * .24, y + h * .36, 0)], .007, 5, .05); tube('lace', [(x, y + h * .5, 0), (x - w * .20, y + h * .78, 0), (x, y + h - .03, 0), (x + w * .20, y + h * .78, 0), (x, y + h * .5, 0)], .006, 5, .04); lathe('lace', [(0, -.022), (.022, 0), (0, .022)], x, y + h * .5, 0, 7, 'z')
-def gallery(s, z0, z1, xf, posts, real):
+def gallery(s, z0, z1, xf, posts, real, zr=None):
+    # zr: where the rail begins; before it the stair arrives
     """A balcony along the fronts: boards, posts, lace."""
-    xw = X0 if s > 0 else X1; a, b = min(xw, xf), max(xw, xf)
+    xw = X0 if s > 0 else X1; a, b = min(xw, xf), max(xw, xf); zr = z0 if zr is None else zr
     with obj('gallery', layer='Ground', col='mesh'): plate('planks', [(a, z0), (b, z0), (b, z1), (a, z1)], BY); plate('boards', [(a, z0), (b, z0), (b, z1), (a, z1)], BY - .16, False); quad('lace', (xf, BY - .16, z0), (xf, BY - .16, z1), (xf, BY, z1), (xf, BY, z0), (s, 0, 0)); [quad('lace', (a, BY - .16, z), (b, BY - .16, z), (b, BY, z), (a, BY, z), (0, 0, n)) for z, n in ((z0, -1), (z1, 1))]
     with obj('galleryposts', col='box'): [cyl('lace', xf - s * .06, 0, z, .045, BY - .1, 14, .003) for z in posts]
     with obj('gallerydress', col='none'):
         for z in posts: lathe('lace', [(.10, 0), (.10, .10), (.06, .16), (.05, .30)], xf - s * .06, 0, z, 14); lathe('lace', [(.05, 0), (.085, .06), (.085, .10), (.05, .12)], xf - s * .06, BY - .30, z, 14); [tube('lace', [(xf - s * .06, BY - .75, z), (xf - s * .06, BY - .55, z + k * .10), (xf - s * .06, BY - .24, z + k * .20), (xf - s * .06, BY - .20, z + k * .48)], .014, 7, .06) for k in (-1, 1)]
-        with at(xf - s * .02, 0, z0, -90): n = round((z1 - z0) / .46); lace(n, (z1 - z0) / n, .84, BY + .08); m = round((z1 - z0) / .34); lace(m, (z1 - z0) / m, .30, BY - .46)
-        [box('lace', xf - s * .02, y, (z0 + z1) / 2, .035, .028, z1 - z0, .003) for y in (BY + .06, BY - .48)]; box('lace', xf - s * .02, BY + .94, (z0 + z1) / 2, .06, .035, z1 - z0, .006)
-        for z in np.arange(z0 + .3, z1, .9):                                     # beads that somebody threw
+        with at(xf - s * .02, 0, zr, -90): n = round((z1 - zr) / .46); lace(n, (z1 - zr) / n, .84, BY + .08); m = round((z1 - zr) / .34); lace(m, (z1 - zr) / m, .30, BY - .46)
+        [box('lace', xf - s * .02, y, (zr + z1) / 2, .035, .028, z1 - zr, .003) for y in (BY + .06, BY - .48)]; box('lace', xf - s * .02, BY + .94, (zr + z1) / 2, .06, .035, z1 - zr, .006)
+        for z in np.arange(zr + .3, z1, .9):                                     # beads that somebody threw
             if q.random() < .75: c = q.choice(['violet', 'deepg', 'gilt', 'turq']); d = q.uniform(.18, .45); tube(c, [(xf - s * .02, BY + .97, z), (xf - s * .055, BY + .93 - d, z + .05), (xf - s * .03, BY + .90 - d * 1.1, z + .09), (xf - s * .055, BY + .93 - d, z + .13), (xf - s * .02, BY + .97, z + .17)], .008, 5, .04)
-    with obj('galleryrail', col='mesh'): [tube('lace', [(xf - s * .03, BY + y, z0), (xf - s * .03, BY + y, z1)], .012, 6) for y in (.3, .62)]; [tube('lace', [(xf - s * .03, BY, z), (xf - s * .03, BY + .95, z)], .016, 6) for z in np.linspace(z0 + .02, z1 - .02, 9)]; [railing('lace', [(a + .16, z), (b - .03, z)], BY, .97, 'bars', 1.2) for z in ((z1,) if real else (z0, z1))]
-gallery(1, HZ0, 31.0, BW, (15.7, 19.3, 25.5, 28.2, 30.9), True); gallery(-1, HZ0, 26.4, BE, (14.5, 20.0, 23.2, 26.3), False)
+    with obj('galleryrail', col='mesh'): [tube('lace', [(xf - s * .03, BY + y, zr), (xf - s * .03, BY + y, z1)], .012, 6) for y in (.3, .62)]; [tube('lace', [(xf - s * .03, BY, z), (xf - s * .03, BY + .95, z)], .016, 6) for z in np.linspace(zr + .02, z1 - .02, 9)]; [railing('lace', [(a + .16, z), (b - .03, z)], BY, .97, 'bars', 1.2) for z in ((z1,) if real else (z0, z1))]
+gallery(1, HZ0, 31.0, BW, (15.7, 19.3, 25.5, 28.2, 30.9), True, 15.56); gallery(-1, HZ0, 26.4, BE, (14.5, 20.0, 23.2, 26.3), False)
 with at(-.80, 0, 14.86, -90): stair(1.22, 16, BY / 16, .2625, 'planks', side='crook', nose='brass', rails=(-1,), rail='lace')                    # up to the west balcony
 with obj('stairgap', col='mesh'): railing('lace', [(BW + .04, 15.52), (BW + .04, 15.6)], BY, .97, 'bars', .3) if False else None
 print('galleries'); redraw()
@@ -217,7 +218,7 @@ with on('kitchen', 'N', 14.35):                                                 
     put('mug', .04, .44, -.92, 40, col='none'); sign('bertha', 0, 1.38, -.812, (0, 0, -1), .30, 0, .02)
 spot('bar', 14.0, 0, 25.45, 20, 'stand', 'coffee water', (14.35, 1.1, 26.4)); spot('bar', 14.7, 0, 25.5, 350, 'stand', 'coffee water', (14.35, 1.1, 26.4)); put(relit('panel_x', 'kitchen', 3600), 15.1, 2.895, 25.7, 0, 1, room='kitchen', col='none'); light('kitchen', 'point', 15.1, 2.4, 25.7, 'kitchen', 1500, 3600, 5, shadow=True); zone('bar', 13.7, 15.0, -.1, 2.9, 25.0, 26.9, 'small')
 St.room = 'resto'
-dining(15.55, 29.5, 90, 8, tw=2.9, table='wooden_table_02', chairs=['painted_wooden_chair_01', 'chair_cafe', 'chair_cafe2', 'dining_chair_02'], seed=51, ccol='none')
+dining(15.36, 29.5, 90, 8, tw=2.9, table='wooden_table_02', chairs=['painted_wooden_chair_01', 'chair_cafe', 'chair_cafe2', 'dining_chair_02'], seed=51, ccol='none')
 with on('resto', 'S', 14.45):
     with obj('teatable'): box('oak', 0, 0, -.22, 1.1, .90, .40, .008); box('marble', 0, .90, -.23, 1.16, .035, .46, .006)
     things([('mugs', -.35, -.22, 0), ('mugs', -.05, -.24, 90), ('wicker_basket_01', .35, -.22, 0)], .937)

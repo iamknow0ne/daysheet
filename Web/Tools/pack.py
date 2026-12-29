@@ -36,7 +36,7 @@ if __name__ == '__main__':
         if k.startswith('packet '): j['packets'][k[7:]] = l; j['sizes'][k[7:]] = size
         elif k.startswith('phone '): j['phone'][k[6:]] = l
         else: j[k] = l; j['first'] += size
-    json.dump(j, open(S + '/files.json', 'w')); print(f'first picture after {j["first"] / 1e6:.1f} MB, form with people after {(j["first"] + j["sizes"].get("cast", 0) + j["sizes"].get("wear", 0)) / 1e6:.1f} MB, Paris playable after {(j["first"] + sum(j["sizes"].get(n, 0) for n in ("cast", "wear", "bus", "show", "paris"))) / 1e6:.1f} MB')
+    json.dump(j, open(S + '/files.json', 'w')); print(f'first picture after {j["first"] / 1e6:.1f} MB, form with people after {(j["first"] + j["sizes"].get("cast", 0) + j["sizes"].get("wear", 0)) / 1e6:.1f} MB, Paris playable after {(j["first"] + sum(j["sizes"].get(n, 0) for n in ("cast", "wear", "stuff", "sound", "bus", "show", "paris"))) / 1e6:.1f} MB')
     open(S + '/index.html', 'w').write(open('Assets/WebGLTemplates/DaySheet/index.html').read().replace("V='0'", f"V='{V}'"))
     from fontTools import subset
     F = M + 'Art/Ui/Fonts/'; fonts = json.load(open('Tools/page/fonts.json'))

@@ -2,7 +2,7 @@
 from grounds_city import *
 def build():
     look((0, 4, 4), 90, 25, 22); r = random.Random(99); ZF = -9.6; d = lambda x, z: (np.clip(nz(x, z, .22, .22, 4) * 1.9 - .55, 0, 1), np.clip(.1 + .6 * nz(x, z, .4, .4, 6), 0, 1), 0 * x, 0 * x + 1)
-    road(-62, 62, far=(-200, 200)); pavement(-62, 62, -1.86, 0, 'g_slabs', walls=(-50,)); pavement(-62, 62, ZF, -7.64, 'g_gravel', walls=(-50,)); p = P('yard', 'ground', 'Ground', False); grid(p, -30, 34, 0, 14, 0, 'g_gravel', .9, .9, d); grid(p, 9, 34, 14, 46, 0, 'g_gravel', .9, .9, d); grid(p, -5.4, -.6, 0, 14, .006, 'g_setts', .8, .8, d); grid(p, 12, 17, 0, 36, .005, 'g_concfl', .9, .9, d); solid(-30, 34, -.5, 0, 0, 46, 1); p.done()
+    road(-62, 62, far=(-200, 200)); pavement(-62, 62, -1.86, 0, 'g_slabs', walls=(-50,)); pavement(-62, 62, ZF, -7.64, 'g_gravel', walls=(-50,)); p = P('yard', 'ground', 'Ground', False); grid(p, -30, 34, 0, 14, 0, 'g_gravel', .9, .9, d); HU = ((11.55, 17.5, 32.1, 36.62), (11.6, 19, 38.05, 44)); [grid(p, *q, 0, 'g_gravel', .9, .9, d) for q in cut(9, 34, 14, 46, HU)]; grid(p, -5.4, -.6, 0, 14, .006, 'g_setts', .8, .8, d); grid(p, 12, 17, 0, 32.1, .005, 'g_concfl', .9, .9, d); solid(-30, 34, -.5, 0, 0, 46, 1); p.done()
     # ---- fence of odd things along the pavement: boards, containers, a gate of scrap
     p = P('boards', 'walls'); r2 = random.Random(4)
     for a, b in ((-30, -6.2), (.4, 11.4), (17.6, 34)):

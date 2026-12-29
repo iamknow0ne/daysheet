@@ -1,7 +1,7 @@
 """The field at Saint-Nolff: no house at all. One wakes up behind the stage and sees its back first: steel towers, a black roof, ramps, flight cases under tarpaulins. A village of site cabins on wooden steps with band names on sheets of paper, a long white tent with trestle tables, a trailer with showers, lavatories in a row. Round the corner, on the far side, the stage opens on a slope of dry grass with a tower for the desk, a bar under canvas and room for eight thousand.
 The stage looks to +Z, away from the buses (SPIN turns the whole of it round its own middle)."""
 SPIN = 180; CXW, CZW = 3, 38; view((-6, 1.65, 18), (4, 5, 38), 40); DK = 1.6; HD = 6.0; SW2, WG, DP = 8.0, 12.0, 8.0; BM, PVC, GV = 'blk_metal', 'pvcblack', 'galva'
-mats(dict(softscreen=_c((.010, .010, .012), (.5, .75)), pvcblack=_c((.016, .016, .018), (.25, .5)), scrim=_c((.012, .012, .014), (0, .1)), canvas=_t('hessian_230', .8, (1.35, 1.36, 1.36), (.05, .3)), canvasr=_c((.42, .05, .05), (.05, .3)), cabin=_t('box_profile_metal_sheet', 1.6, (1.2, 1.24, 1.26), (.05, .4)), cabing=_t('box_profile_metal_sheet', 1.6, (.30, .42, .40), (.05, .4)), earth=_t('concrete_floor_worn_001', 3.0, (.46, .37, .24), (0, .12)), strawd=_t('hessian_230', 1.4, (.92, .74, .38), (0, .15)), tarpb=_c((.03, .10, .28), (.2, .5)), blockc=_t('concrete_wall_008', 1.4, (.8, .8, .78), (0, .3)), wcblue=_c((.03, .16, .36), (.25, .5)), wcwhite=_c((.74, .76, .76), (.25, .5)), planky=_t('raw_plank_wall', 1.2, (1.1, .95, .72), (0, .3))))
+mats(dict(softscreen=_c((.010, .010, .012), (.5, .75)), pvcblack=_c((.016, .016, .018), (.25, .5)), scrim=_c((.012, .012, .014), (0, .1)), canvas=_c((.76, .75, .70), (.08, .32)), canvasr=_c((.42, .05, .05), (.05, .3)), cabin=_t('box_profile_metal_sheet', 1.6, (1.2, 1.24, 1.26), (.05, .4)), cabing=_t('box_profile_metal_sheet', 1.6, (.30, .42, .40), (.05, .4)), earth=_t('concrete_floor_worn_001', 3.0, (.46, .37, .24), (0, .12)), strawd=_t('hessian_230', 1.4, (.92, .74, .38), (0, .15)), tarpb=_c((.03, .10, .28), (.2, .5)), blockc=_t('concrete_wall_008', 1.4, (.8, .8, .78), (0, .3)), wcblue=_c((.03, .16, .36), (.25, .5)), wcwhite=_c((.74, .76, .76), (.25, .5)), planky=_t('raw_plank_wall', 1.2, (1.1, .95, .72), (0, .3))))
 def stage_(): return at(CXW, 0, CZW, SPIN)
 def world(x, z): return (CXW - x, CZW - z) if SPIN else (CXW + x, CZW + z)
 def zl(place, x0, x1, y0, y1, z0, z1, echo='court'): (a, c), (b, d) = world(x0, z0), world(x1, z1); zone(place, min(a, b), max(a, b), y0, y1, min(c, d), max(c, d), echo)
@@ -150,11 +150,11 @@ def loo(x, z, ry, k, place='wc_public'):
         with obj('loo', room='outside', col='mesh'): [box('wcblue', s * .55, .10, 0, .05, 2.05, 1.1, .01) for s in (-1, 1)]; box('wcblue', 0, .10, .53, 1.1, 2.05, .05, .01); box('wcblue', 0, 0, 0, 1.16, .12, 1.16, .02); [box('wcblue', s * .46, .12, -.53, .17, 2.0, .05, .008) for s in (-1, 1)]
         with obj('lootop', room='outside', col='none'): lathe('wcwhite', [(0, .22), (.35, .20), (.62, .10), (.80, 0)][::-1], 0, 2.14, 0, 4, 'y', a0=45, a1=405) if False else box('wcwhite', 0, 2.14, 0, 1.18, .10, 1.18, .04); tube('wcwhite', [(.38, 2.2, .4), (.38, 2.62, .4)], .05, 9); box('wcwhite', 0, .12, .30, 1.0, .42, .40, .02); cyl('blk_metal', 0, .541, .30, .13, .006, 20, 0)
         leaf('loo%d' % k, -.375, .12, -.53, 0, .75, 1.96, 'wcwhite', 'cubicle', -70 if k % 3 else 0, room='outside', lock='')
-        sign('loo', 0, 1.5, -.56, (0, 0, -1), .2) if k % 3 == 0 else None; spot(place, 0, .0, -1.15, 0, 'stand', 'toilet')
-for i in range(6): loo(36.4 + i * 1.3, 50.0, 0, i)
-zone('wc_public', 35.4, 44.0, -.2, 2.8, 47.6, 50.8, 'court')
+        sign('loo', 0, 1.5, -.56, (0, 0, -1), .2) if k % 3 == 0 else None; spot(place, .2, .0, -1.75, 0, 'stand', 'toilet')
+for i in range(6): loo(23.6 + i * 1.2, 49.4, 0, i)
+zone('wc_public', 22.8, 30.6, -.2, 2.8, 46.4, 50.2, 'court')
 for i in range(3): loo(24.2 + i * 1.3, 18.8, 0, 20 + i, 'wc_back')
-zone('wc_back', 23.3, 27.9, -.2, 2.8, 16.6, 19.5, 'court')
+zone('wc_back', 23.3, 27.9, -.2, 2.8, 16.2, 19.5, 'court')
 lk = (CXW, DK, fz - 3); q = random.Random(91)
 for x, z in ((-7, 55.4), (-4, 57.0), (10, 55.0), (13, 57.6), (-10.5, 58.2), (15.4, 54.6), (-1.0, 63.0 - 2.0), (8.2, 60.8), (-6, 60.4), (18.8, 58.8), (12, 60.6), (-13.6, 55.6), (22, 55.4), (-15.6, 59.4), (20.6, 61.0)): spot('tiers', x, 0, z, 180 + q.uniform(-16, 16), 'stand', '', lk)
 for i in range(24): spot('pit', CXW + q.uniform(-10, 10), 0, q.uniform(50.0, 54.0), 180 + q.uniform(-12, 12), 'stand', '', lk)
