@@ -1,0 +1,59 @@
+{
+ "id": "bordeaux",
+ "venue": "L'Heretic Club",
+ "city": "Bordeaux",
+ "cap": 300,
+ "country": "France",
+ "building": [
+  {
+   "r": [
+    -6,
+    7,
+    3,
+    34
+   ],
+   "h": 9
+  }
+ ],
+ "yard": [
+  7,
+  19,
+  0,
+  26
+ ],
+ "doors": {
+  "public": [
+   -3,
+   3,
+   "-z"
+  ],
+  "load": [
+   7,
+   12,
+   "+x"
+  ],
+  "backstage": [
+   7,
+   22,
+   "+x"
+  ]
+ },
+ "hall": {
+  "r": [
+   -5.6,
+   6.6,
+   8,
+   33
+  ],
+  "h": 3.2
+ },
+ "stage": {
+  "w": 8.2,
+  "d": 5.6,
+  "h": 0.5
+ },
+ "floor": -3.4,
+ "rooms": "a wine cellar under a street of pale stone: you enter through a bar no wider than a corridor, a spiral stair and a straight one go down into two barrel vaults knocked into one; upstairs behind the bar one dressing room, a tiny kitchen with one ring, an office in a cupboard, a shower that is the size of a coffin; no catering: buy-out, so resto is the bar",
+ "look": "pale limestone black with sixty years of smoke, candles in bottles, barrel ends as tables, one iron ring in the vault nobody has an explanation for, the lowest ceiling of the tour",
+ "street": "black rain on pale stone: elegant houses with carved faces over the doors, iron balconies, a shop that sells only corks, a tram without wires sliding by, puddles that mirror everything"
+}

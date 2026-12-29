@@ -37,7 +37,7 @@ def garden_wall(name, a, b, h=2.2, m='g_brick', col=(.6, .38, .32), cap='g_conc'
     wall_solid(a, b, h + .4, d + .05); p.done(draw=False)
 def backs(tag, x0, x1, z, side, style='lille', seed=5, tops=(6, 8), block=None): M, L = face(x0, x1, z, side); far_row(tag, M, L, style, seed, block, tops)
 def earth(x0, x1, z0, z1, m='g_soil', y=-.02, dx=3, dz=3, walk=True, name=None):
-    p = P(name or 'earth%d_%d' % (x0, z0), 'earth', 'Ground', False); grid(p, x0, x1, z0, z1, y, m, dx, dz, lambda x, z: (*(.75 + .3 * nz(x, z, .3, .3, q) for q in (3, 5, 7)), 0 * x + 1)); walk and solid(x0, x1, -.5, y, z0, z1, 1); p.done(draw=False)
+    p = P(name or 'earth%d_%d' % (x0, z0), 'earth', 'Ground', False); [grid(p, *q, y, m, dx, dz, lambda x, z: (*(.75 + .3 * nz(x, z, .3, .3, q) for q in (3, 5, 7)), 0 * x + 1)) for q in cut(x0, x1, z0, z1)]; walk and solid(x0, x1, -.5, y, z0, z1, 1); p.done(draw=False)
 def fairy(p, a, b, sag=.5, n=None, m='g_bulb'):
     """bulbs on a wire"""
     a, b = A(a, float), A(b, float); L = np.linalg.norm(b - a); n = n or int(L / .7); wires(p, a, b, sag, .006, 14)
@@ -126,16 +126,167 @@ def rails(p, a, b, gauge=1.0, y=.005, m='g_galva', slot=True, n=1):
 @maker
 def tramcar(p, c='w', part='mid', L='7'):
     """a piece of a tram, 2.3 wide, looking along +z. part: head, mid or tail"""
-    L = float(L); q = dict(w=(.62, .62, .58), y=(.58, .40, .03), b=(.05, .16, .34), k=(.03, .032, .035))[c]; W = 1.15; low = (.05, .055, .06); z0, z1 = -L / 2, L / 2; end = part in ('head', 'tail')
+    L = float(L); q = dict(w=(.62, .62, .58), y=(.58, .40, .03), b=(.05, .16, .34), k=(.03, .032, .035), r=(.66, .60, .44), o=(.62, .24, .03), s=(.42, .44, .46), n=(.62, .62, .58))[c]; W = 1.15; low = (.05, .055, .06); two = dict(r=(.42, .03, .03), n=(.05, .16, .34)).get(c); z0, z1 = -L / 2, L / 2; end = part in ('head', 'tail')
     sec = lambda z, k=1, dy=0: [(-W * k, .28, z), (-W * k, 1.05 + dy, z), (-W * k * .97, 2.75, z), (-W * .72 * k, 3.18, z), (W * .72 * k, 3.18, z), (W * k * .97, 2.75, z), (W * k, 1.05 + dy, z), (W * k, .28, z)]
     p.ring([sec(z0), sec(z1 - (1.3 if end else 0))], 'g_paint', close=False, hard=True, col=q)
-    if end: p.ring([sec(z1 - 1.3), sec(z1 - .5, .92), sec(z1, .74)], 'g_paint', close=False, col=q); p.quad((-.80, 1.15, z1 + .01), (.80, 1.15, z1 + .01), (.86, 2.65, z1 - .22), (-.86, 2.65, z1 - .22), 'glass_dark', both=True); p.quad((-.86, .3, z1 + .005), (.86, .3, z1 + .005), (.84, 1.15, z1 + .005), (-.84, 1.15, z1 + .005), 'g_paint', both=True, col=q); [p.box((s * .55, .72, z1 + .02), (.26, .14, .05), 'lens' if part == 'head' else 'lens_red') for s in (-1, 1)]; p.box((0, 2.86, z1 - .16), (1.2, .22, .06), 'g_bulb')
-    p.box((0, 3.24, -.3), (1.5, .16, L * .5), 'g_galva'); n = max(2, int((L - (1.5 if end else .4)) / 1.45)); zs = np.linspace(z0 + .25, z1 - (1.6 if end else .25), n + 1)
+    if end: p.ring([sec(z1 - 1.3), sec(z1 - .5, .92), sec(z1, .74)], 'g_paint', close=False, col=q); p.quad((-.80, 1.15, z1 + .01), (.80, 1.15, z1 + .01), (.86, 2.65, z1 - .22), (-.86, 2.65, z1 - .22), 'glass_dark', both=True); p.quad((-.86, .3, z1 + .005), (.86, .3, z1 + .005), (.84, 1.15, z1 + .005), (-.84, 1.15, z1 + .005), 'g_paint', both=True, col=two or q); [p.box((s * .55, .72, z1 + .02), (.26, .14, .05), 'lens' if part == 'head' else 'lens_red') for s in (-1, 1)]; p.box((0, 2.86, z1 - .16), (1.2, .22, .06), 'g_bulb')
+    p.box((0, 3.26, -.3), (1.5, .2, L * .5), 'g_galva'); zb = z1 - (1.6 if end else .15); n = max(2, int((zb - z0) / 1.45)); zs = np.linspace(z0 + .15, zb, n + 1); lean = lambda s, y, d=0: s * (W * (1 - .03 * max(0, (y - 1.05) / 1.7)) + d)
+    wall = lambda s, a, b, y0, y1, m, d, **k: p.quad(*[(lean(s, y, d), y, z) for y, z in ((y0, a), (y0, b), (y1, b), (y1, a))], m, both=True, **k)
     for s in (-1, 1):
-        for i in range(n): a, b = zs[i] + .05, zs[i + 1] - .05; dr = i == n // 2; p.quad(*[(s * (W + .012), y, z) for y, z in ((.42 if dr else 1.12, a), (.42 if dr else 1.12, b), (2.55, b), (2.55, a))], 'g_pane_cafe', uv=(-.6, 0, .6, 1.4), both=True, col=(.2, .4, 0, 1))
-        p.box((s * W, .22, 0), (.05, .24, L - .3), 'g_paint', col=low)
+        # one dark ribbon from end to end, the panes and the two leaves of each door set in it
+        wall(s, zs[0] - .06, zs[-1] + .06, 1.06, 2.62, 'black_ex', .006)
+        for i in range(n):
+            a, b = zs[i] + .035, zs[i + 1] - .035
+            if i == n // 2: wall(s, a - .05, b + .05, .30, 2.62, 'black_ex', .010); [wall(s, u, v, .36, 2.56, 'g_pane_cafe', .016, uv=(-.35, -.6, .35, 1.5), col=(.2, .4, 0, 1)) for u, v in ((a, (a + b) / 2 - .02), ((a + b) / 2 + .02, b))]; p.box((lean(s, 2.68, .02), 2.68, (a + b) / 2), (.05, .07, .5), 'g_bulb')
+            else: wall(s, a, b, 1.12, 2.55, 'g_pane_cafe', .012, uv=(-.6, 0, .6, 1.4), col=(.2, .4, 0, 1))
+        two and wall(s, z0, zb, .30, 1.06, 'g_paint', .003, col=two)
+        p.box((s * W, .22, 0), (.05, .24, L - .3), 'g_paint', col=low); p.box((s * (W + .004), .74, (z0 + zb) / 2), (.012, .05, zb - z0), 'g_paint', col=(.7, .7, .66))
+    p.ring([[(-W * .93, .34, z), (-W * .93, 2.9, z), (W * .93, 2.9, z), (W * .93, .34, z)] for z in (z0 - .37, z0 + .02)], 'g_rubber', close=False, hard=True, both=True) if part != 'tail' else None
     [p.box((0, .24, z), (1.7, .3, 1.7), 'black_ex') for z in ((0,) if part == 'mid' else (-.5,))]
 def tram(name, x, z0, z1, c='w', every=140, first=25, speed=8, y=-.1, stopAt=-1, stop=0, n=4, along='z', x1=None):
     """a whole tram as one moving group. along z at x, or along x (then z0 is its z and x..x1 the way)"""
     way = [(x, y, z0), (x, y, z1)] if along == 'z' else [(x, y, z0), (x1, y, z0)]; mover(name, 'pass', way=way, every=every, first=first, speed=speed, stopAt=stopAt, stop=stop)
     for i in range(n): put('tramcar.%s.%s' % (c, 'head' if i == 0 else 'tail' if i == n - 1 else 'mid'), 0, 0, -7.35 * i, 180 if i == n - 1 else 0, group=name)
+# ------------------------------------------------------------------ far things
+def ridge(name, pts, y0, col, m='g_far', dy=0, teeth=0, seed=1, thick=0, snow=None):
+    """a line of hills or mountains along points (x, z, height), one strip from y0 up. teeth: how ragged. snow: (height share, colour) of a white top"""
+    r = rr(seed); P_ = [A(q, float) for q in pts]; Q = []
+    for a, b in zip(P_, P_[1:]):
+        n = max(2, int(np.hypot(*(b - a)[:2]) / 6)); Q += [a + (b - a) * i / n for i in range(n)]
+    Q.append(P_[-1]); Q = A(Q); n = len(Q); h = Q[:, 2].copy()
+    for o in range(1, 6): h += teeth * (noise(np.stack([np.arange(n) * .11 * 2 ** o, np.full(n, seed * 3.7)], -1), seed + o) - .5) * 2 / 1.7 ** o * (Q[:, 2] / max(Q[:, 2].max(), 1))
+    p = P(name, 'far', 'Prop', False); rows = 7; V, C = [], []
+    for j in range(rows + 1):
+        t = j / rows; y = y0 + (h - y0) * t; wob = (noise(np.stack([np.arange(n) * .5, np.full(n, j * 1.3)], -1), seed + 9) - .5) * teeth * .5 * (0 < j < rows); V.append(np.stack([Q[:, 0], y + wob + dy, Q[:, 1]], -1)); g = noise(np.stack([np.arange(n) * .35, np.full(n, j * .8)], -1), seed + 4)[:, None]; c = A(col)[None] * (.72 + .5 * g)
+        if snow is not None: k = np.clip((t - snow[0] + (g - .5) * .45) / .16, 0, 1); c = c * (1 - k) + A(snow[1])[None] * (.80 + .3 * g) * k
+        C.append(np.concatenate([np.clip(c, 0, 1), np.ones((n, 1))], 1))
+    V, C = np.concatenate(V), np.concatenate(C); i = (np.arange(rows)[:, None] * n + np.arange(n - 1)[None]).ravel(); F = np.stack([i, i + 1, i + n + 1, i + n], -1); p.add(V, F, m, np.tile((0, .55, 0), (len(V), 1)) + A((0, 0, .8)) * np.sign(-Q[:, 1].mean()), 'box', col=C, both=True); p.done(draw=False)
+def woods(name, x0, x1, z0, z1, n, seed=1, kind='wood', s=(.8, 1.2), bud=False):
+    """a belt of trees, each one a thing"""
+    r = rr(seed); [put('tree.%s.%d%s' % (kind, r.randrange(3), '.1' if bud and r.random() < .5 else ''), r.uniform(x0, x1), 0, r.uniform(z0, z1), r.uniform(0, 360), r.uniform(*s), solid=False, shadow=False) for _ in range(n)]
+def archbridge(name, x, z0, z1, h=9, rise=22, w=12, col=(.36, .40, .42)):
+    """a steel arch over a river, the road hanging under it, along z"""
+    p = P(name, 'far', 'Prop', False); L = abs(z1 - z0); a, b = min(z0, z1), max(z0, z1); q0, q1 = a + L * .22, b - L * .22; p.box((x, h, (a + b) / 2), (w, 1.4, L + 60), 'g_far', col=col); [p.box((x + s * w / 2, h + 1.2, (a + b) / 2), (.15, 1.0, L + 60), 'g_far', col=c3(col, .8)) for s in (-1, 1)]; Z = np.linspace(q0, q1, 25); Y = h + rise * (1 - ((Z - (q0 + q1) / 2) / ((q1 - q0) / 2)) ** 2)
+    for s in (-1, 1):
+        X = x + s * (w / 2 - .3); p.tube([(X, y, z) for z, y in zip(Z, Y)], .75, 'g_far', 6, col=col); p.tube([(X, max(h, y - 3.2 + 2.2 * abs(z - (q0 + q1) / 2) / ((q1 - q0) / 2)), z) for z, y in zip(Z, Y)], .4, 'g_far', 5, col=col); [p.box((X, (h + y) / 2, z), (.16, y - h, .16), 'g_far', col=col) for z, y in zip(Z, Y)]
+    [p.box((x, y, z), (w, .5, .5), 'g_far', col=col) for z, y in zip(Z, Y) if y > h + 7]; [p.box((x, h / 2 - 3, z), (w + 3, h + 6, 4), 'g_conc', col=(.8, .78, .74)) for z in (q0, q1, a - 6, b + 6)]; p.done(draw=False)
+def stonebridge(name, x0, x1, z, n=9, h=7.5, w=9, col=(.62, .52, .40), statues=True, y=-3):
+    """an old bridge on round arches, along x"""
+    p = P(name, 'far', 'Prop', False); L = (x1 - x0) / n
+    for i in range(n):
+        a = x0 + L * i; an = np.linspace(0, math.pi, 11); hole = [(a + L / 2 - math.cos(t) * L * .38, y + math.sin(t) * (h - y) * .72) for t in an]; [p.quad((hole[k][0], hole[k][1], z + s * w / 2), (hole[k + 1][0], hole[k + 1][1], z + s * w / 2), (hole[k + 1][0], h, z + s * w / 2), (hole[k][0], h, z + s * w / 2), 'g_stucco3', col=col, both=True) for k in range(10) for s in (-1, 1)]; [p.quad((hole[k][0], hole[k][1], z - w / 2), (hole[k + 1][0], hole[k + 1][1], z - w / 2), (hole[k + 1][0], hole[k + 1][1], z + w / 2), (hole[k][0], hole[k][1], z + w / 2), 'g_stucco3', col=c3(col, .6), both=True) for k in range(10)]; p.box((a, (y + h) / 2, z), (L * .24, h - y, w + 3), 'g_stucco3', col=col)
+        if statues: [(p.box((a, h + 1.7, z + s * (w / 2 - .3)), (1.3, 1.6, 1.0), 'g_far', col=c3(col, .5)), p.lathe([(.55, 2.4), (.45, 3.4), (.6, 4.0), (.25, 4.5), (.28, 4.9), (.01, 5.1)], 'g_far', 7, T(a, h, z + s * (w / 2 - .3)), col=(.10, .10, .10))) for s in (-1, 1)]
+    p.box(((x0 + x1) / 2, h + .5, z), (x1 - x0, 1.0, w + .4), 'g_stucco3', col=col); p.done(draw=False)
+# ------------------------------------------------------------------ the Ruhr
+def gasometer(p, x, z, r_=34, h=112, col=(.20, .22, .22)):
+    p.lathe([(r_, 0), (r_, h), (r_ - .5, h + 1), (6, h + 7), (.01, h + 8)], 'g_far', 40, T(x, 0, z), hard=True, col=col); [p.lathe([(r_ + .9, y - .5), (r_ + .9, y + .5)], 'g_far', 40, T(x, 0, z), col=c3(col, .7)) for y in np.arange(10, h, 11)]; [p.box((x + math.cos(a) * (r_ + .5), h / 2, z + math.sin(a) * (r_ + .5)), (.9, h, .9), 'g_far', col=c3(col, .75), rot=R('y', -math.degrees(a))) for a in np.linspace(0, 6.283, 24, endpoint=False)]
+def pipes(name, a, b, y=6.2, radii=(.45, .3, .22), leg=9, col=((.42, .43, .42), (.30, .12, .07), (.34, .36, .33)), arch=()):
+    """a bundle of pipes on steel legs from a to b (x, z). arch: (at, width) in metres along it where the pipes jump over a gate"""
+    p = P(name, 'pipes'); a, b = A(a, float), A(b, float); e = b - a; L = float(np.hypot(*e)); e /= L; F = np.eye(4); F[:3, 0] = (e[0], 0, e[1]); F[:3, 2] = (-e[1], 0, e[0]); F[:3, 3] = (a[0], 0, a[1]); leg_ = dict(col=(.16, .20, .18))
+    with p.at(F):
+        z = -.9
+        for k, r_ in enumerate(radii):
+            z += r_ + .1; q = [(0, y + r_, z)]
+            for at, w in arch: q += [(at - w / 2, y + r_, z), (at - w / 2, y + 2.6 + r_, z), (at + w / 2, y + 2.6 + r_, z), (at + w / 2, y + r_, z)]
+            q.append((L, y + r_, z)); [p.tube([q[i], q[i + 1]], r_, 'g_paint' if k != 1 else 'g_rust', 10, col=col[k % 3]) for i in range(len(q) - 1)]; [p.lathe([(r_ + .06, -.05), (r_ + .06, .05), (.01, .05)], 'g_galva', 10, T(x, y + r_, z) @ R('z', 90)) for x in np.arange(leg / 2, L, leg)]; z += r_
+        for x in np.arange(1, L, leg):
+            if any(abs(x - at) < w / 2 - .2 for at, w in arch): continue
+            for s in (-1, 1): p.box((x, y / 2, s * .95), (.22, y, .20), 'g_paint', **leg_)
+            p.box((x, y - .1, 0), (.24, .24, 2.5), 'g_paint', **leg_); [p.box((x, y * .5, 0), (.08, math.hypot(1.9, y * .8), .08), 'g_paint', rot=R('x', s * math.degrees(math.atan2(1.9, y * .8))), **leg_) for s in (-1, 1)]; c = F @ A((x, 0, 0, 1)); solid(c[0] - .25, c[0] + .25, 0, 3, c[2] - 1.1, c[2] + 1.1) if abs(e[0]) > .7 else solid(c[0] - 1.1, c[0] + 1.1, 0, 3, c[2] - .25, c[2] + .25)
+    p.done()
+def viaduct(name, x, z0, z1, y=9.5, w=22, span=24, col=(.60, .59, .56), rail=True):
+    """a motorway on concrete legs across the end of the view, along z"""
+    p = P(name, 'viaduct'); L = z1 - z0; c = (z0 + z1) / 2; p.box((x, y - .3, c), (w, .6, L), 'g_conc', col=col); [p.box((x + s * w * .27, y - 1.5, c), (2.2, 2.0, L), 'g_conc', col=c3(col, .9)) for s in (-1, 1)]; [p.box((x + s * (w / 2 - .15), y + .5, c), (.3, 1.1, L), 'g_conc', col=col) for s in (-1, 1)]
+    for z in np.arange(z0 + span / 2, z1, span): [p.box((x + s * w * .27, (y - 2.4) / 2, z), (1.6, y - 2.4, 2.2), 'g_conc', col=c3(col, .85)) for s in (-1, 1)]; p.box((x, y - 2.7, z), (w * .86, 1.0, 2.0), 'g_conc', col=c3(col, .88)); [solid(x + s * w * .27 - .8, x + s * w * .27 + .8, 0, 5, z - 1.1, z + 1.1) for s in (-1, 1)]
+    for s in (-1, 1):
+        if rail: [p.box((x + s * (w / 2 - .1), y + 1.9, z), (.10, 1.8, .10), 'g_galva') for z in np.arange(z0, z1, 4)]; p.quad((x + s * (w / 2 - .1), y + 1.05, z0), (x + s * (w / 2 - .1), y + 1.05, z1), (x + s * (w / 2 - .1), y + 2.8, z1), (x + s * (w / 2 - .1), y + 2.8, z0), 'g_sheet', both=True, col=(.35, .42, .40), nu=int(L / 8), long=2)
+    p.done(draw=False)
+def headframe(p, x, z, h=52, col=(.16, .10, .08)):
+    """a winding tower: four legs, two slanting ones, two wheels"""
+    [p.box((x + sx * 3, h / 2, z + sz * 3), (.9, h, .9), 'g_far', col=col) for sx in (-1, 1) for sz in (-1, 1)]; [p.box((x, y, z + s * 3), (6, .6, .6), 'g_far', col=col) for y in np.arange(6, h, 7) for s in (-1, 1)]; [p.box((x + s * 3, y, z), (.6, .6, 6), 'g_far', col=col) for y in np.arange(6, h, 7) for s in (-1, 1)]; [p.box((x + 13, h * .47, z + s * 3), (1.1, h * 1.1, 1.1), 'g_far', col=col, rot=R('z', 24)) for s in (-1, 1)]; [p.lathe([(4.2, -.25), (4.6, -.25), (4.6, .25), (4.2, .25), (4.2, -.25)], 'g_far', 24, T(x + 1, y, z) @ R('x', 90), hard=True, col=col) for y in (h + 1, h - 9)]; p.box((x + .5, h - 4, z), (9, .7, 7.6), 'g_far', col=col)
+@maker
+def kiosk(p):
+    """a Trinkhalle: a yellow brick hut with a hatch, a roof that sticks out, a shelf to lean on, magazines, an ice cream flag. The hatch looks to -z"""
+    p.box((0, 1.35, .9), (4.4, 2.7, 2.4), 'g_brickw', col=(.86, .72, .40)); p.box((0, 2.80, .5), (5.4, .22, 3.8), 'g_paint', col=(.45, .06, .04)); p.box((0, 3.18, -.95), (4.2, .60, .12), 'g_paint', col=(.12, .02, .02)); sign(p, 's_trink', T(0, 3.18, -1.015) @ R('y', 180), 1.15, True)
+    p.box((-.5, 1.62, -.31), (2.0, 1.15, .02), 'black_ex'); p.quad((.5, 1.05, -.325), (-1.5, 1.05, -.325), (-1.5, 2.2, -.325), (.5, 2.2, -.325), 'g_pane_cafe', uv=(-1, .3, 1, 1.45), col=(.3, .4, 0, 1)); p.box((-.5, 1.0, -.55), (2.3, .05, .5), 'g_galva'); p.box((1.55, 1.3, -.34), (.85, 1.9, .08), 'g_paint', col=(.05, .06, .07)); [sign(p, n, T(1.36 + .38 * (i % 2), .75 + .55 * (i // 2), -.385) @ R('y', 180), .55) for i, n in enumerate(('q_floh', 'q_nacht', 'q_demo', 'q_tin', 'q_zimmer', 'q_moth'))]; sign(p, 'm_trink', T(-2.0, 1.65, -.306) @ R('y', 180), .85)
+    [p.lathe([(.035, 1.03), (.035, 1.18), (.013, 1.24), (.013, 1.29)], 'g_paint', 8, T(-1.35 + .16 * i, 0, -.62), col=(.12, .06, .02)) for i in range(4)]; p.tube([(2.45, 2.6, -.6), (2.9, 3.0, -.75)], .015, 'g_galva', 5); p.quad((2.55, 2.68, -.63), (2.9, 3.0, -.75), (3.2, 2.5, -.8), (2.85, 2.2, -.7), 'g_cloth', both=True, col=(.10, .30, .65)); p.box((0, 2.66, -1.0), (4.0, .05, .08), 'g_lampwarm'); p.sol = [(-2.25, 2.25, 0, 3, -.32, 2.15)]
+@maker
+def hightable(p): p.lathe([(.34, 1.08), (.35, 1.10), (.34, 1.12), (.001, 1.12)], 'g_paint', 18, col=(.5, .5, .48)); p.cyl((0, .03, 0), (0, 1.08, 0), .03, 'g_galva', seg=8); p.lathe([(.26, 0), (.24, .03), (.04, .05)], 'g_galva', 16); p.sol = [(-.25, .25, 0, 1.1, -.25, .25)]
+# ------------------------------------------------------------------ Berlin: the elevated line
+def elevated(name, x, z0, z1, y=6.0, w=7.4, span=14, col=(.085, .15, .105)):
+    """a railway on green steel legs, along z: fish-bellied girders, riveted posts with capitals, two tracks, a rail to hold on to"""
+    p = P(name, 'elevated'); q = dict(col=col); L = z1 - z0; c = (z0 + z1) / 2
+    for s in (-1, 1):
+        X = x + s * (w / 2 - 1.2)
+        for z in np.arange(z0, z1 - .1, span):
+            Z = np.linspace(z, z + span, 9); dep = [.75 + .55 * math.sin(math.pi * (q_ - z) / span) for q_ in Z]; [p.quad((X, y - dep[i], Z[i]), (X, y - dep[i + 1], Z[i + 1]), (X, y, Z[i + 1]), (X, y, Z[i]), 'g_paint', both=True, long=2, **q) for i in range(8)]; [p.box((X, y - (dep[i] + dep[i + 1]) / 2, (Z[i] + Z[i + 1]) / 2), (.34, .07, math.hypot(span / 8, dep[i + 1] - dep[i]) + .02), 'g_paint', rot=R('x', math.degrees(math.atan2(dep[i + 1] - dep[i], span / 8))), **q) for i in range(8)]; [p.box((X + t * .05, y - dep[i] / 2, Z[i]), (.03, dep[i], .10), 'g_paint', **q) for i in range(9) for t in (-1, 1)]
+            p.lathe([(.34, 0), (.34, .5), (.22, .7), (.19, 1.2), (.17, y - 2.0), (.20, y - 1.9), (.34, y - 1.45), (.40, y - 1.1)], 'g_paint', 12, T(X, 0, z), **q); p.box((X, .15, z), (.95, .30, .95), 'stone'); [p.box((X, y - 1.15, z + t * .55), (.14, .16, 1.2), 'g_paint', rot=R('x', t * 38), **q) for t in (-1, 1)]; solid(X - .4, X + .4, 0, 3, z - .4, z + .4)
+        p.box((X, y + .05, c), (.42, .10, L), 'g_paint', **q); [p.box((x + s * w / 2, y + .55 + .45 * k, c), (.05, .05, L), 'g_paint', **q) for k in (0, 1)]; [p.box((x + s * w / 2, y + .5, z), (.06, 1.1, .06), 'g_paint', **q) for z in np.arange(z0, z1, 1.75)]
+    [p.box((x, y - .55, z), (w - 1.6, .5, .22), 'g_paint', **q) for z in np.arange(z0, z1 + .1, span / 4)]; p.box((x, y + .06, c), (w, .14, L), 'g_plate', col=(.8, .8, .8)); [p.box((x + s, y + .22, c), (.07, .16, L), 'g_galva') for s in (-2.45, -1.0, 1.0, 2.45)]; [p.box((x + s, y + .15, z), (2.3, .08, .24), 'g_wood', col=(.5, .45, .4)) for s in (-1.72, 1.72) for z in np.arange(z0, z1, 1.4)]; p.done(draw=False)
+@maker
+def ubahn(p, part='mid'):
+    """a carriage of the yellow underground, 12.5 m, along z"""
+    L = 12.5; y_ = dict(col=(.62, .42, .02)); W = 1.15; end = part != 'mid'; z0, z1 = -L / 2, L / 2; sec = lambda z, k=1, t=0: [(-W * k, .25, z), (-W, .7, z), (-W, 2.45, z), (-W * .86, 2.9 - t, z), (-W * .45, 3.12 - t, z), (W * .45, 3.12 - t, z), (W * .86, 2.9 - t, z), (W, 2.45, z), (W, .7, z), (W * k, .25, z)]; p.ring([sec(z0), sec(z1)], 'g_paint', close=False, hard=True, **y_); p.box((0, .14, 0), (2.0, .3, L - .3), 'black_ex')
+    for s in (-1, 1):
+        for i, (a, b, d) in enumerate(((-5.6, -4.4, 1), (-4.1, -1.7, 0), (-1.3, -.1, 1), (.1, 1.3, 1), (1.7, 4.1, 0), (4.4, 5.6, 1))): p.quad(*[(s * (W + .008), y, z) for y, z in ((1.35, a), (1.35, b), (2.4, b), (2.4, a))], 'g_pane_cafe', uv=(-.6, 0, .6, 1.05), both=True, col=(.1 * i, .4, 0, 1)); d and [p.box((s * (W + .004), 1.35, z), (.012, 2.1, .03), 'black_ex') for z in (a - .04, (a + b) / 2, b + .04)]
+        p.box((s * (W + .004), .78, 0), (.01, .10, L - .1), 'g_paint', col=(.03, .03, .03))
+    if end: p.quad((-W, .3, z1 + .005), (W, .3, z1 + .005), (W, 1.3, z1 + .005), (-W, 1.3, z1 + .005), 'g_paint', both=True, **y_); [p.quad((x0, 1.35, z1 + .01), (x1, 1.35, z1 + .01), (x1, 2.45, z1 + .01), (x0, 2.45, z1 + .01), 'glass_dark', both=True) for x0, x1 in ((-1.02, -.36), (-.30, .30), (.36, 1.02))]; p.quad((-W, 1.3, z1), (W, 1.3, z1), (W * .86, 2.9, z1), (-W * .86, 2.9, z1), 'g_paint', both=True, **y_); [p.box((s * .78, .82, z1 + .02), (.22, .16, .05), 'g_lampwarm' if part == 'head' else 'g_red') for s in (-1, 1)]; p.box((0, 2.62, z1 + .02), (.9, .22, .03), 'g_bulb')
+def ubahn_train(name, x, z0, z1, y, n=5, every=170, first=15, speed=8.5):
+    mover(name, 'pass', way=[(x, y, z0), (x, y, z1)], every=every, first=first, speed=speed, polite=0); [put('ubahn.%s' % ('head' if i == 0 else 'tail' if i == n - 1 else 'mid'), 0, 0, -12.75 * i, 180 if i == n - 1 else 0, group=name) for i in range(n)]
+# ------------------------------------------------------------------ railway land
+@maker
+def catenary(p, w='24'):
+    """a portal over several tracks, along z from 0 to -w: two masts, a lattice beam, insulators"""
+    w = float(w); g = dict(col=(.34, .38, .37))
+    for z in (0, -w): [p.box((sx * .22, 3.9, z + sz * .22), (.09, 7.8, .09), 'g_paint', **g) for sx in (-1, 1) for sz in (-1, 1)]; [p.box((0, y, z + sz * .22), (.44, .06, .05), 'g_paint', rot=R('z', 38 * (1 if i % 2 else -1)), **g) for i, y in enumerate(np.arange(.4, 7.6, .5)) for sz in (-1, 1)]; p.box((0, .15, z), (.9, .3, .9), 'g_conc')
+    girder(p, (0, 7.6, 0), (0, 7.6, -w), .5, col=g['col'], n=int(w / .9), r=.045); p.sol = [(-.4, .4, 0, 3, -.4, .4), (-.4, .4, 0, 3, -w - .4, -w + .4)]
+def railway(name, x0, x1, zs, y=.0, step=.65, near=70):
+    """tracks along x at every z of zs, on ballast, with sleepers where one can see them"""
+    p = P(name, 'rail', 'Prop', False); grid(p, x0, x1, min(zs) - 2.4, max(zs) + 2.4, y, 'g_ballast', 5, 1.2, lambda x, z: (0 * x, .3 + 0 * x, 0 * x, 0 * x + 1))
+    for z in zs: [p.box((0 + (x0 + x1) / 2, y + .26, z + s * .7175), (x1 - x0, .15, .07), 'g_rust') for s in (-1, 1)]; [p.box(((x0 + x1) / 2, y + .34, z + s * .7175), (x1 - x0, .012, .06), 'g_galva') for s in (-1, 1)]; [p.box((x, y + .12, z), (.26, .16, 2.5), 'g_conc' if int(z) % 2 else 'g_wood', col=(.6, .58, .54)) for x in np.arange(max(x0, -near), min(x1, near), step)]
+    p.done(draw=False)
+@maker
+def sbahn(p, part='mid', c='r'):
+    """a carriage of a commuter train, 17 m, along z"""
+    L = 17.; q = dict(col=dict(r=(.42, .03, .03), w=(.62, .62, .60), g=(.05, .20, .12))[c]); W = 1.45; end = part != 'mid'; z0, z1 = -L / 2, L / 2; sec = lambda z, k=1., dy=0: [(-W * k, .45, z), (-W * k, 2.0, z), (-W * k * .97, 3.1 - dy, z), (-W * .6 * k, 3.75 - dy, z), (W * .6 * k, 3.75 - dy, z), (W * k * .97, 3.1 - dy, z), (W * k, 2.0, z), (W * k, .45, z)]; p.ring([sec(z0), sec(z1 - (1.6 if end else 0))] + ([sec(z1 - .5, .97, .25), sec(z1, .86, 1.0)] if end else []), 'g_paint', close=False, hard=True, **q); p.box((0, .42, 0), (2.4, .5, L - 1), 'black_ex')
+    n = 7
+    for s in (-1, 1):
+        for i in range(n): a = z0 + .5 + (L - 2.6) * i / n; b = a + (L - 2.6) / n - .3; d = i in (1, 5); p.quad(*[(s * (W + .008), y, z) for y, z in ((1.0 if d else 1.75, a), (1.0 if d else 1.75, b), (2.75, b), (2.75, a))], 'g_pane_cafe', uv=(-.6, 0, .6, 1.05), both=True, col=(.1 * i, .4, 0, 1))
+        p.box((s * (W + .004), .78, 0), (.012, .30, L - 2), 'g_paint', col=(.55, .55, .54))
+    if end: p.quad((-1.12, 1.75, z1 + .03), (1.12, 1.75, z1 + .03), (1.05, 2.72, z1 - .33), (-1.05, 2.72, z1 - .33), 'glass_dark', both=True); [p.box((s * .85, 1.2, z1 + .01), (.30, .16, .06), 'g_lampwarm' if part == 'head' else 'g_red') for s in (-1, 1)]; p.quad((-W * .86, .5, z1), (W * .86, .5, z1), (W * .86, 1.76, z1), (-W * .86, 1.76, z1), 'g_paint', both=True, **q)
+@maker
+def goods(p, k='tank'):
+    """a goods wagon, 14 m, along z"""
+    p.box((0, 1.05, 0), (2.6, .28, 13.6), 'g_rust'); [p.lathe([(.46, -.07), (.46, .07), (.40, .10), (.001, .10)], 'g_plate', 14, T(s * .75, .46, z) @ R('z', 90)) for s in (-1, 1) for z in (-5.2, -3.4, 3.4, 5.2)]
+    if k == 'tank': p.lathe([(.01, -6.4), (.9, -6.2), (1.35, -5.8), (1.42, -5.4), (1.42, 5.4), (1.35, 5.8), (.9, 6.2), (.01, 6.4)], 'g_paint', 18, T(0, 2.65, 0) @ R('x', 90), col=(.30, .31, .31)); p.box((0, 4.1, 0), (.8, .3, .8), 'g_paint', col=(.3, .3, .3))
+    elif k == 'box': p.box((0, 2.5, 0), (2.6, 2.7, 13.2), 'g_sheet', col=(.42, .20, .12))
+    else: [p.box((0, 2.5, z), (2.44, 2.6, 6.0), 'g_box', col=CONTC[i + (3 if k == 'c2' else 0)]) for i, z in enumerate((-3.3, 3.3))]
+def train(name, x0, x1, z, cars, y=.34, every=200, first=20, speed=16, L=17.3, polite=0):
+    """a train along x. cars: names of its carriages"""
+    mover(name, 'pass', way=[(x0, y, z), (x1, y, z)], every=every, first=first, speed=speed, polite=polite); [put(c, 0, 0, -L * i, 180 if c.endswith('tail.' + c[-1]) or '.tail' in c else 0, group=name) for i, c in enumerate(cars)]
+# ------------------------------------------------------------------ squares
+@maker
+def goosegirl(p):
+    """a bronze girl with geese in a basin, under an iron arbour. All ours, not the real one"""
+    b = dict(col=(.10, .12, .085)); n = 8; an = np.arange(n) * 6.283 / n + .39
+    p.lathe([(1.9, 0), (1.9, .12), (1.65, .14), (1.62, .70), (1.74, .76), (1.74, .86), (1.48, .86), (1.46, .30), (.01, .30)], 'stone', n, R('y', 22), hard=True); p.lathe([(1.46, .74), (.01, .74)], 'g_water', 20); p.lathe([(.42, .3), (.42, .9), (.30, .95), (.24, 1.35), (.34, 1.42), (.34, 1.52), (.01, 1.52)], 'stone', 12)
+    p.lathe([(.23, 1.52), (.25, 1.62), (.21, 1.85), (.155, 2.10), (.125, 2.22), (.135, 2.35), (.15, 2.46), (.12, 2.58), (.05, 2.63), (.045, 2.68), (.075, 2.74), (.09, 2.82), (.075, 2.90), (.03, 2.945), (.001, 2.95)], 'g_paint', 14, S(1, 1, .82), **b); p.lathe([(.10, 2.79), (.105, 2.86), (.08, 2.93), (.001, 2.97)], 'g_paint', 12, T(0, 0, -.02), **b)
+    for s in (-1, 1): p.tube([(s * .14, 2.54, 0), (s * .22, 2.36, .05), (s * .25, 2.16, .13)], [.042, .036, .028], 'g_paint', 7, **b); p.lathe([(.01, -.16), (.09, -.12), (.115, 0), (.08, .12), (.01, .18)], 'g_paint', 9, T(s * .30, 2.02, .10) @ R('x', 70), **b); p.tube(curve([(s * .30, 2.06, .24), (s * .31, 2.16, .33), (s * .32, 2.28, .31), (s * .32, 2.31, .37)], 4), .022, 'g_paint', 6, **b)
+    p.lathe([(.01, -.2), (.10, -.14), (.13, 0), (.09, .14), (.01, .2)], 'g_paint', 9, T(.30, 1.66, -.18) @ R('x', 80), **b)
+    [p.tube([(math.cos(a) * 1.0, .30, math.sin(a) * 1.0), (math.cos(a) * 1.0, 2.9, math.sin(a) * 1.0), (math.cos(a) * .72, 3.5, math.sin(a) * .72), (math.cos(a) * .12, 3.95, math.sin(a) * .12), (0, 4.3, 0)], .024, 'ironwork', 6, 4) for a in an[::2]]; [p.lathe([(1.0, y), (1.03, y + .02), (1.0, y + .04)], 'ironwork', 20) for y in (1.9, 2.9)]; rn = rr(5); [p.box((math.cos(a) * r_ + rn.uniform(-.05, .05), y, math.sin(a) * r_), (.10, .07, .02), 'g_hedge', rot=R('y', rn.uniform(0, 180)) @ R('x', rn.uniform(0, 90))) for a in np.linspace(0, 6.283, 40) for r_, y in ((1.02, rn.uniform(2.6, 3.0)), (.8, rn.uniform(3.2, 3.5)))]
+    [p.tube(curve([(math.cos(a) * .3, 1.2, math.sin(a) * .3), (math.cos(a) * .6, 1.3, math.sin(a) * .6), (math.cos(a) * .95, .76, math.sin(a) * .95)], 4), .010, 'glass_clear', 5) for a in an[1::2]]; p.sol = [(-1.7, 1.7, 0, 3, -1.7, 1.7)]
+@maker
+def goal(p): [p.cyl((s * 3.66, 0, 0), (s * 3.66, 2.44, 0), .06, 'joinery', seg=8) for s in (-1, 1)]; p.cyl((-3.72, 2.44, 0), (3.72, 2.44, 0), .06, 'joinery', seg=8); [p.tube([(s * 3.66, 2.44, 0), (s * 3.66, 2.1, .9), (s * 3.66, 0, 1.6)], .025, 'g_galva', 5) for s in (-1, 1)]; [p.tube([(x, 2.44, 0), (x, 2.1, .9), (x, 0, 1.6)], .006, 'joinery', 3) for x in np.arange(-3.4, 3.5, .34)]; [p.tube([(-3.66, y, z), (3.66, y, z)], .006, 'joinery', 3) for y, z in ((2.1, .9), (1.4, 1.13), (.7, 1.37), (.1, 1.57))]
+@maker
+def scrap(p, k='0'):
+    """a figure welded from what fell off lorries"""
+    q = dict(col=(.95, .9, .85)); k = int(k); r = rr(k + 3)
+    if k == 0:      # a rooster as high as a van
+        [p.tube([(s * .35, 0, .1), (s * .32, .9, -.1), (s * .25, 1.7, .05)], .06, 'g_rust', 7) for s in (-1, 1)]; [p.tube([(s * .35, .04, .1), (s * .35 + dx, .03, .1 + dz)], .035, 'g_rust', 5) for s in (-1, 1) for dx, dz in ((0, .5), (.25, .35), (-.25, .35), (0, -.3))]; p.lathe([(.01, -1.0), (.45, -.8), (.75, -.2), (.70, .4), (.40, .9), (.01, 1.1)], 'g_rust', 10, T(0, 2.3, 0) @ R('x', 65), hard=True, **q); p.tube([(0, 2.7, .7), (0, 3.4, 1.0), (0, 3.9, 1.0)], [.34, .24, .20], 'g_rust', 8); p.lathe([(.01, 0), (.26, .1), (.24, .4), (.01, .5)], 'g_rust', 8, T(0, 3.85, 1.05)); p.lathe([(.10, 0), (.01, .42)], 'g_paint', 6, T(0, 4.05, 1.25) @ R('x', 90), col=(.55, .35, .03)); [p.lathe([(.01, -.02), (.16, 0), (.01, .02)], 'g_paint', 10, T(0, 4.42 - .05 * abs(i), 1.0 - i * .16) @ R('z', 90), col=(.45, .03, .02)) for i in (-1, 0, 1, 2)]; [p.tube(curve([(0, 2.5, -.8), (r.uniform(-.5, .5), 3.3, -1.5 - .1 * i), (r.uniform(-.9, .9), 3.0 - .15 * i, -2.2 - .06 * i)], 5), [.05 - .003 * j for j in range(11)], 'g_rust', 5) for i in range(8)]
+    else:           # a robot that waits tables
+        p.box((0, 1.5, 0), (.9, 1.2, .6), 'g_rust', **q); p.box((0, 2.4, 0), (.6, .5, .5), 'g_galva'); [p.cyl((s * .15, 2.45, .25), (s * .15, 2.45, .33), .09, 'g_bulb', seg=12) for s in (-1, 1)]; [p.tube([(s * .25, .9, 0), (s * .3, .45, .05), (s * .28, 0, 0)], .09, 'g_rust', 8) for s in (-1, 1)]; [p.box((s * .28, .05, .1), (.28, .1, .5), 'g_plate') for s in (-1, 1)]; p.tube([(.45, 1.9, 0), (.8, 1.6, .2), (.85, 1.9, .7)], .06, 'g_galva', 7); p.tube([(-.45, 1.9, 0), (-.8, 1.4, 0), (-.7, .9, .2)], .06, 'g_galva', 7); p.lathe([(.36, 0), (.38, .02), (.01, .02)], 'g_galva', 20, T(.85, 1.95, .75)); [p.lathe([(.035, 0), (.035, .16), (.013, .22), (.013, .28)], 'g_paint', 8, T(.85 + dx, 1.97, .75 + dz), col=(.12, .06, .02)) for dx, dz in ((.1, 0), (-.1, .1), (0, -.14))]
+    p.sol = [(-.5, .5, 0, 2, -.5, .5)]
+@maker
+def hut(p, c='r', n=''):
+    """a wooden hut 3.2 x 2.4 with a hatch to -z and a tin roof"""
+    q = dict(col=dict(r=(.95, .42, .30), b=(.5, .62, .75), n=(.85, .68, .48), g=(.5, .66, .45))[c]); p.box((0, 1.2, 0), (3.2, 2.4, 2.4), 'g_wood', **q); p.quad((1.2, 1.05, -1.21), (-1.2, 1.05, -1.21), (-1.2, 2.05, -1.21), (1.2, 2.05, -1.21), 'g_pane_cafe', uv=(-1.2, .3, 1.2, 1.3), col=(.3, .4, 0, 1)); p.box((0, 1.0, -1.38), (2.7, .05, .40), 'g_wood', **q); p.box((0, 2.62, -1.75), (2.7, .05, 1.0), 'g_wood', rot=R('x', 14), **q); [p.quad(*[(x, y, z) for x, y, z in ((-1.8, 2.35, s * 1.5), (1.8, 2.35, s * 1.5), (1.8, 3.05, 0), (-1.8, 3.05, 0))], 'g_sheet', both=True, col=(.34, .36, .36)) for s in (-1, 1)]; [p.add([(x, 2.4, -1.2), (x, 2.4, 1.2), (x, 3.0, 0)], [(0, 1, 2)], 'g_wood', None, 'box', both=True, **q) for x in (-1.6, 1.6)]; p.box((0, 2.24, -1.24), (2.4, .05, .05), 'g_lampwarm'); p.sol = [(-1.6, 1.6, 0, 2.6, -1.22, 1.2)]

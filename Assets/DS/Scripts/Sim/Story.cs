@@ -303,7 +303,7 @@ namespace DS.Sim
         {
             now = null; Log(m, c); c?.then?.Invoke(m); var s = m.sit; int took = c != null ? c.mins : 0;
             quiet = w.t + took + (opening && s.first > 0 && s.first < 20 ? w.R(2, 4) : s.Big ? w.R(85, 160) : s.size > .4f ? w.R(35, 70) : w.R(14, 40)); calm = Math.Max(quiet, w.t + took + w.R(14, 40)); if (s.onstage) quiet = calm = w.t + w.R(13, 24); if (s.open) quiet = Math.Max(quiet, w.t + 8);
-            if (c != null) Closed?.Invoke(m, c);
+            Closed?.Invoke(m, c);                                               /* c is null when nobody chose: the moment has gone by */
         }
 
         void Log(Moment m, Choice c)

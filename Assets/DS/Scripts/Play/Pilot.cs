@@ -29,7 +29,7 @@ namespace DS
         {
             if (Tour.paused) return; float dt = Time.deltaTime; if (!locked) Turn(dt);
             if (Keys.view.WasPressedThisFrame() && !locked) eyes = eyes == Eyes.First ? Eyes.Shoulder : Eyes.First;
-            if (seat != null) { if (!locked && (Keys.back.WasPressedThisFrame() || Keys.move.ReadValue<Vector2>().sqrMagnitude > .5f)) Rise(); }
+            if (seat != null) { if (!locked && (Keys.back.WasPressedThisFrame() || Keys.Move.sqrMagnitude > .5f)) Rise(); }
             else Walk(dt);
         }
 
@@ -42,7 +42,7 @@ namespace DS
 
         void Walk(float dt)
         {
-            var i = locked ? Vector2.zero : Vector2.ClampMagnitude(Keys.move.ReadValue<Vector2>(), 1); float tired = Tour.me != null ? Tour.me[Need.Sleep] : 0;
+            var i = locked ? Vector2.zero : Vector2.ClampMagnitude(Keys.Move, 1); float tired = Tour.me != null ? Tour.me[Need.Sleep] : 0;
             float v = (Keys.brisk.IsPressed() ? 2.9f : 1.55f) * (1 - tired * .15f); var want = Quaternion.Euler(0, yaw, 0) * new Vector3(i.x, 0, i.y) * v;
             var flat = Vector3.MoveTowards(new Vector3(speed.x, 0, speed.z), want, dt * 9); speed = new Vector3(flat.x, cc.isGrounded ? -2 : speed.y - 9.81f * dt, flat.z);
             var was = transform.position; cc.Move((speed + (locked ? Vector3.zero : Elbow())) * dt); float gone = Vector3.Distance(new Vector3(was.x, 0, was.z), new Vector3(transform.position.x, 0, transform.position.z));

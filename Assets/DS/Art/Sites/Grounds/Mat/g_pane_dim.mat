@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: g_pane_dim
-  m_Shader: {fileID: -6465566751694194690, guid: 3727910c49b6341f7a40cc265abeb0b6, type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: 65e73e188bf5e46bbb10a1bd925e75da, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
@@ -100,7 +100,7 @@ Material:
     m_Colors:
     - _DoubleSidedConstants: {r: 1, g: 1, b: -1, a: 0}
     - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
-    - _Room: {r: 0.3, g: 3.5, b: 0, a: 0.37}
+    - _Room: {r: 0.4, g: 3.5, b: 0, a: 0.37}
     - _Tint: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -3,7 +3,9 @@ using System.Linq;
 using DS.Sim;
 using UnityEngine;
 using UnityEngine.Rendering;
+#if DS_HDRP
 using UnityEngine.Rendering.HighDefinition;
+#endif
 
 namespace DS.Cast
 {
@@ -16,13 +18,15 @@ namespace DS.Cast
 
         public static void Ready()
         {
-            if (mats != null && mats.Values.All(m => m)) { Profile(); return; } var s = Resources.Load<CastSheets>("Cast/small"); mats = s.mats.Where(m => m).ToDictionary(m => m.name); tex = s.tex.Where(t => t).ToDictionary(t => t.name); irises.Clear(); Profile();
+            if (mats != null && mats.Values.All(m => m)) { Profile(); return; } var s = Res.Load<CastSheets>("Cast/small"); mats = s.mats.Where(m => m).ToDictionary(m => m.name); tex = s.tex.Where(t => t).ToDictionary(t => t.name); irises.Clear(); Profile();
         }
         // light only bleeds through skin where a volume names the profile
         static void Profile()
         {
-            if (profile) return; var old = GameObject.Find("cast skin profile"); if (old) { profile = old.GetComponent<Volume>(); return; } var s = Resources.Load<CastSheets>("Cast/small"); var g = new GameObject("cast skin profile") { hideFlags = HideFlags.HideAndDontSave }; profile = g.AddComponent<Volume>(); profile.isGlobal = true; profile.priority = 50;
+#if DS_HDRP
+            if (profile) return; var old = GameObject.Find("cast skin profile"); if (old) { profile = old.GetComponent<Volume>(); return; } var s = Res.Load<CastSheets>("Cast/small"); var g = new GameObject("cast skin profile") { hideFlags = HideFlags.HideAndDontSave }; profile = g.AddComponent<Volume>(); profile.isGlobal = true; profile.priority = 50;
             profile.profile = ScriptableObject.CreateInstance<VolumeProfile>(); var l = profile.profile.Add<DiffusionProfileList>(true); l.diffusionProfiles.Override(s.other.OfType<DiffusionProfileSettings>().ToArray());
+#endif
         }
         public static Texture2D Tex(string n) => tex.TryGetValue(n, out var t) ? t : null;
         public static Material Mat(string n) { Ready(); return mats[n]; }

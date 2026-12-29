@@ -24,13 +24,18 @@ namespace DS
         }
         void OnDestroy() { Opt.Changed -= Options; Doings.Started -= Started; if (It == this) It = null; }
         void OnApplicationQuit() => SaveFile.Write(true);
-        static void Quit() { if (Application.isEditor) { Debug.Log("quit"); return; } Application.Quit(); }
+        static void Quit()
+        {
+#if !DS_HDRP
+            if (Res.browser) { WebBoot.Leave(); return; }
+#endif
+            if (Application.isEditor) { Debug.Log("quit"); return; } Application.Quit(); }
 
         static void Options() { Pilot.eyes = Opt.first ? Eyes.First : Eyes.Shoulder; Pilot.fov = Opt.fov; Pilot.headMove = Opt.headMove ? 1 : 0; if (Host.Minds != Opt.model) Host.Minds = Opt.model; if (Tour.world != null) Tour.world.footMinute = Tour.secondsPerMinute; }
 
         // ---- beginning and coming back
         public void New(Person me, string band, Love love) { seed = Environment.TickCount & 0xffff; Flow.It.NewTour(me, band, seed, love); After(); }
-        void Carry() { var r = SaveFile.Read(); if (r == null) { Ev.Hint?.Invoke(Say.T("That tour could not be read. Start a new one.", "Cette tournée est illisible. Commences-en une nouvelle."), 6); Ui.ShowTitle(); return; } Flow.It.Resume(r); SaveFile.ReadPhone(); After(); }
+        public void Carry() { var r = SaveFile.Read(); if (r == null) { Ev.Hint?.Invoke(Say.T("That tour could not be read. Start a new one.", "Cette tournée est illisible. Commences-en une nouvelle."), 6); Ui.ShowTitle(); return; } Flow.It.Resume(r); SaveFile.ReadPhone(); After(); }
         void After() { Tour.road.Morning -= Page; Tour.road.Morning += Page; setPlayed = checkPlayed = false; Cam(); }
         static string Line() { if (!SaveFile.Exists) return null; return Say.T("Where you left it", "Là où tu l'as laissée"); }
         static void Cam() { foreach (var c in FindObjectsByType<Camera>(FindObjectsSortMode.None)) if (c != Camera.main && c.targetTexture == null) c.enabled = false; }

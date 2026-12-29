@@ -1,0 +1,39 @@
+{
+ "id": "caen_hotel",
+ "venue": "day rooms, then the night ferry",
+ "city": "Caen",
+ "country": "France",
+ "hotel": true,
+ "building": [
+  {
+   "r": [
+    -12,
+    16,
+    4,
+    18
+   ],
+   "h": 8
+  },
+  {
+   "r": [
+    -30,
+    -19.5,
+    5,
+    13.5
+   ],
+   "h": 4.2
+  }
+ ],
+ "yard": [
+  -30,
+  36,
+  -60,
+  -8
+ ],
+ "floor": 0,
+ "style": "mo",
+ "rooms": "a roadside motel at the ferry port: lobby with a coffee machine and a rack of ferry timetables, a room with four washing machines, a snack room, a gallery outside with doors; two day rooms for sixteen people (a towel each, a list on the door for the shower)",
+ "look": "a grey morning motel: sea damp in the curtains, a map of the Channel, plastic flowers, a receptionist who has seen four hundred bands and is kind to all of them",
+ "street": "across the road the port: lanes with numbers for lorries, a huge white ferry with its bow open (invented name), lamp posts, dunes, a beach with one horse, wind, a gull on the roof of the bus",
+ "note_grounds": "one plan for all hotels, 28 x 14 m, moved to building[0]; building[1] is the bistro next door. Built by grounds_hotel_in.py (inside) and grounds_hotel.py (outside)"
+}

@@ -21,6 +21,14 @@ def library():
         for k, g in read_dsm(ART + '/Mesh/%s.dsm' % n): LIB[k] = g
 if 'case_long' not in LIB: library(); print(len(LIB), 'things from La Maroquinerie')
 OLD = globals().get('OLD') or set(LIB)
+def more():
+    """The second box of borrowed things (rooms_more.py): only what a house uses goes into its own file."""
+    f = OUT + '/Mesh/more.dsm'
+    if not os.path.exists(f): return set()
+    names = {m['name'] for m in json.load(open(OUT + '/Mesh/more_mats.json'))['meshes']}
+    if not names <= set(LIB):
+        for k, g in read_dsm(f): LIB[k] = g
+    return names
 SIZE = {}
 def size(n):
     if n not in SIZE: lo, hi = LIB[n].bounds(); SIZE[n] = hi - lo
@@ -30,7 +38,7 @@ bring(VENUE + '/mats.py'); KNOWN = globals().get('KNOWN') or set(MATS)
 _tex_file = tex_file
 STREET = ROOT + '/Assets/DS/Art/Set/StreetTex'
 def tex_file(t, k):
-    for r in (OUT + '/Tex/', OUT + '/Cards/4k/', STREET + '/'):
+    for r in (OUT + '/Tex/', OUT + '/Prop/', OUT + '/Cards/4k/', STREET + '/'):
         for e in ('.jpg', '.png'):
             if os.path.exists(r + t + k + e): return r + t + k + e
     return _tex_file(t, k)
@@ -62,9 +70,9 @@ class Rm:
     def cx(s): return (s.x0 + s.x1) / 2
     @property
     def cz(s): return (s.z0 + s.z1) / 2
-class Plan: rooms = []; ops = []; faces = []; panes = []; site = {}; spec = {}; made = []; names = {}; sees = {}; solid = []
+class Plan: rooms = []; ops = []; faces = []; panes = []; site = {}; spec = {}; made = []; names = {}; sees = {}; solid = []; deep = 0
 def begin(spec):
-    Plan.rooms = []; Plan.ops = []; Plan.faces = []; Plan.panes = []; Plan.site = {}; Plan.spec = spec; Plan.made = []; Plan.names = {}; Plan.sees = {}; Plan.solid = []
+    Plan.rooms = []; Plan.ops = []; Plan.faces = []; Plan.panes = []; Plan.site = {}; Plan.spec = spec; Plan.made = []; Plan.names = {}; Plan.sees = {}; Plan.solid = []; Plan.deep = 0
     for o in list(bpy.data.objects):
         if o.name != 'snapcam': bpy.data.objects.remove(o, do_unlink=True)
     for m in list(bpy.data.meshes):
@@ -256,7 +264,7 @@ def windows():
         if out and q['sill']:
             with obj('sill', room='outside', col='none'): p = P(um, o['v0'] - .06, ce + s * .02); box(q['sill'], *p, *((W + .14, .06, .16) if ax == 'z' else (.16, .06, W + .14)), .006)
         if out and q['lit'] and not o.get('fake'):
-            rm = o['a'] if o['b'] == 'outside' else o['b']; Plan.panes.append(dict(p=[round(float(v), 3) for v in P(um, (o['v0'] + o['v1']) / 2, ce - s * .42)], d=[-float(v) for v in n], size=[round(W * .92, 3), round(H * .92, 3)], share=q['lit'], room=rm, area=W * H))
+            rm = o['a'] if o['b'] == 'outside' else o['b']; Plan.panes.append(dict(p=[round(float(v), 3) for v in P(um, (o['v0'] + o['v1']) / 2, ce - s * .42)], d=[-float(v) for v in n], size=[round(W * .92, 3), round(H * .92, 3)], share=q['lit'], room=rm, area=W * H, see=not q['glass'].startswith('L.')))
 
 # ---------------------------------------------------------------- long things
 def beam(mat, p, q, w, h, b=.004, skip=''):
@@ -421,19 +429,25 @@ def finish_site():
         rs = [r for r in Plan.rooms if r.id == i]; A = sum(2 * ((r.x1 - r.x0) * (r.z1 - r.z0) + (r.x1 - r.x0) * (r.y1 - r.y0) + (r.z1 - r.z0) * (r.y1 - r.y0)) for r in rs); ro = min(rs[0].tone, .75); c = {}
         for j in [i] + [k for k in wide[i] if k != i]:
             for g, v in lum.get(j, {}).items(): c[g] = c.get(g, 0) + v * (1 if j == i else .15)
-        c = {g: v * ro / (A * (1 - ro)) / math.pi * 2.6 for g, v in c.items()}; top = max(c.values(), default=1); win = sum(p['area'] * p['share'] for p in Plan.panes if p['room'] == i); order = sorted(c, key=lambda g: (g != 'hall_work', -c[g]))
+        see = any(p.get('see') for p in Plan.panes if p['room'] == i); own_l = [l for l in ex['lights'] if l['room'] == i and not l.get('soft')]
+        if see:                                                                  # through a window one sees the real sky, so the bounce cannot have a colour of its own there: a soft lamp in the middle of the room does it
+            for r in rs:
+                for g in {l['group'] for l in own_l}:
+                    ls = [l for l in own_l if l['group'] == g and r.x0 <= l['p'][0] <= r.x1 and r.z0 <= l['p'][2] <= r.z1]; f = sum(l['lumen'] for l in ls)
+                    if f > 200 and g not in ('gear', 'fridge', 'neon', 'sky'): ex['lights'].append(dict(n='bounce_' + g, kind='point', p=[round((r.cx + sum(l['p'][0] * l['lumen'] for l in ls) / f) / 2, 3), round(r.y0 + min(1.7, (r.y1 - r.y0) * .55), 3), round((r.cz + sum(l['p'][2] * l['lumen'] for l in ls) / f) / 2, 3)], d=[0, -1, 0], group=g, lumen=round(f * ro / (1 - ro) * .85), kelvin=round(sum(l['kelvin'] * l['lumen'] for l in ls) / f), range=round(max(r.x1 - r.x0, r.z1 - r.z0) * .8 + 2, 1), size=[.1, .1], angle=60, inner=50, shadow=False, room=i, colour=[], soft=True))
+        c = {g: v * ro / (A * (1 - ro)) / math.pi * (.5 if see else 2.6) for g, v in c.items()}; top = max(c.values(), default=1); win = sum(p['area'] * p['share'] for p in Plan.panes if p['room'] == i); order = sorted(c, key=lambda g: (g != 'hall_work', -c[g]))
         for r in rs:
-            if r.air: airs.append(dict(n=r.name, ev=round(r.ev + .25, 2), nits=round(top, 2), day=round(min(.2, win * .42 * ro / (A * (1 - ro))), 4), rooms=' '.join('%s:%.3f' % (g, c[g] / top) for g in order if c[g] / top > .004) or 'none:0', lo=[r.x0 - .09, r.y0 - .2, r.z0 - .09], hi=[r.x1 + .09, r.y1 + .05, r.z1 + .09], shut=bool(r.shut and win == 0), hall=order[:1] == ['hall_work']))
+            if r.air: airs.append(dict(n=r.name, ev=round(r.ev + .25, 2), nits=round(top, 2), day=round(min(.2, win * .42 * ro / (A * (1 - ro))), 4), rooms=' '.join('%s:%.3f' % (g, c[g] / top) for g in order if c[g] / top > .004) or 'none:0', lo=[r.x0 - .09, r.y0 - .2, r.z0 - .09], hi=[r.x1 + .09, r.y1 + .05, r.z1 + .09], shut=bool(r.shut and not see), hall=order[:1] == ['hall_work']))
             sights.append(dict(lo=[r.x0 - .3, r.y0 - .3, r.z0 - .3], hi=[r.x1 + .3, r.y1 + .3, r.z1 + .3], rooms=' '.join(sorted(link[i] | {'mess', 'outside'} if i in openly else link[i] | {'mess'}))))
     rects = [b['r'] for b in sp['building']] + ([sp['front_house']['r']] if 'front_house' in sp else []); see = ' '.join(sorted(openly | {'outside', 'court', 'sign'}))
     for k, q in enumerate(outside_of(rects, -30, 36, -9, 62)): airs.append(dict(n='outside%d' % k, ev=.85, nits=6, day=1, rooms='court:1', lo=[q[0], -1, q[2]], hi=[q[1], 14, q[3]], shut=False, hall=False)); sights.append(dict(lo=[q[0], -1, q[2]], hi=[q[1], 30, q[3]], rooms=see))
-    site = dict(id=sp['id'], venue=sp['venue'], city=sp['city'], indoor=[dict(lo=[r[0], min(-.3, sp.get('floor', 0) - .3), r[2]], hi=[r[1], h, r[3]]) for r, h in [(b['r'], b['h']) for b in sp['building']] + ([(sp['front_house']['r'], sp['front_house']['h'])] if 'front_house' in sp else [])], **Plan.site)
-    own = St.own + [(n, LIB[n]) for n in Plan.made if any(x['m'] == n for x in St.nodes)]; write_dsm(OUT + '/Mesh/%s.dsm' % sp['id'], own)
+    site = dict(id=sp['id'], venue=sp['venue'], city=sp['city'], indoor=[dict(lo=[r[0], min(-.3, sp.get('floor', 0) - .3, Plan.deep), r[2]], hi=[r[1], h, r[3]]) for r, h in [(b['r'], b['h']) for b in sp['building']] + ([(sp['front_house']['r'], sp['front_house']['h'])] if 'front_house' in sp else [])], **Plan.site)
+    used = {x['m'] for x in St.nodes}; own = St.own + [(n, LIB[n]) for n in Plan.made if n in used]; own += [(n, LIB[n]) for n in sorted(used & MORE_) if n not in Plan.made]; write_dsm(OUT + '/Mesh/%s.dsm' % sp['id'], own)
     json.dump(dict(nodes=St.nodes, **ex, airs=airs, sights=sights, panes=Plan.panes, site=site), open(OUT + '/Mesh/%s.json' % sp['id'], 'w')); write_own_mats()
     print(sp['id'], len(own), 'meshes', sum(g.tris() for _, g in own), 'own triangles', len(St.nodes), 'things', len(ex['lights']), 'lamps', round(os.path.getsize(OUT + '/Mesh/%s.dsm' % sp['id']) / 1e6, 1), 'MB'); verify()
 def write_own_mats():
-    rows = {k: v for k, v in MATS.items() if k not in KNOWN}
-    json.dump(dict(mats=[dict(name=k, tex=v.get('tex', ''), size=list(v['size']) if isinstance(v.get('size'), (list, tuple)) else [v.get('size', 1)] * 2, tint=v['tint'], smooth=v['smooth'], metal=v.get('metal', 0), alpha=v.get('alpha', ''), opacity=v.get('opacity', 1), emit=v.get('emit', []), emit_tex=v.get('emit_tex', False), dbl=v.get('double', False), bump=v.get('bump', 1)) for k, v in rows.items()]), open(OUT + '/Mesh/mats.json', 'w'))
+    rows = {k: v for k, v in MATS.items() if k not in KNOWN}; f = OUT + '/Mesh/mats.json'; keep = [m for m in (json.load(open(f))['mats'] if os.path.exists(f) else []) if m['name'] not in rows]      # what another house added stays
+    json.dump(dict(mats=keep + [dict(name=k, tex=v.get('tex', ''), size=list(v['size']) if isinstance(v.get('size'), (list, tuple)) else [v.get('size', 1)] * 2, tint=v['tint'], smooth=v['smooth'], metal=v.get('metal', 0), alpha=v.get('alpha', ''), opacity=v.get('opacity', 1), emit=v.get('emit', []), emit_tex=v.get('emit_tex', False), dbl=v.get('double', False), bump=v.get('bump', 1)) for k, v in rows.items()]), open(OUT + '/Mesh/mats.json', 'w'))
 LEAST = dict(stage=11, wings=5, mons=2, pit=20, tiers=15, foh=3, hallbar=6, bar=4, resto=14, kitchen=2, merch=4, corridor=6, dressing=9, dressing2=6, office=3, shower=1, wc_back=2, wc_public=5, stairs=5, box=2, door=4)
 def verify():
     """Counts places, and looks for people who would stand inside a table."""

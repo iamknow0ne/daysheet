@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
+#if DS_HDRP
 using UnityEngine.Rendering.HighDefinition;
+#endif
 
 namespace DS
 {
@@ -9,7 +11,7 @@ namespace DS
     // Call Daylight.Set(minute, rain) every frame: it does next to nothing unless something has moved.
     // Paris, 12 March: sun up 07:07, down 18:52. The street is 10 m wide between 15 m fronts, so the sun itself mostly touches the top floors.
     [ExecuteAlways]
-    public class Daylight : MonoBehaviour
+    public partial class Daylight : MonoBehaviour       // DaylightWeb.cs is the other half, for the browser
     {
         // Rendering layers. Sky light and sun only reach layer 0. Whatever has bit 4..7 lives indoors and gets no light from the sky.
         public const uint Outside = 1, BusWalls = 1 << 4, BusBodies = 1 << 5, HallWalls = 1 << 6, HallBodies = 1 << 7;
@@ -45,8 +47,11 @@ namespace DS
             new Key(1440, C(.030f, .034f, .048f), C(.085f, .060f, .042f), C(.02f, .015f, .01f), .12f, C(.6f, .75f, 1), 160, .6f),
         };
 
+        Light sun; MeshRenderer fall; Material fallMat; float lastMinute = -99, lastRain = -99, lastWet = -99; bool lampsOn;
+#if DS_HDRP
         Volume volume; VolumeProfile look; GradientSky sky; CloudLayer clouds; Fog fog; Exposure exposure; ColorAdjustments grade; WhiteBalance white; Bloom bloom; IndirectLightingController ambient; ScreenSpaceReflection ssr; HDShadowSettings shadows;
-        Light sun; HDAdditionalLightData sunData; MeshRenderer fall; Material fallMat; float lastMinute = -99, lastRain = -99, lastWet = -99; bool lampsOn;
+        HDAdditionalLightData sunData;
+#endif
         static readonly int WeatherId = Shader.PropertyToID("_DSWeather"), NightId = Shader.PropertyToID("_DSNight"), SkyId = Shader.PropertyToID("_DSSkyLight"), LampP = Shader.PropertyToID("_DSLampP"), LampC = Shader.PropertyToID("_DSLampC"), RoofA = Shader.PropertyToID("_DSRoofA"), RoofB = Shader.PropertyToID("_DSRoofB");
         static readonly Vector4[] lampP = new Vector4[8], lampC = new Vector4[8], roofA = new Vector4[4], roofB = new Vector4[4];
 
@@ -65,7 +70,9 @@ namespace DS
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void Clear() { It = null; minute = 690; rain = 0; Wet = .75f; compensation = 0; }
 
         void OnEnable() { It = this; Build(); lastMinute = -99; }
+#if DS_HDRP
         void OnDisable() { if (volume != null) Kill(volume.gameObject); if (sun != null) Kill(sun.gameObject); if (fall != null) Kill(fall.gameObject); if (look != null) Kill(look); volume = null; look = null; if (It == this) It = null; }
+#endif
         static void Kill(Object o) { if (Application.isPlaying) Destroy(o); else DestroyImmediate(o); }
 
         void Update()
@@ -79,8 +86,9 @@ namespace DS
 
         public void Refresh(float m, float r) { editMinute = m; editRain = r; lastMinute = -99; Update(); }
 
-        static T Over<T>(VolumeProfile p) where T : VolumeComponent => p.Add<T>(false);
         GameObject Child(string n) { var g = new GameObject(n) { hideFlags = HideFlags.DontSave | HideFlags.NotEditable }; g.transform.SetParent(transform, false); return g; }
+#if DS_HDRP
+        static T Over<T>(VolumeProfile p) where T : VolumeComponent => p.Add<T>(false);
 
         void Build()
         {
@@ -103,6 +111,7 @@ namespace DS
             var g = Child("sun"); sun = g.AddComponent<Light>(); sun.type = LightType.Directional; sun.shadows = LightShadows.Soft; sun.lightUnit = LightUnit.Lux; sun.useColorTemperature = false; sunData = g.AddComponent<HDAdditionalLightData>(); sunData.SetShadowResolutionOverride(true); sunData.SetShadowResolution(2048); sunData.interactsWithSky = false; sunData.lightlayersMask = (UnityEngine.Rendering.HighDefinition.RenderingLayerMask)Outside; sunData.useContactShadow.useOverride = true; sunData.useContactShadow.@override = true;
             Rain();
         }
+#endif
 
         // In the dark the eye never opens all the way: a night stays a night, a bunk stays a cave.
         static AnimationCurve Eyes() => new AnimationCurve(new Keyframe(-6, -1.0f, 0, .3f), new Keyframe(0, 1.1f, .5f, .5f), new Keyframe(3, 3.1f, .72f, .72f), new Keyframe(7, 6.7f, .92f, .92f), new Keyframe(12, 11.7f, .97f, .97f), new Keyframe(16, 15.6f, 1, 1));
@@ -114,10 +123,18 @@ namespace DS
             lastMinute = minute; lastRain = rain; lastWet = Wet; int i = 1; while (i < keys.Length - 1 && keys[i].t < minute) i++; Key a = keys[i - 1], b = keys[i]; float k = Mathf.InverseLerp(a.t, b.t, minute);
             // brightness runs over six orders of magnitude, so it is blended in stops
             Color top = Mix(a.top, b.top, k), mid = Mix(a.mid, b.mid, k), low = Mix(a.low, b.low, k); float dim = 1 - .45f * rain; float grey = rain * .75f; top = Grey(top, grey) * dim; mid = Grey(mid, grey) * dim * (1 - .15f * rain); low *= dim;
-            sky.top.Override(top); sky.middle.Override(mid); sky.bottom.Override(low); Sky = (top + mid) * .5f; Night = 1 - Smooth(-.3f, 2.4f, Mathf.Log10(Mathf.Max(Lum(Sky), 1e-3f)));
-            float lux = Mathf.Lerp(a.lux, b.lux, k) * Mathf.Pow(1 - rain, 2); sun.color = Color.Lerp(a.sun, b.sun, k); sun.intensity = Mathf.Max(lux, .001f); sun.enabled = lux > .05f; Aim(); sunData.angularDiameter = Mathf.Lerp(9, 1.2f, Smooth(3000, 12000, lux)); sunData.volumetricDimmer = .6f;
+#if DS_HDRP
+            sky.top.Override(top); sky.middle.Override(mid); sky.bottom.Override(low);
+#endif
+            Sky = (top + mid) * .5f; Night = 1 - Smooth(-.3f, 2.4f, Mathf.Log10(Mathf.Max(Lum(Sky), 1e-3f)));
+            float lux = Mathf.Lerp(a.lux, b.lux, k) * Mathf.Pow(1 - rain, 2); sun.color = Color.Lerp(a.sun, b.sun, k); sun.intensity = Mathf.Max(lux, .001f); sun.enabled = lux > .05f; Aim();
+#if DS_HDRP
+            sunData.angularDiameter = Mathf.Lerp(9, 1.2f, Smooth(3000, 12000, lux)); sunData.volumetricDimmer = .6f;
             clouds.opacity.Override(Mathf.Lerp(a.cloud, b.cloud, k) * (1 - .4f * rain)); clouds.layerA.tint.Override(Color.white); clouds.layerA.exposure.Override(0); clouds.layerA.ambientProbeDimmer.Override(1);
             fog.meanFreePath.Override(Mathf.Lerp(a.haze, b.haze, k) / (1 + 1.6f * rain)); grade.postExposure.Override(compensation); grade.saturation.Override(Mathf.Lerp(-6, -1, Night) - 4 * rain);
+#else
+            Air(top, mid, low, Mathf.Lerp(a.haze, b.haze, k) / (1 + 1.6f * rain), Mathf.Lerp(a.cloud, b.cloud, k) * (1 - .4f * rain));
+#endif
             float glow = Smooth(.35f, .8f, Night); Street = Sky + new Color(2.6f, 1.25f, .42f) * glow; Lamps(glow > .02f);
             Shader.SetGlobalVector(NightId, new Vector4(Night, minute / 60, soft.x, soft.y)); Shader.SetGlobalVector(SkyId, new Vector4(Sky.r, Sky.g, Sky.b, 0) * .30f); BusLight.Mark();
         }
@@ -142,7 +159,7 @@ namespace DS
         // One mesh of streaks that the shader wraps round the camera.
         void Rain()
         {
-            var sh = Resources.Load<Shader>("Set/StreetRain"); if (sh == null) return; const int n = 12000; var v = new Vector3[n * 4]; var u = new Vector2[n * 4]; var c = new Color[n * 4]; var t = new int[n * 6]; var r = new System.Random(5); float F() => (float)r.NextDouble();
+            var sh = Res.Load<Shader>("Set/StreetRain"); if (sh == null) return; const int n = 12000; var v = new Vector3[n * 4]; var u = new Vector2[n * 4]; var c = new Color[n * 4]; var t = new int[n * 6]; var r = new System.Random(5); float F() => (float)r.NextDouble();
             for (int i = 0; i < n; i++) { var p = new Vector3(F(), F(), F()); var k = new Color(F(), F(), F(), (i + .5f) / n); for (int j = 0; j < 4; j++) { v[i * 4 + j] = p; c[i * 4 + j] = k; u[i * 4 + j] = new Vector2(j == 1 || j == 2 ? 1 : -1, j > 1 ? 1 : -1); } int q = i * 4, w = i * 6; t[w] = q; t[w + 1] = q + 1; t[w + 2] = q + 2; t[w + 3] = q; t[w + 4] = q + 2; t[w + 5] = q + 3; }
             var m = new Mesh { name = "rain", hideFlags = HideFlags.DontSave, indexFormat = IndexFormat.UInt32, vertices = v, uv = u, colors = c, triangles = t, bounds = new Bounds(Vector3.zero, Vector3.one * 60) }; var g = Child("rain"); g.AddComponent<MeshFilter>().sharedMesh = m; fall = g.AddComponent<MeshRenderer>(); fallMat = new Material(sh) { hideFlags = HideFlags.DontSave }; fall.sharedMaterial = fallMat; fall.shadowCastingMode = ShadowCastingMode.Off; fall.motionVectorGenerationMode = MotionVectorGenerationMode.ForceNoMotion; fall.enabled = false;
         }

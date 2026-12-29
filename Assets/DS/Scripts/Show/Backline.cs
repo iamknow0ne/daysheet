@@ -12,7 +12,7 @@ namespace DS
 
         void Awake() { It = this; marks.Clear(); }
         void OnDestroy() { if (It == this) It = null; }
-        public static GameObject Prefab(string n) => Resources.Load<GameObject>("Show/Gear/" + n);
+        public static GameObject Prefab(string n) => Res.Load<GameObject>("Show/Gear/" + n);
         GameObject Put(string n, Transform under, float x, float z, float turn, float y = 0) { var p = Prefab(n); if (p == null) return new GameObject(n); var o = Instantiate(p, under); o.name = n; o.transform.SetPositionAndRotation(new Vector3(Front.x + x, Front.y + y, Front.z + z), Quaternion.Euler(0, turn, 0)); return o; }
         GameObject Group(string n) { var g = new GameObject(n); g.transform.SetParent(transform, false); return g; }
 

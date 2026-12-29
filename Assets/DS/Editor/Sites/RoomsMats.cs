@@ -14,7 +14,7 @@ namespace DS.Ed
         [Serializable] class Row { public string name, tex, alpha; public float[] size, tint, smooth, emit; public float metal, opacity, bump = 1; public bool emit_tex, dbl; }
         [Serializable] class Table { public Row[] mats; }
         public const string Art = "Assets/DS/Art/Sites/Rooms"; static readonly Dictionary<string, Material> made = new Dictionary<string, Material>(); static readonly Dictionary<string, Row> rows = new Dictionary<string, Row>();
-        static readonly string[] Places = { Art + "/Tex/", Art + "/Cards/4k/", "Assets/DS/Art/Set/StreetTex/", VenueMats.Art + "/Tex/", VenueMats.Art + "/Prop/", VenueMats.Art + "/Cards/", VenueMats.Art + "/Tex/4k/" };
+        static readonly string[] Places = { Art + "/Tex/", Art + "/Prop/", Art + "/Cards/4k/", "Assets/DS/Art/Set/StreetTex/", VenueMats.Art + "/Tex/", VenueMats.Art + "/Prop/", VenueMats.Art + "/Cards/", VenueMats.Art + "/Tex/4k/" };
 
         public static void Begin()
         {
@@ -44,6 +44,11 @@ namespace DS.Ed
             if (r.alpha == "clip") { m.SetFloat("_AlphaCutoffEnable", 1); m.SetFloat("_AlphaCutoff", .42f); if (r.name.StartsWith("ph_")) Both(m); }
             if (r.alpha == "glass" || r.alpha == "fade") { m.SetFloat("_SurfaceType", 1); m.SetFloat("_BlendMode", 0); m.SetFloat("_EnableBlendModePreserveSpecularLighting", r.alpha == "glass" ? 1 : 0); m.SetFloat("_TransparentZWrite", 0); m.SetFloat("_EnableFogOnTransparent", 1); m.SetFloat("_TransparentCullMode", 2); }
             if (r.dbl) Both(m);
+            if (r.emit != null && r.emit.Length == 3)       // a screen: the picture shines by itself
+            {
+                m.SetFloat("_UseEmissiveIntensity", 0); m.SetColor("_EmissiveColorLDR", Color.white); m.SetFloat("_AlbedoAffectEmissive", 0); m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
+                if (r.emit_tex) m.SetTexture("_EmissiveColorMap", Tex(r.tex, "_d")); m.SetColor("_EmissiveColor", new Color(r.emit[0], r.emit[1], r.emit[2]) * (r.emit_tex ? 45 : 900));
+            }
         }
         static void Both(Material m) { m.SetFloat("_DoubleSidedEnable", 1); m.SetFloat("_DoubleSidedNormalMode", 1); m.doubleSidedGI = true; }
         static void Lamp(Material m, string[] p)

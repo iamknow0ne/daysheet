@@ -1,0 +1,39 @@
+{
+ "id": "munich_hotel",
+ "venue": "a hotel near a station",
+ "city": "Munich",
+ "country": "Germany",
+ "hotel": true,
+ "building": [
+  {
+   "r": [
+    -10,
+    18,
+    2,
+    16
+   ],
+   "h": 20
+  },
+  {
+   "r": [
+    -30,
+    -19.5,
+    5,
+    13.5
+   ],
+   "h": 4.2
+  }
+ ],
+ "yard": [
+  18,
+  34,
+  0,
+  16
+ ],
+ "floor": 0,
+ "style": "de",
+ "rooms": "ground floor: a narrow lobby with a rack of excursion leaflets, a breakfast room with a pretzel tree, vending machine, laundry room with two machines and a queue; first floor: corridor and nine rooms (yours looks on the platforms)",
+ "look": "business hotel of 1987: walnut veneer, brass strips, beige marble, orange lamps, a trouser press in every room",
+ "street": "behind the main station: rails and overhead wires, a big clock, kebab shops, taxis, a church with an onion tower; it is Good Friday and everything is shut",
+ "note_grounds": "one plan for all hotels, 28 x 14 m, moved to building[0]; building[1] is the bistro next door. Built by grounds_hotel_in.py (inside) and grounds_hotel.py (outside)"
+}

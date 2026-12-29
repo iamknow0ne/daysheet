@@ -256,30 +256,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 415815190434668886}
     m_Modifications:
-    - target: {fileID: 1271217669631644507, guid: b005fd4efbd344c87ad5f37474b8d748, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 1339608655062897912, guid: b005fd4efbd344c87ad5f37474b8d748, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 1885248340255393956, guid: b005fd4efbd344c87ad5f37474b8d748, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 2071617084494324189, guid: b005fd4efbd344c87ad5f37474b8d748, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 2296325918721430814, guid: b005fd4efbd344c87ad5f37474b8d748, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 2740411182019926255, guid: b005fd4efbd344c87ad5f37474b8d748, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
     - target: {fileID: 4666998896456094611, guid: b005fd4efbd344c87ad5f37474b8d748, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -320,41 +296,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5322257831429716722, guid: b005fd4efbd344c87ad5f37474b8d748, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 6156415378050859090, guid: b005fd4efbd344c87ad5f37474b8d748, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 6949077705036424072, guid: b005fd4efbd344c87ad5f37474b8d748, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
     - target: {fileID: 7391641321777397716, guid: b005fd4efbd344c87ad5f37474b8d748, type: 3}
       propertyPath: m_Name
       value: ghent
-      objectReference: {fileID: 0}
-    - target: {fileID: 7781613667272144299, guid: b005fd4efbd344c87ad5f37474b8d748, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 7838550008588127269, guid: b005fd4efbd344c87ad5f37474b8d748, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 7855853057691975222, guid: b005fd4efbd344c87ad5f37474b8d748, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 9017137757934241561, guid: b005fd4efbd344c87ad5f37474b8d748, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 9205229015867477360, guid: b005fd4efbd344c87ad5f37474b8d748, type: 3}
-      propertyPath: m_Layer
-      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 6579121498218698644, guid: b005fd4efbd344c87ad5f37474b8d748, type: 3}

@@ -17,7 +17,7 @@ namespace DS.Cast
             string k = clip == "phone" || clip == "sitphone" || clip == "lieph" || clip == "call" || clip == "film" ? "phone" : clip == "hold" || clip == "drink" ? h.who.act == "coffee" ? "cup" : "can" : clip == "smoke" ? "cigarette" : clip == "sing" || clip == "scream" ? "mic" : clip == "drums" ? "sticks" : clip == "guitar" || clip == "bass" ? clip : "";
             if (k == now) return; now = k; if (cur) cur.SetActive(false); cur = null; if (k == "" || inst && (k == "guitar" || k == "bass")) { if (inst) inst.gameObject.SetActive(k != ""); return; } if (!made.TryGetValue(k, out cur) || !cur) made[k] = cur = (k == "guitar" || k == "bass" ? Real(k) : null) ?? Build(k); cur.SetActive(true); if (k == "sticks") Drums();
         }
-        static Material M(Color c, float s, float m = 0, float e = 0) { var x = new Material(Shader.Find("HDRP/Lit")) { hideFlags = HideFlags.DontSave }; x.SetColor("_BaseColor", c); x.SetFloat("_Smoothness", s); x.SetFloat("_Metallic", m); if (e > 0) { x.SetColor("_EmissiveColor", new Color(.75f, .85f, 1) * e); } return x; }
+        static Material M(Color c, float s, float m = 0, float e = 0) { var x = new Material(Res.Lit) { hideFlags = HideFlags.DontSave }; x.SetColor("_BaseColor", c); x.SetFloat("_Smoothness", s); x.SetFloat("_Metallic", m); if (e > 0) { x.SetColor("_EmissiveColor", new Color(.75f, .85f, 1) * e); } return x; }
         GameObject Build(string k)
         {
             if (!dark) { dark = M(new Color(.02f, .02f, .022f), .6f); metal = M(new Color(.30f, .30f, .31f), .45f, .3f); paper = M(new Color(.52f, .50f, .46f), .15f); wood = M(new Color(.32f, .17f, .07f), .45f); glow = M(new Color(.1f, .1f, .12f), .8f, 0, 60); }
@@ -43,7 +43,7 @@ namespace DS.Cast
         // a real guitar from Show: neck along y, face along z, HandR at the bridge. It hangs from the chest, neck to the player's left and up.
         GameObject Real(string k)
         {
-            string id = k == "bass" ? "Bass5" : h.who.role == Role.LeadGuitar ? "Guitar8" : "Guitar7"; var pre = Resources.Load<GameObject>("Show/Gear/" + id); if (!pre) return null; var g = Object.Instantiate(pre, h.puppet.bone[Rig.Upper]); g.name = k; foreach (var c in g.GetComponentsInChildren<Collider>()) Object.Destroy(c); foreach (var t in g.GetComponentsInChildren<Transform>()) t.gameObject.layer = Layer.Actor;
+            string id = k == "bass" ? "Bass5" : h.who.role == Role.LeadGuitar ? "Guitar8" : "Guitar7"; var pre = Res.Load<GameObject>("Show/Gear/" + id); if (!pre) return null; var g = Object.Instantiate(pre, h.puppet.bone[Rig.Upper]); g.name = k; foreach (var c in g.GetComponentsInChildren<Collider>()) Object.Destroy(c); foreach (var t in g.GetComponentsInChildren<Transform>()) t.gameObject.layer = Layer.Actor;
             float s = h.puppet.shape != null ? h.puppet.shape.legs / .85f : 1, a = (k == "bass" ? 24 : 28) * Mathf.Deg2Rad; g.transform.localRotation = Quaternion.LookRotation(new Vector3(0, .10f, 1).normalized, new Vector3(-Mathf.Cos(a), Mathf.Sin(a), 0)); g.transform.localPosition = new Vector3(.085f, k == "bass" ? -.43f : -.40f, .165f) * s; gl = Find(g.transform, "HandL"); gr = Find(g.transform, "HandR"); return g;
         }
         static Transform Find(Transform t, string n) { if (t.name == n) return t; foreach (Transform c in t) { var d = Find(c, n); if (d) return d; } return null; }

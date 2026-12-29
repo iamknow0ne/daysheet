@@ -1,0 +1,74 @@
+{
+ "id": "dresden",
+ "venue": "Club Puschkin",
+ "city": "Dresden",
+ "cap": 400,
+ "country": "Germany",
+ "building": [
+  {
+   "r": [
+    -6,
+    8,
+    16,
+    42
+   ],
+   "h": 6.4
+  },
+  {
+   "r": [
+    8,
+    16,
+    30,
+    42
+   ],
+   "h": 4
+  }
+ ],
+ "yard": [
+  -12,
+  20,
+  0,
+  16
+ ],
+ "doors": {
+  "public": [
+   1,
+   16,
+   "-z"
+  ],
+  "load": [
+   -6,
+   36,
+   "-x"
+  ],
+  "backstage": [
+   12,
+   30,
+   "-z"
+  ]
+ },
+ "lane": [
+  -10,
+  -6,
+  16,
+  42
+ ],
+ "hall": {
+  "r": [
+   -5.6,
+   7.6,
+   20,
+   42
+  ],
+  "h": 5.4
+ },
+ "stage": {
+  "w": 8.4,
+  "d": 5.6,
+  "h": 0.8
+ },
+ "floor": 0,
+ "rooms": "a former garage for delivery vans in a back courtyard: foyer and bar where the workshop pit was (glass over the pit, lit from below), hall with roof lights; backstage in the lean-to: one long dressing room with bunk beds nobody sleeps in, a second one behind a curtain, a shower with a window to the yard; no kitchen, catering is money in an envelope, so resto is the front of the bar with four tables",
+ "look": "a warm red-black den with a plaster bust of a poet on every shelf, all of them wearing something (headphones, a wig, sunglasses); chessboards painted on the tables; velvet curtain made of old theatre stock",
+ "street": "the graffiti side of the river: a courtyard you reach through a painted passage, drainpipes on the wall that end in funnels and play a tune when it rains, late 19th-century tenements, bicycles, a lime tree, domes far away over the roofs"
+}

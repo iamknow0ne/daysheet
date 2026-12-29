@@ -30,10 +30,12 @@ namespace DS
         public void Put(Spot s) { if (s == null) return; var c = Pilot.It.GetComponent<CharacterController>(); c.enabled = false; Pilot.It.transform.position = s.transform.position + Vector3.up * .03f; Pilot.It.yaw = s.transform.eulerAngles.y; Pilot.It.pitch = 0; c.enabled = true; place = null; }
         void Drop(string id)
         {
-            var s = Spot.All.Where(x => x.place == id && x.user == null && x.pose != "lie").OrderBy(x => Crowded(x) ? 1 : 0).ThenBy(x => x.pose == "stand" ? 0 : 1).FirstOrDefault() ?? Spot.All.FirstOrDefault(x => x.place == "street"); if (s == null) return; var c = Pilot.It.GetComponent<CharacterController>(); var at = s.transform.position;
+            var s = Spot.All.Where(x => x.place == id && x.user == null && x.pose != "lie").OrderBy(x => Crowded(x) ? 1 : 0).ThenBy(x => x.pose == "stand" ? 0 : 1).FirstOrDefault() ?? Spot.All.Where(x => x.place == id && x.pose != "lie").OrderBy(x => x.pose == "stand" ? 0 : 1).FirstOrDefault() ?? Spot.All.FirstOrDefault(x => x.place == "street"); var c = Pilot.It.GetComponent<CharacterController>();      /* no free place left: then between the others */
+            if (s == null) { c.enabled = false; Pilot.It.transform.position = Aisle; c.enabled = true; place = null; Ev.Fade?.Invoke(0); return; } var at = s.transform.position;
             if (UnityEngine.AI.NavMesh.SamplePosition(at, out var h, 1.2f, -1)) at = h.position; c.enabled = false; Pilot.It.transform.position = at + Vector3.up * .03f; Pilot.It.yaw = s.transform.eulerAngles.y; c.enabled = true; place = null; Ev.Fade?.Invoke(0);
         }
 
+        static readonly Vector3 Aisle = new Vector3(-19.4f, .33f, -3.4f);       // downstairs in the bus: there is always the bus
         static bool Crowded(Spot s) => Lives.It.bodies.Values.Any(a => a.isActiveAndEnabled && (a.transform.position - s.transform.position).sqrMagnitude < .6f);
 
         void Bodies()
@@ -73,7 +75,7 @@ namespace DS
         // The night: the bus pulls out, with you in it, one way or the other.
         void Off(bool fetched)
         {
-            string to = Sites.For(Tour.road); if (!fetched && Aboard) { Turn(to, null, Asleep ? null : Say.T("The bus is moving.", "Le bus roule.")); return; } if (Doings.Now != null) Doings.Stop(); if (Pilot.It.seat != null) Pilot.It.Rise();
+            string to = Sites.For(Tour.road); if (!fetched && Aboard) { Turn(to, null, Asleep ? null : Say.T("The bus is moving.", "Le bus roule.")); return; } Jobs.Now?.Cancel(); if (Doings.Now != null) Doings.Stop(); if (Pilot.It.seat != null) Pilot.It.Rise();
             Turn(to, "bus_front", Say.T("Somebody came to get you. The whole bus had been waiting.", "Quelqu'un est venu te chercher. Tout le bus attendait."));
         }
         static bool Asleep => Doings.Now != null && Doings.Now.id == "sleep";
@@ -98,8 +100,8 @@ namespace DS
 
         void Update()
         {
-            if (Tour.world == null || Tour.paused) return; if (Keys.wait.WasPressedThisFrame() && Doings.Now == null && !Pilot.locked) Waiting(!waiting); if (waiting && Keys.move.ReadValue<Vector2>().sqrMagnitude > .3f) Waiting(false);
-            if (Time.time < look) return; look = Time.time + .25f; Where();
+            if (Tour.world == null || Tour.paused) return; if (Keys.wait.WasPressedThisFrame() && Doings.Now == null && !Pilot.locked) Waiting(!waiting); if (waiting && Keys.Move.sqrMagnitude > .3f) Waiting(false);
+            if (Time.time < look) return; look = Time.time + .25f; if (Pilot.It.transform.position.y < -25) { Debug.LogWarning("fell out of the world at " + place); Drop(Me.place ?? "bus_front"); } Where();
         }
 
         void Where()

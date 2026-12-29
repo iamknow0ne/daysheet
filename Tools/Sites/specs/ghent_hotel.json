@@ -1,0 +1,39 @@
+{
+ "id": "ghent_hotel",
+ "venue": "day rooms by the canal",
+ "city": "Ghent",
+ "country": "Belgium",
+ "hotel": true,
+ "building": [
+  {
+   "r": [
+    -10,
+    18,
+    3,
+    17
+   ],
+   "h": 11
+  },
+  {
+   "r": [
+    -30,
+    -19.5,
+    5,
+    13.5
+   ],
+   "h": 4.2
+  }
+ ],
+ "yard": [
+  -30,
+  36,
+  -34,
+  -8
+ ],
+ "floor": 0,
+ "style": "be",
+ "rooms": "a small house by the canal with step gables: lobby that is also a living room with a piano, a breakfast room, two day rooms, a laundry under the stairs; a chip stand outside is the bistro",
+ "look": "dark wood, blue and white tiles, lace, books, a landlady who calls everyone schat",
+ "street": "across the road the canal with the swan (it remembers you), step-gabled houses mirrored in it, a stone bridge, boats, bicycles, a castle tower behind, benches in the sun",
+ "note_grounds": "one plan for all hotels, 28 x 14 m, moved to building[0]; building[1] is the bistro next door. Built by grounds_hotel_in.py (inside) and grounds_hotel.py (outside)"
+}

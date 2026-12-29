@@ -18,6 +18,11 @@ namespace DS
         public void Play(Song s, float t)
         {
             song = s; stems = s.stems != null; from = t; start = AudioSettings.dspTime + .3; fade = fadeTo = 1;
+#if !DS_HDRP
+            // a page unpacks a song when it is asked for it: the clock runs, and the sound joins in where the song has got to
+            for (int i = 0; i <= N; i++) src[i].Stop(); src[N].clip = s.mix; late = s.mix != null; if (late && s.mix.loadState != AudioDataLoadState.Loaded) s.mix.LoadAudioData(); return;
+#pragma warning disable 162
+#endif
             for (int i = 0; i <= N; i++) { src[i].Stop(); src[i].clip = i < N ? (stems ? s.stems[i] : null) : s.mix; if (src[i].clip == null) continue; src[i].time = t; src[i].pitch = 1; src[i].PlayScheduled(start); }
         }
         public float Clock => (float)(AudioSettings.dspTime - start) + from;
@@ -25,8 +30,12 @@ namespace DS
         public void Pause(bool on) { if (paused == on) return; paused = on; foreach (var a in src) if (on) a.Pause(); else a.UnPause(); if (on) held = AudioSettings.dspTime; else start += AudioSettings.dspTime - held; }
         double held;
 
+        bool late;
         void LateUpdate()
         {
+#if !DS_HDRP
+            if (late && song != null && song.mix.loadState == AudioDataLoadState.Loaded && Clock >= 0) { late = false; if (Clock < song.mix.length - .1f) { src[N].time = Clock; src[N].Play(); } }
+#endif
             if (song == null) return; if (ear_ == null) { var l = Camera.main; if (l == null) return; ear_ = l.transform; }
             float dt = Time.deltaTime; fade = Mathf.MoveTowards(fade, fadeTo, dt * fadeRate); if (fade <= 0 && src[N].isPlaying) { foreach (var a in src) a.Stop(); return; }
             var where = Sounds.Where; bool ear = ears && stems, stage = where == Room.Stage, hall = where == Room.Hall; bool one = !ear && !(stems && (hall || stage)); float quiet = Gig.phase == Phase.House || Gig.phase == Phase.Change || Gig.phase == Phase.After ? .3f : Gig.phase == Phase.Soundcheck ? .8f : 1;

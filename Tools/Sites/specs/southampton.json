@@ -1,0 +1,59 @@
+{
+ "id": "southampton",
+ "venue": "The Loft",
+ "city": "Southampton",
+ "cap": 250,
+ "country": "United Kingdom",
+ "building": [
+  {
+   "r": [
+    -7,
+    8,
+    2,
+    30
+   ],
+   "h": 11
+  }
+ ],
+ "yard": [
+  8,
+  22,
+  0,
+  26
+ ],
+ "doors": {
+  "public": [
+   4,
+   2,
+   "-z"
+  ],
+  "load": [
+   8,
+   10,
+   "+x"
+  ],
+  "backstage": [
+   8,
+   20,
+   "+x"
+  ]
+ },
+ "hall": {
+  "r": [
+   -6.6,
+   7.6,
+   6,
+   30
+  ],
+  "h": 4.6
+ },
+ "stage": {
+  "w": 8.2,
+  "d": 5.6,
+  "h": 0.6
+ },
+ "floor": 4.2,
+ "rooms": "upstairs over a pub: the hall is on the first floor under the roof trusses (floor +4.2), the audience climbs a stair with a carpet that has given up; load-in is an outside iron stair and a hoist that has been broken since 2011 with a sign on it; the pub on the ground floor is resto and bar, with a carpet, a dartboard, a fruit machine (invented) and a kitchen that does chips; backstage is the old landlord's flat: a kitchenette with a kettle, a sofa, one shower with an electric box that hums",
+ "look": "black-painted loft, low beams with foam round them and the names of everybody who hit their head, fairy lights, red carpet, tea",
+ "street": "a port street in the rain: a red brick pub with hanging baskets, a medieval town wall, terraced houses, seagulls, the superstructure of an enormous ship standing at the end of the road like a building"
+}

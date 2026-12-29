@@ -19,20 +19,36 @@ namespace DS.Ed
         [Serializable] class Looks { public Look[] looks; }
 
         // Three calls with a frame between them, because the renderer only notices then what has gone: Open("lille")   Run("lille")   Shut()
+        // Hide() comes first, in a call of its own: a frame has to pass before anything new is put up, or the renderer keeps what was there.
+        public static string Hide()
+        {
+            Clear(); foreach (var g in SceneManager.GetActiveScene().GetRootGameObjects()) if (g.activeSelf && (g.name == "Street" || g.name == "Venue" || g.name == "Greybox" || g.name == "site_open" || g.GetComponent<Site>() != null)) g.SetActive(false);
+            Wake(); return "hidden; still awake: " + string.Join(", ", SceneManager.GetActiveScene().GetRootGameObjects().Where(g => g.activeSelf).Select(g => g.name + " " + g.GetComponentsInChildren<MeshRenderer>().Length)) + "; renderers in all: " + UnityEngine.Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None).Length;
+        }
         public static string Open(string id, bool street = true)
         {
-            Shut(); foreach (var g in SceneManager.GetActiveScene().GetRootGameObjects()) if (g.activeSelf && (g.name == "Street" || g.name == "Venue" || g.name == "Greybox" || g.GetComponent<Site>() != null)) g.SetActive(false);
             new GameObject("rooms_sky").AddComponent<Daylight>(); int n = 0;
             foreach (var p in street ? new[] { RoomsMats.Art + "/" + id + ".prefab", "Assets/DS/Art/Sites/Grounds/" + id + ".prefab" } : new[] { RoomsMats.Art + "/" + id + ".prefab" }) { var a = AssetDatabase.LoadAssetAtPath<GameObject>(p); if (a == null) continue; var o = UnityEngine.Object.Instantiate(a); o.name = n++ == 0 ? "rooms_open" : "rooms_street"; }
-            if (n < 2) { RoomsMats.Begin(); var q = GameObject.CreatePrimitive(PrimitiveType.Cube); q.name = "rooms_ground"; q.transform.position = new Vector3(0, -.36f, 20); q.transform.localScale = new Vector3(140, .4f, 120); q.GetComponent<Renderer>().sharedMaterial = RoomsMats.Get("asphalt_in"); q.GetComponent<Renderer>().renderingLayerMask = Daylight.Outside; q.layer = Layer.Ground; }
-            var eyes = new GameObject("rooms_eyes"); var v = eyes.AddComponent<Volume>(); v.isGlobal = true; v.priority = 99; v.sharedProfile = ScriptableObject.CreateInstance<VolumeProfile>(); v.sharedProfile.Add<Exposure>().adaptationMode.Override(AdaptationMode.Fixed); return "open " + id;
+            if (n < 2)      // no street yet: plain ground, with a hole where a house has a cellar
+            {
+                RoomsMats.Begin(); var m = RoomsMats.Get("asphalt_in"); var site = Root == null ? null : Root.GetComponent<Site>(); var deep = site == null ? new List<Bounds>() : site.indoor.Where(b => b.min.y < -1).ToList();
+                var xs = deep.SelectMany(b => new[] { b.min.x, b.max.x }).Concat(new[] { -70f, 70f }).Distinct().OrderBy(v => v).ToArray(); var zs = deep.SelectMany(b => new[] { b.min.z, b.max.z }).Concat(new[] { -40f, 80f }).Distinct().OrderBy(v => v).ToArray();
+                for (int i = 0; i + 1 < xs.Length; i++) for (int k = 0; k + 1 < zs.Length; k++)
+                { var r = new Vector4(xs[i], xs[i + 1], zs[k], zs[k + 1]); if (deep.Any(b => b.Contains(new Vector3((r.x + r.y) / 2, b.center.y, (r.z + r.w) / 2)))) continue; var q = GameObject.CreatePrimitive(PrimitiveType.Cube); q.name = "rooms_ground"; q.transform.position = new Vector3((r.x + r.y) / 2, -.26f, (r.z + r.w) / 2); q.transform.localScale = new Vector3(r.y - r.x, .2f, r.w - r.z); q.GetComponent<Renderer>().sharedMaterial = m; q.GetComponent<Renderer>().renderingLayerMask = Daylight.Outside; q.layer = Layer.Ground; }
+            }
+            var eyes = new GameObject("rooms_eyes"); var v = eyes.AddComponent<Volume>(); v.isGlobal = true; v.priority = 99; v.sharedProfile = ScriptableObject.CreateInstance<VolumeProfile>(); v.sharedProfile.Add<Exposure>().adaptationMode.Override(AdaptationMode.Fixed); Wake(); return "open " + id;
         }
         static readonly Dictionary<Material, Color> was = new Dictionary<Material, Color>();
         public static string Shut()
         {
-            foreach (var m in was) if (m.Key != null) m.Key.SetColor("_EmissiveColor", m.Value); was.Clear();
-            foreach (var g in SceneManager.GetActiveScene().GetRootGameObjects()) if (g.name.StartsWith("rooms_")) UnityEngine.Object.DestroyImmediate(g); else if (g.name == "Street" || g.name == "Venue") g.SetActive(true); return "shut";
+            Clear(); foreach (var g in SceneManager.GetActiveScene().GetRootGameObjects()) if (g.name == "Street" || g.name == "Venue") g.SetActive(true); Wake(); return "shut";
         }
+        public static string Clear()
+        {
+            foreach (var m in was) if (m.Key != null) m.Key.SetColor("_EmissiveColor", m.Value); was.Clear();
+            foreach (var g in SceneManager.GetActiveScene().GetRootGameObjects()) if (g.name.StartsWith("rooms_")) UnityEngine.Object.DestroyImmediate(g); Wake(); return "clear";
+        }
+        static void Wake() { EditorApplication.QueuePlayerLoopUpdate(); SceneView.RepaintAll(); }
         static GameObject Root => GameObject.Find("/rooms_open");
 
         // Takes the pictures that Blender asked for in Captures/rooms/<id>_looks.json: u_<id>_0.jpg and so on.

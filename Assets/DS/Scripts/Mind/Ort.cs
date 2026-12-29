@@ -10,7 +10,11 @@ namespace DS.Brain
     public sealed class Ort : IDisposable
     {
         const CallingConvention C = CallingConvention.Cdecl;
+#if UNITY_WEBGL && !UNITY_EDITOR
+        static IntPtr OrtGetApiBase() => IntPtr.Zero;
+#else
         [DllImport("onnxruntime", CallingConvention = C)] static extern IntPtr OrtGetApiBase();
+#endif
         [UnmanagedFunctionPointer(C)] delegate IntPtr GetApi(uint version);
         [UnmanagedFunctionPointer(C)] delegate IntPtr Message(IntPtr status);
         [UnmanagedFunctionPointer(C)] delegate IntPtr NewEnv(int level, byte[] name, out IntPtr env);

@@ -13,7 +13,11 @@ namespace DS
         protected override void Open()
         {
             tasks.Add(K("Guitars on their stands", "Les guitares sur les stands", 3.6f, .9f, 3.5f, 2.2f, "latch")); tasks.Add(K("Plug the rack in", "Brancher le rack", 3.75f, .35f, 4.5f, 2.6f, "jack_in")); tasks.Add(K("Battery in your pack, pack on", "Pile neuve dans le boîtier, boîtier sur toi", 3.75f, .8f, 4.3f, 2, "switch")); tasks.Add(K("Tape the set list down", "Scotcher la setlist", -.22f, .02f, .55f, 2.2f, "gaffer")); tasks.Add(K("Check the tuning", "Vérifier l'accordage", 3.62f, 1.4f, 3.55f, 2.4f, "shot_dry")); tasks.Add(K("Water and towel by the riser", "L'eau et la serviette au pied du prat", 1.25f, .2f, 2.75f, 1.6f, "bottles"));
-            Gig.held = true; Gig.It?.Go(Phase.Change); Gig.It?.Play("tape", 0, true); if (Sounds.Where != Room.Stage) Ev.Entered?.Invoke("stage"); var g = new GameObject("torch"); g.transform.SetParent(set); torch = g.AddComponent<Light>(); torch.type = LightType.Spot; torch.spotAngle = 34; torch.innerSpotAngle = 12; torch.range = 9; torch.color = new Color(1, .95f, .85f); g.AddComponent<UnityEngine.Rendering.HighDefinition.HDAdditionalLightData>(); torch.lightUnit = UnityEngine.Rendering.LightUnit.Candela; torch.intensity = 260; yaw = 270; pitch = 14; cam.fieldOfView = 68; Speak(Role.TourManager, "Twenty-five minutes. Clear the deck if you're not working.", "Vingt-cinq minutes. On dégage le plateau si on bosse pas.", 3); Tip("Your list is short. Walk, point the torch, hold E", "Ta liste est courte. Marche, éclaire, maintiens E");
+            Gig.held = true; Gig.It?.Go(Phase.Change); Gig.It?.Play("tape", 0, true); if (Sounds.Where != Room.Stage) Ev.Entered?.Invoke("stage"); var g = new GameObject("torch"); g.transform.SetParent(set); torch = g.AddComponent<Light>(); torch.type = LightType.Spot; torch.spotAngle = 34; torch.innerSpotAngle = 12; torch.range = 9; torch.color = new Color(1, .95f, .85f); 
+#if DS_HDRP
+            g.AddComponent<UnityEngine.Rendering.HighDefinition.HDAdditionalLightData>();
+#endif
+            torch.lightUnit = UnityEngine.Rendering.LightUnit.Candela; torch.intensity = 260; yaw = 270; pitch = 14; cam.fieldOfView = 68; Speak(Role.TourManager, "Twenty-five minutes. Clear the deck if you're not working.", "Vingt-cinq minutes. On dégage le plateau si on bosse pas.", 3); Tip("Your list is short. Walk, point the torch, hold E", "Ta liste est courte. Marche, éclaire, maintiens E");
         }
         protected override void Step(float dt)
         {

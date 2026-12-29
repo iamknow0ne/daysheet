@@ -1,0 +1,17 @@
+Library/
+Temp/
+Logs/
+obj/
+Build/
+Site/
+UserSettings/
+Captures/
+*.csproj
+*.slnx
+Tools/.venv/
+__pycache__/
+# made again by Tools/port.py from the main project
+Assets/Source/
+Assets/Source.meta
+Assets/Made/
+Assets/Made.meta

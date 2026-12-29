@@ -12,9 +12,9 @@ namespace DS
             Jobs.All["changeover"] = Job.New<ChangeoverJob>; Jobs.All["merch"] = Job.New<MerchJob>; Jobs.All["shower"] = Job.New<ShowerJob>; Jobs.All["coffee"] = Job.New<CoffeeJob>; Jobs.All["warmup"] = Job.New<WarmupJob>;
         }
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-        static void Go()
+        public static void Go()
         {
-            var n = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name; if (n != "Game" && n != "ShowTest") return;
+            if (Res.held) return; var n = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name; if (n != "Game" && n != "ShowTest") return;
             Site.Changed -= Again; Site.Changed += Again; Build();
         }
         static GameObject show;

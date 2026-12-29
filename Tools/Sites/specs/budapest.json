@@ -1,0 +1,86 @@
+{
+ "id": "budapest",
+ "venue": "Instant-Fogas komplexum",
+ "city": "Budapest",
+ "cap": 700,
+ "country": "Hungary",
+ "building": [
+  {
+   "r": [
+    -12,
+    -3,
+    0,
+    40
+   ],
+   "h": 14
+  },
+  {
+   "r": [
+    -3,
+    12,
+    0,
+    9
+   ],
+   "h": 14
+  },
+  {
+   "r": [
+    12,
+    21,
+    0,
+    44
+   ],
+   "h": 14
+  },
+  {
+   "r": [
+    -3,
+    12,
+    28,
+    44
+   ],
+   "h": 9
+  }
+ ],
+ "yard": [
+  -3,
+  12,
+  9,
+  28
+ ],
+ "doors": {
+  "public": [
+   4,
+   0,
+   "-z"
+  ],
+  "load": [
+   12,
+   34,
+   "-x"
+  ],
+  "backstage": [
+   12,
+   20,
+   "-x"
+  ]
+ },
+ "hall": {
+  "r": [
+   -2.7,
+   11.7,
+   24,
+   44
+  ],
+  "h": 6.6
+ },
+ "stage": {
+  "w": 9.4,
+  "d": 6,
+  "h": 1.0
+ },
+ "floor": -1.0,
+ "rooms": "four old tenement houses knocked together around a courtyard under a glass roof; the passage from the street, the courtyard is the foyer and the bar with galleries and iron balconies all round it; the concert hall is at the back, five steps down; dressing rooms are two former flats on the first floor with their old tiled stoves and wallpaper; everybody gets lost at least once, and somebody has painted arrows that are wrong",
+ "look": "a ruin bar: peeling plaster in ten colours, bathtubs as sofas, a rabbit made of car parts hanging in the courtyard, a thousand mismatched lamps, plants, old gym horses, dentist's chairs",
+ "street": "the old inner city: tall dark facades with statues and missing pieces, narrow street with parked cars, steam from a grating, a yellow tram at the end of the street"
+}

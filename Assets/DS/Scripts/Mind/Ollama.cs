@@ -4,7 +4,9 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Net;
 using System.Net.Http;
+using System.Net.Sockets;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -43,7 +45,7 @@ namespace DS.Brain
 
         public void Use(string url, string key) { Own = true; this.key = key; http = new HttpClient { BaseAddress = new Uri(url), Timeout = Timeout.InfiniteTimeSpan }; }
         // Is the server at this address ready to answer?
-        public static Task<bool> Ready(string url) => Task.Run(async () => { try { using var c = new HttpClient { Timeout = TimeSpan.FromSeconds(1.5) }; using var res = await c.GetAsync(url + "/health").ConfigureAwait(false); return res.IsSuccessStatusCode; } catch (Exception) { return false; } });
+        public static Task<bool> Ready(string url) => Task.Run(() => Door.Get(url, "/health", 1500, out _) == 200);
 
         // The same request for our own server. Talk keeps the first seat, so the character stays in memory while the safety check uses the second.
         internal static string Translate(string body)
@@ -69,21 +71,25 @@ namespace DS.Brain
             var r = new Answer(); var sb = new StringBuilder(); var clock = Stopwatch.StartNew();
             using var stop = CancellationTokenSource.CreateLinkedTokenSource(ct, life.Token);
             stop.CancelAfter(Math.Min(firstMs, totalMs));                       // first deadline: something must arrive
+            HttpResponseMessage res = null; bool later = false; End Over() => ct.IsCancellationRequested || life.IsCancellationRequested ? End.Cancelled : End.Timeout;
+            if (!Door.Open(http.BaseAddress, 400)) { r.end = End.Offline; r.why = "nobody at " + http.BaseAddress; r.totalMs = (int)clock.ElapsedMilliseconds; return r; }
             try
             {
-                using var req = new HttpRequestMessage(HttpMethod.Post, Own ? "/v1/chat/completions" : "/api/chat") { Content = new StringContent(Own ? Translate(body) : body, Encoding.UTF8, "application/json") }; if (Own) req.Headers.TryAddWithoutValidation("Authorization", "Bearer " + key); req.Headers.ConnectionClose = true;      // its own connection: a stream dropped half way must not be handed to the next request
-                using var res = await Or(http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, stop.Token), stop.Token).ConfigureAwait(false);
+                var req = new HttpRequestMessage(HttpMethod.Post, Own ? "/v1/chat/completions" : "/api/chat") { Content = new StringContent(Own ? Translate(body) : body, Encoding.UTF8, "application/json") }; if (Own) req.Headers.TryAddWithoutValidation("Authorization", "Bearer " + key); req.Headers.ConnectionClose = true;      // its own connection: a stream dropped half way must not be handed to the next request
+                // The order to stop is never given to the request itself: it would answer with an exception on a network thread, and the built app has crashed while writing one down.
+                var send = http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead); if (!await First(send, stop.Token).ConfigureAwait(false)) { later = true; Leave(send, x => x.Dispose()); r.end = Over(); return r; } res = await send.ConfigureAwait(false);
                 if (!res.IsSuccessStatusCode)
                 {
                     r.why = await res.Content.ReadAsStringAsync().ConfigureAwait(false);
                     r.end = (int)res.StatusCode == 404 ? End.NoModel : (int)res.StatusCode == 503 ? End.Busy : End.Broken; return r;
                 }
-                // ReadLineAsync has no token in .NET Standard 2.1: closing the response is what stops it, and what tells Ollama to stop.
-                using var kill = stop.Token.Register(() => Task.Run(() => res.Dispose()));      // not on the thread that gave the order
-                using var lines = new StreamReader(await res.Content.ReadAsStreamAsync().ConfigureAwait(false), Encoding.UTF8);
+                // ReadLineAsync has no token in .NET Standard 2.1. Whoever stops walks away; when the next word comes in, the connection is closed, and that tells the server to stop.
+                var lines = new StreamReader(await res.Content.ReadAsStreamAsync().ConfigureAwait(false), Encoding.UTF8);
                 string l; bool done = false;
-                while (!done && (l = await Or(lines.ReadLineAsync(), stop.Token).ConfigureAwait(false)) != null)
+                while (!done)
                 {
+                    var read = lines.ReadLineAsync(); if (!await First(read, stop.Token).ConfigureAwait(false)) { var mine = res; later = true; Leave(read, _ => mine.Dispose()); r.text = sb.ToString(); r.end = Over(); return r; }
+                    l = await read.ConfigureAwait(false); if (l == null) break;
                     if (l.Length == 0) continue; if (Own) { if (!l.StartsWith("data:", StringComparison.Ordinal)) continue; l = l.Substring(5).Trim(); if (l == "[DONE]") { done = true; continue; } } var o = JObject.Parse(l); var c = Own ? (o["choices"] as JArray)?.FirstOrDefault() : null;
                     if (o["error"] != null) { r.end = End.Broken; r.why = o["error"].ToString(); return r; }
                     var t = Own ? (string)c?["delta"]?["content"] : (string)o["message"]?["content"]; if (Own && o["timings"] is JObject g) { r.cachedTokens = (int?)g["cache_n"] ?? 0; r.promptTokens = r.cachedTokens + ((int?)g["prompt_n"] ?? 0); r.outTokens = (int?)g["predicted_n"] ?? 0; }
@@ -107,29 +113,50 @@ namespace DS.Brain
                 r.text = sb.ToString(); r.why = e.GetType().Name + ": " + e.Message;
                 r.end = ct.IsCancellationRequested || life.IsCancellationRequested ? End.Cancelled : stop.IsCancellationRequested ? End.Timeout : e is HttpRequestException && Cause(e).GetType().Name == "SocketException" ? End.Offline : End.Broken;
             }
-            finally { r.totalMs = (int)clock.ElapsedMilliseconds; }
+            finally { if (!later) res?.Dispose(); r.totalMs = (int)clock.ElapsedMilliseconds; }
             return r;
         }
-        // In the built app a read whose connection was closed may never come back. So nobody waits for it: whichever is first, the answer or the order to stop.
-        static async Task<T> Or<T>(Task<T> work, CancellationToken stop)
+        // True when the work is done, false when the order to stop came first. Nobody waits for work that may never come back, and nothing is thrown.
+        static async Task<bool> First(Task work, CancellationToken stop)
         {
-            var end = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously); using (stop.Register(() => end.TrySetResult(true)))
-                if (await Task.WhenAny(work, end.Task).ConfigureAwait(false) != work) { _ = work.ContinueWith(x => { var e = x.Exception; (x.Status == TaskStatus.RanToCompletion ? x.Result as IDisposable : null)?.Dispose(); }, TaskContinuationOptions.ExecuteSynchronously); throw new OperationCanceledException(); }
-            return await work.ConfigureAwait(false);
+            if (work.IsCompleted) return true; var end = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously); using (stop.Register(() => end.TrySetResult(true))) return await Task.WhenAny(work, end.Task).ConfigureAwait(false) == work;
         }
+        // Work that is still going on when we leave: tidy up after it, whatever becomes of it.
+        static void Leave<T>(Task<T> work, Action<T> tidy) => work.ContinueWith(x => { var e = x.Exception; if (x.Status == TaskStatus.RanToCompletion) tidy(x.Result); }, TaskScheduler.Default);
         static Exception Cause(Exception e) { while (e.InnerException != null) e = e.InnerException; return e; }
 
         // Which models are installed? null when no server answers.
-        public Task<List<string>> Models() => Task.Run(async () =>
+        public Task<List<string>> Models() => Task.Run<List<string>>(() =>
         {
-            try
-            {
-                using var stop = CancellationTokenSource.CreateLinkedTokenSource(life.Token); stop.CancelAfter(1500); using var res = await http.GetAsync("/api/tags", stop.Token).ConfigureAwait(false);
-                var r = new List<string>(); foreach (var m in (JArray)JObject.Parse(await res.Content.ReadAsStringAsync().ConfigureAwait(false))["models"]) r.Add((string)m["name"]); return r;
-            }
+            if (Door.Get(http.BaseAddress.ToString(), "/api/tags", 1500, out var list) != 200) return null;
+            try { var r = new List<string>(); foreach (var m in (JArray)JObject.Parse(list)["models"]) r.Add((string)m["name"]); return r; }
             catch (Exception) { return null; }
         });
         public void Dispose() { life.Cancel(); http.Dispose(); }
+    }
+
+    // Knocks before going in. Asks a server on this machine without a single exception, also when there is none, or one that is still waking up.
+    public static class Door
+    {
+        static Socket Knock(Uri u, int ms)
+        {
+            var s = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp); var e = new SocketAsyncEventArgs { RemoteEndPoint = new IPEndPoint(IPAddress.TryParse(u.Host, out var ip) ? ip : IPAddress.Loopback, u.Port) }; var done = new ManualResetEventSlim(); e.Completed += (_, x) => done.Set();
+            if (s.ConnectAsync(e) && !done.Wait(ms)) { Socket.CancelConnectAsync(e); s.Dispose(); return null; } if (e.SocketError != SocketError.Success) { s.Dispose(); return null; } return s;
+        }
+        public static bool Open(Uri u, int ms) { var s = Knock(u, ms); s?.Dispose(); return s != null; }
+
+        // The number of the answer (200 is good, 0 is none), and what it says.
+        public static int Get(string url, string path, int ms, out string body)
+        {
+            body = null; var u = new Uri(url); var t = Stopwatch.StartNew(); var s = Knock(u, Math.Min(400, ms)); if (s == null) return 0;
+            using (s)
+            {
+                var q = Encoding.ASCII.GetBytes("GET " + path + " HTTP/1.0\r\nHost: " + u.Authority + "\r\nConnection: close\r\n\r\n"); s.Send(q, 0, q.Length, SocketFlags.None, out var err); if (err != SocketError.Success) return 0;
+                var all = new MemoryStream(); var b = new byte[8192]; bool end = false;
+                while (!end) { int left = ms - (int)t.ElapsedMilliseconds; if (left <= 0) return 0; if (!s.Poll(Math.Min(left, 100) * 1000, SelectMode.SelectRead)) continue; int n = s.Receive(b, 0, b.Length, SocketFlags.None, out err); if (err != SocketError.Success) return 0; if (n == 0) end = true; else all.Write(b, 0, n); if (all.Length > 4000000) return 0; }
+                var x = Encoding.UTF8.GetString(all.ToArray()); int cut = x.IndexOf("\r\n\r\n", StringComparison.Ordinal), sp = x.IndexOf(' '); if (cut < 0 || sp < 0 || x.Length < sp + 4 || !int.TryParse(x.Substring(sp + 1, 3), out int code)) return 0; body = x.Substring(cut + 4); return code;
+            }
+        }
     }
 
     // Reads {"say":["..","..."] while it is still being written and gives each line as soon as its closing quote arrives.

@@ -15,7 +15,7 @@ namespace DS.Ed
     public static class RoomsBuild
     {
         [Serializable] class Node { public string n, m, room, col, layer, kind, args; public float[] p, r, s; public bool shadow; }
-        [Serializable] class Lit { public string n, kind, group, room; public float[] p, d, size, colour; public float lumen, kelvin, range, angle, inner; public bool shadow; }
+        [Serializable] class Lit { public string n, kind, group, room; public float[] p, d, size, colour; public float lumen, kelvin, range, angle, inner; public bool shadow, soft; }
         [Serializable] class Pos { public string place, pose, only; public float[] p, look; public float ry; }
         [Serializable] class Vol { public string place, echo; public float[] lo, hi; public float quiet; }
         [Serializable] class Mark { public string n, parent; public float[] p; public float ry; }
@@ -101,6 +101,8 @@ namespace DS.Ed
             u.lightUnit = LightUnit.Candela; u.intensity = l.kind == "spot" ? l.lumen / (2 * Mathf.PI * (1 - Mathf.Cos(Mathf.Min(l.angle, 150) * .5f * Mathf.Deg2Rad))) : l.lumen / (4 * Mathf.PI); h.lightlayersMask = (UnityEngine.Rendering.HighDefinition.RenderingLayerMask)(Daylight.Outside | In); u.shapeRadius = .06f; h.fadeDistance = 45; h.volumetricDimmer = l.shadow ? 1 : .35f;
             u.shadows = l.shadow ? LightShadows.Soft : LightShadows.None;
             if (l.shadow) { h.SetShadowResolutionOverride(true); h.SetShadowResolution(l.kind == "spot" ? 1024 : 512); h.shadowFadeDistance = 30; h.normalBias = .6f; }
+            if (l.soft) { h.affectSpecular = false; u.shapeRadius = .6f; h.volumetricDimmer = 0; }      // what the walls throw back, in the colour of the lamps
+            if (l.group is "hallbar" or "bar" or "merch" or "kitchen" or "box") h.maxSmoothness = .55f;      // close over chrome and glass: a wide, dim highlight instead of a burnt one
             lights.lamps.Add(new VenueLights.Lamp { light = u, circuit = l.group, room = l.room, full = u.intensity });
         }
         static void Stand(Pos s, Transform home)

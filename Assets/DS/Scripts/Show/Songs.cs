@@ -25,8 +25,8 @@ namespace DS
 
         public static Song Get(string id)
         {
-            if (all.TryGetValue(id, out var s) && s.mix != null) return s; var t = Resources.Load<TextAsset>("Show/Music/" + id + "/map"); if (t == null) return null;
-            s = JsonUtility.FromJson<Song>(t.text); s.mix = Resources.Load<AudioClip>("Show/Music/" + id + "/mix"); if (Array.IndexOf(Set, id) >= 0) { s.stems = new AudioClip[Stems.Length]; for (int i = 0; i < Stems.Length; i++) s.stems[i] = Resources.Load<AudioClip>("Show/Music/" + id + "/" + Stems[i]); }
+            if (all.TryGetValue(id, out var s) && s.mix != null) return s; var t = Res.Load<TextAsset>("Show/Music/" + id + "/map"); if (t == null) return null;
+            s = JsonUtility.FromJson<Song>(t.text); s.mix = Res.Load<AudioClip>("Show/Music/" + id + "/mix"); if (!Res.browser && Array.IndexOf(Set, id) >= 0) { s.stems = new AudioClip[Stems.Length]; for (int i = 0; i < Stems.Length; i++) s.stems[i] = Res.Load<AudioClip>("Show/Music/" + id + "/" + Stems[i]); }
             all[id] = s; return s;
         }
     }

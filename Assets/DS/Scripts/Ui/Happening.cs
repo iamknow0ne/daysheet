@@ -26,6 +26,7 @@ namespace DS
         public static void Play(List<Seen_> lines, List<string> choices, Action<int> pick, Action leave) { if (it == null) return; it.mark++; it.StopAllCoroutines(); Open = true; it.leave = leave; it.StartCoroutine(it.Run(lines, choices, pick, it.mark)); }
         // What is seen or said right after. Nobody has to answer; it goes by itself.
         public static void After(List<Seen_> lines) { if (it == null) return; it.mark++; it.StopAllCoroutines(); Open = false; it.StartCoroutine(it.Run(lines, null, null, it.mark)); }
+        public static void Over() { if (!Open) return; Open = false; it.mark++; it.StopAllCoroutines(); it.StartCoroutine(it.Gone(.6f)); }      /* it was not waited for */
         public static void Leave() { if (!Open) return; var l = it.leave; Open = false; it.mark++; it.StopAllCoroutines(); it.StartCoroutine(it.Gone(.3f)); l?.Invoke(); }
 
         IEnumerator Run(List<Seen_> lines, List<string> choices, Action<int> pick, int m)

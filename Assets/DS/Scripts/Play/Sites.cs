@@ -18,7 +18,7 @@ namespace DS
             ["Gruenspan"] = "hamburg leipzig", ["Essigfabrik"] = "cologne oberhausen", ["Club Puschkin"] = "dresden goettingen", ["Futurum"] = "prague oberhausen", ["Arena"] = "vienna ghent", ["Instant-Fogas komplexum"] = "budapest goettingen", ["Club Vaudeville"] = "lindau arnhem", ["Legend Club"] = "milan oberhausen", ["Espace Julien"] = "marseille leipzig", ["Connexion Live"] = "toulouse lille", ["L'Heretic Club"] = "bordeaux goettingen",
             ["The Loft"] = "southampton lille", ["Mama Roux's"] = "birmingham oberhausen", ["Rebellion Rock Bar"] = "manchester goettingen", ["Kulturfabrik"] = "esch solothurn", ["Die Stadtmitte"] = "karlsruhe arnhem", ["clubCANN"] = "stuttgart munich", ["Le Hublot"] = "nancy lille"
         };
-        static bool Built(string id) => id == "paris" || Resources.Load<GameObject>("Sites/" + id) != null;
+        static bool Built(string id) => id == "paris" || Res.Load<GameObject>("Sites/" + id) != null;
 
         public static string For(Road road)
         {
@@ -35,9 +35,9 @@ namespace DS
 
         public static bool Load(string id)
         {
-            if (id == Id) return false; var pre = id == "paris" ? null : Resources.Load<GameObject>("Sites/" + id); if (id != "paris" && pre == null) return false; bool home = id == "paris"; Id = id;
+            if (id == Id) return false; var pre = id == "paris" ? null : Res.Load<GameObject>("Sites/" + id); if (id != "paris" && pre == null) return false; bool home = id == "paris"; Id = id;
             if (world != null) { world.SetActive(false); Object.Destroy(world); world = null; } if (street != null) street.SetActive(home); if (venue != null) venue.SetActive(home); if (nav.valid) NavMesh.RemoveNavMeshData(nav);
-            var map = Resources.Load<NavMeshData>(home ? "Play/Nav" : "Sites/" + id + "_nav"); if (map != null) nav = NavMesh.AddNavMeshData(map);
+            var map = Res.Load<NavMeshData>(home ? "Play/Nav" : "Sites/" + id + "_nav"); if (map != null) nav = NavMesh.AddNavMeshData(map);
             if (home) { world = new GameObject("Paris"); world.SetActive(false); Paris(world.AddComponent<Site>()); world.SetActive(true); } else { world = Object.Instantiate(pre); world.name = id; } Physics.SyncTransforms(); if (!home) Resources.UnloadUnusedAssets(); return true;
         }
 

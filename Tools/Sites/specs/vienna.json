@@ -1,0 +1,74 @@
+{
+ "id": "vienna",
+ "venue": "Arena",
+ "city": "Vienna",
+ "cap": 800,
+ "country": "Austria",
+ "building": [
+  {
+   "r": [
+    -9,
+    11,
+    14,
+    48
+   ],
+   "h": 10
+  },
+  {
+   "r": [
+    11,
+    21,
+    34,
+    48
+   ],
+   "h": 6
+  }
+ ],
+ "yard": [
+  -28,
+  34,
+  0,
+  14
+ ],
+ "yard2": [
+  11,
+  34,
+  14,
+  34
+ ],
+ "doors": {
+  "public": [
+   -3,
+   14,
+   "-z"
+  ],
+  "load": [
+   11,
+   40,
+   "-z"
+  ],
+  "backstage": [
+   17,
+   34,
+   "-z"
+  ]
+ },
+ "hall": {
+  "r": [
+   -8.6,
+   10.6,
+   18,
+   48
+  ],
+  "h": 8.4
+ },
+ "stage": {
+  "w": 10,
+  "d": 7,
+  "h": 1.2
+ },
+ "floor": 0,
+ "rooms": "a big brick hall with iron columns down both sides and a raised standing gallery at the back; a bar along the whole left wall; backstage on two floors with three showers, a proper production office with two desks and a printer that works, a canteen where the cook asks everyone what they do not eat and remembers it",
+ "look": "red brick by the million, black iron, wooden rafters, murals on every outside wall in the yard, an open-air stage asleep under tarpaulin, a chimney you can see from the motorway. Industrial and strangely cosy.",
+ "street": "a former industrial quarter: a road under a motorway viaduct, a round gasometer on the horizon, a tall chimney, ivy, long brick walls painted end to end, a sausage stand open day and night"
+}

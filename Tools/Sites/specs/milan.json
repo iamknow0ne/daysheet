@@ -1,0 +1,77 @@
+{
+ "id": "milan",
+ "venue": "Legend Club",
+ "city": "Milan",
+ "cap": 500,
+ "country": "Italy",
+ "building": [
+  {
+   "r": [
+    -8,
+    9,
+    12,
+    42
+   ],
+   "h": 6
+  },
+  {
+   "r": [
+    9,
+    16,
+    28,
+    42
+   ],
+   "h": 4
+  }
+ ],
+ "yard": [
+  -28,
+  34,
+  0,
+  12
+ ],
+ "yard2": [
+  9,
+  34,
+  12,
+  28
+ ],
+ "doors": {
+  "public": [
+   0,
+   12,
+   "-z"
+  ],
+  "load": [
+   9,
+   34,
+   "-z"
+  ],
+  "backstage": [
+   13,
+   28,
+   "-z"
+  ]
+ },
+ "hall": {
+  "r": [
+   -7.6,
+   8.6,
+   15,
+   42
+  ],
+  "h": 5
+ },
+ "stage": {
+  "w": 9.2,
+  "d": 6,
+  "h": 1.0
+ },
+ "floor": 0,
+ "true": {
+  "address": "Viale Enrico Fermi 98, 20161 Milano"
+ },
+ "rooms": "one black room on the ground floor with the bar at the back wall and a small raised area with railings; a covered terrace in front with plastic palm trees; backstage one corridor, a dressing room painted yellow, a second one that is also the storeroom for tonic water, one shower; no kitchen: catering is a buy-out, the pizzeria next door knows, so resto is the terrace",
+ "look": "black walls, chrome espresso machine polished like a motorcycle, framed photographs of nobody you can recognise, a barista in a waistcoat at a metal club",
+ "street": "northern edge of the city: a six-lane avenue with a flyover, apartment blocks with awnings and a hundred balconies, a car wash, an orange tram, a pizzeria with a neon sign, umbrella pines, evening light like syrup"
+}

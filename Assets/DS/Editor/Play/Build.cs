@@ -26,6 +26,6 @@ namespace DS.Ed
             }
         }
         // From the command line the bridge would time out on a long build: start it and look in Logs/build.txt.
-        public static string Later() { File.Delete("Logs/build.txt"); EditorApplication.delayCall += () => Mac(); return "building"; }
+        public static string Later() { if (File.Exists("Logs/build.txt") && (System.DateTime.Now - File.GetLastWriteTime("Logs/build.txt")).TotalSeconds < 90) return "just built"; /* a second call that had to wait for the first build */ File.Delete("Logs/build.txt"); EditorApplication.delayCall += () => Mac(); return "building"; }
     }
 }

@@ -148,7 +148,7 @@ namespace DS
         {
             ["bus_bunks"] = "Couchettes", ["bus_rear"] = "Salon arrière", ["bus_front"] = "Salon du bas", ["bus_galley"] = "Kitchenette", ["bus_wc"] = "WC du bus", ["bus_cab"] = "Poste de conduite", ["queue"] = "La file", ["bakery"] = "La boulangerie", ["court"] = "La cour", ["door"] = "L'entrée", ["box"] = "Billetterie", ["resto"] = "Restaurant", ["bar"] = "Bar du haut", ["kitchen"] = "Cuisine", ["wc_public"] = "Toilettes du public", ["stairs"] = "L'escalier", ["tiers"] = "Les marches", ["pit"] = "La fosse", ["foh"] = "Régie façade", ["merch"] = "Stand merch", ["hallbar"] = "Bar de la salle", ["stage"] = "Scène", ["wings"] = "Bord de scène", ["mons"] = "Régie retours", ["corridor"] = "Couloir des loges", ["dressing"] = "Loge du groupe", ["dressing2"] = "Loge première partie", ["shower"] = "La douche", ["wc_back"] = "Toilettes des loges", ["office"] = "Bureau de prod"
         };
-        public static string Place(string id) { if (id == null) return ""; if (Say.french && frPlace.TryGetValue(id, out var f)) return f; return id == "bus_wc" ? "Bus toilet" : Tour.world?.places?[id]?.name ?? id; }
+        public static string Place(string id) { if (id == null) return ""; var own = Tour.world?.places?[id]; if (own?.fr != null) return Say.french ? own.fr : own.name; if (Say.french && frPlace.TryGetValue(id, out var f)) return f; return id == "bus_wc" ? "Bus toilet" : Tour.world?.places?[id]?.name ?? id; }
 
         static readonly (string, string)[] frBits =
         {

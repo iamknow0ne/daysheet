@@ -17,7 +17,7 @@ namespace DS.Cast
 
         public static void Load()
         {
-            if (Loaded) return; index.Clear(); var b = Resources.Load<TextAsset>("Cast/motion").bytes; int n = BitConverter.ToInt32(b, 8), at = 12, frames = 0; clips = new NativeArray<Clip>(n, Allocator.Persistent); var from = new int[n];
+            if (Loaded) return; index.Clear(); var b = Res.Load<TextAsset>("Cast/motion").bytes; int n = BitConverter.ToInt32(b, 8), at = 12, frames = 0; clips = new NativeArray<Clip>(n, Allocator.Persistent); var from = new int[n];
             for (int i = 0; i < n; i++) { index[Encoding.ASCII.GetString(b, at, 24).TrimEnd('\0')] = i; clips[i] = new Clip { start = frames, frames = BitConverter.ToInt32(b, at + 24), loop = BitConverter.ToInt32(b, at + 28), speed = BitConverter.ToSingle(b, at + 32) }; from[i] = at + 40; int f = clips[i].frames; frames += f; at += 40 + f * 16 + f * Rig.Count * 8; }
             rot = new NativeArray<quaternion>(frames * Rig.Count, Allocator.Persistent, NativeArrayOptions.UninitializedMemory); hips = new NativeArray<float4>(frames, Allocator.Persistent, NativeArrayOptions.UninitializedMemory);
             for (int i = 0; i < n; i++)

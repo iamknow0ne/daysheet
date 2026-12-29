@@ -1,0 +1,282 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &9164954069425272663
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4250687804787916502}
+  - component: {fileID: 8327818983077490068}
+  m_Layer: 0
+  m_Name: ghent_hotel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4250687804787916502
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9164954069425272663}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2546112059938826991}
+  - {fileID: 3440049154119375050}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8327818983077490068
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9164954069425272663}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bccc6997828d4f8295788e0b1041cf8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DS.Core::DS.Site
+  id: ghent_hotel
+  venue: day rooms by the canal
+  city: Ghent
+  show: 0
+  front: {x: 10, y: 0, z: 30}
+  width: 8
+  depth: 6
+  head: 3
+  crowd: []
+  crowdDoor: {x: 10, y: 0, z: 14}
+  queue: []
+  hall:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0, y: 0, z: 0}
+  indoor:
+  - m_Center: {x: 4, y: 5.35, z: 10}
+    m_Extent: {x: 14, y: 5.65, z: 7}
+  - m_Center: {x: -24.75, y: 1.95, z: 9.25}
+    m_Extent: {x: 5.25, y: 2.25, z: 4.25}
+  sights:
+  - box:
+      m_Center: {x: -4.1, y: 1.425, z: 7.85}
+      m_Extent: {x: 5.9, y: 1.725, z: 4.85}
+    rooms: cafe hotel_lobby lobby_wc mess outside stairs
+  - box:
+      m_Center: {x: 2.375, y: 2.8750002, z: 8}
+      m_Extent: {x: 0.97499996, y: 3.1750002, z: 4.7}
+    rooms: cafe hotel_lobby lobby_wc mess stairs
+  - box:
+      m_Center: {x: 7.7250004, y: 1.425, z: 6.1}
+      m_Extent: {x: 4.775, y: 1.725, z: 3.1}
+    rooms: cafe hotel_lobby laundrette mess outside stairs
+  - box:
+      m_Center: {x: 15.05, y: 1.3499999, z: 5.25}
+      m_Extent: {x: 2.9499998, y: 1.65, z: 2.25}
+    rooms: cafe laundrette mess outside
+  - box:
+      m_Center: {x: 5.2250004, y: 1.3, z: 10.75}
+      m_Extent: {x: 2.275, y: 1.6, z: 1.9499998}
+    rooms: hotel_lobby lobby_wc mess stairs
+  - box:
+      m_Center: {x: 4, y: 4.45, z: 10}
+      m_Extent: {x: 14, y: 1.55, z: 1.1000004}
+    rooms: corridor mess r1 r2
+  - box:
+      m_Center: {x: -0.32000017, y: 4.4750004, z: 6.175}
+      m_Extent: {x: 2.12, y: 1.575, z: 3.1750002}
+    rooms: b1 corridor mess outside r1
+  - box:
+      m_Center: {x: -1.3000001, y: 4.375, z: 8.055}
+      m_Extent: {x: 1.12, y: 1.4749999, z: 1.2749999}
+    rooms: b1 mess r1
+  - box:
+      m_Center: {x: -4.1, y: 4.4750004, z: 6.175}
+      m_Extent: {x: 2.1, y: 1.575, z: 3.1750002}
+    rooms: b2 corridor mess outside r2
+  - box:
+      m_Center: {x: -5.06, y: 4.375, z: 8.055}
+      m_Extent: {x: 1.1199999, y: 1.4749999, z: 1.2749999}
+    rooms: b2 mess r2
+  - box:
+      m_Center: {x: -24.75, y: 1.5, z: 9.25}
+      m_Extent: {x: 5.25, y: 1.8, z: 4.25}
+    rooms: bistro mess outside
+  - box:
+      m_Center: {x: 3, y: 14.5, z: -3}
+      m_Extent: {x: 33, y: 15.5, z: 6}
+    rooms: bistro cafe court hotel_lobby laundrette outside r1 r2 sign
+  - box:
+      m_Center: {x: -20, y: 14.5, z: 4}
+      m_Extent: {x: 10, y: 15.5, z: 1}
+    rooms: bistro cafe court hotel_lobby laundrette outside r1 r2 sign
+  - box:
+      m_Center: {x: 27, y: 14.5, z: 4}
+      m_Extent: {x: 9, y: 15.5, z: 1}
+    rooms: bistro cafe court hotel_lobby laundrette outside r1 r2 sign
+  - box:
+      m_Center: {x: -14.75, y: 14.5, z: 9.25}
+      m_Extent: {x: 4.75, y: 15.5, z: 4.25}
+    rooms: bistro cafe court hotel_lobby laundrette outside r1 r2 sign
+  - box:
+      m_Center: {x: 27, y: 14.5, z: 9.25}
+      m_Extent: {x: 9, y: 15.5, z: 4.25}
+    rooms: bistro cafe court hotel_lobby laundrette outside r1 r2 sign
+  - box:
+      m_Center: {x: -20, y: 14.5, z: 15.25}
+      m_Extent: {x: 10, y: 15.5, z: 1.75}
+    rooms: bistro cafe court hotel_lobby laundrette outside r1 r2 sign
+  - box:
+      m_Center: {x: 27, y: 14.5, z: 15.25}
+      m_Extent: {x: 9, y: 15.5, z: 1.75}
+    rooms: bistro cafe court hotel_lobby laundrette outside r1 r2 sign
+  - box:
+      m_Center: {x: 3, y: 14.5, z: 39.5}
+      m_Extent: {x: 33, y: 15.5, z: 22.5}
+    rooms: bistro cafe court hotel_lobby laundrette outside r1 r2 sign
+  echo: small
+--- !u!1001 &796448306754341130
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4250687804787916502}
+    m_Modifications:
+    - target: {fileID: 2907098772484924389, guid: 8040130b3099243b1bf398dd89514525, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2907098772484924389, guid: 8040130b3099243b1bf398dd89514525, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2907098772484924389, guid: 8040130b3099243b1bf398dd89514525, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2907098772484924389, guid: 8040130b3099243b1bf398dd89514525, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2907098772484924389, guid: 8040130b3099243b1bf398dd89514525, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2907098772484924389, guid: 8040130b3099243b1bf398dd89514525, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2907098772484924389, guid: 8040130b3099243b1bf398dd89514525, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2907098772484924389, guid: 8040130b3099243b1bf398dd89514525, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2907098772484924389, guid: 8040130b3099243b1bf398dd89514525, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2907098772484924389, guid: 8040130b3099243b1bf398dd89514525, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8442973540806379158, guid: 8040130b3099243b1bf398dd89514525, type: 3}
+      propertyPath: m_Name
+      value: ghent_hotel
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 838727133480170616, guid: 8040130b3099243b1bf398dd89514525, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8040130b3099243b1bf398dd89514525, type: 3}
+--- !u!4 &2546112059938826991 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2907098772484924389, guid: 8040130b3099243b1bf398dd89514525, type: 3}
+  m_PrefabInstance: {fileID: 796448306754341130}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &8887432678581003985
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4250687804787916502}
+    m_Modifications:
+    - target: {fileID: 6118987354417921563, guid: b4d56d313bc564f9eb6da9d9b27abe7b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6118987354417921563, guid: b4d56d313bc564f9eb6da9d9b27abe7b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6118987354417921563, guid: b4d56d313bc564f9eb6da9d9b27abe7b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6118987354417921563, guid: b4d56d313bc564f9eb6da9d9b27abe7b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6118987354417921563, guid: b4d56d313bc564f9eb6da9d9b27abe7b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6118987354417921563, guid: b4d56d313bc564f9eb6da9d9b27abe7b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6118987354417921563, guid: b4d56d313bc564f9eb6da9d9b27abe7b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6118987354417921563, guid: b4d56d313bc564f9eb6da9d9b27abe7b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6118987354417921563, guid: b4d56d313bc564f9eb6da9d9b27abe7b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6118987354417921563, guid: b4d56d313bc564f9eb6da9d9b27abe7b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7938410097851852961, guid: b4d56d313bc564f9eb6da9d9b27abe7b, type: 3}
+      propertyPath: m_BoxSize.x
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 7938410097851852961, guid: b4d56d313bc564f9eb6da9d9b27abe7b, type: 3}
+      propertyPath: m_BoxSize.y
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 7938410097851852961, guid: b4d56d313bc564f9eb6da9d9b27abe7b, type: 3}
+      propertyPath: m_BoxSize.z
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 8739323843506774528, guid: b4d56d313bc564f9eb6da9d9b27abe7b, type: 3}
+      propertyPath: m_Name
+      value: ghent_hotel
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: b4d56d313bc564f9eb6da9d9b27abe7b, type: 3}
+--- !u!4 &3440049154119375050 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6118987354417921563, guid: b4d56d313bc564f9eb6da9d9b27abe7b, type: 3}
+  m_PrefabInstance: {fileID: 8887432678581003985}
+  m_PrefabAsset: {fileID: 0}

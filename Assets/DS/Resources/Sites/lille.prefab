@@ -207,49 +207,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4168768569790061514}
     m_Modifications:
-    - target: {fileID: 539846757144888961, guid: 5787e9ce798114622882cfe421cf3bf4, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 646710349925089985, guid: 5787e9ce798114622882cfe421cf3bf4, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 1810787802943864513, guid: 5787e9ce798114622882cfe421cf3bf4, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 1932278324249290427, guid: 5787e9ce798114622882cfe421cf3bf4, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 2183184794227403958, guid: 5787e9ce798114622882cfe421cf3bf4, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 2421938271647981761, guid: 5787e9ce798114622882cfe421cf3bf4, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 3184232654148882175, guid: 5787e9ce798114622882cfe421cf3bf4, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 3224879818770206783, guid: 5787e9ce798114622882cfe421cf3bf4, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
     - target: {fileID: 3886911478491690757, guid: 5787e9ce798114622882cfe421cf3bf4, type: 3}
       propertyPath: m_Name
       value: lille
-      objectReference: {fileID: 0}
-    - target: {fileID: 4043477975535593118, guid: 5787e9ce798114622882cfe421cf3bf4, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 4106506759353343975, guid: 5787e9ce798114622882cfe421cf3bf4, type: 3}
-      propertyPath: m_Layer
-      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 4365430620079545669, guid: 5787e9ce798114622882cfe421cf3bf4, type: 3}
       propertyPath: m_LocalPosition.x
@@ -290,50 +250,6 @@ PrefabInstance:
     - target: {fileID: 4365430620079545669, guid: 5787e9ce798114622882cfe421cf3bf4, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4419878201929498145, guid: 5787e9ce798114622882cfe421cf3bf4, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 5386696594100832086, guid: 5787e9ce798114622882cfe421cf3bf4, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 5899839759777898356, guid: 5787e9ce798114622882cfe421cf3bf4, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 5998366067544904509, guid: 5787e9ce798114622882cfe421cf3bf4, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 6799626322761243662, guid: 5787e9ce798114622882cfe421cf3bf4, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 7998261071685070815, guid: 5787e9ce798114622882cfe421cf3bf4, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 8436729319440126685, guid: 5787e9ce798114622882cfe421cf3bf4, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 8573799563934856411, guid: 5787e9ce798114622882cfe421cf3bf4, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 8618095410608607032, guid: 5787e9ce798114622882cfe421cf3bf4, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 9147894052727727336, guid: 5787e9ce798114622882cfe421cf3bf4, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 9172307720606630954, guid: 5787e9ce798114622882cfe421cf3bf4, type: 3}
-      propertyPath: m_Layer
-      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 8647026210412797110, guid: 5787e9ce798114622882cfe421cf3bf4, type: 3}

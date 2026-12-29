@@ -1,0 +1,77 @@
+{
+ "id": "prague",
+ "venue": "Futurum",
+ "city": "Prague",
+ "cap": 500,
+ "country": "Czechia",
+ "building": [
+  {
+   "r": [
+    -10,
+    12,
+    0,
+    14
+   ],
+   "h": 15
+  },
+  {
+   "r": [
+    -8,
+    10,
+    14,
+    46
+   ],
+   "h": 8.6
+  },
+  {
+   "r": [
+    10,
+    18,
+    32,
+    46
+   ],
+   "h": 5
+  }
+ ],
+ "yard": [
+  12,
+  30,
+  0,
+  32
+ ],
+ "doors": {
+  "public": [
+   -2,
+   0,
+   "-z"
+  ],
+  "load": [
+   10,
+   28,
+   "+x"
+  ],
+  "backstage": [
+   14,
+   32,
+   "-z"
+  ]
+ },
+ "hall": {
+  "r": [
+   -7.6,
+   9.6,
+   16,
+   46
+  ],
+  "h": 7.2
+ },
+ "stage": {
+  "w": 9.6,
+  "d": 6.4,
+  "h": 1.0
+ },
+ "floor": -1.2,
+ "rooms": "a neighbourhood culture house of the 1930s: a grand street door, a marble stair with brass rails going down half a floor, a foyer with a cloakroom of 400 numbered hooks and a lady who guards it, the hall with a gallery at the back; the kitchen is real and does dumplings; backstage up a spiral stair, two dressing rooms with radiators that cannot be turned off, two showers",
+ "look": "old ballroom elegance under club paint: terrazzo, brass, a mirrored ceiling strip, a huge wall of old television sets showing snow and videos behind the bar",
+ "street": "a sloping street of five-storey houses in cream and pistachio, red roofs, a tram stop right at the door, red and cream trams with a bell, cobbled pavement in a black and white mosaic, a television tower far away"
+}

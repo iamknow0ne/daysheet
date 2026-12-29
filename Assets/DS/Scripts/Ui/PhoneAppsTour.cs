@@ -85,7 +85,7 @@ namespace DS
         {
             Ground(S.bg); K.Text(at, Wd.show.venue, K.OsB, 24, S.ink, Edge, 54, 280, 32, TextAlignmentOptions.Left, false); K.Text(at, T("Only what you have found, or been told about", "Seulement ce que tu as trouvé, ou qu'on t'a dit"), K.Os, 14, S.soft, Edge, 86, W - 40, 20, TextAlignmentOptions.Left, false); me = Me.place; var p = K.Box(at, "plan", 0, 114, W, 640);
             // floors, as bands
-            Band(p, 0, 160, T("Street", "Rue")); Band(p, 160, 178, T("Upstairs", "En haut")); Band(p, 338, 116, T("Hall, downstairs", "Salle, en bas")); Band(p, 454, 186, T("Stage and rooms", "Scène et loges")); var done = new HashSet<string>(); var way = Way();
+            Band(p, 0, 160, T("Street", "Rue")); bool paris = Wd.places["street"]?.fr == null; Band(p, 160, 178, paris ? T("Upstairs", "En haut") : T("Yard and front", "Cour et entrée")); Band(p, 338, 116, paris ? T("Hall, downstairs", "Salle, en bas") : T("Hall", "Salle")); Band(p, 454, 186, T("Stage and rooms", "Scène et loges")); var done = new HashSet<string>(); var way = Way();
             for (int pass = 0; pass < 2; pass++) foreach (var a in Wd.places.all.Values) foreach (var n in a.near.Keys) { if (!at2.ContainsKey(a.id) || !at2.ContainsKey(n)) continue; string key = string.CompareOrdinal(a.id, n) < 0 ? a.id + n : n + a.id; bool on = way.Contains(key); if (pass == 0 && !done.Add(key) || pass == 1 && !on) continue; Tie(p, a.id, n, pass == 1); }
             foreach (var kv in at2) Dot(p, kv.Key, kv.Value); if (pick != null) Card();
         }
@@ -110,7 +110,11 @@ namespace DS
             var t = K.Text(p, Brief(id), mine || pick == id ? K.OsB : K.Os, 12.5f, S.ink, v.x - 50, v.y + (m != null && !mine ? 12 : 9), 100, 18, TextAlignmentOptions.Top, false); t.overflowMode = TextOverflowModes.Overflow;
         }
         // names short enough for a plan
-        static string Brief(string id) => id switch { "bus_rear" => T("Rear lounge", "Salon arr."), "bus_front" => T("Lounge", "Salon"), "bus_bunks" => T("Bunks", "Couchettes"), "bus_wc" => T("WC, no. 1 only", "WC, pipi"), "bus_galley" => T("Galley", "Cuisine"), "bus_cab" => "Horst", "wc_public" => T("Toilets", "Toilettes"), "wc_back" => T("Toilet", "WC"), "shower" => T("Shower", "Douche"), "dressing" => T("Our room", "Notre loge"), "dressing2" => T("Support room", "Loge support"), "office" => "Production", "corner" => "Ménilmontant", "wings" => T("Side stage", "Bord de scène"), "mons" => T("Monitors", "Retours"), "foh" => T("Desk", "Régie"), "box" => T("Box office", "Billetterie"), "bar" => T("Bar", "Bar"), "street" => "Rue Boyer", "corridor" => T("Corridor", "Couloir"), _ => Words.Place(id).Replace("The ", "").Replace("La ", "").Replace("L'", "").Replace("Les ", "") is string s ? Cap(s) : id };
+        static string Brief(string id)
+        {
+            var own = Wd.places[id]; if (own?.fr != null) { string n = Cap(System.Text.RegularExpressions.Regex.Replace(Say.french ? own.fr : own.name, @"^(The |Le |La |L'|Les )", "")); if (n.Length <= 19) return n; if (id == "street") return T("Street", "Rue"); if (id == "corner") return T("In town", "En ville"); } return Brief0(id);
+        }
+        static string Brief0(string id) => id switch { "bus_rear" => T("Rear lounge", "Salon arr."), "bus_front" => T("Lounge", "Salon"), "bus_bunks" => T("Bunks", "Couchettes"), "bus_wc" => T("WC, no. 1 only", "WC, pipi"), "bus_galley" => T("Galley", "Cuisine"), "bus_cab" => "Horst", "wc_public" => T("Toilets", "Toilettes"), "wc_back" => T("Toilet", "WC"), "shower" => T("Shower", "Douche"), "dressing" => T("Our room", "Notre loge"), "dressing2" => T("Support room", "Loge support"), "office" => "Production", "corner" => "Ménilmontant", "wings" => T("Side stage", "Bord de scène"), "mons" => T("Monitors", "Retours"), "foh" => T("Desk", "Régie"), "box" => T("Box office", "Billetterie"), "bar" => T("Bar", "Bar"), "street" => "Rue Boyer", "corridor" => T("Corridor", "Couloir"), _ => Words.Place(id).Replace("The ", "").Replace("La ", "").Replace("L'", "").Replace("Les ", "") is string s ? Cap(s) : id };
 
         void Card()
         {

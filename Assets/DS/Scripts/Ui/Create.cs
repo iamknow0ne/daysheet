@@ -5,7 +5,11 @@ using DS.Sim;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
+#if DS_HDRP
 using UnityEngine.Rendering.HighDefinition;
+#else
+using UnityEngine.Rendering.Universal;
+#endif
 using UnityEngine.UI;
 
 namespace DS
@@ -100,9 +104,22 @@ namespace DS
         static void Studio()
         {
             if (Make.Body == null || studio != null) return; Photo = Photo != null ? Photo : new RenderTexture(800, 800, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { name = "Pass photo" }; studio = new GameObject("Pass studio"); studio.transform.position = new Vector3(0, -2000, 0); mark = new GameObject("mark").transform; mark.SetParent(studio.transform, false);
-            var c = new GameObject("lens"); c.transform.SetParent(studio.transform, false); lens = c.AddComponent<Camera>(); lens.targetTexture = Photo; lens.fieldOfView = 20; lens.nearClipPlane = .1f; lens.farClipPlane = 12; lens.depth = -40; var hd = c.AddComponent<HDAdditionalCameraData>(); hd.clearColorMode = HDAdditionalCameraData.ClearColorMode.Color; hd.backgroundColorHDR = K.Hex("8F979B"); hd.volumeLayerMask = 1 << 31; hd.antialiasing = HDAdditionalCameraData.AntialiasingMode.SubpixelMorphologicalAntiAliasing;
-            var v = new GameObject("exposure") { layer = 31 }; v.transform.SetParent(studio.transform, false); var vo = v.AddComponent<Volume>(); vo.isGlobal = true; vo.priority = 100; var pr = ScriptableObject.CreateInstance<VolumeProfile>(); vo.sharedProfile = pr; var ex = pr.Add<Exposure>(); ex.mode.Override(ExposureMode.Fixed); ex.fixedExposure.Override(8.6f); var tm = pr.Add<Tonemapping>(); tm.mode.Override(TonemappingMode.ACES);
-            Lamp(new Vector3(-1.1f, 2.3f, 1.7f), 5200, 1.1f); Lamp(new Vector3(1.6f, 1.6f, 1.2f), 1500, .8f); void Lamp(Vector3 at, float lm, float warm) { var g = new GameObject("lamp"); g.transform.SetParent(studio.transform, false); g.transform.localPosition = at; g.transform.LookAt(studio.transform.position + Vector3.up * 1.5f); var l = g.AddComponent<Light>(); l.type = LightType.Spot; l.spotAngle = 60; l.range = 8; g.AddComponent<HDAdditionalLightData>(); l.lightUnit = LightUnit.Lumen; l.intensity = lm; l.color = warm > 1 ? new Color(1, .93f, .85f) : new Color(.85f, .92f, 1); }
+            var c = new GameObject("lens"); c.transform.SetParent(studio.transform, false); lens = c.AddComponent<Camera>(); lens.targetTexture = Photo; lens.fieldOfView = 20; lens.nearClipPlane = .1f; lens.farClipPlane = 12; lens.depth = -40; 
+#if DS_HDRP
+            var hd = c.AddComponent<HDAdditionalCameraData>(); hd.clearColorMode = HDAdditionalCameraData.ClearColorMode.Color; hd.backgroundColorHDR = K.Hex("8F979B"); hd.volumeLayerMask = 1 << 31; hd.antialiasing = HDAdditionalCameraData.AntialiasingMode.SubpixelMorphologicalAntiAliasing;
+#else
+            lens.clearFlags = CameraClearFlags.SolidColor; lens.backgroundColor = K.Hex("8F979B"); var ud = c.AddComponent<UniversalAdditionalCameraData>(); ud.renderPostProcessing = true; ud.volumeLayerMask = 1 << 31; ud.renderShadows = false;
+#endif
+            var v = new GameObject("exposure") { layer = 31 }; v.transform.SetParent(studio.transform, false); var vo = v.AddComponent<Volume>(); vo.isGlobal = true; vo.priority = 100; var pr = ScriptableObject.CreateInstance<VolumeProfile>(); vo.sharedProfile = pr; 
+#if DS_HDRP
+            var ex = pr.Add<Exposure>(); ex.mode.Override(ExposureMode.Fixed); ex.fixedExposure.Override(8.6f);
+#endif
+            var tm = pr.Add<Tonemapping>(); tm.mode.Override(TonemappingMode.ACES);
+            Lamp(new Vector3(-1.1f, 2.3f, 1.7f), 5200, 1.1f); Lamp(new Vector3(1.6f, 1.6f, 1.2f), 1500, .8f); void Lamp(Vector3 at, float lm, float warm) { var g = new GameObject("lamp"); g.transform.SetParent(studio.transform, false); g.transform.localPosition = at; g.transform.LookAt(studio.transform.position + Vector3.up * 1.5f); var l = g.AddComponent<Light>(); l.type = LightType.Spot; l.spotAngle = 60; l.range = 8; 
+#if DS_HDRP
+                g.AddComponent<HDAdditionalLightData>();
+#endif
+                l.lightUnit = LightUnit.Lumen; l.intensity = lm; l.color = warm > 1 ? new Color(1, .93f, .85f) : new Color(.85f, .92f, 1); }
         }
 
         // Something changed: the pass, the photograph, and whoever listens.

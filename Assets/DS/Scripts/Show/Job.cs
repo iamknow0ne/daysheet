@@ -63,6 +63,10 @@ namespace DS
         protected static AudioSource PlayAt(string s, Vector3 p, float v = 1) => Sounds.It?.Shot(s, p, false, v);
         protected void Head(float minYaw = -400, float maxYaw = 400, float low = -60, float high = 70) { var d = Paw.Look; yaw += d.x; if (maxYaw < 360) yaw = Mathf.Clamp(yaw, minYaw, maxYaw); pitch = Mathf.Clamp(pitch - d.y, low, high); }
         protected GameObject Thing(string n, Vector3 p, Quaternion q) { var f = Backline.Prefab(n); var o = f != null ? Instantiate(f, set) : GameObject.CreatePrimitive(PrimitiveType.Cube); if (f == null) o.transform.SetParent(set); o.transform.SetPositionAndRotation(p, q); foreach (var c in o.GetComponentsInChildren<Collider>()) c.enabled = false; return o; }
-        protected Light Lamp_(Vector3 p, Vector3 to, float cd, float angle, Color k) { var g = new GameObject("lamp"); g.transform.SetParent(set); g.transform.SetPositionAndRotation(p, Quaternion.LookRotation(to - p)); var l = g.AddComponent<Light>(); l.type = LightType.Spot; l.spotAngle = angle; l.innerSpotAngle = angle * .4f; l.range = 6; l.color = k; g.AddComponent<UnityEngine.Rendering.HighDefinition.HDAdditionalLightData>(); l.lightUnit = UnityEngine.Rendering.LightUnit.Candela; l.intensity = cd; return l; }
+        protected Light Lamp_(Vector3 p, Vector3 to, float cd, float angle, Color k) { var g = new GameObject("lamp"); g.transform.SetParent(set); g.transform.SetPositionAndRotation(p, Quaternion.LookRotation(to - p)); var l = g.AddComponent<Light>(); l.type = LightType.Spot; l.spotAngle = angle; l.innerSpotAngle = angle * .4f; l.range = 6; l.color = k; 
+#if DS_HDRP
+            g.AddComponent<UnityEngine.Rendering.HighDefinition.HDAdditionalLightData>();
+#endif
+            l.lightUnit = UnityEngine.Rendering.LightUnit.Candela; l.intensity = cd; return l; }
     }
 }

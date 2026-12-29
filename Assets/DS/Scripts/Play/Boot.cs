@@ -10,17 +10,17 @@ namespace DS
         public static bool quick;                                               // builders: skip the menus and wake up straight away
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-        static void Go()
+        public static void Go()
         {
-            if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "Game") return;
+            if (Res.held || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "Game") return;
             foreach (var n in new[] { "Bus", "Street", "Venue" }) Place(n);
             Sites.Begin();
-            var g = new GameObject("Play"); g.AddComponent<Flow>(); g.AddComponent<Lives>(); g.AddComponent<Hands>(); g.AddComponent<Tale>(); g.AddComponent<Join>(); g.AddComponent<Indoors>(); if (!Application.isEditor) g.AddComponent<Sharp>(); var p = new GameObject("Player", typeof(CharacterController)); p.AddComponent<Pilot>();
-            if (quick || Application.isEditor && PlayerPrefs.GetInt("ds.quick", 0) == 1) Quick(); else Ui.ShowTitle();
+            var g = new GameObject("Play"); g.AddComponent<Flow>(); g.AddComponent<Lives>(); g.AddComponent<Hands>(); g.AddComponent<Tale>(); g.AddComponent<Join>(); g.AddComponent<Indoors>(); if (!Application.isEditor || Res.browser) g.AddComponent<Sharp>(); var p = new GameObject("Player", typeof(CharacterController)); p.AddComponent<Pilot>();
+            if (Res.browser) return; if (quick || Application.isEditor && PlayerPrefs.GetInt("ds.quick", 0) == 1) Quick(); else Ui.ShowTitle();
         }
 
         // The scene may already hold a part (while it is being built); otherwise its prefab.
-        static void Place(string n) { var root = GameObject.Find(n); if (root != null && root.transform.childCount > 0) return; var pre = Resources.Load<GameObject>("Set/" + n); if (pre == null) return; var o = Object.Instantiate(pre, root != null ? root.transform : null); o.name = n; }
+        static void Place(string n) { var root = GameObject.Find(n); if (root != null && root.transform.childCount > 0) return; var pre = Res.Load<GameObject>("Set/" + n); if (pre == null) return; var o = Object.Instantiate(pre, root != null ? root.transform : null); o.name = n; }
 
         public static void Quick()
         {

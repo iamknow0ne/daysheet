@@ -18,6 +18,7 @@ namespace DS
             view = B("view", "<Keyboard>/v", "<Gamepad>/rightStickPress"); brisk = B("brisk", "<Keyboard>/leftShift", "<Gamepad>/leftStickPress"); duck = B("duck", "<Keyboard>/c", "<Keyboard>/leftCtrl", "<Gamepad>/rightShoulder");
             pause = B("pause", "<Keyboard>/escape", "<Gamepad>/start"); back = B("back", "<Keyboard>/q", "<Mouse>/rightButton", "<Gamepad>/buttonEast"); wait = B("wait", "<Keyboard>/t", "<Gamepad>/leftShoulder"); Enable();
         }
+        public static Vector2 thumb; public static Vector2 Move => Vector2.ClampMagnitude(move.ReadValue<Vector2>() + thumb, 1);       // thumb: the stick under a finger, on glass (Play/Web/Fingers.cs)
         static InputAction B(string name, params string[] paths) { var a = new InputAction(name, InputActionType.Button); foreach (var p in paths) a.AddBinding(p); return a; }
         static void Enable() { foreach (var a in new[] { move, look, stick, use, greet, phone, view, brisk, duck, pause, back, wait }) a.Enable(); }
         public static bool Pad => Gamepad.current != null && Gamepad.current.wasUpdatedThisFrame;

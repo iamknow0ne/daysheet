@@ -1,17 +1,19 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
+#if DS_HDRP
 using UnityEngine.Rendering.HighDefinition;
+#endif
 
 namespace DS
 {
     // The lamps over and behind the stage and the person who plays them. (Called LightRig because DS.Rig is the skeleton in Cast.)
     // It hangs what the tour carries on the house's "Rig" bars and stands the floor package around the drums, then follows the song.
-    public class LightRig : MonoBehaviour
+    public partial class LightRig : MonoBehaviour       // LightRigWeb.cs: the same for the browser
     {
         public static LightRig It; public static float haze = 1, dim = 1; public readonly List<Lamp> lamps = new List<Lamp>(); public string look = "";
         struct Beam { public Vector4 a, d, c, g; } readonly Beam[] beams = new Beam[64]; GraphicsBuffer buf; Material mat; Mesh cone; RenderParams rp; static Vector3 D => Site.D; readonly Vector3 c = new Vector3(1, -3.6f, 36) + Site.D;
-        Light keyL, keyR, backL, backR, wash, strobe, blind, sweepA, sweepB, air; Volume vol; Fog fog; float smoke = .25f; Vector3 fb, bb; Color A, B, W = new Color(1, .93f, .84f); int seed;
+        Light keyL, keyR, backL, backR, wash, strobe, blind, sweepA, sweepB, air; float smoke = .25f; Vector3 fb, bb; Color A, B, W = new Color(1, .93f, .84f); int seed;
 
         void Awake() { It = this; }
         void Start()
@@ -21,29 +23,39 @@ namespace DS
             for (int i = 0; i < 5; i++) Hang(LampKind.Head, "back", i, Lerp(i, 5), bb); for (int i = 0; i < 4; i++) Hang(LampKind.Head, "front", i, Lerp(i, 4) * .82f, fb); for (int i = 0; i < 4; i++) Hang(LampKind.Par, "key", i, (i < 2 ? -1 : 1) * (i % 2 == 0 ? .96f : .42f), fb + Vector3.back * .02f); for (int i = 0; i < 2; i++) Hang(LampKind.Blinder, "blind", i, i == 0 ? -.62f : .62f, fb);
             float y = Backline.Front.y; float[] fx = { -3.6f, -2.75f, -1.55f, 1.55f, 2.75f, 3.6f }; for (int i = 0; i < 6; i++) Stand(LampKind.Head, "floor", i, fx[i] / 3.6f, new Vector3(1 + D.x + fx[i], y + (Mathf.Abs(fx[i]) < 2 ? 0 : .0f), (i == 0 || i == 5 ? 36.1f : i == 1 || i == 4 ? 38.1f : 38.35f) + D.z));
             for (int i = 0; i < 4; i++) Stand(LampKind.Bar, "bar", i, new[] { -.8f, -.3f, .3f, .8f }[i], new Vector3(1 + D.x + new[] { -2.3f, -.52f, .52f, 2.3f }[i], y, (i == 1 || i == 2 ? 36.42f : 37.6f) + D.z)); for (int i = 0; i < 2; i++) Stand(LampKind.Strobe, "strobe", i, i == 0 ? -.6f : .6f, new Vector3(1 + D.x + (i == 0 ? -1.95f : 1.95f), y, 38.0f + D.z));
-            var hz = Resources.Load<GameObject>("Show/Gear/Hazer"); if (hz != null) Instantiate(hz, new Vector3(4.6f + D.x, y, 38.2f + D.z), Quaternion.Euler(0, 200, 0), transform);
+            var hz = Res.Load<GameObject>("Show/Gear/Hazer"); if (hz != null) Instantiate(hz, new Vector3(4.6f + D.x, y, 38.2f + D.z), Quaternion.Euler(0, 200, 0), transform);
             keyL = Real(LightType.Spot, 62, 12, true); keyR = Real(LightType.Spot, 62, 12, false); backL = Real(LightType.Spot, 70, 20, false); backR = Real(LightType.Spot, 70, 20, false); wash = Real(LightType.Point, 0, 7, false); strobe = Real(LightType.Point, 0, 22, false); blind = Real(LightType.Spot, 110, 18, false); sweepA = Real(LightType.Spot, 16, 24, false); sweepB = Real(LightType.Spot, 16, 24, false); air = Real(LightType.Point, 0, 22, false);
-            cone = Cone(); mat = new Material(Shader.Find("DS/Beam") ?? Resources.Load<Shader>("Show/Beam")); buf = new GraphicsBuffer(GraphicsBuffer.Target.Structured, beams.Length, 64); mat.SetBuffer("_Beams", buf); rp = new RenderParams(mat) { worldBounds = new Bounds(c, Vector3.one * 80), shadowCastingMode = ShadowCastingMode.Off };
-            Air(); Gig.Part += Cue;
+            cone = Cone(); mat = new Material(Shader.Find("DS/Beam") ?? Res.Load<Shader>("Show/Beam")); 
+#if DS_HDRP
+            buf = new GraphicsBuffer(GraphicsBuffer.Target.Structured, beams.Length, 64); mat.SetBuffer("_Beams", buf); rp = new RenderParams(mat) { worldBounds = new Bounds(c, Vector3.one * 80), shadowCastingMode = ShadowCastingMode.Off };
+            Air();
+#endif
+            Gig.Part += Cue;
         }
         void OnDestroy() { Gig.Part -= Cue; buf?.Release(); if (It == this) It = null; }
         static float Lerp(int i, int n) => n < 2 ? 0 : i / (n - 1f) * 2 - 1;
 
         // A truss of our own until the house has one.
-        void Trusses() { var t = Resources.Load<GameObject>("Show/Gear/Truss"); if (t == null) return; foreach (var b in new[] { fb, bb }) for (int i = -2; i < 2; i++) Instantiate(t, b + new Vector3(i * 2 + 1, .145f, 0), Quaternion.identity, transform); }
-        Lamp Make_(LampKind k, string g, int i, float s, Vector3 p, Quaternion q) { var pre = Resources.Load<GameObject>("Show/Gear/" + (k == LampKind.Head ? "MovingHead" : k == LampKind.Par ? "ParLed" : k == LampKind.Bar ? "LedBar" : k.ToString())); var o = pre != null ? Instantiate(pre, p, q, transform) : new GameObject(k.ToString()); o.transform.SetPositionAndRotation(p, q); o.name = g + i; foreach (var c in o.GetComponentsInChildren<Collider>()) c.enabled = false; foreach (var w in o.GetComponentsInChildren<Renderer>(true)) { w.renderingLayerMask = 1u << 6 | 1u << 7; w.shadowCastingMode = ShadowCastingMode.Off; } var l = new Lamp(k, g, i, s, o); lamps.Add(l); return l; }
+        void Trusses() { var t = Res.Load<GameObject>("Show/Gear/Truss"); if (t == null) return; foreach (var b in new[] { fb, bb }) for (int i = -2; i < 2; i++) Instantiate(t, b + new Vector3(i * 2 + 1, .145f, 0), Quaternion.identity, transform); }
+        Lamp Make_(LampKind k, string g, int i, float s, Vector3 p, Quaternion q) { var pre = Res.Load<GameObject>("Show/Gear/" + (k == LampKind.Head ? "MovingHead" : k == LampKind.Par ? "ParLed" : k == LampKind.Bar ? "LedBar" : k.ToString())); var o = pre != null ? Instantiate(pre, p, q, transform) : new GameObject(k.ToString()); o.transform.SetPositionAndRotation(p, q); o.name = g + i; foreach (var c in o.GetComponentsInChildren<Collider>()) c.enabled = false; foreach (var w in o.GetComponentsInChildren<Renderer>(true)) { w.renderingLayerMask = 1u << 6 | 1u << 7; w.shadowCastingMode = ShadowCastingMode.Off; } var l = new Lamp(k, g, i, s, o); lamps.Add(l); return l; }
         void Hang(LampKind k, string g, int i, float s, Vector3 bar) => Make_(k, g, i, s, bar + new Vector3(s * 3.35f, 0, 0), Quaternion.Euler(0, 0, 180) * Quaternion.Euler(0, 180, 0));
         void Stand(LampKind k, string g, int i, float s, Vector3 p) => Make_(k, g, i, s, p, Quaternion.Euler(0, 180, 0));
 
         Light Real(LightType t, float angle, float reach, bool shadow)
         {
-            var g = new GameObject("light"); g.transform.SetParent(transform); var l = g.AddComponent<Light>(); l.type = t; l.range = reach; l.useColorTemperature = false; l.renderingLayerMask = -1; if (t == LightType.Spot) { l.spotAngle = angle; l.innerSpotAngle = angle * .35f; } var h = g.AddComponent<HDAdditionalLightData>(); l.lightUnit = LightUnit.Candela; l.shapeRadius = .08f; h.fadeDistance = 70; h.shadowFadeDistance = 40; h.lightlayersMask = (UnityEngine.Rendering.HighDefinition.RenderingLayerMask)0xffff; h.affectsVolumetric = false; h.EnableShadows(shadow); if (shadow) { h.shadowUpdateMode = ShadowUpdateMode.OnDemand; h.SetShadowResolutionOverride(true); h.SetShadowResolution(1024); h.shadowNearPlane = .2f; } l.intensity = 0; l.enabled = false; return l;
+            var g = new GameObject("light"); g.transform.SetParent(transform); var l = g.AddComponent<Light>(); l.type = t; l.range = reach; l.useColorTemperature = false; l.renderingLayerMask = -1; if (t == LightType.Spot) { l.spotAngle = angle; l.innerSpotAngle = angle * .35f; } l.lightUnit = LightUnit.Candela; l.shapeRadius = .08f;
+#if DS_HDRP
+            var h = g.AddComponent<HDAdditionalLightData>(); h.fadeDistance = 70; h.shadowFadeDistance = 40; h.lightlayersMask = (UnityEngine.Rendering.HighDefinition.RenderingLayerMask)0xffff; h.affectsVolumetric = false; h.EnableShadows(shadow); if (shadow) { h.shadowUpdateMode = ShadowUpdateMode.OnDemand; h.SetShadowResolutionOverride(true); h.SetShadowResolution(1024); h.shadowNearPlane = .2f; }
+#endif
+            l.intensity = 0; l.enabled = false; return l;
         }
         static void Set(Light l, Vector3 p, Vector3 to, Color k, float cd) { bool on = cd > 1 && real; if (l.enabled != on) l.enabled = on; if (!on) return; l.transform.position = p; if (l.type == LightType.Spot) l.transform.rotation = Quaternion.LookRotation(to - p); l.color = k; l.intensity = cd; }
 
         // The room's air while we use it. The house gives each room its own volume (priority 20) with its own eyes and no fog; during a show ours lies on top, in the hall and on the stage only.
         // The haze itself is in the beams; far things fade into a little of the colour that fills the room, which costs nothing. The eyes stand still: a blackout has to be black.
-        Exposure eyes; Bloom bloom; public static float ev = 3.4f;
+        public static float ev = 3.4f;
+#if DS_HDRP
+        Volume vol; Fog fog; Exposure eyes; Bloom bloom;
         void Air()
         {
             var g = new GameObject("air") { layer = 0 }; g.transform.SetParent(transform); var room = Site.Now != null && Site.Now.hall.size.x > 1 ? Site.Now.hall : new Bounds(new Vector3(1, -1.9f, 28.9f), new Vector3(24.5f, 5.4f, 20.6f)); g.transform.position = room.center; var b = g.AddComponent<BoxCollider>(); b.isTrigger = true; b.size = room.size; vol = g.AddComponent<Volume>(); vol.isGlobal = false; vol.priority = 45; vol.blendDistance = .6f; var p = ScriptableObject.CreateInstance<VolumeProfile>(); vol.profile = p;
@@ -52,6 +64,7 @@ namespace DS
             // What a bright room needs and a dark one only pays for: mirrored floors, bounced light, creases, smear.
             p.Add<ScreenSpaceReflection>().enabled.Override(false); p.Add<GlobalIllumination>().enable.Override(false); p.Add<ScreenSpaceAmbientOcclusion>().intensity.Override(0); p.Add<ContactShadows>().enable.Override(false); p.Add<MotionBlur>().intensity.Override(0); p.Add<DepthOfField>().focusMode.Override(DepthOfFieldMode.Off);
         }
+#endif
         void Cue(SongPart s) { look = s.kind; seed++; }
 
         // ---- the show
@@ -62,8 +75,16 @@ namespace DS
             if (song) Palette(g.song.id); else { A = new Color(.25f, .38f, 1); B = new Color(1, .55f, .2f); }
             if (ph == Phase.Set && song) Headliner(g, t, ref key, ref keyC, ref blinders, ref flash, ref amb, ref ambC); else if ((ph == Phase.Support || ph == Phase.Opener) && song) Small(g, t, ref key, ref keyC, ref flash, ref amb);
             else if (ph == Phase.Soundcheck || ph == Phase.LineCheck || ph == Phase.Build) Work(t, ref key, ref keyC, ref amb, ref ambC); else if (ph == Phase.Change || ph == Phase.Between || ph == Phase.House || ph == Phase.After || (ph == Phase.Set && !song) || ph == Phase.Support || ph == Phase.Opener) Dim(ph, t, ref key, ref keyC, ref amb);
-            float hazy = ph == Phase.Set ? 1 : ph == Phase.Support || ph == Phase.Opener || ph == Phase.Change ? .75f : ph == Phase.House ? .5f : ph == Phase.Soundcheck || ph == Phase.LineCheck ? .4f : .12f; smoke = Mathf.MoveTowards(smoke, hazy, dt * .06f); bool on = ph == Phase.Set || ph == Phase.Support || ph == Phase.Opener || ph == Phase.Between || ph == Phase.Intro; vol.weight = Mathf.MoveTowards(vol.weight, on ? 1 : 0, dt * .8f); eyes.fixedExposure.value = ph == Phase.Set ? ev : ev - .4f;
-            fog.meanFreePath.value = Mathf.Lerp(160, 34, smoke); var fill = ambC.linear * (amb * dim * .8f) + W.linear * (blinders * 1.5f + flash * 1.3f); fog.color.value = new Color(fill.r, fill.g, fill.b);
+            float hazy = ph == Phase.Set ? 1 : ph == Phase.Support || ph == Phase.Opener || ph == Phase.Change ? .75f : ph == Phase.House ? .5f : ph == Phase.Soundcheck || ph == Phase.LineCheck ? .4f : .12f; smoke = Mathf.MoveTowards(smoke, hazy, dt * .06f); bool on = ph == Phase.Set || ph == Phase.Support || ph == Phase.Opener || ph == Phase.Between || ph == Phase.Intro; 
+#if DS_HDRP
+            vol.weight = Mathf.MoveTowards(vol.weight, on ? 1 : 0, dt * .8f); eyes.fixedExposure.value = ph == Phase.Set ? ev : ev - .4f; fog.meanFreePath.value = Mathf.Lerp(160, 34, smoke);
+#endif
+            var fill = ambC.linear * (amb * dim * .8f) + W.linear * (blinders * 1.5f + flash * 1.3f); 
+#if DS_HDRP
+            fog.color.value = new Color(fill.r, fill.g, fill.b);
+#else
+            Air(on, ph == Phase.Set ? ev : ev - .4f, fill, dt);
+#endif
             foreach (var l in lamps) { l.want *= dim; l.Tick(dt); } Reals(key * dim, keyC, blinders * dim, flash * dim, amb * dim, ambC); Beams(t);
         }
         void Palette(string id)
@@ -113,18 +134,28 @@ namespace DS
         // A dozen real lights stand in for what thirty lamps do to skin, wood and faces in the front rows.
         void Reals(float key, Color kc, float blinders, float flash, float amb, Color ac)
         {
+#if DS_HDRP
             if (keyData == null) keyData = keyL.GetComponent<HDAdditionalLightData>(); if (keyL.shadows != (shadow ? LightShadows.Soft : LightShadows.None)) keyData.EnableShadows(shadow); if (shadow && Time.frameCount % 3 == 0 && keyL.enabled) keyData.RequestShadowMapRendering();        // the one shadow on the backdrop is drawn every third frame
+#endif
             foreach (var l in lamps) { if (l.group == "key") { l.want = Mathf.Max(l.want, key); l.colour = kc; l.aim = new Vector3(1 + l.side * 2, -2.6f, 35.6f); } if (l.group == "blind") { l.want = blinders; l.colour = new Color(1, .72f, .42f); l.aim = new Vector3(1 + l.side * 2.5f, -2.6f, 27); } if (l.group == "strobe") { l.want = flash; l.colour = new Color(.9f, .95f, 1); l.aim = l.Home + new Vector3(0, .4f, -3); } }
             Color bc = Color.black, sc = Color.black; float bl = 0, a = 0, b = 0; Lamp s1 = null, s2 = null; foreach (var l in lamps) { if (l.group == "back") { bc += l.colour * l.level; bl += l.level; } if (l.kind != LampKind.Head) continue; if (l.aim.z < 33.2f && l.aim.y < -1) { if (l.level > a) { s2 = s1; b = a; s1 = l; a = l.level; } else if (l.level > b) { s2 = l; b = l.level; } } }
             if (bl > .001f) bc /= bl; bl /= 5; Set(keyL, fb + new Vector3(-2.9f, 0, -.2f), new Vector3(1.6f, -2.9f, 36) + D, kc, key * 2100); Set(keyR, fb + new Vector3(2.9f, 0, -.2f), new Vector3(.4f, -2.9f, 36) + D, kc, key * 1600); Set(backL, bb + new Vector3(-2, 0, -.1f), new Vector3(1.6f, -4, 32.4f) + D, bc, bl * 5200); Set(backR, bb + new Vector3(2, 0, -.1f), new Vector3(.4f, -4, 32.4f) + D, bc, bl * 5200);
             Set(wash, new Vector3(1, -2.9f, 38.3f) + D, c, ac, amb * 260); Set(strobe, new Vector3(1, -2.6f, 37.9f) + D, c, new Color(.88f, .94f, 1), flash * 5200); Set(blind, fb + new Vector3(0, .1f, -.3f), new Vector3(1, -4.2f, 26) + D, new Color(1, .72f, .42f), blinders * 5200); Set(air, new Vector3(1, -1.2f, 30) + D, c, ac, amb * 52);
             if (s1 != null) Set(sweepA, s1.Eye, s1.Eye + s1.Dir, s1.colour, a * 26000); else sweepA.enabled = false; if (s2 != null) Set(sweepB, s2.Eye, s2.Eye + s2.Dir, s2.colour, b * 26000); else sweepB.enabled = false;
         }
-        public static bool draw = true, real = true, shadow = true; HDAdditionalLightData keyData;
+        public static bool draw = true, real = true, shadow = true;
+#if DS_HDRP
+        HDAdditionalLightData keyData;
+#endif
         void Beams(float t)
         {
             int n = 0; foreach (var l in lamps) { if (l.level < .004f || n >= beams.Length || l.kind == LampKind.Strobe) continue; var e = l.Eye; var d = l.Dir; float reach = l.kind == LampKind.Head ? 17 : l.kind == LampKind.Bar ? 2.6f : l.kind == LampKind.Blinder ? 7 : 8; var k = l.colour.linear * (l.level * l.peak); beams[n++] = new Beam { a = new Vector4(e.x, e.y, e.z, reach), d = new Vector4(d.x, d.y, d.z, Mathf.Tan(l.angle * Mathf.Deg2Rad)), c = new Vector4(k.r, k.g, k.b, l.lens), g = new Vector4(l.lobes, t * .6f, 0, 0) }; }
-            if (n == 0 || mat == null || !draw) return; buf.SetData(beams, 0, 0, n); mat.SetFloat("_Haze", .055f * smoke * haze); mat.SetFloat("_Clock", t); Graphics.RenderMeshPrimitives(rp, cone, 0, n);
+            if (n == 0 || mat == null || !draw) return;
+#if DS_HDRP
+            buf.SetData(beams, 0, 0, n); mat.SetFloat("_Haze", .055f * smoke * haze); mat.SetFloat("_Clock", t); Graphics.RenderMeshPrimitives(rp, cone, 0, n);
+#else
+            Draw(n, t);
+#endif
         }
         static Mesh Cone()
         {

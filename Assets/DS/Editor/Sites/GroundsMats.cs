@@ -23,8 +23,8 @@ namespace DS.Ed
         {
             if (made.TryGetValue(name, out var m)) return m;
             if (!name.StartsWith("g_")) { m = AssetDatabase.LoadAssetAtPath<Material>(Set + "BusMat/" + name + "_out.mat"); return made[name] = m != null ? m : SetKit.Get(name, -1); }
-            if (!rows.TryGetValue(name, out var d)) { Debug.LogError("no material " + name); return null; }
-            var shader = Shader.Find(d.shader switch { "road" => "DS/DSRoad", "pane" => "DS/DSPane", "cut" => "DS/DSOutCut", "lit" => "HDRP/Lit", "litcut" => "HDRP/Lit", "water" => "DS/GWater", "far" => "HDRP/Unlit", _ => "DS/DSOut" });
+            if (rows == null || rows.Count == 0) Begin(); if (!rows.TryGetValue(name, out var d)) { Debug.LogError("no material " + name); return null; }
+            var shader = Shader.Find(d.shader switch { "road" => "DS/DSRoad", "pane" => "DS/GPane", "cut" => "DS/DSOutCut", "lit" => "HDRP/Lit", "litcut" => "HDRP/Lit", "water" => "DS/GWater", "far" => "HDRP/Unlit", _ => "DS/DSOut" });
             string f = Art + "Mat/" + name + ".mat"; m = AssetDatabase.LoadAssetAtPath<Material>(f); bool fresh = m == null; if (fresh) m = new Material(shader); else if (m.shader != shader) m.shader = shader;
             var tint = new Vector4(d.tint[0], d.tint[1], d.tint[2], d.tint[3]);
             if (d.shader == "pane") { m.SetColor("_Tint", Color.white); m.SetVector("_Room", new Vector4(d.room[0], d.room[1], d.room[2], d.room[3])); }

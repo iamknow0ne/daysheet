@@ -15,8 +15,8 @@ namespace DS
 
         void Awake()
         {
-            It = this; foreach (var c in Resources.LoadAll<AudioClip>("Show/Fx")) Add(c, c.name); foreach (var c in Resources.LoadAll<AudioClip>("Show/Shots")) Add(c, "shot_" + c.name);
-            for (int i = 0; i < 2; i++) { bed[i] = Make("bed", true, 0); bed[i].priority = 20; } doing = Make("doing", true, 0); for (int i = 0; i < 4; i++) { folk[i] = Make(Folk[i], true, 0); folk[i].clip = Resources.Load<AudioClip>("Show/Bed/" + Folk[i]); folk[i].gameObject.AddComponent<AudioLowPassFilter>(); }
+            It = this; foreach (var c in Res.LoadAll<AudioClip>("Show/Fx")) Add(c, c.name); foreach (var c in Res.LoadAll<AudioClip>("Show/Shots")) Add(c, "shot_" + c.name);
+            for (int i = 0; i < 2; i++) { bed[i] = Make("bed", true, 0); bed[i].priority = 20; } doing = Make("doing", true, 0); for (int i = 0; i < 4; i++) { folk[i] = Make(Folk[i], true, 0); folk[i].clip = Res.Load<AudioClip>("Show/Bed/" + Folk[i]); folk[i].gameObject.AddComponent<AudioLowPassFilter>(); }
             for (int i = 0; i < 16; i++) { var a = Make("shot", false, 1); a.minDistance = 1.2f; a.maxDistance = 45; a.rolloffMode = AudioRolloffMode.Logarithmic; pool.Add(a); var f = a.gameObject.AddComponent<AudioLowPassFilter>(); f.enabled = false; muffle.Add(f); }
             echo = new GameObject("echo").AddComponent<AudioReverbZone>(); echo.transform.SetParent(transform); echo.minDistance = 60; echo.maxDistance = 70; echo.reverbPreset = AudioReverbPreset.User;
             Ev.Sound += Flat; Ev.SoundAt += At; Ev.Entered += Enter;
@@ -81,7 +81,7 @@ namespace DS
 
         void Update()
         {
-            if (!Ears()) return; float dt = Time.deltaTime; echo.transform.position = ear.position; if (Time.time > next) { next = Time.time + .5f; if (Where == Room.None && Tour.me != null && Tour.me.place != null) Enter(Tour.me.place); var name = Bed(out var v); want = v; if (name != bedName) { bedName = name; b = 1 - b; bed[b].clip = Resources.Load<AudioClip>("Show/Bed/" + name); bed[b].time = bed[b].clip != null ? Random.value * bed[b].clip.length * .8f : 0; bed[b].Play(); } }
+            if (!Ears()) return; float dt = Time.deltaTime; echo.transform.position = ear.position; if (Time.time > next) { next = Time.time + .5f; if (Where == Room.None && Tour.me != null && Tour.me.place != null) Enter(Tour.me.place); var name = Bed(out var v); want = v; if (name != bedName) { bedName = name; b = 1 - b; bed[b].clip = Res.Load<AudioClip>("Show/Bed/" + name); bed[b].time = bed[b].clip != null ? Random.value * bed[b].clip.length * .8f : 0; bed[b].Play(); } }
             for (int i = 0; i < 2; i++) { bed[i].volume = Mathf.MoveTowards(bed[i].volume, i == b ? want * duck : 0, dt * .8f); if (bed[i].volume <= 0 && bed[i].isPlaying && i != b) bed[i].Stop(); } Public(dt); Doing(dt);
         }
         float want;
@@ -103,13 +103,13 @@ namespace DS
             ["pad"] = new[] { "", "sticks", "sticks", "sticks" }, ["steam"] = new[] { "", "kettle", "breath" }, ["stretch"] = new[] { "", "breath", "cloth" }, ["scroll"] = new[] { "", "tap" }, ["game"] = new[] { "", "tap", "laugh" }
         };
         string[] steps; int stepAt; float stepWhen;
-        void Do(string a) { act = a; steps = Acts_.TryGetValue(a, out var s) ? s : null; stepAt = 1; stepWhen = Time.time + .1f; if (steps != null && steps[0] != "") { doing.clip = Resources.Load<AudioClip>("Show/Bed/" + steps[0].Substring(1)); doing.Play(); } }
+        void Do(string a) { act = a; steps = Acts_.TryGetValue(a, out var s) ? s : null; stepAt = 1; stepWhen = Time.time + .1f; if (steps != null && steps[0] != "") { doing.clip = Res.Load<AudioClip>("Show/Bed/" + steps[0].Substring(1)); doing.Play(); } }
         void Doing(float dt)
         {
             bool on = steps != null && Tour.me != null && Tour.me.act == act; doing.volume = Mathf.MoveTowards(doing.volume, on && steps[0] != "" ? .7f * duck : 0, dt * .9f); if (doing.volume <= 0 && doing.isPlaying && !on) doing.Stop();
             if (!on) { steps = null; return; } if (Time.time < stepWhen) return; var c = stepAt < steps.Length ? steps[stepAt] : steps[Mathf.Max(1, steps.Length - 1)]; if (stepAt >= steps.Length && (act == "toilet" || act == "shower" || act == "coffee" || act == "sleep")) { steps = act == "shower" ? steps : null; stepWhen = Time.time + 999; return; } stepAt++; var a = c == "" ? null : Shot(c, Vector3.zero, true, .5f); stepWhen = Time.time + (a != null ? Mathf.Min(a.clip.length, 5) : 2.5f) + Random.Range(.3f, 1.6f);
         }
         // A sound that goes on until told otherwise: cases rolling, a tap.
-        public AudioSource Loop(string name, Transform on, float v) { var a = Make(name, true, on != null ? 1 : 0); if (on != null) { a.transform.SetParent(on, false); a.minDistance = 1.5f; a.maxDistance = 30; } a.clip = Clip(name); if (a.clip == null) a.clip = Resources.Load<AudioClip>("Show/Bed/" + name); a.volume = v; a.Play(); return a; }
+        public AudioSource Loop(string name, Transform on, float v) { var a = Make(name, true, on != null ? 1 : 0); if (on != null) { a.transform.SetParent(on, false); a.minDistance = 1.5f; a.maxDistance = 30; } a.clip = Clip(name); if (a.clip == null) a.clip = Res.Load<AudioClip>("Show/Bed/" + name); a.volume = v; a.Play(); return a; }
     }
 }

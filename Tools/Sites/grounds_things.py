@@ -20,7 +20,7 @@ def tree(p, kind='linden', seed='0', bud='0'):
     H_ = k['h'] * r.uniform(.9, 1.1); lean = A((r.gauss(0, .03), 1, r.gauss(0, .03))); T0 = [(0, -.1, 0), tuple(lean * .5), tuple(lean * k['fork'] * .6 + A((r.gauss(0, .05), 0, r.gauss(0, .05)))), tuple(lean * k['fork'])]; R0 = k['r']
     if kind == 'poplar':
         tip = [tuple(lean * h + A((r.gauss(0, .06), 0, r.gauss(0, .06)))) for h in np.linspace(k['fork'], H_, 8)]; p.tube(T0[:3] + tip, np.concatenate([[R0 * 1.4, R0, R0 * .95], np.linspace(R0 * .9, .02, 8)]), k['bark'], 9, caps=(False, False))
-        for h in np.arange(k['fork'], H_ - .6, .34): a = r.uniform(0, 6.28); L = (1 - ((h - 6) / 13) ** 2) * 2.6 * r.uniform(.7, 1.1); d = A((math.cos(a) * .42, 1, math.sin(a) * .42)); limb(lean * h, d / np.linalg.norm(d), max(.7, L), .035, 1)
+        for h in np.arange(k['fork'], H_ - .6, .20): a = r.uniform(0, 6.28); L = (1 - ((h - 6) / 13) ** 2) * 3.6 * r.uniform(.7, 1.15); w_ = r.uniform(.42, .72); d = A((math.cos(a) * w_, 1, math.sin(a) * w_)); limb(lean * h, d / np.linalg.norm(d), max(.8, L), .05, 1)
     else:
         p.tube(curve(T0, 3), np.interp(np.linspace(0, 3, 10), range(4), [R0 * 1.55, R0 * 1.08, R0, R0 * .98]), k['bark'], 12, caps=(False, False)); a0 = r.uniform(0, 6)
         for j in range(k['n']): a = a0 + j * 6.283 / k['n'] + r.uniform(-.35, .35); s = math.radians(r.uniform(k['spread'] * .45, k['spread'])) * (.35 if j == 0 else 1); d = A((math.sin(s) * math.cos(a), math.cos(s), math.sin(s) * math.sin(a))); limb(A(T0[-1]) - up * r.uniform(0, .5), d, (H_ - k['fork']) * r.uniform(.40, .52), R0 * r.uniform(.45, .62), k['lv'] - 1 if k['lv'] > 2 else k['lv'])
@@ -28,9 +28,9 @@ def tree(p, kind='linden', seed='0', bud='0'):
     V, BV = [], []; z = k['twig']; cam = lambda e: (lambda q: q / max(np.linalg.norm(q), 1e-6))(np.cross(e, A([r.gauss(0, 1), r.gauss(0, .3), r.gauss(0, 1)])))
     def sliver(o, e, L, w): s_ = cam(e) * w / 2; t = o + e * L; V.extend((o - s_, o + s_, t)); return t
     for o, d in cards:
-        L = z * r.uniform(.55, .95); m = o + d * L * .5; bend = d + A([r.gauss(0, .16) for _ in range(3)]) + up * .1; bend /= np.linalg.norm(bend); sliver(o, d, L * .62, .016); tip = sliver(m, bend, L * .5, .010); bud == '1' and BV.append(tip)
+        L = z * r.uniform(.55, .95); m = o + d * L * .5; bend = d + A([r.gauss(0, .16) for _ in range(3)]) + up * .1; bend /= np.linalg.norm(bend); sliver(o, d, L * .62, .030); tip = sliver(m, bend, L * .5, .019); bud == '1' and BV.append(tip)
         for j in range(r.randint(4, 6)):
-            t = r.uniform(.12, .95); s_ = np.cross(d, A([r.gauss(0, 1) for _ in range(3)])); s_ /= max(np.linalg.norm(s_), 1e-6); e = d * r.uniform(.5, .9) + s_ * r.uniform(.5, .8) + up * .12; e /= np.linalg.norm(e); tip = sliver(o + d * L * t, e, L * r.uniform(.22, .48), .009); bud == '1' and BV.append(tip)
+            t = r.uniform(.12, .95); s_ = np.cross(d, A([r.gauss(0, 1) for _ in range(3)])); s_ /= max(np.linalg.norm(s_), 1e-6); e = d * r.uniform(.5, .9) + s_ * r.uniform(.5, .8) + up * .12; e /= np.linalg.norm(e); tip = sliver(o + d * L * t, e, L * r.uniform(.26, .55), .017); bud == '1' and BV.append(tip)
     V = A(V); F = np.arange(len(V)).reshape(-1, 3); N = np.tile((0, 1., 0), (len(V), 1)); tw = dict(col=(.62, .56, .50)); p.add(V, F, k['bark'], None, 'box', **tw); p.LN[-1] = N[F].reshape(-1, 3) * .7 + p.LN[-1] * .3; p.add(V, F[:, ::-1], k['bark'], None, 'box', **tw); p.LN[-1] = N[F].reshape(-1, 3) * .7 + p.LN[-1] * .3
     if BV: b = A(BV); n = len(b); w = np.stack([A([r.uniform(-1, 1) for _ in range(3)]) for _ in range(n)]) * .028; h = np.tile((0, .045, 0), (n, 1)); Q = np.concatenate([b - w, b + w, b + h, b - w, b + h, b + w]); p.add(Q, np.stack([np.arange(n) + n * i for i in range(3)], -1), 'g_hedge', None, 'box', col=(1, 1, .8)); p.add(Q, np.stack([np.arange(n) + n * i for i in range(3, 6)], -1), 'g_hedge', None, 'box', col=(1, 1, .8))
     p.sol = [(-R0 * 1.2, R0 * 1.2, 0, 3, -R0 * 1.2, R0 * 1.2)]
@@ -199,3 +199,19 @@ def cafetable(p): p.lathe([(.31, .72), (.32, .735), (.31, .75), (.001, .75)], 'g
 def parasol(p, c='r'): q = dict(r=(.30, .03, .025), g=(.03, .10, .06), w=(.6, .58, .5), y=(.6, .42, .05), b=(.04, .08, .2))[c]; p.cyl((0, 0, 0), (0, 2.6, 0), .025, 'g_wood', seg=8); p.lathe([(.02, 2.75), (.055, 2.6), (.10, 1.9), (.13, 1.35), (.05, 1.28)], 'g_cloth', 9, both=False, col=q); p.box((0, .05, 0), (.5, .10, .5), 'g_conc'); p.sol = [(-.25, .25, 0, 1.2, -.25, .25)]
 @maker
 def barrel(p, c='b'): q = dict(b=(.03, .06, .16), k=(.02, .02, .022), r=(.22, .03, .02), n=(.14, .07, .035))[c]; p.lathe([(.28, 0), (.29, .02), (.285, .28), (.297, .30), (.285, .32), (.285, .57), (.297, .59), (.285, .61), (.29, .86), (.28, .88), (.27, .86), (.001, .86)], 'g_paint', 20, col=q); p.sol = [(-.28, .28, 0, .88, -.28, .28)]
+# ------------------------------------------------------------------ stops, shelters, small street things of the other countries
+@maker
+def shelter(p, t='m_bus', c='k'):
+    """a bus shelter 4 m wide, open to -z"""
+    q = dict(col=dict(k=(.04, .045, .05), g=(.03, .09, .06), b=(.03, .07, .16))[c]); [p.box((x, 1.25, z), (.07, 2.5, .07), 'g_paint', **q) for x in (-1.95, 0, 1.95) for z in ((.6,) if x == 0 else (.6, -.6))]; p.box((0, 2.52, 0), (4.3, .10, 1.7), 'g_paint', **q); p.quad((-1.92, .25, .6), (1.92, .25, .6), (1.92, 2.35, .6), (-1.92, 2.35, .6), 'glass_clear', both=True); [p.quad((x, .25, -.55), (x, .25, .55), (x, 2.35, .55), (x, 2.35, -.55), 'glass_clear', both=True) for x in (-1.95,)]; p.box((1.95, 1.3, 0), (.14, 2.0, 1.2), 'g_paint', **q); [sign(p, n, T(1.95 + s * .075, 1.3, 0) @ R('y', s * 90), 1.7, True) for s, n in ((-1, 'q_moth'), (1, 'q_tin'))]; p.box((-.4, .46, .38), (2.4, .05, .34), 'g_wood'); [p.box((x, .23, .4), (.05, .46, .25), 'g_paint', **q) for x in (-1.4, .6)]; sign(p, t, T(-1.1, 1.55, .585) @ R('y', 180), .9); p.sol = [(-2, 2, 0, 2.5, .55, .65), (1.88, 2.02, 0, 2.5, -.6, .6), (-2, -1.9, 0, 2.5, -.6, .6), (-1.6, .8, 0, .46, .2, .55)]
+@maker
+def stopsign(p, s='t_H', t='m_tram'): p.cyl((0, 0, 0), (0, 2.9, 0), .035, 'g_paint', seg=8, col=(.05, .06, .06)); [sign(p, s, T(0, 2.6, k * .04) @ R('y', 0 if k > 0 else 180), 1) for k in (-1, 1)]; p.box((0, 1.5, 0), (.52, .70, .05), 'g_paint', col=(.05, .06, .06)); [sign(p, t, T(0, 1.5, k * .027) @ R('y', 0 if k > 0 else 180), .95) for k in (-1, 1)]; p.sol = [(-.08, .08, 0, 2.5, -.08, .08)]
+@maker
+def boule(p, c='g'):      # a big round recycling bin
+    p.lathe([(.55, .1), (.75, .35), (.82, .8), (.74, 1.25), (.45, 1.6), (.12, 1.72), (.001, 1.73)], 'g_paint', 18, col=BINC[c]); p.box((0, .06, 0), (.8, .12, .8), 'g_paint', col=(.05, .05, .05)); [p.cyl((math.sin(a) * .6, 1.38, math.cos(a) * .6), (math.sin(a) * .74, 1.38, math.cos(a) * .74), .10, 'black_ex', seg=12) for a in (0, 2.1, 4.2)]; p.sol = [(-.8, .8, 0, 1.7, -.8, .8)]
+@maker
+def sorted_(p, t='b_glas', c='g'): p.box((0, .75, 0), (1.05, 1.4, .95), 'g_paint', r=.03, col=(.16, .17, .175)); p.box((0, 1.5, 0), (1.09, .12, .99), 'g_paint', r=.03, col=BINC[c]); p.cyl((0, 1.12, -.46), (0, 1.12, -.49), .11, 'black_ex', seg=16); q = props.pr(t); sign(p, t, T(0, .72, -.478) @ R('y', 180), .85 / q[4]); p.sol = [(-.53, .53, 0, 1.6, -.48, .48)]
+@maker
+def phonebox(p): p.box((0, 1.15, 0), (.9, 2.3, .9), 'g_paint', col=(.45, .06, .22)); p.box((0, 1.3, -.452), (.7, 1.7, .01), 'glass_dark')
+@maker
+def swingseat(p): p.box((0, .5, 0), (.5, .03, .2), 'g_rubber')

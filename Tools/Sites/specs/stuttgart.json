@@ -1,0 +1,74 @@
+{
+ "id": "stuttgart",
+ "venue": "clubCANN",
+ "city": "Stuttgart",
+ "cap": 600,
+ "country": "Germany",
+ "building": [
+  {
+   "r": [
+    -9,
+    10,
+    14,
+    46
+   ],
+   "h": 8
+  },
+  {
+   "r": [
+    10,
+    20,
+    32,
+    46
+   ],
+   "h": 5
+  }
+ ],
+ "yard": [
+  -26,
+  34,
+  0,
+  14
+ ],
+ "yard2": [
+  10,
+  34,
+  14,
+  32
+ ],
+ "doors": {
+  "public": [
+   -3,
+   14,
+   "-z"
+  ],
+  "load": [
+   10,
+   38,
+   "-z"
+  ],
+  "backstage": [
+   15,
+   32,
+   "-z"
+  ]
+ },
+ "hall": {
+  "r": [
+   -8.6,
+   9.6,
+   19,
+   46
+  ],
+  "h": 6.6
+ },
+ "stage": {
+  "w": 9.6,
+  "d": 6.2,
+  "h": 1.0
+ },
+ "floor": 0,
+ "rooms": "a modern hall in a former car workshop, everything labelled: foyer with lockers, hall with a rubber floor, two bars with card readers only, two dressing rooms with a tablet on the wall that controls the light (nobody knows how), two showers, catering in a glass box above the hall",
+ "look": "polished concrete, long lines of white light, black steel, a car lift that has been made into the DJ booth; everything works, it is almost suspicious",
+ "street": "vineyards in the middle of town: steep terraces with walls and stairs right above a multi-storey car park, a tunnel mouth, a big round railway bridge, garages, a snack bar; the city down in its bowl"
+}

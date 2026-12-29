@@ -1,0 +1,68 @@
+{
+ "id": "birmingham",
+ "venue": "Mama Roux's",
+ "city": "Birmingham",
+ "cap": 400,
+ "country": "United Kingdom",
+ "building": [
+  {
+   "r": [
+    -8,
+    9,
+    8,
+    40
+   ],
+   "h": 8
+  },
+  {
+   "r": [
+    9,
+    17,
+    24,
+    40
+   ],
+   "h": 6
+  }
+ ],
+ "yard": [
+  9,
+  32,
+  0,
+  24
+ ],
+ "doors": {
+  "public": [
+   0,
+   8,
+   "-z"
+  ],
+  "load": [
+   9,
+   32,
+   "+x"
+  ],
+  "backstage": [
+   13,
+   24,
+   "-z"
+  ]
+ },
+ "hall": {
+  "r": [
+   -7.6,
+   8.6,
+   14,
+   40
+  ],
+  "h": 6.6
+ },
+ "stage": {
+  "w": 8.8,
+  "d": 5.8,
+  "h": 0.9
+ },
+ "floor": 0,
+ "rooms": "inside a red brick workshop somebody has built a street of New Orleans: balconies with iron lace on both sides of the hall, shutters, a crooked house front as the back of the stage, two bars; backstage behind the painted houses is bare brick again: two rooms, a shower, a second shower with a mop in it, a kitchen with an urn of tea the size of a man",
+ "look": "gaslight colours, turquoise and rust, shutters, beads, voodoo candles, a stuffed alligator with a pint glass; the outside is a factory and does not warn you",
+ "street": "under the railway: brick viaduct arches with workshops in them, a canal, a chip van with a queue in shorts, street art, rain, trains rumbling over"
+}

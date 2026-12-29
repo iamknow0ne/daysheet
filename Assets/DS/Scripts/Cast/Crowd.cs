@@ -23,7 +23,7 @@ namespace DS.Cast
 
         public static GameObject Fan(int seed, Transform parent)
         {
-            if (!book) book = Resources.Load<CrowdBook>("Cast/crowd"); var g = new GameObject("fan"); g.layer = Layer.Actor; g.transform.SetParent(parent, false); if (!book || book.meshes.Length == 0) return g; int k = Mathf.Abs(seed * 7919 + 13) % book.meshes.Length; g.AddComponent<MeshFilter>().sharedMesh = book.meshes[k]; var r = g.AddComponent<MeshRenderer>(); r.sharedMaterial = book.material; r.shadowCastingMode = seed % 3 == 0 ? UnityEngine.Rendering.ShadowCastingMode.On : UnityEngine.Rendering.ShadowCastingMode.Off;
+            if (!book) book = Res.Load<CrowdBook>("Cast/crowd"); var g = new GameObject("fan"); g.layer = Layer.Actor; g.transform.SetParent(parent, false); if (!book || book.meshes.Length == 0) return g; int k = Mathf.Abs(seed * 7919 + 13) % book.meshes.Length; g.AddComponent<MeshFilter>().sharedMesh = book.meshes[k]; var r = g.AddComponent<MeshRenderer>(); r.sharedMaterial = book.material; r.shadowCastingMode = seed % 3 == 0 ? UnityEngine.Rendering.ShadowCastingMode.On : UnityEngine.Rendering.ShadowCastingMode.Off;
             float s = .95f + .10f * Mathf.Abs(Mathf.Sin(seed * 12.9898f)); g.transform.localScale = Vector3.one * s; return g;
         }
     }

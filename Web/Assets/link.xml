@@ -1,0 +1,13 @@
+<linker>
+  <!-- the scripts come from a package: without a word from us Unity would leave out what no scene mentions -->
+  <assembly fullname="DS.Sim" preserve="all"/>
+  <assembly fullname="DS.Core" preserve="all"/>
+  <assembly fullname="DS.Set" preserve="all"/>
+  <assembly fullname="DS.Cast" preserve="all"/>
+  <assembly fullname="DS.Mind" preserve="all"/>
+  <assembly fullname="DS.Ui" preserve="all"/>
+  <assembly fullname="DS.Show" preserve="all"/>
+  <assembly fullname="DS.Play" preserve="all"/>
+  <!-- the save file writes the engine's own fields through reflection -->
+  <assembly fullname="System.Runtime.Serialization" preserve="all" ignoreIfMissing="1"/>
+</linker>

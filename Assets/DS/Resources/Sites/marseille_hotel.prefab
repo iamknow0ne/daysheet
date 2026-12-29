@@ -1,0 +1,346 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3726703699903308859
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1252654945277407568}
+  - component: {fileID: 2563753497325178701}
+  m_Layer: 0
+  m_Name: marseille_hotel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1252654945277407568
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3726703699903308859}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1406541664475041287}
+  - {fileID: 3921427267464956473}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2563753497325178701
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3726703699903308859}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bccc6997828d4f8295788e0b1041cf8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DS.Core::DS.Site
+  id: marseille_hotel
+  venue: a hotel above the port
+  city: Marseille
+  show: 0
+  front: {x: 10, y: 0, z: 30}
+  width: 8
+  depth: 6
+  head: 3
+  crowd: []
+  crowdDoor: {x: 10, y: 0, z: 14}
+  queue: []
+  hall:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0, y: 0, z: 0}
+  indoor:
+  - m_Center: {x: 0, y: 6.85, z: 10}
+    m_Extent: {x: 14, y: 7.15, z: 7}
+  - m_Center: {x: -24.75, y: 1.95, z: 9.25}
+    m_Extent: {x: 5.25, y: 2.25, z: 4.25}
+  sights:
+  - box:
+      m_Center: {x: -8.1, y: 1.425, z: 7.85}
+      m_Extent: {x: 5.9, y: 1.725, z: 4.85}
+    rooms: cafe hotel_lobby lobby_wc mess outside stairs
+  - box:
+      m_Center: {x: -1.625, y: 2.8750002, z: 8}
+      m_Extent: {x: 0.97499996, y: 3.1750002, z: 4.7}
+    rooms: cafe hotel_lobby lobby_wc mess stairs
+  - box:
+      m_Center: {x: 3.7250001, y: 1.425, z: 6.1}
+      m_Extent: {x: 4.775, y: 1.725, z: 3.1}
+    rooms: cafe hotel_lobby laundrette mess outside stairs
+  - box:
+      m_Center: {x: 11.05, y: 1.3499999, z: 5.25}
+      m_Extent: {x: 2.9499998, y: 1.65, z: 2.25}
+    rooms: cafe laundrette mess outside
+  - box:
+      m_Center: {x: 1.2250001, y: 1.3, z: 10.75}
+      m_Extent: {x: 2.275, y: 1.6, z: 1.9499998}
+    rooms: hotel_lobby lobby_wc mess stairs
+  - box:
+      m_Center: {x: 0, y: 4.45, z: 10}
+      m_Extent: {x: 14, y: 1.55, z: 1.1000004}
+    rooms: corridor mess r201 r202 r203 r204 r205 r206 r207 r208 r209
+  - box:
+      m_Center: {x: -4.32, y: 4.4750004, z: 6.175}
+      m_Extent: {x: 2.12, y: 1.575, z: 3.1750002}
+    rooms: b204 corridor mess outside r204
+  - box:
+      m_Center: {x: -5.3, y: 4.375, z: 8.055}
+      m_Extent: {x: 1.1200001, y: 1.4749999, z: 1.2749999}
+    rooms: b204 mess r204
+  - box:
+      m_Center: {x: -11.88, y: 4.4750004, z: 6.175}
+      m_Extent: {x: 2.12, y: 1.575, z: 3.1750002}
+    rooms: b202 corridor mess outside r202
+  - box:
+      m_Center: {x: -12.86, y: 4.375, z: 8.055}
+      m_Extent: {x: 1.1199999, y: 1.4749999, z: 1.2749999}
+    rooms: b202 mess r202
+  - box:
+      m_Center: {x: -8.1, y: 4.4750004, z: 6.175}
+      m_Extent: {x: 2.1, y: 1.575, z: 3.1750002}
+    rooms: b203 corridor mess outside r203
+  - box:
+      m_Center: {x: -9.06, y: 4.375, z: 8.055}
+      m_Extent: {x: 1.1200001, y: 1.4749999, z: 1.2749999}
+    rooms: b203 mess r203
+  - box:
+      m_Center: {x: 1.01, y: 4.4750004, z: 6.175}
+      m_Extent: {x: 2.06, y: 1.575, z: 3.1750002}
+    rooms: b205 corridor mess outside r205
+  - box:
+      m_Center: {x: 0.09000003, y: 4.375, z: 8.055}
+      m_Extent: {x: 1.12, y: 1.4749999, z: 1.2749999}
+    rooms: b205 mess r205
+  - box:
+      m_Center: {x: 4.65, y: 4.4750004, z: 6.175}
+      m_Extent: {x: 2.02, y: 1.575, z: 3.1750002}
+    rooms: b206 corridor mess outside r206
+  - box:
+      m_Center: {x: 3.77, y: 4.375, z: 8.055}
+      m_Extent: {x: 1.1199999, y: 1.4749999, z: 1.2749999}
+    rooms: b206 mess r206
+  - box:
+      m_Center: {x: 8.25, y: 4.4750004, z: 6.175}
+      m_Extent: {x: 2.0200002, y: 1.575, z: 3.1750002}
+    rooms: b207 corridor mess outside r207
+  - box:
+      m_Center: {x: 7.37, y: 4.375, z: 8.055}
+      m_Extent: {x: 1.1199999, y: 1.4749999, z: 1.2749999}
+    rooms: b207 mess r207
+  - box:
+      m_Center: {x: 11.915, y: 4.4750004, z: 6.175}
+      m_Extent: {x: 2.085, y: 1.575, z: 3.1750002}
+    rooms: b208 corridor mess outside r208
+  - box:
+      m_Center: {x: 10.97, y: 4.375, z: 8.055}
+      m_Extent: {x: 1.1199999, y: 1.4749999, z: 1.2749999}
+    rooms: b208 mess r208
+  - box:
+      m_Center: {x: -11.940001, y: 4.4750004, z: 13.825}
+      m_Extent: {x: 2.06, y: 1.575, z: 3.1750002}
+    rooms: b201 corridor mess outside r201
+  - box:
+      m_Center: {x: -12.86, y: 4.375, z: 12.004999}
+      m_Extent: {x: 1.1199999, y: 1.4749999, z: 1.2750001}
+    rooms: b201 mess r201
+  - box:
+      m_Center: {x: -8.1, y: 4.4750004, z: 13.825}
+      m_Extent: {x: 2.02, y: 1.575, z: 3.1750002}
+    rooms: b209 corridor mess outside r209
+  - box:
+      m_Center: {x: -8.9800005, y: 4.375, z: 12.004999}
+      m_Extent: {x: 1.1200001, y: 1.4749999, z: 1.2750001}
+    rooms: b209 mess r209
+  - box:
+      m_Center: {x: -24.75, y: 1.5, z: 9.25}
+      m_Extent: {x: 5.25, y: 1.8, z: 4.25}
+    rooms: bistro mess outside
+  - box:
+      m_Center: {x: 3, y: 14.5, z: -3}
+      m_Extent: {x: 33, y: 15.5, z: 6}
+    rooms: bistro cafe court hotel_lobby laundrette outside r201 r202 r203 r204 r205
+      r206 r207 r208 r209 sign
+  - box:
+      m_Center: {x: -22, y: 14.5, z: 4}
+      m_Extent: {x: 8, y: 15.5, z: 1}
+    rooms: bistro cafe court hotel_lobby laundrette outside r201 r202 r203 r204 r205
+      r206 r207 r208 r209 sign
+  - box:
+      m_Center: {x: 25, y: 14.5, z: 4}
+      m_Extent: {x: 11, y: 15.5, z: 1}
+    rooms: bistro cafe court hotel_lobby laundrette outside r201 r202 r203 r204 r205
+      r206 r207 r208 r209 sign
+  - box:
+      m_Center: {x: -16.75, y: 14.5, z: 9.25}
+      m_Extent: {x: 2.75, y: 15.5, z: 4.25}
+    rooms: bistro cafe court hotel_lobby laundrette outside r201 r202 r203 r204 r205
+      r206 r207 r208 r209 sign
+  - box:
+      m_Center: {x: 25, y: 14.5, z: 9.25}
+      m_Extent: {x: 11, y: 15.5, z: 4.25}
+    rooms: bistro cafe court hotel_lobby laundrette outside r201 r202 r203 r204 r205
+      r206 r207 r208 r209 sign
+  - box:
+      m_Center: {x: -22, y: 14.5, z: 15.25}
+      m_Extent: {x: 8, y: 15.5, z: 1.75}
+    rooms: bistro cafe court hotel_lobby laundrette outside r201 r202 r203 r204 r205
+      r206 r207 r208 r209 sign
+  - box:
+      m_Center: {x: 25, y: 14.5, z: 15.25}
+      m_Extent: {x: 11, y: 15.5, z: 1.75}
+    rooms: bistro cafe court hotel_lobby laundrette outside r201 r202 r203 r204 r205
+      r206 r207 r208 r209 sign
+  - box:
+      m_Center: {x: 3, y: 14.5, z: 39.5}
+      m_Extent: {x: 33, y: 15.5, z: 22.5}
+    rooms: bistro cafe court hotel_lobby laundrette outside r201 r202 r203 r204 r205
+      r206 r207 r208 r209 sign
+  echo: small
+--- !u!1001 &2644339042398657596
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1252654945277407568}
+    m_Modifications:
+    - target: {fileID: 1358153098020378117, guid: df604f27a95fa4afd8f9ea5ef99432e7, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1358153098020378117, guid: df604f27a95fa4afd8f9ea5ef99432e7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1358153098020378117, guid: df604f27a95fa4afd8f9ea5ef99432e7, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1358153098020378117, guid: df604f27a95fa4afd8f9ea5ef99432e7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1358153098020378117, guid: df604f27a95fa4afd8f9ea5ef99432e7, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1358153098020378117, guid: df604f27a95fa4afd8f9ea5ef99432e7, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1358153098020378117, guid: df604f27a95fa4afd8f9ea5ef99432e7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1358153098020378117, guid: df604f27a95fa4afd8f9ea5ef99432e7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1358153098020378117, guid: df604f27a95fa4afd8f9ea5ef99432e7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1358153098020378117, guid: df604f27a95fa4afd8f9ea5ef99432e7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3792257541834809181, guid: df604f27a95fa4afd8f9ea5ef99432e7, type: 3}
+      propertyPath: m_BoxSize.x
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 3792257541834809181, guid: df604f27a95fa4afd8f9ea5ef99432e7, type: 3}
+      propertyPath: m_BoxSize.y
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 3792257541834809181, guid: df604f27a95fa4afd8f9ea5ef99432e7, type: 3}
+      propertyPath: m_BoxSize.z
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 5674540348787139068, guid: df604f27a95fa4afd8f9ea5ef99432e7, type: 3}
+      propertyPath: m_Name
+      value: marseille_hotel
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: df604f27a95fa4afd8f9ea5ef99432e7, type: 3}
+--- !u!4 &3921427267464956473 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1358153098020378117, guid: df604f27a95fa4afd8f9ea5ef99432e7, type: 3}
+  m_PrefabInstance: {fileID: 2644339042398657596}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7866292780500696543
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1252654945277407568}
+    m_Modifications:
+    - target: {fileID: 6134338787139612183, guid: 98cd117894aa04593bcf9cd3808b955f, type: 3}
+      propertyPath: m_Name
+      value: marseille_hotel
+      objectReference: {fileID: 0}
+    - target: {fileID: 9128697120610907096, guid: 98cd117894aa04593bcf9cd3808b955f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9128697120610907096, guid: 98cd117894aa04593bcf9cd3808b955f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9128697120610907096, guid: 98cd117894aa04593bcf9cd3808b955f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9128697120610907096, guid: 98cd117894aa04593bcf9cd3808b955f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9128697120610907096, guid: 98cd117894aa04593bcf9cd3808b955f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9128697120610907096, guid: 98cd117894aa04593bcf9cd3808b955f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9128697120610907096, guid: 98cd117894aa04593bcf9cd3808b955f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9128697120610907096, guid: 98cd117894aa04593bcf9cd3808b955f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9128697120610907096, guid: 98cd117894aa04593bcf9cd3808b955f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9128697120610907096, guid: 98cd117894aa04593bcf9cd3808b955f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 7132477460963533762, guid: 98cd117894aa04593bcf9cd3808b955f, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 98cd117894aa04593bcf9cd3808b955f, type: 3}
+--- !u!4 &1406541664475041287 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9128697120610907096, guid: 98cd117894aa04593bcf9cd3808b955f, type: 3}
+  m_PrefabInstance: {fileID: 7866292780500696543}
+  m_PrefabAsset: {fileID: 0}

@@ -24,7 +24,7 @@ namespace DS.Cast
 
         public static void Ready()
         {
-            if (kit != null) return; kit = new Kit(Resources.Load<TextAsset>("Cast/kit").bytes); points = kit.V("base"); tAt = kit.I("t/at"); tI = kit.I("t/i"); tD = kit.F("t/d"); tK = kit.F("t/k"); for (int i = 0; i < tD.Length; i += 3) tD[i] = -tD[i]; for (int i = 0; i < kit.sliders.Length; i++) slider[kit.sliders[i]] = i;
+            if (kit != null) return; kit = new Kit(Res.Load<TextAsset>("Cast/kit").bytes); points = kit.V("base"); tAt = kit.I("t/at"); tI = kit.I("t/i"); tD = kit.F("t/d"); tK = kit.F("t/k"); for (int i = 0; i < tD.Length; i += 3) tD[i] = -tD[i]; for (int i = 0; i < kit.sliders.Length; i++) slider[kit.sliders[i]] = i;
             jAt = kit.I("j/at"); jI = kit.I("j/i"); jW = kit.F("j/w"); foreach (var p in kit.parts) parts[p.name] = new Part(kit, p); foreach (var s in new[] { "L", "R" }) eyes[s] = (kit.I("eye/ptr" + s), kit.I("eye/idx" + s), kit.F("eye/w" + s), kit.V("eye/off" + s));
             tails = new[] { "head" }.Concat(new[] { "L", "R" }.SelectMany(s => new[] { "thumb3", "index3", "mid3", "ring3", "pinky3", "toe" }.Select(f => f + s))).ToArray();
             Features = kit.sliders.Where(s => s.EndsWith("+") || s.EndsWith("-")).Select(s => s.Substring(0, s.Length - 1)).Distinct().OrderBy(s => s, StringComparer.Ordinal).ToArray(); Asym = kit.sliders.Where(s => s.StartsWith("asym/")).ToArray();
@@ -48,7 +48,7 @@ namespace DS.Cast
 
         public static Part Find(string name)
         {
-            Ready(); lock (parts) if (parts.TryGetValue(name, out var p)) return p; var t = Resources.Load<TextAsset>("Cast/parts/" + name); if (!t) { Debug.LogWarning("cast: no part " + name); lock (parts) parts[name] = null; return null; }
+            Ready(); lock (parts) if (parts.TryGetValue(name, out var p)) return p; var t = Res.Load<TextAsset>("Cast/parts/" + name); if (!t) { Debug.LogWarning("cast: no part " + name); lock (parts) parts[name] = null; return null; }
             var k = new Kit(t.bytes); Part first = null; foreach (var i in k.parts) { var q = new Part(k, i); first = first ?? q; lock (parts) parts[i.name] = q; } Resources.UnloadAsset(t); lock (parts) return parts.TryGetValue(name, out var z) ? z : parts[name] = first;
         }
 

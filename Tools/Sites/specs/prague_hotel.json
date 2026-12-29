@@ -1,0 +1,39 @@
+{
+ "id": "prague_hotel",
+ "venue": "a hotel with a breakfast room",
+ "city": "Prague",
+ "country": "Czechia",
+ "hotel": true,
+ "building": [
+  {
+   "r": [
+    -12,
+    16,
+    3,
+    17
+   ],
+   "h": 17
+  },
+  {
+   "r": [
+    -30,
+    -19.5,
+    5,
+    13.5
+   ],
+   "h": 4.2
+  }
+ ],
+ "yard": [
+  20,
+  34,
+  0,
+  14
+ ],
+ "floor": 0,
+ "style": "cz",
+ "rooms": "ground floor: lobby with a porter's desk and brass keys, the breakfast room that gives the hotel its name (stucco, one chandelier, a waiter from another age), a bar, a laundry in the cellar; first floor: a corridor with a runner carpet, nine rooms (yours has two beds, a tiled stove and a window over the red roofs)",
+ "look": "faded grand hotel: green damask, creaking parquet, a lift with a folding gate, keys with a brass pear, a portrait of nobody in particular",
+ "street": "old Prague: a cobbled lane with arcades, red roofs going down to a river, an old stone bridge with statues, gas lamps, a tram bell round the corner",
+ "note_grounds": "one plan for all hotels, 28 x 14 m, moved to building[0]; building[1] is the bistro next door. Built by grounds_hotel_in.py (inside) and grounds_hotel.py (outside)"
+}

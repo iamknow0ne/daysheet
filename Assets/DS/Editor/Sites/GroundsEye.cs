@@ -19,7 +19,12 @@ namespace DS.Ed
             var g = AssetDatabase.LoadAssetAtPath<GameObject>(GroundsMats.Art + id + ".prefab"); if (g == null) return "no prefab " + id; new GameObject("site_sky").AddComponent<Daylight>(); var root = new GameObject("site_open"); UnityEngine.Object.Instantiate(g, root.transform);
             var rooms = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/DS/Art/Sites/Rooms/" + id + ".prefab"); if (rooms != null) UnityEngine.Object.Instantiate(rooms, root.transform); else Blocks(id, root.transform); return "open " + id + (rooms != null ? " with its rooms" : "");
         }
+        // The renderer's own list of things only follows when a whole frame of the editor has gone by; behind other windows it takes no frames unless it is asked.
+        static void Forget() => AppDomain.CurrentDomain.GetAssemblies().Select(x => x.GetType("UnityEngine.Rendering.GPUResidentDrawer", false)).FirstOrDefault(x => x != null)?.GetMethod("Reinitialize", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static, null, Type.EmptyTypes, null)?.Invoke(null, null);
+        public static string Tick() { Forget(); EditorApplication.QueuePlayerLoopUpdate(); SceneView.RepaintAll(); UnityEditorInternal.InternalEditorUtility.RepaintAllViews(); return "tick " + Time.renderedFrameCount; }
         public static string Hour(float minute, float rain) { var day = UnityEngine.Object.FindAnyObjectByType<Daylight>(); day.Refresh(minute, rain); EditorApplication.QueuePlayerLoopUpdate(); SceneView.RepaintAll(); return "hour " + minute; }
+        // The light of the sky comes back from the card some frames after it was asked for: a small picture asks for it, the frames between two calls bring it.
+        public static string Warm() { var pic = new Texture2D(64, 36, TextureFormat.RGB24, false); One(pic, 0, 0, 64, 36, new Vector3(-12, 1.65f, -1), new Vector3(20, 2, -4), 68, 3); UnityEngine.Object.DestroyImmediate(pic); return Tick(); }
         public static string Shut() => Sites.Shut();
 
         // views: "name|minute|rain|eye x y z|at x y z|fov", one per picture. Where Rooms has not built yet, plain grey blocks stand for the building.
@@ -29,9 +34,19 @@ namespace DS.Ed
             for (int i = 0; i < views.Length; i++)
             {
                 var a = views[i].Split('|'); float[] F(string s) => s.Split(' ').Select(x => float.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray(); float min = F(a[1])[0], rain = F(a[2])[0]; day.Refresh(min, rain); House.Set("doors");
-                if (min != last) foreach (var q in UnityEngine.Object.FindObjectsByType<HDAdditionalReflectionData>(FindObjectsSortMode.None)) if (q.realtimeMode == ProbeSettings.RealtimeMode.OnDemand) q.RequestRenderNextUpdate(); var e = F(a[3]); var t = F(a[4]); One(pic, i % across * w, pic.height - (i / across + 1) * h, w, h, new Vector3(e[0], e[1], e[2]), new Vector3(t[0], t[1], t[2]), F(a[5])[0], min != last ? 14 : 9); last = min;
+                if (min != last) foreach (var q in UnityEngine.Object.FindObjectsByType<HDAdditionalReflectionData>(FindObjectsSortMode.None)) if (q.realtimeMode == ProbeSettings.RealtimeMode.OnDemand) q.RequestRenderNextUpdate(); var e = F(a[3]); var t = F(a[4]); One(pic, i % across * w, pic.height - (i / across + 1) * h, w, h, new Vector3(e[0], e[1], e[2]), new Vector3(t[0], t[1], t[2]), F(a[5])[0], min != last ? 34 : 22); last = min;
             }
             Directory.CreateDirectory("Captures"); File.WriteAllBytes("Captures/" + file + ".jpg", pic.EncodeToJPG(84)); UnityEngine.Object.DestroyImmediate(pic); return file + " " + views.Length;
+        }
+        // Compiles every pass of our own shaders, also those the editor has not needed yet, and says what is wrong with them.
+        public static string Passes() => string.Join(" | ", new[] { "DS/GWater", "DS/GPane" }.Select(n => { var sh = Shader.Find(n); if (sh == null) return n + " missing"; var m = new Material(sh); for (int i = 0; i < m.passCount; i++) ShaderUtil.CompilePass(m, i, true); int c = m.passCount; UnityEngine.Object.DestroyImmediate(m); return n + ": " + c + " passes, " + string.Join("; ", ShaderUtil.GetShaderMessages(sh).Select(q => q.severity + " " + q.message + " " + q.file + ":" + q.line).Distinct()); }));
+        // After Sites.Join: every place nobody can walk to, by name, with where it is.
+        public static string Lost(string id)
+        {
+            var o = UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/DS/Resources/Sites/" + id + ".prefab")); UnityEngine.AI.NavMesh.RemoveAllNavMeshData(); var h = UnityEngine.AI.NavMesh.AddNavMeshData(AssetDatabase.LoadAssetAtPath<UnityEngine.AI.NavMeshData>("Assets/DS/Resources/Sites/" + id + "_nav.asset")); string r = id + ": ";
+            var S = o.GetComponentsInChildren<Spot>(true); var f = S.First(x => x.place == "street"); UnityEngine.AI.NavMesh.SamplePosition(f.transform.position, out var a, 1.5f, -1); var path = new UnityEngine.AI.NavMeshPath();
+            foreach (var s in S) { bool near = UnityEngine.AI.NavMesh.SamplePosition(s.pose == "lie" ? Pilot.Beside(s) : s.transform.position, out var b, 1.2f, -1); if (near && UnityEngine.AI.NavMesh.CalculatePath(a.position, b.position, -1, path) && path.status == UnityEngine.AI.NavMeshPathStatus.PathComplete) continue; r += s.place + " " + s.pose + " " + s.transform.position.ToString("0.0") + (near ? " island at " + b.position.ToString("0.0") : " nothing near") + "; "; }
+            UnityEngine.AI.NavMesh.RemoveNavMeshData(h); UnityEngine.Object.DestroyImmediate(o); return r;
         }
         static void Blocks(string id, Transform home)
         {

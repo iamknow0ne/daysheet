@@ -105,7 +105,7 @@ namespace DS.Sim
 
     public class Place
     {
-        public string id, name, zone; public string[] tags; public int room = 4; public bool priv;
+        public string id, name, zone, fr, at, atFr; public string[] tags;      /* fr, at: other language, and with its little words ("in the yard"); null means the words of La Maroquinerie */ public int room = 4; public bool priv;
         public Dictionary<string, int> near = new Dictionary<string, int>();   // neighbour, seconds on foot
         public bool Has(string tag) => Array.IndexOf(tags, tag) >= 0;
     }

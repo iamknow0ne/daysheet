@@ -6,7 +6,7 @@ for q in ('~/vibecoding/DaySheet/Tools/Set/Bus', '~/vibecoding/DaySheet/Tools/Si
 import mats, grounds_mats, kit, props
 for q in (mats, grounds_mats, kit, props): importlib.reload(q)
 from kit import *; import kit
-GA = ROOT + '/Assets/DS/Art/Sites/Grounds/'; GT = ROOT + '/Tools/Sites/'; props.PR.update(json.load(open(HERE + 'sprints.json'))); STREET_PR = set(json.load(open(HERE + 'sprints.json'))); OWN_PR = json.load(open(GT + 'grounds_prints.json')); props.PR.update(OWN_PR)
+GA = ROOT + '/Assets/DS/Art/Sites/Grounds/'; GT = ROOT + '/Tools/Sites/'; props.PR.update(json.load(open(HERE + 'sprints.json'))); STREET_PR = set(json.load(open(HERE + 'sprints.json'))); OWN_PR = json.load(open(GT + 'grounds_prints.json')); props.PR.update(OWN_PR); OWN2 = json.load(open(GT + 'grounds_prints2.json')); props.PR.update(OWN2)
 def _img(name, data=False):
     for d in (ART + 'BusTex/', ART + 'BusTex/4k/', ART + 'StreetTex/', ART + 'StreetTex/4k/', GA + 'Tex/', GA + 'Tex/4k/', GA + 'Cards/', ROOT + '/Assets/DS/Art/Venue/Tex/'):
         for e in ('.jpg', '.png'):
@@ -76,7 +76,10 @@ def put(name, x, y, z, ry=0, s=1, rx=0, rz=0, swap=None, solid=True, shadow=True
         if solid and not group:
             for x0, x1, y0, y1, z0, z1 in d['sol']: c = m @ A(((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, 1)); G.solids.append(dict(c=[round(float(v), 3) for v in c[:3]], s=[round(float(v), 3) for v in A((x1 - x0, y1 - y0, z1 - z0)) * k], ry=round(math.degrees(math.atan2(r[0, 2], r[2, 2])), 2), g=0))
     return len(G.nodes) - 1
-def solid(x0, x1, y0, y1, z0, z1, g=0, ry=0): G.solids.append(dict(c=[round(float(a + b) / 2, 3) for a, b in ((x0, x1), (y0, y1), (z0, z1))], s=[round(abs(float(b - a)), 3) for a, b in ((x0, x1), (y0, y1), (z0, z1))], ry=ry, g=int(g)))
+def solid(x0, x1, y0, y1, z0, z1, g=0, ry=0):
+    """a box one cannot walk through. g: ground to walk on. Ground stops at the walls of the building: floors and cellar stairs in there have their own colliders (Rooms)"""
+    x0, x1, z0, z1 = min(x0, x1), max(x0, x1), min(z0, z1), max(z0, z1)
+    for a, b, c, d in cut(x0, x1, z0, z1) if g and not ry else [(x0, x1, z0, z1)]: G.solids.append(dict(c=[round(float(p + q) / 2, 3) for p, q in ((a, b), (y0, y1), (c, d))], s=[round(abs(float(q - p)), 3) for p, q in ((a, b), (y0, y1), (c, d))], ry=ry, g=int(g)))
 def wall_solid(a, b, h, d=.2, y=0):
     """a thin upright box from a to b (x, z)"""
     a, b = A(a, float), A(b, float); e = b - a; c = (a + b) / 2; G.solids.append(dict(c=[round(float(c[0]), 3), y + h / 2, round(float(c[1]), 3)], s=[round(float(np.hypot(*e)), 3), h, d], ry=round(-math.degrees(math.atan2(e[1], e[0])), 2), g=0))
@@ -130,8 +133,18 @@ def kerbs(x0, x1, z, s, m='kerb', h=.0, w=.14, drop=()):
     for x in np.arange(x0 + .5, x1, 1.0):
         lo = any(a < x < b for a, b in drop); p.box((x, -.075 + h - (.09 if lo else 0), z + s * w / 2), (.988, .16, w), m, r=.016, seg=1, off=(x * .37, 0), col=(.90 + .16 * rnd.random(),) * 3)
     p.done(draw=False)
+def cut(x0, x1, z0, z1):
+    """this rectangle without the footprints of the building, which has floors of its own"""
+    L = [(x0, x1, z0, z1)]
+    for b in (G.spec.get('building') or []):
+        a0, a1, c0, c1 = b['r']; N = []
+        for p0, p1, q0, q1 in L:
+            if a1 <= p0 + .02 or a0 >= p1 - .02 or c1 <= q0 + .02 or c0 >= q1 - .02: N.append((p0, p1, q0, q1)); continue
+            m0, m1 = max(p0, a0), min(p1, a1); N += [q for q in ((p0, m0, q0, q1), (m1, p1, q0, q1), (m0, m1, q0, c0), (m0, m1, c1, q1)) if q[1] - q[0] > .02 and q[3] - q[2] > .02]
+        L = N
+    return L
 def pavement(x0, x1, z0, z1, m='pave', y=0, walls=None, name=None, col=None, dx=.8, dz=.4):
-    p = P(name or 'pave%d_%d' % (x0, z0 * 10), 'ground', 'Ground', False); grid(p, x0, x1, z0, z1, y, m, dx, dz, col or foot(walls if walls is not None else (z1,))); solid(x0, x1, -.5, y, z0, z1, 1); p.done(draw=False)
+    p = P(name or 'pave%d_%d' % (x0, z0 * 10), 'ground', 'Ground', False); [grid(p, *q, y, m, dx, dz, col or foot(walls if walls is not None else (z1,))) for q in cut(x0, x1, z0, z1)]; solid(x0, x1, -.5, y, z0, z1, 1); p.done(draw=False)
 
 def finish(size=True):
     items = [(n, join(q['L'])) for n, q in G.mesh.items()]; b = write_gnd(GA + 'Mesh/%s.gnd' % G.id, items); grounds_mats.write(GA + 'Mesh/mats.json')
@@ -139,4 +152,4 @@ def finish(size=True):
     t = sum(len(d['T']) for _, d in items); u = sum(len(G.lib[n['m']]['d']['T']) for n in G.nodes if ':' not in n['m']); print('%s: %d blocks %dk triangles %.1f MB, %d things %dk triangles, %d solids, %d spots, %d lamps' % (G.id, len(items), t / 1000, b / 1e6, len(G.nodes), u / 1000, len(G.solids), len(G.spots), len(G.lamps)))
 def sign(p, n, M, k=1, lit=False, lift=.004, col=(1, 1, 1)):
     """a print of our own sheet or of rue Boyer's, lying in the xy plane of M"""
-    props.sheet(p, n, M, k, 'sprint' if n in STREET_PR else 'g_printlit' if lit else 'g_print', lift=lift, col=col)
+    props.sheet(p, n, M, k, 'sprint' if n in STREET_PR and n not in OWN2 else ('g_print2' if n in OWN2 else 'g_print') + ('lit' if lit else ''), lift=lift, col=col)

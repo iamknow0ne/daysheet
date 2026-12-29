@@ -1,0 +1,3 @@
+#!/bin/bash
+# try.py with its words in Logs/try.txt:  t.sh desk ready shot:title ...
+cd "$(dirname "$0")/.." && exec Tools/.venv/bin/python -u Tools/try.py "$@" > "Logs/try${N}.txt" 2>&1

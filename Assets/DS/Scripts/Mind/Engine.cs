@@ -14,7 +14,11 @@ namespace DS.Brain
         public static readonly string[] Known = { ".cache/lm-studio/models/zaakirio/gemma-4-12b-it-uncensored-GGUF/gemma-4-12b-it-uncensored-Q4_K_S.gguf", ".lmstudio/models/zaakirio/gemma-4-12b-it-uncensored-GGUF/gemma-4-12b-it-uncensored-Q4_K_S.gguf" };
         public static string url, key; static string halt;
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        static int system(string command) => -1; static int getpid() => 0;
+#else
         [DllImport("libc")] static extern int system(string command); [DllImport("libc")] static extern int getpid();
+#endif
 
         // The model file: the one named in mind.json, or one we know from the owner's LM Studio folder. Null: there is none, and Ollama answers instead.
         public static string File_(string named)

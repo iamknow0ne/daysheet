@@ -1,0 +1,350 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1018483996199410205
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 306170774026994342}
+  - component: {fileID: 9173097022478839010}
+  m_Layer: 0
+  m_Name: solothurn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &306170774026994342
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1018483996199410205}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3379199554646190808}
+  - {fileID: 367834463429329541}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9173097022478839010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1018483996199410205}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bccc6997828d4f8295788e0b1041cf8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DS.Core::DS.Site
+  id: solothurn
+  venue: Kulturfabrik Kofmehl
+  city: Solothurn
+  show: 1
+  front: {x: 1, y: 1, z: 38.7}
+  width: 10
+  depth: 6.4
+  head: 3.6
+  crowd:
+  - min: {x: -4.8, y: 0, z: 33.2}
+    max: {x: 6.8, y: 2, z: 36.9}
+    pit: 1
+    want: 0
+  - min: {x: -6.6, y: 0, z: 27.6}
+    max: {x: 8.6, y: 2, z: 33.2}
+    pit: 0
+    want: 0.3
+  - min: {x: -6.6, y: 0, z: 23}
+    max: {x: 8.6, y: 2, z: 27.6}
+    pit: 0
+    want: 0.65
+  - min: {x: -6.8, y: 4, z: 17.4}
+    max: {x: 8.8, y: 6, z: 18.8}
+    pit: 0
+    want: 0.5
+  crowdDoor: {x: -7, y: 0, z: 16.9}
+  queue:
+  - {x: -3.73, y: 0, z: 9.1}
+  - {x: -4.27, y: 0, z: 8.98}
+  - {x: -3.73, y: 0, z: 8.38}
+  - {x: -4.27, y: 0, z: 8.26}
+  - {x: -3.73, y: 0, z: 7.66}
+  - {x: -4.27, y: 0, z: 7.54}
+  - {x: -3.73, y: 0, z: 6.94}
+  - {x: -4.27, y: 0, z: 6.82}
+  - {x: -3.73, y: 0, z: 6.22}
+  - {x: -4.27, y: 0, z: 6.1}
+  - {x: -3.73, y: 0, z: 5.5}
+  - {x: -4.27, y: 0, z: 5.38}
+  - {x: -3.73, y: 0, z: 4.78}
+  - {x: -4.27, y: 0, z: 4.66}
+  - {x: -3.73, y: 0, z: 4.06}
+  - {x: -4.27, y: 0, z: 3.94}
+  - {x: -3.73, y: 0, z: 3.34}
+  - {x: -4.27, y: 0, z: 3.22}
+  - {x: -3.73, y: 0, z: 2.62}
+  - {x: -4.27, y: 0, z: 2.5}
+  - {x: -3.73, y: 0, z: 1.9}
+  - {x: -4.27, y: 0, z: 1.78}
+  - {x: -3.73, y: 0, z: 1.18}
+  - {x: -4.27, y: 0, z: 1.06}
+  - {x: -3.462, y: 0, z: 0.725}
+  - {x: -3.826, y: 0, z: 0.308}
+  - {x: -3.035, y: 0, z: 0.146}
+  - {x: -3.399, y: 0, z: -0.271}
+  - {x: -2.608, y: 0, z: -0.434}
+  - {x: -2.972, y: 0, z: -0.851}
+  - {x: -2.26, y: 0, z: -0.63}
+  - {x: -2.14, y: 0, z: -1.17}
+  - {x: -1.54, y: 0, z: -0.63}
+  - {x: -1.42, y: 0, z: -1.17}
+  hall:
+    m_Center: {x: 1, y: 4.65, z: 31}
+    m_Extent: {x: 10.8, y: 4.9500003, z: 15.200001}
+  indoor:
+  - m_Center: {x: 1, y: 5.35, z: 28}
+    m_Extent: {x: 11, y: 5.65, z: 18}
+  - m_Center: {x: 17, y: 2.8500001, z: 38}
+    m_Extent: {x: 5, y: 3.15, z: 8}
+  sights:
+  - box:
+      m_Center: {x: -1.5, y: 1.8000002, z: 13.049999}
+      m_Extent: {x: 8.4, y: 2.1000001, z: 2.9999995}
+    rooms: foyer hall lounge mess outside stage wc_public wings
+  - box:
+      m_Center: {x: 9.25, y: 1.45, z: 13.049999}
+      m_Extent: {x: 2.6499999, y: 1.75, z: 2.9999995}
+    rooms: foyer mess outside wc_public
+  - box:
+      m_Center: {x: 1, y: 4.7999997, z: 30.875}
+      m_Extent: {x: 10.9, y: 5.1, z: 15.125}
+    rooms: foyer hall load lounge mess stage wings
+  - box:
+      m_Center: {x: 1, y: 5.8, z: 13.049999}
+      m_Extent: {x: 10.9, y: 2.1, z: 2.9999995}
+    rooms: foyer hall load lounge mess outside stage wings
+  - box:
+      m_Center: {x: 13.525, y: 2.8000002, z: 38.025}
+      m_Extent: {x: 1.4749999, y: 3.1000001, z: 7.9750004}
+    rooms: corridor corridor_u hall load lounge mess outside resto stage wings
+  - box:
+      m_Center: {x: 16.425, y: 1.3499999, z: 38.025}
+      m_Extent: {x: 1.7750006, y: 1.65, z: 7.9750004}
+    rooms: corridor corridor_u dressing dressing2 kitchen laundry load mess office
+      outside resto shower wc_back
+  - box:
+      m_Center: {x: 16.425, y: 4.325, z: 38.025}
+      m_Extent: {x: 1.7750006, y: 1.575, z: 7.9750004}
+    rooms: corridor corridor_u dressing dressing2 kitchen laundry load mess office
+      outside resto shower wc_back
+  - box:
+      m_Center: {x: 19.85, y: 1.3499999, z: 33.625}
+      m_Extent: {x: 2.1000004, y: 1.65, z: 3.5750008}
+    rooms: corridor corridor_u dressing dressing2 kitchen laundry load mess office
+      outside resto shower wc_back
+  - box:
+      m_Center: {x: 19.85, y: 1.3499999, z: 39.025}
+      m_Extent: {x: 2.1000004, y: 1.65, z: 2.2749996}
+    rooms: corridor corridor_u dressing dressing2 kitchen laundry load mess office
+      outside resto shower wc_back
+  - box:
+      m_Center: {x: 19.85, y: 1.3499999, z: 42.225}
+      m_Extent: {x: 2.1000004, y: 1.65, z: 1.375}
+    rooms: corridor corridor_u laundry mess resto
+  - box:
+      m_Center: {x: 19.85, y: 1.3499999, z: 44.575}
+      m_Extent: {x: 2.1000004, y: 1.65, z: 1.4249992}
+    rooms: corridor corridor_u mess resto wc_back
+  - box:
+      m_Center: {x: 19.85, y: 4.325, z: 32.975}
+      m_Extent: {x: 2.1000004, y: 1.575, z: 2.9250011}
+    rooms: corridor corridor_u dressing mess outside resto
+  - box:
+      m_Center: {x: 19.85, y: 4.325, z: 37.575}
+      m_Extent: {x: 2.1000004, y: 1.575, z: 2.125}
+    rooms: corridor corridor_u dressing2 mess outside resto
+  - box:
+      m_Center: {x: 19.85, y: 4.325, z: 41.275}
+      m_Extent: {x: 2.1000004, y: 1.575, z: 2.0249996}
+    rooms: corridor corridor_u mess outside resto shower
+  - box:
+      m_Center: {x: 19.85, y: 4.325, z: 44.425}
+      m_Extent: {x: 2.1000004, y: 1.575, z: 1.5750008}
+    rooms: corridor corridor_u mess office outside resto
+  - box:
+      m_Center: {x: 3, y: 14.5, z: 0.5}
+      m_Extent: {x: 33, y: 15.5, z: 9.5}
+    rooms: corridor court dressing dressing2 foyer kitchen load lounge office outside
+      resto shower sign wc_public
+  - box:
+      m_Center: {x: -20, y: 14.5, z: 20}
+      m_Extent: {x: 10, y: 15.5, z: 10}
+    rooms: corridor court dressing dressing2 foyer kitchen load lounge office outside
+      resto shower sign wc_public
+  - box:
+      m_Center: {x: 24, y: 14.5, z: 20}
+      m_Extent: {x: 12, y: 15.5, z: 10}
+    rooms: corridor court dressing dressing2 foyer kitchen load lounge office outside
+      resto shower sign wc_public
+  - box:
+      m_Center: {x: -20, y: 14.5, z: 38}
+      m_Extent: {x: 10, y: 15.5, z: 8}
+    rooms: corridor court dressing dressing2 foyer kitchen load lounge office outside
+      resto shower sign wc_public
+  - box:
+      m_Center: {x: 29, y: 14.5, z: 38}
+      m_Extent: {x: 7, y: 15.5, z: 8}
+    rooms: corridor court dressing dressing2 foyer kitchen load lounge office outside
+      resto shower sign wc_public
+  - box:
+      m_Center: {x: 3, y: 14.5, z: 54}
+      m_Extent: {x: 33, y: 15.5, z: 8}
+    rooms: corridor court dressing dressing2 foyer kitchen load lounge office outside
+      resto shower sign wc_public
+  echo: hall
+--- !u!1001 &1109828309565428594
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 306170774026994342}
+    m_Modifications:
+    - target: {fileID: 755524507112559095, guid: 703b775acda2e4c5abca4002da5a5244, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 755524507112559095, guid: 703b775acda2e4c5abca4002da5a5244, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 755524507112559095, guid: 703b775acda2e4c5abca4002da5a5244, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 755524507112559095, guid: 703b775acda2e4c5abca4002da5a5244, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 755524507112559095, guid: 703b775acda2e4c5abca4002da5a5244, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 755524507112559095, guid: 703b775acda2e4c5abca4002da5a5244, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 755524507112559095, guid: 703b775acda2e4c5abca4002da5a5244, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 755524507112559095, guid: 703b775acda2e4c5abca4002da5a5244, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 755524507112559095, guid: 703b775acda2e4c5abca4002da5a5244, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 755524507112559095, guid: 703b775acda2e4c5abca4002da5a5244, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1861606618825301778, guid: 703b775acda2e4c5abca4002da5a5244, type: 3}
+      propertyPath: m_Name
+      value: solothurn
+      objectReference: {fileID: 0}
+    - target: {fileID: 4328202117279136526, guid: 703b775acda2e4c5abca4002da5a5244, type: 3}
+      propertyPath: m_BoxSize.x
+      value: 140
+      objectReference: {fileID: 0}
+    - target: {fileID: 4328202117279136526, guid: 703b775acda2e4c5abca4002da5a5244, type: 3}
+      propertyPath: m_BoxSize.y
+      value: 44
+      objectReference: {fileID: 0}
+    - target: {fileID: 4328202117279136526, guid: 703b775acda2e4c5abca4002da5a5244, type: 3}
+      propertyPath: m_BoxSize.z
+      value: 90
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 703b775acda2e4c5abca4002da5a5244, type: 3}
+--- !u!4 &367834463429329541 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 755524507112559095, guid: 703b775acda2e4c5abca4002da5a5244, type: 3}
+  m_PrefabInstance: {fileID: 1109828309565428594}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &8888767719382914015
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 306170774026994342}
+    m_Modifications:
+    - target: {fileID: 6178493602149120263, guid: e6f5ac98207cf420a989827b210feaa9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6178493602149120263, guid: e6f5ac98207cf420a989827b210feaa9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6178493602149120263, guid: e6f5ac98207cf420a989827b210feaa9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6178493602149120263, guid: e6f5ac98207cf420a989827b210feaa9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6178493602149120263, guid: e6f5ac98207cf420a989827b210feaa9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6178493602149120263, guid: e6f5ac98207cf420a989827b210feaa9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6178493602149120263, guid: e6f5ac98207cf420a989827b210feaa9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6178493602149120263, guid: e6f5ac98207cf420a989827b210feaa9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6178493602149120263, guid: e6f5ac98207cf420a989827b210feaa9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6178493602149120263, guid: e6f5ac98207cf420a989827b210feaa9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9197132446196192277, guid: e6f5ac98207cf420a989827b210feaa9, type: 3}
+      propertyPath: m_Name
+      value: solothurn
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 4176910376533400803, guid: e6f5ac98207cf420a989827b210feaa9, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e6f5ac98207cf420a989827b210feaa9, type: 3}
+--- !u!4 &3379199554646190808 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6178493602149120263, guid: e6f5ac98207cf420a989827b210feaa9, type: 3}
+  m_PrefabInstance: {fileID: 8888767719382914015}
+  m_PrefabAsset: {fileID: 0}

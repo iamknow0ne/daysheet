@@ -4,7 +4,11 @@ using DS.Sim;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
+#if DS_HDRP
 using UnityEngine.Rendering.HighDefinition;
+#else
+using UnityEngine.Rendering.Universal;
+#endif
 using UnityEngine.UI;
 
 namespace DS

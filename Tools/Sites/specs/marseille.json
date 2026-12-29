@@ -1,0 +1,68 @@
+{
+ "id": "marseille",
+ "venue": "Espace Julien",
+ "city": "Marseille",
+ "cap": 900,
+ "country": "France",
+ "building": [
+  {
+   "r": [
+    -10,
+    12,
+    0,
+    50
+   ],
+   "h": 12
+  },
+  {
+   "r": [
+    12,
+    20,
+    30,
+    50
+   ],
+   "h": 8
+  }
+ ],
+ "yard": [
+  12,
+  30,
+  0,
+  30
+ ],
+ "doors": {
+  "public": [
+   0,
+   0,
+   "-z"
+  ],
+  "load": [
+   12,
+   40,
+   "-z"
+  ],
+  "backstage": [
+   16,
+   30,
+   "-z"
+  ]
+ },
+ "hall": {
+  "r": [
+   -9.6,
+   11.6,
+   14,
+   50
+  ],
+  "h": 9.6
+ },
+ "stage": {
+  "w": 11,
+  "d": 8,
+  "h": 1.1
+ },
+ "floor": 0,
+ "rooms": "a real theatre of the 1980s in an old shell: a tiled foyer with a long bar and posters behind glass, a hall on a gentle slope with a balcony at the back (seats folded away), a deep stage with proper wings and a fly floor; backstage: a long corridor with four numbered doors, mirrors with bulbs, two showers, a laundry, a terrace on the roof with a view of the hill and its church",
+ "look": "burgundy and black, worn velvet, brass numbers, the light of the south coming in at every door somebody opens; a technician who worked here when you were born",
+ "street": "a steep street of painted walls from pavement to roof, a square with stairs, palm trees and an olive stall, scooters, laundry from window to window, plane trees, a hill with a church on it"
+}

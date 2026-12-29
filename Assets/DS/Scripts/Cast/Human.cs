@@ -12,19 +12,20 @@ namespace DS.Cast
     // A person in the world: walks, sits, works, looks, talks. Play tells it where and what; how is decided here.
     public class Human : Actor
     {
-        public Puppet puppet; public int slot = -1; public override bool Walking => going; NavMeshAgent nav; Task cutting; readonly Face life = new Face(); bool sewn, shown = true; float height, legs;
+        public Puppet puppet; public int slot = -1; public override bool Walking => going; NavMeshAgent nav; Task cutting; readonly Face life = new Face(); bool cut, sewn, shown = true; float height, legs;
 
         // ---------- birth ----------
         public static Actor New(Person p, Transform parent)
         {
             var g = new GameObject(p.Short); g.transform.SetParent(parent, false); g.layer = Layer.Actor; var h = g.AddComponent<Human>(); h.who = p; h.height = p.look.height; Maker.Preload(p.look); h.puppet = new Puppet(p.look, g.transform); h.head = h.puppet.bone[Rig.Head]; h.handL = h.puppet.bone[Rig.L + Rig.Hand]; h.handR = h.puppet.bone[Rig.R + Rig.Hand]; h.head.position = g.transform.position + Vector3.up * (h.height - .14f);
             if (!p.isPlayer) { var c = g.AddComponent<CapsuleCollider>(); c.radius = .23f; c.height = h.height; c.center = Vector3.up * h.height / 2; c.isTrigger = true; var n = h.nav = g.AddComponent<NavMeshAgent>(); n.radius = .22f; n.height = 1.55f; n.speed = 1.3f; n.acceleration = 3.2f; n.angularSpeed = 0; n.updateRotation = false; n.stoppingDistance = .02f; n.autoBraking = true; n.obstacleAvoidanceType = ObstacleAvoidanceType.LowQualityObstacleAvoidance; n.avoidancePriority = 30 + (p.look.seed * 7 & 31); n.enabled = false; }
-            var pup = h.puppet; h.cutting = Task.Run(() => pup.Cut()); CastSystem.Wake(); CastSystem.sewing.Enqueue(h); h.rng = new System.Random(p.look.seed); h.Pose("stand", "idle"); return h;
+            var pup = h.puppet; if (!Res.browser) h.cutting = Task.Run(() => pup.Cut()); CastSystem.Wake(); CastSystem.sewing.Enqueue(h); h.rng = new System.Random(p.look.seed); h.Pose("stand", "idle"); return h;
         }
         System.Random rng; float R(float a, float b) => a + (b - a) * (float)rng.NextDouble();
         public bool TrySew()
         {
-            if (!this) return true; if (!cutting.IsCompleted) return false; if (cutting.IsFaulted) { Debug.LogError("cast: " + who?.id + " " + cutting.Exception?.InnerException); return true; }
+            if (!this) return true; if (Res.browser && !cut) { cut = true; puppet.Cut(); return false; }       // no threads in a browser: the arithmetic in one frame, the meshes in the next
+            if (cutting != null && !cutting.IsCompleted) return false; if (cutting != null && cutting.IsFaulted) { Debug.LogError("cast: " + who?.id + " " + cutting.Exception?.InnerException); return true; }
             puppet.Sew(); sewn = true; legs = puppet.shape.legs; life.Begin(puppet, who); Show(shown); if (isActiveAndEnabled) OnEnable(); return true;
         }
         void OnEnable() { if (sewn && slot < 0) { slot = CastSystem.Join(this); last = transform.position; pace = 0; } }
@@ -51,7 +52,7 @@ namespace DS.Cast
             if (going && lost > 0) { if (Time.time > lost) { lost = 0; End(); } return; }
             if (!going) { if (turning > 0) { transform.rotation = Quaternion.RotateTowards(transform.rotation, face, 200 * Time.deltaTime); turning -= Time.deltaTime; } return; }
             var v = nav.velocity; v.y = 0; if (v.sqrMagnitude > .02f) { var look = Quaternion.LookRotation(v); float off = Quaternion.Angle(transform.rotation, look); transform.rotation = Quaternion.RotateTowards(transform.rotation, look, Mathf.Lerp(90, 420, off / 90) * Time.deltaTime); nav.speed = Mathf.Max(nav.speed, .5f); stuck = 0; } else stuck += Time.deltaTime;
-            bool there = !nav.pathPending && nav.remainingDistance < .05f || (transform.position - goal).sqrMagnitude < .0025f; if (there || stuck > 6 || Time.time - since > 150) { if (!there) nav.enabled = false; float a = Quaternion.Angle(transform.rotation, face); transform.rotation = Quaternion.RotateTowards(transform.rotation, face, 230 * Time.deltaTime); if (a < 12 || !there) End(); }
+            bool there = nav.isOnNavMesh && !nav.pathPending && nav.remainingDistance < .05f || (transform.position - goal).sqrMagnitude < .0025f; if (there || stuck > 6 || Time.time - since > 150) { if (!there) nav.enabled = false; float a = Quaternion.Angle(transform.rotation, face); transform.rotation = Quaternion.RotateTowards(transform.rotation, face, 230 * Time.deltaTime); if (a < 12 || !there) End(); }
         }
         void End() { going = false; if (nav) nav.enabled = false; turning = .5f; slideFrom = transform.position; transform.position = goal; slide = slideFrom - goal; if (slide.magnitude > .8f) slide = Vector3.zero; if (slot < 0) transform.rotation = face; var d = done; done = null; d?.Invoke(); }
         Vector3 slide, slideFrom;      // the last centimetres on to the exact spot are eased, not jumped

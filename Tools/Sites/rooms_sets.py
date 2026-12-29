@@ -109,7 +109,7 @@ def bar_set(w, front='wood_dark', top='wood_counter', place='hallbar', circ='hal
             elif back == 'crates':
                 for i in range(int(bw / .46)): x = bx - bw / 2 + .3 + i * .46; [St_put(q.choice(['crate_red', 'crate_yellow']), x + jit(.02), .905 + .285 * j, -.25, jit(4)) for j in range(q.choice([1, 2, 2, 3]))]
     zz = zc - .02; put('till', w * .22, y + .005, zz + .1, 180, col='none'); put('cardreader', w * .22 - .3, y + .005, zz - .1, 12, col='none')
-    for i in range(taps): put('taps', -w * .3 + i * w * .32, y + .005, zz + .05, 180, col='none')
+    for i in range(taps): put('taps', -w * .3 + i * w * (.32 if taps < 4 else .6 / (taps - 1)), y + .005, zz + .05, 180, col='none')
     things([('cups', -w * .42, zz + .1, 0), ('cups', -w * .42 + .11, zz + .13, 0), ('cups', w * .4, zz + .1, 0), ('cup', w * .05, zz - .2, 0), ('beer', -w * .12, zz - .18, 0), ('food_lime_01', w * .33, zz + .1, 0, .01), ('lemon', w * .33 + .08, zz + .06, 40, .01), ('can_beer', -w * .2, zz - .22, 30)], y + .005)
     m = max(1, round(w / 1.7))
     for i in range(m):
@@ -250,7 +250,7 @@ def buffet(w=3.6, seed=1, hot=('chafe_dal', 'chafe_veg'), place='resto', cloth='
     if menu:
         with obj('menuboard', col='none'): sign('menu', 0, 1.75, -.02, (0, 0, -1), .62); box('wood_dark', 0, 1.32, -.010, .68, .88, .018, .004)
     m = max(2, int(w / .9)); [spot(place, -w / 2 + w * (i + .5) / m, 0, -1.25, jit(6), 'stand', 'breakfast lunch dinner coffee snack hang meeting') for i in range(m)]
-def dining(x, z, ry=0, n=4, table='foldtable', chair='chair_cafe', place='resto', tw=None, stuff=True, seed=0, ends=False, chairs=None, s=1, cdist=.24):
+def dining(x, z, ry=0, n=4, table='foldtable', chair='chair_cafe', place='resto', tw=None, stuff=True, seed=0, ends=False, chairs=None, s=1, cdist=.24, ccol='box'):
     """A table with chairs on both long sides and places at them."""
     sz = size(table); w = tw or sz[0]; q = random.Random(seed + int(x * 7 + z * 13)); d = sz[2]
     with at(x, 0, z, ry):
@@ -258,7 +258,7 @@ def dining(x, z, ry=0, n=4, table='foldtable', chair='chair_cafe', place='resto'
         for sd in (-1, 1):
             for i in range(k):
                 if sd > 0 and k + i >= n: continue
-                u = (i - (k - 1) / 2) * (w / k) * .94; c = q.choice(chairs) if chairs else chair; put(c, u, 0, sd * (d / 2 + cdist), (180 if sd < 0 else 0) + q.uniform(-12, 12), col='box'); spot(place, u, 0, sd * (d / 2 + cdist - .02), 0 if sd < 0 else 180, 'sit')
+                u = (i - (k - 1) / 2) * (w / k) * .94; c = q.choice(chairs) if chairs else chair; put(c, u, 0, sd * (d / 2 + cdist), (180 if sd < 0 else 0) + q.uniform(-12, 12), col=ccol); spot(place, u, 0, sd * (d / 2 + cdist - .02), 0 if sd < 0 else 180, 'sit')
         if stuff:
             for i in range(max(2, n)): put(q.choice(['mug', 'pint', 'pet', 'plate_used', 'can_kola', 'mug', 'bowls' if False else 'plate']), q.uniform(-w / 2 + .15, w / 2 - .15), sz[1], q.uniform(-d * .32, d * .32), q.uniform(0, 360), col='none')
 def tee_chair(c): return 0
@@ -291,3 +291,18 @@ def guards(x, z, s=-1, w=2.2):
     """Four places for security at the public door; s: outwards along z."""
     for dx, dz, p, o in ((-w / 2, s * .55, 'stand', 'guard'), (w / 2, s * .55, 'stand', 'guard'), (-w / 2 - .1, -s * .8, 'stand', ''), (w / 2 + .1, -s * .8, 'lean', '')): spot('door', x + dx, Plan.spec.get('door_y', 0), z + dz, 180 if s < 0 else 0, p, o)
     a, b = sorted((z + s * 1.5, z - s * 1.4)); zone('door', x - w / 2 - .6, x + w / 2 + .6, -.2, 2.6, a, b, 'corridor')
+def corner_stair(xt, xl, xe, za, z0, z1, y1, y0=0, n1=4, n2=13, mat='timber', side=None, nose='tape_yellow', rail='blk_metal'):
+    """Up in a corner: n1 steps away from the road between xl and xe, a landing, then n2 steps towards -x that end at xt."""
+    r = (y1 - y0) / (n1 + n2); yl = y0 + n1 * r; side = side or mat
+    with at((xl + xe) / 2, y0, za): stair(xe - xl - .02, n1, r, (z0 - za) / n1, mat, side=side, nose=nose, rails=(-1,), rail=rail)
+    with obj('landing', layer='Ground', col='mesh'): plate(mat, [(xl - .005, z0 - .005), (xe, z0 - .005), (xe, z1), (xl - .005, z1)], yl); quad(side, (xl, y0, z0), (xl, y0, z1), (xl, yl, z1), (xl, yl, z0), (-1, 0, 0))
+    with at(xl, yl, (z0 + z1) / 2, -90): stair(z1 - z0 - .04, n2, r, (xl - xt) / n2, mat, side=side, nose=nose, rails=(1,), rail=rail, under=n1 * r)
+def spiral(r, n, rise, a0, turn, mat='blk_metal', rail='brass', pole='blk_metal'):
+    """Round a pole from local (0, 0, 0): n steps, the first begins at the angle a0 (0 is +x, 90 is +z), all of them turn by turn degrees."""
+    da = math.radians(turn) / n; a0 = math.radians(a0); P = lambda q, R, y: (R * math.cos(q), y, R * math.sin(q)); cyl(pole, 0, 0, 0, .055, n * rise + 1.0, 18, .01); top = []
+    for i in range(n):
+        a, b = a0 + da * i, a0 + da * (i + 1.14); y = (i + 1) * rise; c = (a + b) / 2; g = math.copysign(1, da)
+        for u, v in ((a, c), (c, b)): quad(mat, P(u, .04, y), P(u, r, y), P(v, r, y), P(v, .04, y), (0, 1, 0)); quad(mat, P(u, .04, y - .045), P(u, r, y - .045), P(v, r, y - .045), P(v, .04, y - .045), (0, -1, 0)); quad(mat, P(u, r, y - .045), P(v, r, y - .045), P(v, r, y), P(u, r, y), (math.cos((u + v) / 2), 0, math.sin((u + v) / 2)))
+        for q, s in ((a, 1), (b, -1)): quad(mat, P(q, .04, y - .045), P(q, r, y - .045), P(q, r, y), P(q, .04, y), (s * g * math.sin(q), 0, -s * g * math.cos(q)))
+        i < n - 3 and (tube(mat, [P(c, r - .03, y), P(c, r - .03, y + .95)], .010, 7), top.append(P(c, r - .03, y + .95)))      # the last steps are open: there one gets off
+    tube(rail, top, .021, 10, .05)

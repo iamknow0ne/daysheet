@@ -66,7 +66,7 @@ def check(only=()):
         if not src: continue
         if only and part not in only and part not in ('Sim', 'Core') and os.path.exists(dll): refs.append(dll); continue
         os.makedirs(OUT + '/' + WHO, exist_ok=True); tmp = OUT + '/%s/DS.%s.dll' % (WHO, part); rsp = OUT + '/%s/%s.rsp' % (WHO, part)      # the file name is the assembly's identity
-        open(rsp, 'w').write('\n'.join(['-target:library', '-nologo', '-nostdlib+', '-noconfig', '-langversion:9.0', '-unsafe', '-warn:0', '-define:UNITY_EDITOR;UNITY_6000_0_OR_NEWER;UNITY_STANDALONE_OSX;UNITY_STANDALONE;ENABLE_INPUT_SYSTEM;DEBUG', '-out:"%s"' % tmp] + ['-r:"%s"' % r for r in refs] + ['"%s"' % f for f in src]))
+        open(rsp, 'w').write('\n'.join(['-target:library', '-nologo', '-nostdlib+', '-noconfig', '-langversion:9.0', '-unsafe', '-warn:0', '-define:DS_HDRP;UNITY_EDITOR;UNITY_6000_0_OR_NEWER;UNITY_STANDALONE_OSX;UNITY_STANDALONE;ENABLE_INPUT_SYSTEM;DEBUG', '-out:"%s"' % tmp] + ['-r:"%s"' % r for r in refs] + ['"%s"' % f for f in src]))
         r = subprocess.run([C + '/DotNetSdk/dotnet', csc, '@' + rsp], capture_output=True, text=True).stdout; er = sorted(set(l.replace(P + '/Assets/DS/', '') for l in r.split('\n') if ': error ' in l))
         if er:
             print(part, 'ERRORS\n' + '\n'.join(e[:260] for e in er[:25])); bad = True

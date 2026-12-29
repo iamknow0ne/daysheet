@@ -1,0 +1,68 @@
+{
+ "id": "nancy",
+ "venue": "Le Hublot",
+ "city": "Nancy",
+ "cap": 350,
+ "country": "France",
+ "building": [
+  {
+   "r": [
+    -7,
+    8,
+    6,
+    36
+   ],
+   "h": 6.6
+  },
+  {
+   "r": [
+    8,
+    15,
+    18,
+    36
+   ],
+   "h": 5
+  }
+ ],
+ "yard": [
+  8,
+  26,
+  0,
+  18
+ ],
+ "doors": {
+  "public": [
+   1,
+   6,
+   "-z"
+  ],
+  "load": [
+   8,
+   15,
+   "+x"
+  ],
+  "backstage": [
+   11,
+   18,
+   "-z"
+  ]
+ },
+ "hall": {
+  "r": [
+   -6.6,
+   7.6,
+   11,
+   36
+  ],
+  "h": 5
+ },
+ "stage": {
+  "w": 8.4,
+  "d": 5.6,
+  "h": 0.7
+ },
+ "floor": -1.0,
+ "rooms": "round windows everywhere, someone once wanted a ship: a foyer like a deck with a rail, the hall three steps down, portholes between the bar and the hall; backstage: the band's room with a mural of the sea painted by a school, a second room, one shower with a porthole, a kitchen the size of a galley with a quiche in it",
+ "look": "navy blue and white, ropes, portholes, rivets that are painted on, two hundred kilometres from any sea",
+ "street": "an eastern French town: grey stone houses with curved Art Nouveau doors and iron leaves, a glimpse of golden gates at the end of the street, a chestnut seller, neat plane trees, a trolley bus"
+}

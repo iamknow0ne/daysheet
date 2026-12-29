@@ -39,7 +39,7 @@ window('z', 9.15, -.9, 2.9, 1.0, 2.5, 'p_blue', 4, 2, lit=.8, sill='p_blue'); wi
 for x in (11.0, 14.8): window('z', 4.15, x, 1.5, .95, 2.55, 'p_white', 2, 3, lit=.8, sill='lintel', reveal='stucco')
 window('x', 9.17, 8.2, 1.1, .95, 2.4, 'p_white', 2, 3, lit=.5, sill='lintel', reveal='stucco')
 for i, x in enumerate((11.0, 14.8)): window('z', 4.0, x, 1.15, 3.7, 5.15, 'p_white', 2, 3, fake=True, blind='curtain_cream' if i else None, sill='lintel', reveal=BRK)
-window('x', -2.85, 15.1, 1.5, 2.5, 3.7, 'dark_grey', 3, 2, lit=.35, sill='lintel', reveal=BLK_); window('x', -2.85, 24.4, 1.2, 2.6, 3.7, 'dark_grey', 2, 2, lit=0, sill='lintel', reveal='blk_paint')
+window('x', -2.85, 15.1, 1.5, 2.5, 3.7, 'dark_grey', 3, 2, 'L.sky.40', lit=.35, sill='lintel', reveal=BLK_); window('x', -2.85, 24.4, 1.2, 2.6, 3.7, 'dark_grey', 2, 2, 'L.sky.30', lit=0, sill='lintel', reveal='blk_paint')
 for z in (11.6, 14.0, 21.0): window('x', 17.0, z, .9, 1.2 if z > 20 else 1.4, 2.4, 'p_white', 2, 2, fake=True, sill='lintel', reveal=BRK)
 raise_walls(); trims(); windows(); print('walls'); redraw()
 

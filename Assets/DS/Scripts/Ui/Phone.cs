@@ -8,7 +8,9 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
+#if DS_HDRP
 using UnityEngine.Rendering.HighDefinition;
+#endif
 using UnityEngine.UI;
 
 namespace DS
@@ -51,9 +53,11 @@ namespace DS
 
         void Build()
         {
-            Screen = new RenderTexture(1080, 2337, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { name = "Phone.Screen", useMipMap = true, autoGenerateMips = false, filterMode = FilterMode.Trilinear, anisoLevel = 8 }; Screen.Create();
+            Screen = new RenderTexture(Res.browser ? 720 : 1080, Res.browser ? 1558 : 2337, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { name = "Phone.Screen", useMipMap = true, autoGenerateMips = Res.browser, filterMode = FilterMode.Trilinear, anisoLevel = 8 }; Screen.Create();
             var cg = new GameObject("lens"); cg.transform.SetParent(transform, false); cg.transform.localPosition = new Vector3(0, 0, -5); cam = cg.AddComponent<Camera>(); cam.orthographic = true; cam.orthographicSize = H * Unit / 2; cam.nearClipPlane = 1; cam.farClipPlane = 10; cam.targetTexture = Screen; cam.cullingMask = 1 << Lay; cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = Color.black; cam.depth = -50; cam.enabled = false;
+#if DS_HDRP
             var hd = cg.AddComponent<HDAdditionalCameraData>(); hd.customRender += Render;
+#endif
             var c = new GameObject("face", typeof(RectTransform)); c.layer = Lay; c.transform.SetParent(transform, false); canvas = c.AddComponent<Canvas>(); canvas.renderMode = RenderMode.WorldSpace; canvas.worldCamera = cam; canvas.additionalShaderChannels = AdditionalCanvasShaderChannels.TexCoord1 | AdditionalCanvasShaderChannels.TexCoord2 | AdditionalCanvasShaderChannels.TexCoord3 | AdditionalCanvasShaderChannels.Normal | AdditionalCanvasShaderChannels.Tangent; var r = (RectTransform)c.transform; r.sizeDelta = new Vector2(W, H); r.localScale = Vector3.one * Unit; ray = c.AddComponent<PhoneRay>(); ray.lens = cam;
             page = K.Full(r, "page"); over = K.Full(r, "over"); bar = K.Full(r, "bar"); clock = K.Text(bar, "", K.OsB, 16, Color.white, 30, 15, 80, 22, TextAlignmentOptions.Left, false);
             wifiSign = K.Icon(bar, "wifi", 18, Color.white, 296, 17); rungs = new Image[4]; for (int i = 0; i < 4; i++) rungs[i] = K.Fill(bar, Color.white, 270 + i * 5.5f, 31 - 4 - i * 2.8f, 3.6f, 4 + i * 2.8f, 1);
@@ -70,12 +74,14 @@ namespace DS
         }
 
         // HDRP is asked for nothing here: one pass, no lighting, no post, straight into the texture.
+#if DS_HDRP
         static ShaderTagId[] tags;
         void Render(ScriptableRenderContext ctx, HDCamera hc)
         {
             tags ??= new[] { new ShaderTagId("SRPDefaultUnlit") }; if (!cam.TryGetCullingParameters(out var p)) return; var cull = ctx.Cull(ref p); ctx.SetupCameraProperties(cam); var cmd = CommandBufferPool.Get("Phone"); cmd.SetRenderTarget(Screen); cmd.ClearRenderTarget(true, true, Color.black);
             var d = new UnityEngine.Rendering.RendererUtils.RendererListDesc(tags, cull, cam) { renderQueueRange = RenderQueueRange.all, sortingCriteria = SortingCriteria.CommonTransparent, layerMask = 1 << Lay }; cmd.DrawRendererList(ctx.CreateRendererList(d)); cmd.GenerateMips(Screen); ctx.ExecuteCommandBuffer(cmd); CommandBufferPool.Release(cmd); ctx.Submit();
         }
+#endif
 
         // ---- up, down, pages
         public static void Raise(string app = null)

@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
+#if DS_HDRP
 using UnityEngine.Rendering.HighDefinition;
+#endif
 
 namespace DS
 {
@@ -14,11 +16,18 @@ namespace DS
         [Serializable] public class Glow { public Material material; public string circuit; public Color full; public Renderer[] on; }
         // What the walls of a room throw back. The sky lights nothing indoors (Daylight keeps it out), so each room asks for its own small share of it:
         // nits from its lamps ("circuit:share circuit:share") and, by day, what comes in at its windows.
-        [Serializable] public class Air { public Volume volume; public string rooms; public float nits, day, ev, shine; /* shine: how much of it metal mirrors; 0 means the usual .3 */ public bool shut; [NonSerialized] public Exposure eyes; }
+        [Serializable] public class Air { public Volume volume; public string rooms; public float nits, day, ev, shine; /* shine: how much of it metal mirrors; 0 means the usual .3 */ public bool shut; 
+#if DS_HDRP
+            [NonSerialized] public Exposure eyes;
+#endif
+        }
         [Serializable] public class Pane { public Light light; public float share; public string room = "resto"; }                             // soft light standing in a window
         public List<Pane> panes = new List<Pane>(); float skied = -1;
         public static VenueLights It;
-        public List<Air> airs = new List<Air>(); IndirectLightingController[] bounce;
+        public List<Air> airs = new List<Air>();
+#if DS_HDRP
+        IndirectLightingController[] bounce;
+#endif
         public List<Lamp> lamps = new List<Lamp>(); public List<Glow> glows = new List<Glow>();
 
         class Circuit { public float now, goal, start, wait; public int hand = -1; public bool tube; }     // hand: -1 follows the house, 0 switched off, 1 on
@@ -30,7 +39,9 @@ namespace DS
             It = this; foreach (var g in glows) Own(g);
             foreach (var l in lamps) Add(l.circuit); foreach (var g in glows) Add(g.circuit);
             foreach (var n in names) { var c = all[n]; c.now = c.goal = House.Level(n, House.State); }
+#if DS_HDRP
             bounce = new IndirectLightingController[airs.Count]; for (int i = 0; i < airs.Count; i++) { airs[i].volume.profile.TryGet(out bounce[i]); airs[i].volume.profile.TryGet(out airs[i].eyes); }
+#endif
             Light(true);
         }
         void OnEnable() { It = this; seen = ""; House.Changed += Go; } void OnDisable() { House.Changed -= Go; if (It == this) It = null; }
@@ -47,6 +58,7 @@ namespace DS
         void Go(string state) { foreach (var n in names) { var c = all[n]; if (n.StartsWith("hall") || n.StartsWith("stage")) c.hand = -1; Aim(c, n); } }
         void Aim(Circuit c, string n) { float g = c.hand < 0 ? House.Level(n, House.State) : c.hand; if (Mathf.Approximately(g, c.goal)) return; c.start = c.now; c.goal = g; c.wait = c.tube && g > c.now ? .25f + UnityEngine.Random.value * .5f : 0; }
 
+        public float Now(string circuit) => all.TryGetValue(circuit, out var c) ? c.now : House.Level(circuit, House.State);       // 0 .. 1, while it fades
         public bool On(string circuit) => all.TryGetValue(circuit, out var c) && c.goal > .05f;
         public void Switch(string circuit) { if (!all.TryGetValue(circuit, out var c)) return; c.hand = c.goal > .05f ? 0 : 1; Aim(c, circuit); }
 
@@ -67,8 +79,10 @@ namespace DS
         {
             foreach (var l in lamps) { if (l.light == null) continue; float v = all[l.circuit].now; bool on = v > .004f && (seen == "" || seen == "all" || seen.Contains(l.room)); if (l.light.enabled != on) l.light.enabled = on; if (on) l.light.intensity = l.full * v; }
             foreach (var g in glows) { float v = g.circuit == "sky" ? Lum(Daylight.Street) : all[g.circuit].now; g.material.SetColor(Emissive, g.full * v); }
+#if DS_HDRP
             for (int i = 0; i < airs.Count; i++) if (bounce[i] != null) Fill(bounce[i], Bounce(airs[i], n => all.TryGetValue(n, out var c) ? c.now : 0), airs[i].shine);
             foreach (var a in airs) if (a.eyes != null) a.eyes.compensation.value = Ev(a, House.State);
+#endif
             Windows();
         }
 
@@ -78,7 +92,9 @@ namespace DS
             if (a.day > .9f) return Mathf.Lerp(a.ev, -1.5f, Daylight.Night); if (!a.rooms.StartsWith("hall_work")) return a.ev;
             return state == "show" ? -1.3f : state == "doors" ? -.45f : state == "soundcheck" ? -.5f : state == "off" ? -1.8f : a.ev;
         }
+#if DS_HDRP
         public static void Fill(IndirectLightingController c, float share, float shine = 0) { c.indirectDiffuseLightingMultiplier.value = share; c.reflectionLightingMultiplier.value = share * (shine > 0 ? shine : .3f); }
+#endif
         public static float Bounce(Air a, Func<string, float> level)
         {
             float v = .01f; foreach (var p in a.rooms.Split(' ')) { int k = p.IndexOf(':'); if (k > 0) v += level(p.Substring(0, k)) * float.Parse(p.Substring(k + 1), System.Globalization.CultureInfo.InvariantCulture); }

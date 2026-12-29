@@ -16,8 +16,8 @@ namespace DS
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void Go() { Load(); var g = new GameObject("Mind"); DontDestroyOnLoad(g); It = g.AddComponent<Host>(); g.AddComponent<VoiceBox>(); }
 
-        static void Load() { try { if (File.Exists(FilePath)) set = JsonConvert.DeserializeObject<MindSettings>(File.ReadAllText(FilePath)) ?? new MindSettings(); else Save(); } catch (System.Exception e) { Debug.LogWarning("mind.json: " + e.Message); set = new MindSettings(); } }
-        public static void Save() { try { File.WriteAllText(FilePath, JsonConvert.SerializeObject(set, Formatting.Indented)); } catch (IOException e) { Debug.LogWarning("mind.json: " + e.Message); } }
+        static void Load() { if (Res.browser) { set = new MindSettings { minds = false, voices = false, ownEngine = false }; return; }       /* no models in a browser: they talk from written lines */ try { if (File.Exists(FilePath)) set = JsonConvert.DeserializeObject<MindSettings>(File.ReadAllText(FilePath)) ?? new MindSettings(); else Save(); } catch (System.Exception e) { Debug.LogWarning("mind.json: " + e.Message); set = new MindSettings(); } }
+        public static void Save() { if (Res.browser) return; try { File.WriteAllText(FilePath, JsonConvert.SerializeObject(set, Formatting.Indented)); } catch (IOException e) { Debug.LogWarning("mind.json: " + e.Message); } }
 
         // For the options menu.
         public static bool Minds { get => set.minds; set { set.minds = value; if (It != null) It.living.on = value; Save(); } }

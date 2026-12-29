@@ -1,0 +1,68 @@
+{
+ "id": "karlsruhe",
+ "venue": "Die Stadtmitte",
+ "city": "Karlsruhe",
+ "cap": 450,
+ "country": "Germany",
+ "building": [
+  {
+   "r": [
+    -9,
+    9,
+    10,
+    40
+   ],
+   "h": 7.4
+  },
+  {
+   "r": [
+    9,
+    17,
+    26,
+    40
+   ],
+   "h": 5
+  }
+ ],
+ "yard": [
+  9,
+  28,
+  0,
+  26
+ ],
+ "doors": {
+  "public": [
+   -1,
+   10,
+   "-z"
+  ],
+  "load": [
+   9,
+   34,
+   "-z"
+  ],
+  "backstage": [
+   13,
+   26,
+   "-z"
+  ]
+ },
+ "hall": {
+  "r": [
+   -8.6,
+   8.6,
+   15,
+   40
+  ],
+  "h": 6
+ },
+ "stage": {
+  "w": 8.8,
+  "d": 5.8,
+  "h": 0.9
+ },
+ "floor": 0,
+ "rooms": "a pavilion of the 1950s in a small park: glass foyer with a curved bar and a kidney-shaped staircase to a gallery, an oval hall lined with wooden slats, backstage flat and practical, two showers, a kitchen with a hatch, a dressing room that opens on the garden",
+ "look": "fifties curves, pale wood, terrazzo with brass lines, globe lamps, mint green; and a rock crowd standing in it very politely",
+ "street": "a town drawn with a ruler: a dead straight avenue to a yellow palace tower, tram lines, clipped trees, fan-shaped views, bicycles that stop at red"
+}

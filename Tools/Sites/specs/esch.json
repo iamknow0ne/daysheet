@@ -1,0 +1,68 @@
+{
+ "id": "esch",
+ "venue": "Kulturfabrik",
+ "city": "Esch-sur-Alzette",
+ "cap": 700,
+ "country": "Luxembourg",
+ "building": [
+  {
+   "r": [
+    -10,
+    10,
+    12,
+    46
+   ],
+   "h": 9
+  },
+  {
+   "r": [
+    10,
+    20,
+    30,
+    46
+   ],
+   "h": 6
+  }
+ ],
+ "yard": [
+  10,
+  34,
+  0,
+  30
+ ],
+ "doors": {
+  "public": [
+   0,
+   12,
+   "-z"
+  ],
+  "load": [
+   10,
+   38,
+   "-z"
+  ],
+  "backstage": [
+   15,
+   30,
+   "-z"
+  ]
+ },
+ "hall": {
+  "r": [
+   -9.6,
+   9.6,
+   17,
+   46
+  ],
+  "h": 8
+ },
+ "stage": {
+  "w": 10,
+  "d": 7,
+  "h": 1.0
+ },
+ "floor": 0,
+ "rooms": "an old slaughterhouse: the hall is the cattle hall with a saw-tooth roof, overhead rails and hooks still in place (painted gold), white tiles up to shoulder height; foyer in the cold store with a door as thick as an arm; a bistro with tablecloths across the yard serves as catering; three showers, dressing rooms with curtains so good that someone has written a thank-you note on them",
+ "look": "white tiles, gold hooks, black drapes, signs in three languages with corrections in pen; clean, rich and a little unsure of itself",
+ "street": "a small town on red earth: two blast furnaces on the skyline, a slag heap with birches, neat terraced houses in pastel colours, cobbled yard with chestnut trees, flags"
+}

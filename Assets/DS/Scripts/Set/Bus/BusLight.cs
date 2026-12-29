@@ -1,5 +1,7 @@
 using UnityEngine;
+#if DS_HDRP
 using UnityEngine.Rendering.HighDefinition;
+#endif
 
 namespace DS
 {
@@ -12,7 +14,10 @@ namespace DS
         // 0 off .. 1 full. Anybody may change these; Hour() sets them by the clock until somebody does.
         public static readonly float[] lamps = { 0, .5f, .5f }; public static readonly float[] strips = { 1, 1, 1 }; public static bool byHand;
         public static readonly float[] open = new float[16], read = new float[16];
-        public BusBunk[] bunks; public UnityEngine.Light[] daylight, lampLight; public int[] daylightDeck, lampDeck; public float[] daylightLumen, lampLumen; public HDAdditionalReflectionData[] mirrors; public GameObject[] inside; public Bounds shell;
+        public BusBunk[] bunks; public UnityEngine.Light[] daylight, lampLight; public int[] daylightDeck, lampDeck; public float[] daylightLumen, lampLumen; public GameObject[] inside; public Bounds shell;
+#if DS_HDRP
+        public HDAdditionalReflectionData[] mirrors;
+#endif
         static bool stale = true; public static void Mark() => stale = true;
         static readonly Vector4[] lm = new Vector4[16], bk = new Vector4[16]; static readonly int LmId = Shader.PropertyToID("_DSLm"), BunkId = Shader.PropertyToID("_DSBunk"), BusId = Shader.PropertyToID("_DSBus");
         // Nits of each source, against the strength it had when it was traced
@@ -39,6 +44,11 @@ namespace DS
             for (int i = 0; i < 16; i++) { int k = bunks != null && i < bunks.Length && bunks[i] != null ? bunks[i].place : i; bk[k] = new Vector4(open[i], read[i], 0, 0); }
             Shader.SetGlobalVectorArray(LmId, lm); Shader.SetGlobalVectorArray(BunkId, bk); Bodies(street, warm); Mirrors();
         }
+#if !DS_HDRP
+        // For the eye of the browser version: which deck a point of the bus is on, and what a source is worth there in nits.
+        public static int Set(Vector3 l) => l.y < 2.18f ? 1 : l.x > 4.8f ? 2 : 0;
+        public static float Power(int deck, int source) { var v = lm[deck * 4 + source]; return .2126f * v.x + .7152f * v.y + .0722f * v.z; }
+#endif
         static void Put(int i, Color c, float on) => lm[i] = new Vector4(c.r, c.g, c.b, on);
 
         void Bodies(Color street, Color warm)
@@ -51,7 +61,10 @@ namespace DS
         // The shine on varnish and chrome comes from small pictures of the room, taken again when the light has changed enough to notice.
         void Mirrors()
         {
-            float sum = lamps[0] + lamps[1] * 2 + lamps[2] * 3; if (Mathf.Abs(Daylight.minute - mirrored) < 15 && Mathf.Abs(sum - mirroredLamps) < .15f) return; mirrored = Daylight.minute; mirroredLamps = sum; if (mirrors != null) foreach (var m in mirrors) if (m != null) m.RequestRenderNextUpdate();
+            float sum = lamps[0] + lamps[1] * 2 + lamps[2] * 3; if (Mathf.Abs(Daylight.minute - mirrored) < 15 && Mathf.Abs(sum - mirroredLamps) < .15f) return; mirrored = Daylight.minute; mirroredLamps = sum;
+#if DS_HDRP
+            if (mirrors != null) foreach (var m in mirrors) if (m != null) m.RequestRenderNextUpdate();
+#endif
         }
         bool Near() { var c = Camera.main; if (c == null) return true; var p = c.transform.position - transform.position; return p.x > -26 && p.x < 26 && p.y > -1.5f && p.z > -9 && p.z < 7; }
     }

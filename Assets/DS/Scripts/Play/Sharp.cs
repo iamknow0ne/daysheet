@@ -3,6 +3,7 @@ using UnityEngine.Rendering;
 
 namespace DS
 {
+#if DS_HDRP
     // Keeps the picture moving: when the graphics chip is too busy, the world is drawn a little smaller and scaled up, and grows back when there is room.
     public class Sharp : MonoBehaviour
     {
@@ -24,4 +25,5 @@ namespace DS
             float want = percent * Mathf.Sqrt(Goal / ms); if (want < percent || ms < Goal * .82f) percent = Mathf.Clamp(Mathf.Lerp(percent, want, want < percent ? .5f : .2f), Least, Mathf.Max(Least, Most));
         }
     }
+#endif
 }

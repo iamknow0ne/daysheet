@@ -5,5 +5,34 @@
  "country": "Netherlands",
  "hotel": true,
  "look": "a three-storey chain-hotel box beside a dual carriageway, flags, a lobby with a gas fire on a screen, carpets from 2009, a breakfast room, one corridor of doors, one twin room you share, a bistro with laminated menus",
- "street": "flat land, poplars, a cycle path, a bridge far away"
+ "street": "flat land, poplars, a cycle path, a bridge far away",
+ "building": [
+  {
+   "r": [
+    2,
+    30,
+    13,
+    27
+   ],
+   "h": 9.7
+  },
+  {
+   "r": [
+    -30,
+    -19.5,
+    5,
+    13.5
+   ],
+   "h": 4.2
+  }
+ ],
+ "yard": [
+  -19,
+  36,
+  0,
+  13
+ ],
+ "floor": 0,
+ "style": "nl",
+ "rooms": "ground floor: lobby, breakfast room with a small bar, toilets, laundrette, stairs; first floor: a corridor, nine twin rooms (yours is 204, over the entrance); the bistro is the low house next door"
 }

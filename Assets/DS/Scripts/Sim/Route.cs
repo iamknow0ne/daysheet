@@ -86,8 +86,8 @@ namespace DS.Sim
         // The generic venue keeps La Maroquinerie's place ids, so that every situation works everywhere; only the shape and the names change.
         public static Places Venue(Stop s, bool fromHotel)
         {
-            var p = Maroquinerie.Build(); void N(string id, string name) => p[id].name = name; bool fest = s.kind == "festival";
-            N("street", s.far ? "The street, far from the bus" : "The yard"); N("corner", "In town"); N("bakery", "The nearest café"); N("court", fest ? "The backstage field" : "The loading area"); N("resto", s.catering ? "Catering" : "The canteen"); N("bar", "The bar"); N("wc_public", fest ? "The row of cabins" : "The house toilets"); N("stairs", s.stairs ? "The stairs" : "The ramp"); N("tiers", "The back of the room"); N("pit", fest ? "The field" : "The floor");
+            var p = Maroquinerie.Build(); bool fest = s.kind == "festival"; Town.Name(p, s);
+            if (fest) { void N(string id, string en, string fr, string at, string atFr) { var x = p[id]; x.name = en; x.fr = fr; x.at = at; x.atFr = atFr; } N("court", "The backstage field", "Le champ backstage", "in the backstage field", "dans le champ backstage"); N("wc_public", "The row of cabins", "La rangée de cabines", "at the row of cabins", "aux cabines"); N("pit", "The field", "Le champ", "out in the field", "dans le champ"); }
             p["shower"].room = s.showers; if (s.far) { p.Join("bus_front", "street", 300); } if (s.stairs) p.Join("court", "stairs", 25);
             if (fest) foreach (var id in new[] { "street", "queue", "corner", "court", "door", "resto" }) p[id].zone = "fest";
             if (fromHotel) { p.Add("hotel_room", "Hotel room", "hotel", 16, true, "bunk quiet toilet shower sink"); p.Join("hotel_room", "street", 600); }

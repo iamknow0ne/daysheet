@@ -80,7 +80,7 @@ light('canopy', 'spot', -1.0, 2.7, 4.3, 'court', 2600, 3000, 7, (0, -1, 0), angl
 print('outside'); redraw()
 # ================================================================ foyer: cloakroom, tickets, merch, the stair
 view((4, 1.65, 10.3), (-4, 1.4, 6), 17); St.room = 'foyer'
-with at(-5.05, 0, 5.75): stair(1.2, 17, BL / 17, .28, 'planks', 'p_red', 'steel', rails=(1,), rail='p_yellow')
+with at(-5.05, 0, 6.24): stair(1.2, 17, BL / 17, .25, 'planks', 'p_red', 'steel', rails=(1,), rail='p_yellow')
 with obj('stairhole', room='foyer', layer='Ground', col='none'): face('blk_plaster', 'x', -4.4, 7.2, 10.85, 2.6, 2.61, 1)
 with on('foyer', 'E', 8.1):
     with obj('cloakcounter'): box('p_yellow', 0, 0, -2.6, 5.2, 1.0, .5, .006); box('oak', 0, 1.0, -2.62, 5.3, .05, .62, .008)

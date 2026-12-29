@@ -1,0 +1,7 @@
+{
+  "name": "com.daysheet.scripts",
+  "version": "1.0.0",
+  "displayName": "Day Sheet scripts",
+  "description": "The scripts of Day Sheet, shared by the Mac version (this folder is part of it) and the web version (Web/Packages/manifest.json).",
+  "unity": "6000.5"
+}

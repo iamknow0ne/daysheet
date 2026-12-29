@@ -1,0 +1,68 @@
+{
+ "id": "lindau",
+ "venue": "Club Vaudeville",
+ "city": "Lindau",
+ "cap": 400,
+ "country": "Germany",
+ "building": [
+  {
+   "r": [
+    -7,
+    9,
+    12,
+    40
+   ],
+   "h": 7
+  },
+  {
+   "r": [
+    9,
+    18,
+    24,
+    40
+   ],
+   "h": 6
+  }
+ ],
+ "yard": [
+  9,
+  32,
+  0,
+  24
+ ],
+ "doors": {
+  "public": [
+   1,
+   12,
+   "-z"
+  ],
+  "load": [
+   9,
+   34,
+   "+x"
+  ],
+  "backstage": [
+   13,
+   24,
+   "-z"
+  ]
+ },
+ "hall": {
+  "r": [
+   -6.6,
+   8.6,
+   18,
+   40
+  ],
+  "h": 5.8
+ },
+ "stage": {
+  "w": 8.4,
+  "d": 5.8,
+  "h": 0.9
+ },
+ "floor": 0,
+ "rooms": "run by volunteers for decades: foyer with a table football league (this week's table on a blackboard), a hall with a small gallery, a kitchen where six people cook at once and argue in dialect, a dining room with one table for twenty, two dressing rooms, a shower with a view of apple trees, and bunk beds for bands upstairs",
+ "look": "a painted barn of a place: circus stripes, big hand-painted figures of acrobats and strongmen on the walls, wooden floor, coloured bulbs, the smell of onions in butter",
+ "street": "edge of a small lake town: apple orchards, a railway line with a red regional train, snow mountains across the water, the lake as a silver line, a boatyard with boats under covers"
+}

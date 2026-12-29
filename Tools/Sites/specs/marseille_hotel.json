@@ -1,0 +1,39 @@
+{
+ "id": "marseille_hotel",
+ "venue": "a hotel above the port",
+ "city": "Marseille",
+ "country": "France",
+ "hotel": true,
+ "building": [
+  {
+   "r": [
+    -14,
+    14,
+    3,
+    17
+   ],
+   "h": 14
+  },
+  {
+   "r": [
+    -30,
+    -19.5,
+    5,
+    13.5
+   ],
+   "h": 4.2
+  }
+ ],
+ "yard": [
+  16,
+  34,
+  0,
+  15
+ ],
+ "floor": 0,
+ "style": "fr",
+ "rooms": "ground floor: a lobby open to the street with a ceiling fan and a dog asleep on the tiles, a terrace with a bar, a breakfast room, a laundry; first floor: a corridor with blue doors and nine rooms with balconies (yours looks on the harbour)",
+ "look": "white plaster, blue doors, terracotta tiles, wicker, sun through shutters in stripes across the bed, salt on every handle",
+ "street": "above the old port: a harbour full of masts far below, a ferry with a white wake, stairs between houses, laundry, a fig tree, gulls, very bright light",
+ "note_grounds": "one plan for all hotels, 28 x 14 m, moved to building[0]; building[1] is the bistro next door. Built by grounds_hotel_in.py (inside) and grounds_hotel.py (outside)"
+}

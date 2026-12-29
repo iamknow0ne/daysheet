@@ -1,0 +1,60 @@
+{
+ "id": "field",
+ "venue": "the festival at Saint-Nolff",
+ "city": "Saint-Nolff",
+ "cap": 8000,
+ "country": "France",
+ "festival": true,
+ "building": [
+  {
+   "r": [
+    -9,
+    15,
+    30,
+    46
+   ],
+   "h": 14
+  }
+ ],
+ "yard": [
+  -30,
+  36,
+  0,
+  16
+ ],
+ "doors": {
+  "public": [
+   3,
+   30,
+   "-z"
+  ],
+  "load": [
+   15,
+   42,
+   "+x"
+  ],
+  "backstage": [
+   3,
+   46,
+   "+z"
+  ]
+ },
+ "hall": {
+  "r": [
+   -40,
+   46,
+   -60,
+   30
+  ],
+  "h": 0
+ },
+ "stage": {
+  "w": 16,
+  "d": 11,
+  "h": 1.6
+ },
+ "floor": 0,
+ "rooms": "no house at all: the bus stands in a field of trailers behind the main stage, so backstage comes first and the stage's back is what you see from the bus. Rooms builds: the stage (steel towers, black roof, side wings, ramps, PA towers, two video walls without pictures), monitor and front-of-house towers, a village of site cabins with wooden steps (dressing cabins with your band's name on a sheet of paper, production, showers in a trailer, a long catering tent with trestle tables), rows of toilets, heras fences with banners of invented names. This is the one place where the stage may look to +Z with the audience beyond it, away from the bus: set front and say so to the lead",
+ "look": "August in Brittany: dry grass, dust, straw, generators, flags, golf buggies, people in black asleep in the shade, somebody saying one, two, four hundred metres away; at night a sea of eight thousand heads",
+ "street": "a slope of grass down to a pond behind the trucks, oaks, hedges, a line of other bands' buses, a campsite of a thousand tents on the hill, a church tower"
+}
