@@ -1,7 +1,7 @@
 #!/bin/bash
 # Puts the present state on GitHub as one clean step after the last one. The daily history stays here.   publish.sh "what is new"
 # Left out: working notes, scratch files, Blender's backup copies. Put in: the bus and street art, which the daily history leaves out.
-cd "$(dirname $0)/.."; set -e; URL=https://github.com/iamknow0ne/daysheet.git; export GIT_INDEX_FILE="$PWD/.git/publish.index"
+cd "$(dirname $0)/.."; set -e; WORDS="$1"; URL=https://github.com/iamknow0ne/daysheet.git; export GIT_INDEX_FILE="$PWD/.git/publish.index"
 rm -f "$GIT_INDEX_FILE"; git read-tree HEAD; git add -A -- Assets/DS Packages ProjectSettings Assets/Settings README.md docs 2>/dev/null
 git rm -rq --cached --ignore-unmatch -- docs/BRIEF.md ':(glob)Tools/**/tmp/**' ':(glob)**/*.blend1' ':(glob)**/__pycache__/**' ':(glob)Tools/**/dl/**' >/dev/null
 # GitHub takes no file above 100 MB: those go in packed. `gunzip -k` them before opening the project.
@@ -18,6 +18,6 @@ fi
 if [ -n "$(git rev-parse -q --verify refs/published || true)" ]; then
   export GIT_INDEX_FILE="$PWD/.git/publish.part"; rm -f "$GIT_INDEX_FILE" .git/publish.new.*; git read-tree refs/published; sum=0; n=0
   while IFS=$'\t' read -r meta path; do set -- $meta; [ "$2" = 000000 ] && continue; z=$(git cat-file -s $4); printf '%s %s 0\t%s\n' $2 $4 "$path" >> .git/publish.new.$n; sum=$((sum+z)); [ $sum -gt 400000000 ] && { n=$((n+1)); sum=0; }; true; done < <(git diff-tree -r --no-renames refs/published $tree)
-  if [ $n -gt 0 ]; then for k in $(seq 0 $((n-1))); do git update-index --add --index-info < .git/publish.new.$k; t=$(git write-tree); step $t "$1 (part $((k+1)))"; done; fi
+  if [ $n -gt 0 ]; then for k in $(seq 0 $((n-1))); do git update-index --add --index-info < .git/publish.new.$k; t=$(git write-tree); step $t "$WORDS (part $((k+1)))"; done; fi
 fi
-step $tree "$1"; echo PUSHED
+step $tree "$WORDS"; echo PUSHED
