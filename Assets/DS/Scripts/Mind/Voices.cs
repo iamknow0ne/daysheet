@@ -105,7 +105,7 @@ namespace DS
         void Said(Person p, string words, float seconds)
         {
             if (p == null || p.isPlayer || !Voices.on || !Voices.Ready) return; float asked = Time.time;
-            Voices.Say(p, words, c => { if (c == null || this == null || Time.time - asked > Mathf.Max(1.6f, seconds * .7f)) return; var (body, ear) = Head(p); if (ear == null) return; ear.Stop(); ear.clip = c; ear.volume = volume * (p.role == Role.Vocals && p.body.voice < .6f ? .55f : 1); ear.Play(); body.Speak(c.length, ear); });
+            Voices.Say(p, words, c => { if (c == null || this == null || Time.time - asked > Mathf.Max(1.6f, seconds * .7f)) return; var (body, ear) = Head(p); if (ear == null) return; ear.Stop(); ear.clip = c; ear.volume = Level.voices * volume * (p.role == Role.Vocals && p.body.voice < .6f ? .55f : 1); ear.Play(); body.Speak(c.length, ear); });
         }
         (Actor, AudioSource) Head(Person p)
         {

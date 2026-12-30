@@ -9,7 +9,7 @@ namespace DS
 {
     // The night. Fifteen people asleep above your head, a hundred kilometres an hour, and nothing to do but stay in the lane and stay awake. The bus stands still and the country moves: see RoadRun.
     // Nobody ever dies here. What can happen is that everybody wakes up.
-    public class DriveJob : Job
+    public partial class DriveJob : Job
     {
         public override string Title => Say.T("The night drive", "La route de nuit"); class Car { public Transform at; public float x, z, kmh; public bool lorry, passed, warned; }
         readonly List<Car> cars = new List<Car>(); readonly Dictionary<string, Material> mats = new Dictionary<string, Material>(); RoadRun run; Transform road; Vector3 home; float kmh = 88, off, slide, wind, windTo, gust, tired, awake, driven, next = 9, comfort = 1, sum, n, lids, blink, woke, fast, blackT = 1, end_ = -1, talk = 34, lane; int coffee = 5, stage = -1, scares; bool moving, stopped, rested, asked45, toilet, company, cold; float coldTill, rest; Image black, top, low, mirror; Text speedT, clockT, noteT; Light l1, l2; Vector3 eye; Person guest; float from, to; Transform wheel; AudioSource hum;

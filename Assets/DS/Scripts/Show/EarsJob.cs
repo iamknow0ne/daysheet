@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace DS
 {
     // Monitors. Five people, five private mixes, and nobody can talk: they look at you, point at something and then up or down. Whoever you look at is the one whose ears you are in.
-    public class EarsJob : Job
+    public partial class EarsJob : Job
     {
         public static bool check; bool rehearse; public override string Title => rehearse ? Say.T("Soundcheck", "Les balances") : Say.T("The show", "Le concert");
         static readonly string[] En = { "DRUMS", "BASS", "GTR L", "GTR R", "TRACKS", "VOX", "CLICK" }, Fr = { "BATT", "BASSE", "GTR G", "GTR D", "SÉQ", "VOIX", "CLIC" };
@@ -73,7 +73,7 @@ namespace DS
             float q = Worth; if (rehearse) { Speak(Role.Vocals, q > .7f ? "That's my head. That's exactly the inside of my head." : "It's fine. It's... fine.", q > .7f ? "C'est ma tête. C'est exactement l'intérieur de ma tête." : "Ça va. Ça... ça va.", 3); Like(Role.Vocals, .02f, q * .06f, "made my ears at soundcheck without one sigh."); End(q); return; }
             Crowd.Cheer(.6f); foreach (var e in five) { float v = Mathf.Clamp01(e.mood) - .55f; Like(e.role, v * .06f, v * .16f, v > .15f ? "was looking at me every time I looked over." : "left me alone up there tonight."); } Speak(Role.Backline, q > .72f ? "Nobody threw anything. That's a review." : q > .5f ? "They're talking to each other. Good sign." : "Give them ten minutes before you go in there.", q > .72f ? "Personne a rien jeté. C'est une critique, ça." : q > .5f ? "Ils se parlent. Bon signe." : "Laisse-leur dix minutes avant d'entrer.", 3.6f); End(q);
         }
-        protected override float Worth => n > 1 ? Mathf.Clamp01(sum / n * .75f + (asked > 0 ? done / (float)asked : .6f) * .3f - wrong * .01f) : .3f;
+        protected override float Worth => n > 1 ? Mathf.Clamp01((rehearse ? 1.92f : 1) * (sum / n * (rehearse ? .82f : .70f) + (asked > 0 ? done / (float)asked : 0) * (rehearse ? .18f : .30f) - wrong * .01f) - (rehearse ? .69f : 0)) : .3f;
         protected override void View() { cam.transform.SetPositionAndRotation(eye, Quaternion.Euler(pitch, yaw, 0)); }
         protected override void Close() { foreach (var e in five) Free(e); Gig.held = false; Gig.It?.Halt(1); Gig.It?.Go(rehearse ? Phase.Off : Phase.After); Deck.ears = false; Sounds.duck = 1; Jobs.lift = 0; }
     }

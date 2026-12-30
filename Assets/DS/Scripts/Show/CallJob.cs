@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace DS
 {
     // The stage manager's twenty-five minutes. Nine things to do, five people who can do them, two that cannot start before two others are finished. Then the call: music out, house lights, tape, go.
-    public class CallJob : Job
+    public partial class CallJob : Job
     {
         public override string Title => Say.T("Changeover", "Le changement de plateau"); enum Skill { Any, Strong, Sound, Gear, Ears, Light }
         class Task { public string en, fr, sound; public Skill skill; public float time; public int[] after; public float got; public Hand by; public bool done; public Text row; public Image bg; }
@@ -67,7 +67,7 @@ namespace DS
             bool go = Paw.Do; if (!go && needle < 1) return; float e = go ? Mathf.Abs(needle - to) : .4f; hit[cue] = Mathf.Clamp01(1.1f - e * 6); Play("talkback", .5f); if (Tour.me != null && go) Ev.Said?.Invoke(Tour.me, Say.T(CueE[cue], CueF[cue]), 1.3f); zone.color = hit[cue] > .6f ? Good : Bad; if (cue == 0) Gig.It?.Halt(1.6f); if (cue == 1) { Gig.It?.Go(Phase.Intro); Crowd.Cheer(1); Play("cheer_2", .6f); } if (cue == 3) Crowd.Cheer(1); cueAt = cue == 1 ? 2.2f : 1.3f;
         }
         void Done() { float q = Worth; Like(Role.Backline, .03f, q * .12f, "called the changeover so quietly that I forgot to be nervous."); Speak(Role.HouseManager, q > .78f ? "I've seen that done with more people and more shouting." : q > .5f ? "On time, more or less. Which is on time." : "We'll find those minutes somewhere.", q > .78f ? "J'ai vu ça avec plus de monde et plus de cris." : q > .5f ? "À l'heure, à peu près. Donc à l'heure." : "On les rattrapera quelque part, ces minutes.", 3.4f); if (slip > 0) Tour.world?.sheet?.Slip("set", 5); End(q); }
-        protected override float Worth { get { float c = 0; foreach (var h in hit) c += h; int d = 0; foreach (var k in tasks) if (k.done) d++; return Mathf.Clamp01((calling ? q0 : d / (float)tasks.Count * .7f) * .72f + (calling ? c / 4 * .28f : 0) - wrong * .025f); } }
+        protected override float Limit => 300; protected override float Worth { get { float c = 0; foreach (var h in hit) c += h; int d = 0; foreach (var k in tasks) if (k.done) d++; return Mathf.Clamp01((calling ? q0 : d / (float)tasks.Count * .7f) * .72f + (calling ? c / 4 * .28f : 0) - wrong * .025f); } }
         protected override void View() { cam.transform.SetPositionAndRotation(me + Vector3.up * 1.64f, Quaternion.Euler(pitch, yaw, 0)); }
         protected override void Close() { Gig.held = false; Jobs.lift = 0; }
     }

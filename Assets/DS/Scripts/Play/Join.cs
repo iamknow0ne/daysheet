@@ -77,6 +77,7 @@ namespace DS
             {
                 case "loadin": return "carry"; case "loadout": return "loadout"; case "change1": case "change2": return r == Role.StageManager ? "call" : r == Role.Backline ? "changeover" : null; case "settle": return "settle"; case "drive": return "drive"; case "count": return "count";
                 case "build": return r == Role.Lights ? "focus" : null; case "sc_foh": return r == Role.Lights ? "lightcheck" : "mixcheck"; case "set_foh": return "mix"; case "sc_mon": return "earcheck"; case "set_mon": return "ears"; case "set_ld": return "lights"; case "set_bl": case "set_sm": return "side";
+                case "lc_foh": return "ring"; case "lc_mon": return "wedges"; case "linecheck": return r == Role.Backline || r == Role.StageManager ? "fault" : null; case "walkround": return "walk"; case "tm_list": return "list"; case "merchset": return "stock"; case "sweep": return "till";
                 case "box": return "doors"; case "cook1": return "lunch"; case "cook2": return "dinner"; case "sell": return "sell"; default: return null;
             }
         }
@@ -102,7 +103,7 @@ namespace DS
         }
 
         // What the player starts by hand has a game in the hands when there is one.
-        void Started(Act a) { if (a.work && Doings.duty != null) { var i = Doings.duty; string k = Work(Tour.me.role, i.id); if (k == "drive") { Doings.Drop(); Wheel(); return; } if (k == null || !Jobs.All.ContainsKey(k)) return; Doings.Drop(); if (Pilot.It.seat != null) Pilot.It.Rise(); Work(i, k); return; } string j = a.id == "strings" ? "strings" : a.id == "shower" ? "shower" : null; if (j == null || !Jobs.All.ContainsKey(j)) return; var keep = a; Run(j, q => { if (keep.id == "shower") { Tour.me[Need.Wash] = Mathf.Lerp(.35f, 0, q + .3f); } Doings.Stop(true); if (Pilot.It.seat != null) Pilot.It.Rise(); }); }
+        void Started(Act a) { if (Doings.duty != null) { var i = Doings.duty; string k = Work(Tour.me.role, i.id); if (k == "drive") { Doings.Drop(); Wheel(); return; } if (k == null || !Jobs.All.ContainsKey(k)) return; Doings.Drop(); if (Pilot.It.seat != null) Pilot.It.Rise(); Work(i, k); return; } string j = a.id == "strings" ? "strings" : a.id == "shower" ? "shower" : null; if (j == null || !Jobs.All.ContainsKey(j)) return; var keep = a; Run(j, q => { if (keep.id == "shower") { Tour.me[Need.Wash] = Mathf.Lerp(.35f, 0, q + .3f); } Doings.Stop(true); if (Pilot.It.seat != null) Pilot.It.Rise(); }); }
         public void Offer(string job, float wait) { if (job != null && Fits.TryGetValue(job, out var j) && Jobs.All.ContainsKey(j)) Lives.It.After(wait, () => { if (Jobs.Now == null && !Ui.Busy) Run(j, q => { }); }); }
 
         void Run(string j, Action<float> done) { if (Jobs.Now != null || !Jobs.All.TryGetValue(j, out var make)) return; asked = j; if (Pilot.It.seat != null && j != "strings" && j != "shower") Pilot.It.Rise(); if (j == "soundcheck") Flow.It.Put(Lives.Mark(Tour.me)); if (Phone.Up) Phone.Lower(); make().Begin(q => { asked = null; done(Mathf.Clamp01(q)); }); }

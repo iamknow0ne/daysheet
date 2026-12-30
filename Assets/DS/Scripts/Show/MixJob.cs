@@ -5,7 +5,7 @@ using UnityEngine.UI;
 namespace DS
 {
     // Front of house. In the afternoon: line by line, "please" and "thanks", and then all of it at once. At night: four hundred people have eaten the top end, the guitarist has turned himself up, and the voice is what they came for.
-    public class MixJob : Job
+    public partial class MixJob : Job
     {
         public static bool check; bool lines, rehearse; public override string Title => rehearse ? Say.T("Soundcheck", "Les balances") : Say.T("The show", "Le concert");
         static readonly string[] En = { "KICK", "SNARE", "TOMS", "CYMB", "BASS", "GTR L", "GTR R", "TRACKS", "VOX" }, Fr = { "GC", "CC", "TOMS", "CYMB", "BASSE", "GTR G", "GTR D", "SÉQ", "VOIX" }, Shot = { "kick", "snare", "t1", "crash1", "bass", "riff", "chug", "seq", "vox" };
@@ -45,7 +45,7 @@ namespace DS
         {
             desk.Step(dt); if (!rehearse && !g.playing) { Pause(dt); Sound(dt, false); desk.Draw(t); return; } var p = g.part; if (p == null) return; if (t > 30 && !rehearse && told == 0) { told = 1; Tip("", ""); }
             for (int i = 0; i < 9; i++) desk.mark[i] = Mathf.MoveTowards(desk.mark[i], Mathf.Clamp(Sat[i] + (rehearse ? 0 : Ride(i, p.kind)), .1f, .92f), dt * .5f); Pushes(dt); Ringing(dt, p); Echo(g, dt); Sound(dt, true); desk.Draw(t);
-            float e = 0, w = 0; for (int i = 0; i < 9; i++) { e += Mathf.Max(0, Mathf.Abs(desk.v[i] + push[i] - desk.mark[i]) - .055f) * Weight[i]; w += Weight[i]; } float good = Mathf.Clamp01(1.05f - e / w * 7.5f) * (over > 0 ? .8f : 1) * (ring > .5f ? .6f : 1); sum += good * dt * (rehearse ? .05f : 1); n += dt * (rehearse ? .05f : 1); room = Mathf.Clamp(room + (good - .58f) * .020f * dt * (g.energy + .3f), .1f, 1); if (!rehearse) Crowd.mood = room; Words(g, p, dt);
+            float e = 0, w = 0; for (int i = 0; i < 9; i++) { e += Mathf.Max(0, Mathf.Abs(desk.v[i] + push[i] - desk.mark[i]) - .042f) * Weight[i]; w += Weight[i]; } float good = Mathf.Clamp01(1.03f - e / w * 13f) * (over > 0 ? .8f : 1) * (ring > .5f ? .6f : 1); sum += good * dt * (rehearse ? .05f : 1); n += dt * (rehearse ? .05f : 1); room = Mathf.Clamp(room + (good - .58f) * .020f * dt * (g.energy + .3f), .1f, 1); if (!rehearse) Crowd.mood = room; Words(g, p, dt);
             if (rehearse) { if (Paw.Do && !Paw.used && t - started > 8 || t - started > 95) { Ev.Said?.Invoke(Tour.me, Say.T("That's us. Thank you, everybody.", "C'est bon pour nous. Merci tout le monde."), 2.4f); Like(Role.Drums, .02f, .05f, "didn't make us play the same bar forty times."); End(Worth); } }
         }
         // What the song asks for from bar to bar.
@@ -56,7 +56,7 @@ namespace DS
         // Somebody on stage has found their volume knob.
         void Pushes(float dt)
         {
-            for (int i = 0; i < 9; i++) push[i] = Mathf.MoveTowards(push[i], push[i], dt); if (t < pushAt) return; pushAt = t + Random.Range(17f, 30f) * (rehearse ? .8f : 1); int[] can = { 5, 5, 6, 4, 8, 1 }; int k = can[Random.Range(0, can.Length)]; push[k] = k == 8 ? -.17f : push[k] > .1f ? 0 : .19f; who = k == 5 ? Role.LeadGuitar : k == 6 ? Role.RhythmGuitar : k == 4 ? Role.Bass : k == 8 ? Role.Vocals : Role.Drums; if (push[k] == 0) return; var x = Who(who); string nm = x != null ? x.Short : "";
+            for (int i = 0; i < 9; i++) push[i] = Mathf.MoveTowards(push[i], push[i], dt); if (t < pushAt) return; pushAt = t + Random.Range(9f, 17f) * (rehearse ? .8f : 1); int[] can = { 5, 5, 6, 4, 8, 8, 1 }; int k = can[Random.Range(0, can.Length)]; push[k] = k == 8 ? push[k] < -.1f ? 0 : -.19f : push[k] > .1f ? 0 : .22f; who = k == 5 ? Role.LeadGuitar : k == 6 ? Role.RhythmGuitar : k == 4 ? Role.Bass : k == 8 ? Role.Vocals : Role.Drums; if (push[k] == 0) return; var x = Who(who); string nm = x != null ? x.Short : "";
             if (Time.time > said) { said = Time.time + 12; if (k == 8) Speak(Role.HouseSound, nm + "'s come off the mic.", nm + " s'est " + (x != null && x.look.woman ? "éloignée" : "éloigné") + " du micro.", 2.2f); else if (k == 5 || k == 6) Speak(Role.HouseSound, "Someone's found their volume knob again.", "Y en a un qui a retrouvé son potard.", 2.4f); }
         }
         void Ringing(float dt, SongPart p)
@@ -92,7 +92,7 @@ namespace DS
             float q = Worth; Crowd.Cheer(.5f + .5f * q); if (howls == 0) Like(Role.Vocals, .04f, .08f, "let me hear myself sing tonight, without one squeal."); if (throws > 5) Like(Role.HouseSound, .05f, .10f, "throws the echo like somebody who has listened to the record.");
             Speak(Role.HouseSound, q > .74f ? "I've stood here eleven years. That was one of them." : q > .5f ? "Good. Nobody noticed you. That's the job." : "It got better. They all do.", q > .74f ? "Ça fait onze ans que je suis là. Celle-là, c'en est une." : q > .5f ? "Bien. Personne t'a remarqué. C'est le métier." : "Ça s'est arrangé. Ça s'arrange toujours.", 4); End(q);
         }
-        protected override float Worth => n > .5f ? Mathf.Clamp01(sum / n * .82f + (rehearse ? .18f : room * .16f + Mathf.Min(.08f, throws * .01f)) - howls * .05f) : .3f;
+        protected override float Limit => rehearse ? 270 : 0; protected override float Worth => n > .5f ? Mathf.Clamp01(sum / n * .82f + (rehearse ? .18f : room * .16f + Mathf.Min(.08f, throws * .01f)) - howls * .05f) : .3f;
         protected override void View() { cam.transform.SetPositionAndRotation(eye + Site.T * new Vector3(0, Mathf.Sin(t * .7f) * .004f, 0), Quaternion.Euler(pitch, yaw, 0)); }
         protected override void Close() { Deck.desk = null; if (howl != null) Destroy(howl.gameObject); Gig.held = false; Gig.It?.Halt(1); Gig.It?.Go(rehearse ? Phase.Off : Phase.After); Jobs.lift = 0; foreach (var a in FindObjectsByType<Actor>(FindObjectsSortMode.None)) if (a.who != null && a.who.party == Party.Band) a.Look(null); }
     }

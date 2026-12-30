@@ -10,5 +10,13 @@ mergeInto(LibraryManager.library, {
   DSTouch: function () { return (window.matchMedia && matchMedia('(pointer: coarse)').matches) || navigator.maxTouchPoints > 1 && !matchMedia('(pointer: fine)').matches ? 1 : 0; },
   DSKeep: function () { if (typeof FS !== 'undefined' && FS.syncfs) FS.syncfs(false, function () {}); },
   DSLeave: function () { if (window.dsLeave) window.dsLeave(); },
-  DSType: function (now, hint) { return window.dsType ? window.dsType(UTF8ToString(now), UTF8ToString(hint)) : 0; }
+  DSType: function (now, hint) { return window.dsType ? window.dsType(UTF8ToString(now), UTF8ToString(hint)) : 0; },
+  // the band, played by the page (Tools/page/band.js) on the game's own sound clock
+  DSBandPlay__deps: ['$WEBAudio'],
+  DSBandPlay: function (song, at, wait) { try { return window.dsBand ? window.dsBand.play(WEBAudio.audioContext, UTF8ToString(song), at, wait) : 0; } catch (e) { console.error('band', e); return 0; } },
+  DSBandClock: function () { return window.dsBand ? window.dsBand.clock() : 0; },
+  DSBandState: function () { return window.dsBand ? window.dsBand.state() : -1; },
+  DSBandSet: function (p) { if (window.dsBand) window.dsBand.set(HEAPF32.subarray(p >> 2, (p >> 2) + 44)); },
+  DSBandPause: function (on) { if (window.dsBand) window.dsBand.pause(!!on); },
+  DSBandStop: function (s) { if (window.dsBand) window.dsBand.stop(s); }
 });

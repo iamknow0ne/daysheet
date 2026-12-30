@@ -7,7 +7,7 @@ namespace DS
 {
     // Side of stage. You are the only person in the building who is not watching the show, you are watching what is about to go wrong in it.
     // See it, take the right thing in your hand, wait for a dark or a quiet moment, go in low, and be gone before anybody knew you were there.
-    public class SideJob : Job
+    public partial class SideJob : Job
     {
         public override string Title => Say.T("The show", "Le concert"); static readonly string[] ToolE = { "Spare guitar", "Sticks, pedal", "Gaffer tape", "Torch", "Fresh pack", "Water, towel" }, ToolF = { "Guitare de rechange", "Baguettes, pédale", "Gaffer", "Lampe", "Boîtier neuf", "Eau, serviette" };
         class Worry { public Role role; public string en, fr, sound; public int tool; public bool now; public float since; public bool seen; public Text pin; } static Worry W(Role r, string en, string fr, int tool, bool now, string sound = null) => new Worry { role = r, en = en, fr = fr, tool = tool, now = now, sound = sound };

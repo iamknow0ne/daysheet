@@ -11,18 +11,19 @@ namespace DS
     // Hands: the same few gestures for every job, on mouse and keys or on a pad.
     public static class Paw
     {
+        public static Auto bot;      // the tests: somebody else's hands
         static Mouse M_ => Mouse.current; static Keyboard K => Keyboard.current; static Gamepad P => Gamepad.current;
-        public static Vector2 Look => (M_ != null ? M_.delta.ReadValue() * .075f : Vector2.zero) + (P != null ? P.rightStick.ReadValue() * (150 * Time.deltaTime) : Vector2.zero);
-        public static Vector2 Move { get { var v = P != null ? P.leftStick.ReadValue() : Vector2.zero; if (K != null) { v.x += (K.dKey.isPressed || K.rightArrowKey.isPressed ? 1 : 0) - (K.aKey.isPressed || K.leftArrowKey.isPressed ? 1 : 0); v.y += (K.wKey.isPressed || K.upArrowKey.isPressed ? 1 : 0) - (K.sKey.isPressed || K.downArrowKey.isPressed ? 1 : 0); } return Vector2.ClampMagnitude(v, 1); } }
-        public static bool Do => Down(M_?.leftButton) || Down(K?.eKey) || Down(P?.buttonSouth);
-        public static bool Hold => On(M_?.leftButton) || On(K?.eKey) || On(P?.buttonSouth);
-        public static bool Alt => Down(M_?.rightButton) || Down(K?.rKey) || Down(P?.buttonWest);
-        public static bool AltHold => On(M_?.rightButton) || On(K?.rKey) || On(P?.buttonWest);
-        public static bool Nod => Down(K?.spaceKey) || Down(P?.rightTrigger);
-        public static bool Leave => On(K?.qKey) || On(P?.buttonEast);
-        public static int Pick { get { if (K != null) for (int i = 0; i < 6; i++) if (K[(Key)((int)Key.Digit1 + i)].wasPressedThisFrame) return i; if (P != null) { if (P.dpad.left.wasPressedThisFrame) return 0; if (P.dpad.up.wasPressedThisFrame) return 1; if (P.dpad.right.wasPressedThisFrame) return 2; } return -1; } }
-        public static int Side => Down(K?.aKey) || Down(K?.leftArrowKey) || Down(P?.dpad.left) ? -1 : Down(K?.dKey) || Down(K?.rightArrowKey) || Down(P?.dpad.right) ? 1 : 0;
-        public static int Rise => Down(K?.wKey) || Down(K?.upArrowKey) || Down(P?.dpad.up) || (M_ != null && M_.scroll.ReadValue().y > .1f) ? 1 : Down(K?.sKey) || Down(K?.downArrowKey) || Down(P?.dpad.down) || (M_ != null && M_.scroll.ReadValue().y < -.1f) ? -1 : 0;
+        public static Vector2 Look => bot != null ? bot.look : (M_ != null ? M_.delta.ReadValue() * .075f : Vector2.zero) + (P != null ? P.rightStick.ReadValue() * (150 * Time.deltaTime) : Vector2.zero);
+        public static Vector2 Move { get { if (bot != null) return bot.move; var v = P != null ? P.leftStick.ReadValue() : Vector2.zero; if (K != null) { v.x += (K.dKey.isPressed || K.rightArrowKey.isPressed ? 1 : 0) - (K.aKey.isPressed || K.leftArrowKey.isPressed ? 1 : 0); v.y += (K.wKey.isPressed || K.upArrowKey.isPressed ? 1 : 0) - (K.sKey.isPressed || K.downArrowKey.isPressed ? 1 : 0); } return Vector2.ClampMagnitude(v, 1); } }
+        public static bool Do => bot != null ? bot.act : Down(M_?.leftButton) || Down(K?.eKey) || Down(P?.buttonSouth);
+        public static bool Hold => bot != null ? bot.hold || bot.act : On(M_?.leftButton) || On(K?.eKey) || On(P?.buttonSouth);
+        public static bool Alt => bot != null ? bot.alt : Down(M_?.rightButton) || Down(K?.rKey) || Down(P?.buttonWest);
+        public static bool AltHold => bot != null ? bot.altHold : On(M_?.rightButton) || On(K?.rKey) || On(P?.buttonWest);
+        public static bool Nod => bot != null ? bot.nod : Down(K?.spaceKey) || Down(P?.rightTrigger);
+        public static bool Leave => bot == null && (On(K?.qKey) || On(P?.buttonEast));
+        public static int Pick { get { if (bot != null) return bot.pick; if (K != null) for (int i = 0; i < 6; i++) if (K[(Key)((int)Key.Digit1 + i)].wasPressedThisFrame) return i; if (P != null) { if (P.dpad.left.wasPressedThisFrame) return 0; if (P.dpad.up.wasPressedThisFrame) return 1; if (P.dpad.right.wasPressedThisFrame) return 2; } return -1; } }
+        public static int Side => bot != null ? bot.side : Down(K?.aKey) || Down(K?.leftArrowKey) || Down(P?.dpad.left) ? -1 : Down(K?.dKey) || Down(K?.rightArrowKey) || Down(P?.dpad.right) ? 1 : 0;
+        public static int Rise => bot != null ? bot.rise : Down(K?.wKey) || Down(K?.upArrowKey) || Down(P?.dpad.up) || (M_ != null && M_.scroll.ReadValue().y > .1f) ? 1 : Down(K?.sKey) || Down(K?.downArrowKey) || Down(P?.dpad.down) || (M_ != null && M_.scroll.ReadValue().y < -.1f) ? -1 : 0;
         static bool Down(UnityEngine.InputSystem.Controls.ButtonControl b) => b != null && b.wasPressedThisFrame; static bool On(UnityEngine.InputSystem.Controls.ButtonControl b) => b != null && b.isPressed;
         // Which of the two is in the hands right now, and what its buttons are called on that make of pad.
         public static bool pad; static bool Ps => P is UnityEngine.InputSystem.DualShock.DualShockGamepad;
@@ -47,9 +48,9 @@ namespace DS
             done = d; Jobs.Now = this; cam = Camera.main; if (cam == null) { cam = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener)) { tag = "MainCamera" }.GetComponent<Camera>(); }
             p0 = cam.transform.position; q0 = cam.transform.rotation; f0 = cam.fieldOfView; yaw = q0.eulerAngles.y; pitch = Mathf.DeltaAngle(0, q0.eulerAngles.x); speed0 = Tour.speed; set = new GameObject("set").transform; set.SetParent(transform); Screen_(); began = true; Open();
         }
-        protected abstract void Open(); protected abstract void Step(float dt); protected virtual void View() { } protected virtual void Close() { } protected virtual float Worth => .4f;
-        void Update() { if (!began || over || Tour.paused) return; t += Time.deltaTime; if (Time.time > lineTill) line.text = ""; leave = Paw.Leave ? leave + Time.deltaTime : 0; if (leave > 1) { End(Worth * .8f); return; } Step(Time.deltaTime); }
-        void LateUpdate() { if (began && !over) { View(); Under(); } Paw.used = false; }
+        protected abstract void Open(); protected abstract void Step(float dt); protected virtual void View() { } protected virtual void Close() { } protected virtual float Worth => .4f; protected virtual float Limit => 0;      /* seconds the day has for this, 0: it ends by itself */
+        void Update() { if (!began || over || Tour.paused) return; t += Time.deltaTime; if (Time.time > lineTill) line.text = ""; leave = Paw.Leave ? leave + Time.deltaTime : 0; if (leave > 1) { End(Worth * .8f); return; } if (Limit > 0 && t > Limit) { Speak(Role.TourManager, "Time. We go with what we have.", "C'est l'heure. On fait avec ce qu'on a.", 2.6f); End(Worth); return; } if (Paw.bot != null) { Paw.bot.Blank(); if (Paw.bot.skill > 0) Hands(Paw.bot, Time.deltaTime); } Step(Time.deltaTime); }
+        protected virtual float Lens => 0;      /* degrees; 0: the eyes the player walks with */ void LateUpdate() { if (began && !over) { View(); if (Lens > 0) cam.fieldOfView = Lens; Under(); } Paw.used = false; }
         public void Cancel() { if (!over) Shut(); }
         public float Now => Worth; public static string last = "none"; protected void End(float q) { if (over) return; last = GetType().Name + " " + q.ToString("0.00"); var d = done; Shut(); d?.Invoke(Mathf.Clamp01(q)); }
         void Shut() { over = true; Close(); Back(); Jobs.lift = 0; Paw.areas.Clear(); Tour.speed = speed0; if (cam != null) { cam.transform.SetPositionAndRotation(p0, q0); cam.fieldOfView = f0; } if (Jobs.Now == (IJob)this) Jobs.Now = null; Destroy(gameObject); }
@@ -63,7 +64,8 @@ namespace DS
         protected Transform ui; protected Text Label(Transform u, int size, Vector2 anchor, Vector2 at, Color k) { var g = new GameObject("t", typeof(Text), typeof(Shadow)); g.transform.SetParent(u, false); var x = g.GetComponent<Text>(); x.font = face; x.fontSize = size; x.alignment = TextAnchor.MiddleCenter; x.color = k; x.horizontalOverflow = HorizontalWrapMode.Overflow; x.verticalOverflow = VerticalWrapMode.Overflow; x.raycastTarget = false; var r = x.rectTransform; r.anchorMin = r.anchorMax = anchor; r.anchoredPosition = at; r.sizeDelta = new Vector2(1500, 80); return x; }
         protected Image Box(Transform u, Vector2 anchor, Vector2 at, Vector2 size, Color k) { var g = new GameObject("i", typeof(Image)); g.transform.SetParent(u, false); var x = g.GetComponent<Image>(); x.color = k; x.raycastTarget = false; var r = x.rectTransform; r.anchorMin = r.anchorMax = anchor; r.anchoredPosition = at; r.sizeDelta = size; return x; }
         string tipEn = "", tipFr = ""; bool tipPad, tipGlass; protected void Tip(string en, string fr) { tipEn = en; tipFr = fr; tipPad = Paw.pad; tipGlass = Paw.glass; var s = Say.T(en, fr); tip.text = Paw.glass ? Glass(s) : Paw.pad ? Paw.Named(s) : s; }
-        Image under; void Under() { Paw.Sense(); if (tipPad != Paw.pad || tipGlass != Paw.glass) Tip(tipEn, tipFr); bool on = tip.isActiveAndEnabled && tip.text != ""; under.color = new Color(.02f, .02f, .025f, on ? .46f * tip.color.a : 0); if (on) under.rectTransform.sizeDelta = new Vector2(tip.preferredWidth + 46, Mathf.Max(44, tip.preferredHeight + 14)); }
+        Image under; void Under() { Paw.Sense(); if (tipPad != Paw.pad || tipGlass != Paw.glass) Tip(tipEn, tipFr); bool on = tip.isActiveAndEnabled && tip.text != ""; under.color = new Color(.02f, .02f, .025f, on ? .70f * tip.color.a : 0); if (on) under.rectTransform.sizeDelta = new Vector2(tip.preferredWidth + 46, Mathf.Max(44, tip.preferredHeight + 14)); }
+        protected static string Named(string en, string fr) { var s = Say.T(en, fr); return Paw.glass ? Glass(s) : Paw.pad ? Paw.Named(s) : s; }
         // The same line for somebody who has no keys: a stick under the left thumb, a tap, and two round buttons.
         static string Glass(string s)
         {

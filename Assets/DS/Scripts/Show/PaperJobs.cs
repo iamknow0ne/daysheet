@@ -8,7 +8,7 @@ namespace DS
 {
     // The settlement. One in the morning in an office with a neon light: a page of numbers, a page of what was agreed, and somebody nice on the other side of the table.
     // The tour manager reads it for what should not be there. The promoter's own person reads it first, for the same thing.
-    public class SettleJob : Job
+    public partial class SettleJob : Job
     {
         public override string Title => Say.T("Settlement", "Le règlement"); class Line { public string en, fr; public float sum, right; public bool bad, asked; public string whyE, whyF; public Text t, n; public Image bg; }
         readonly List<Line> lines = new List<Line>(); int pick, found, false_, bad; float won, said; bool mine, over; Text total, foot; Image paper; readonly Color ink = new Color(.10f, .10f, .13f); float income; Role them;
@@ -42,12 +42,12 @@ namespace DS
             if (l.asked) return; l.asked = true; said = Time.time + .8f; if (l.bad) { found++; won += Mathf.Abs(l.right - l.sum); l.sum = l.right; Speak(them, l.whyE, l.whyF, 3.6f); Play("marker", .4f); } else { false_++; string[] e = { "That one's on page two. With your signature.", "That's what we said in October. Shall I find the e-mail?", "...It's right, love. Check it again." }, f = { "Celle-là est page deux. Avec ta signature.", "C'est ce qu'on avait dit en octobre. Je retrouve le mail ?", "...Elle est juste. Regarde encore." }; int k = Mathf.Min(false_ - 1, 2); Speak(them, e[k], f[k], 3); Like(them, -.02f, -.04f, "questioned a line that was right."); } Draw();
         }
         void Draw() { float s = 0; for (int i = 0; i < lines.Count; i++) { var l = lines[i]; bool last = i == lines.Count - 1; s += l.sum; l.bg.color = i == pick ? new Color(1, .82f, .35f, .42f) : Color.clear; l.t.text = T_(l.en, l.fr); l.t.fontStyle = last ? FontStyle.Bold : FontStyle.Normal; l.n.text = last ? "" : Eur(l.sum); l.t.color = l.n.color = l.asked && l.bad ? new Color(.12f, .42f, .22f) : ink; } total.text = T_("To the band, eighty per cent: ", "Au groupe, quatre-vingts pour cent : ") + Eur(Mathf.Max(0, s) * .8f); }
-        protected override float Worth => Mathf.Clamp01((bad > 0 ? found / (float)bad : 1) * .92f + .08f - false_ * .10f);
+        protected override float Limit => 300; protected override float Worth => Mathf.Clamp01((bad > 0 ? found / (float)bad : 1) * .92f + .08f - false_ * .10f);
         protected override void View() { }
     }
 
     // A quarter to one. Everybody says they are on the bus.
-    public class CountJob : Job
+    public partial class CountJob : Job
     {
         public static bool again; public override string Title => Say.T("Heads", "Les têtes"); class Row { public Person p; public Text t; public Image bg; public int rung; public float till; public string note = ""; } readonly List<Row> rows = new List<Row>(); int pick; Text head; float next; bool said; Image board;
         protected override void Open()

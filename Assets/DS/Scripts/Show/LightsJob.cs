@@ -7,7 +7,7 @@ namespace DS
 {
     // The one who plays the dark. The looks were written in the afternoon; at night somebody has to press the button exactly when the song turns over, and hit the accents by hand.
     // mode 0: the show. 1: the afternoon, one song. 2: the focus, lamp by lamp.
-    public class LightsJob : Job
+    public partial class LightsJob : Job
     {
         public static int mode; int m; public override string Title => m == 0 ? Say.T("The show", "Le concert") : m == 1 ? Say.T("Soundcheck", "Les balances") : Say.T("Focus", "Le pointage");
         static readonly string[] Look = { "intro", "verse", "riff", "pre", "chorus", "breakdown", "silence", "solo", "outro" }; static readonly string[] En = { "BLUE BREATH", "CURTAIN", "FLIP", "CLIMB", "WIDE OPEN", "DARK HITS", "ONE LAMP", "WHITE ON HIM", "LET GO" }, Fr = { "SOUFFLE BLEU", "RIDEAU", "BASCULE", "MONTÉE", "GRAND LARGE", "NOIR ET COUPS", "UNE LAMPE", "BLANC SUR LUI", "LÂCHER" };
@@ -38,12 +38,12 @@ namespace DS
             float spb = 60 / Mathf.Max(60, p.bpm); bool fits_ = live >= 0 && live == Idx(p.kind); int say_ = fits_ && nx != null ? Idx(nx.kind) : Idx(p.kind); if (say_ != lay) { lay = say_; pick = say_; }
             int s = Paw.Side; if (s != 0) { pick = (pick + s + 9) % 9; Play("switch", .1f); } bool go = Paw.Do && !Paw.used; if (Paw.born) for (int i = 0; i < 9; i++) if (Touched(pads[i].rectTransform, out _)) { pick = i; go = true; Paw.used = true; }
             float into = g.time - p.start, left = p.end - g.time; if (go) Go(g, p, nx, into, left, spb); nextT.text = nx != null && left < 8.2f ? new string('•', Mathf.Clamp(Mathf.CeilToInt(left / spb), 1, 16)) : live < 0 && into > 1.5f ? Say.T("the stage is dark", "la scène est dans le noir") : p.name.ToLowerInvariant();
-            bool right = fits_ || p.kind == "outro" && live == 6; if (into > spb * 2 && !right) { if (goAt < p.start - spb * 2 && into < spb * 2 + dt * 2) { late++; sum -= .4f; } room -= dt * .012f; } else room += dt * .008f * (.4f + g.energy); Hits(g, p); Strobe(dt, p); room = Mathf.Clamp(room, .12f, 1); Crowd.mood = room; n += dt; sum += dt * (right ? .92f : .35f);
+            bool right = fits_ || p.kind == "outro" && live == 6; if (into > spb * 3 && !right) { if (goAt < p.start - spb * 3 && into < spb * 3 + dt * 2) { late++; sum -= .4f; } room -= dt * .012f; } else room += dt * .008f * (.4f + g.energy); Hits(g, p); Strobe(dt, p); room = Mathf.Clamp(room, .12f, 1); Crowd.mood = room; n += dt; sum += dt * (right ? .92f : .35f);
             for (int i = 0; i < 9; i++) { bool on = i == live; pads[i].color = i == pick ? Color.Lerp(Tint[i], Color.white, .25f) * new Color(.8f, .8f, .8f, 1) : Tint[i] * new Color(on ? .62f : .26f, on ? .62f : .26f, on ? .62f : .26f, 1); padT[i].color = i == pick || on ? Color.white : new Color(1, 1, 1, .6f); } if (t > 34 && !told) { told = true; Tip("", ""); }
         }
         void Go(Gig g, SongPart p, SongPart nx, float into, float left, float spb)
         {
-            live = pick; goAt = g.time; LightRig.hand = Look[live]; LightRig.handAt = Time.time; Play("switch", .18f); bool ahead = nx != null && left < into && left < spb * 3 && Idx(p.kind) != live; var target = ahead ? nx : p; float e = (ahead ? left : into) / spb; bool fits = live == Idx(target.kind); if (e > 6) return; float q = (e < .28f ? 1 : e < .55f ? .75f : e < 1.1f ? .45f : .15f) * (fits ? 1 : .55f); gos.Add(q); room += (q - .4f) * .03f;
+            live = pick; goAt = g.time; LightRig.hand = Look[live]; LightRig.handAt = Time.time; Play("switch", .18f); bool ahead = nx != null && left < into && left < spb * 3 && Idx(p.kind) != live; var target = ahead ? nx : p; float e = (ahead ? left : into) / spb; bool fits = live == Idx(target.kind); if (e > 6) return; float q = (e < .42f ? 1 : e < .85f ? .82f : e < 1.7f ? .58f : e < 3.2f ? .32f : .15f) * (fits ? 1 : .55f); gos.Add(q); room += (q - .4f) * .03f;
             if (q > .9f) { Crowd.Cheer(.25f); if (target.kind == "chorus") { room += .015f; Play("whoo_0", .25f); } } if (ahead) { early = target; }
         }
         // By hand, on the crash.
@@ -63,7 +63,7 @@ namespace DS
         {
             float q = Worth; Crowd.Cheer(.5f + q * .5f); float g = 0; foreach (var x in gos) g += x; g /= Mathf.Max(1, gos.Count); if (m == 0) { if (g > .8f) Like(Role.Drums, .05f, .12f, "is a drummer who plays lamps."); Speak(Role.HouseLight, q > .75f ? "You breathe with them. It's annoying, how good that is." : q > .5f ? "Clean. A bit late on the second one." : "The lamps all came on. Eventually.", q > .75f ? "Tu respires avec eux. C'est énervant, tellement c'est bien." : q > .5f ? "Propre. Un peu en retard sur la deuxième." : "Toutes les lampes se sont allumées. À la fin.", 4); } else Speak(Role.HouseLight, "It moves. Save it. Save it twice.", "Ça bouge. Sauvegarde. Deux fois.", 2.6f); End(q);
         }
-        protected override float Worth { get { if (m == 2) return n; float g = 0; foreach (var x in gos) g += x; return Mathf.Clamp01((gos.Count > 0 ? g / gos.Count : .2f) * .55f + (n > 1 ? sum / n : .3f) * .35f + Mathf.Min(.14f, hits * .008f) - late * .012f); } }
+        protected override float Limit => m == 2 ? 170 : 0; protected override float Worth { get { if (m == 2) return n; float g = 0; foreach (var x in gos) g += x; return Mathf.Clamp01((gos.Count > 0 ? g / gos.Count : 0) * .58f + (n > 1 ? sum / n : .3f) * .35f + Mathf.Min(.14f, hits * .008f) - late * .012f); } }
 
         // ---------------------------------------------------------------- the focus: five lamps, five crosses of tape, somebody standing on each
         int lamp; Vector3 aim; readonly List<Transform> tape = new List<Transform>(); static readonly Vector3[] Cross = { new Vector3(-2.2f, -3.6f, 36.7f), new Vector3(-1.55f, -3.6f, 34.95f), new Vector3(1, -3.6f, 34.45f), new Vector3(3.55f, -3.6f, 34.95f), new Vector3(1, -3.2f, 37.9f) };

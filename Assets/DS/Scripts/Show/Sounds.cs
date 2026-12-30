@@ -34,7 +34,7 @@ namespace DS
         {
             var c = Clip(name); if (c == null) return null; int k = n++ % pool.Count; for (int i = 0; i < pool.Count && pool[k].isPlaying; i++) k = n++ % pool.Count;
             var a = pool[k]; a.Stop(); a.clip = c; a.spatialBlend = flat ? 0 : 1; a.transform.position = p; a.pitch = pitch > 0 ? pitch : Random.Range(.96f, 1.04f); bool wall = !flat && Ears() && (ear.position - p).sqrMagnitude > 2 && Physics.Linecast(ear.position, p + Vector3.up * .25f, 1 << Layer.Ground, QueryTriggerInteraction.Ignore);
-            muffle[k].enabled = wall; muffle[k].cutoffFrequency = 900; a.volume = v * (wall ? .45f : 1) * duck; a.Play(); return a;
+            muffle[k].enabled = wall; muffle[k].cutoffFrequency = 900; a.volume = v * (wall ? .45f : 1) * duck * (Level.Phone(name) ? Level.phone : Level.room); a.Play(); return a;
         }
         bool Ears() { if (ear == null && Camera.main != null) ear = Camera.main.transform; return ear != null; }
 
@@ -82,7 +82,7 @@ namespace DS
         void Update()
         {
             if (!Ears()) return; float dt = Time.deltaTime; echo.transform.position = ear.position; if (Time.time > next) { next = Time.time + .5f; if (Where == Room.None && Tour.me != null && Tour.me.place != null) Enter(Tour.me.place); var name = Bed(out var v); want = v; if (name != bedName) { bedName = name; b = 1 - b; bed[b].clip = Res.Load<AudioClip>("Show/Bed/" + name); bed[b].time = bed[b].clip != null ? Random.value * bed[b].clip.length * .8f : 0; bed[b].Play(); } }
-            for (int i = 0; i < 2; i++) { bed[i].volume = Mathf.MoveTowards(bed[i].volume, i == b ? want * duck : 0, dt * .8f); if (bed[i].volume <= 0 && bed[i].isPlaying && i != b) bed[i].Stop(); } Public(dt); Doing(dt);
+            for (int i = 0; i < 2; i++) { bed[i].volume = Mathf.MoveTowards(bed[i].volume, i == b ? want * duck * Level.room : 0, dt * .8f); if (bed[i].volume <= 0 && bed[i].isPlaying && i != b) bed[i].Stop(); } Public(dt); Doing(dt);
         }
         float want;
 
@@ -91,7 +91,7 @@ namespace DS
         {
             float full = Crowd.Inside, up = Crowd.cheer, near = Where == Room.Hall ? 1 : Where == Room.Stage ? .85f : Where == Room.Stairs ? .4f : Where == Room.Backstage ? .22f : Where == Room.Dressing ? .1f : Where == Room.Court ? .07f : 0, cut = Where == Room.Hall || Where == Room.Stage ? 20000 : Where == Room.Stairs ? 1800 : 600; float loud = Gig.Loud ? .22f : 1;
             float[] v = { full > 0 ? Mathf.Clamp01(1.4f - full * 3) : 0, Mathf.Clamp01(full * 3 - .3f) * Mathf.Clamp01(2 - full * 1.6f), Mathf.Clamp01(full * 2 - .9f), up * Mathf.Clamp01(full * 2) * 1.6f };
-            for (int i = 0; i < 4; i++) { float t = v[i] * near * (i < 3 ? loud * .75f : 1) * duck; folk[i].volume = Mathf.MoveTowards(folk[i].volume, t, dt * (i == 3 ? 2.2f : .5f)); if (folk[i].volume > .002f && !folk[i].isPlaying) folk[i].Play(); else if (folk[i].volume <= .002f && folk[i].isPlaying) folk[i].Stop(); folk[i].GetComponent<AudioLowPassFilter>().cutoffFrequency = cut; }
+            for (int i = 0; i < 4; i++) { float t = v[i] * near * (i < 3 ? loud * .75f : 1) * duck * Level.room; folk[i].volume = Mathf.MoveTowards(folk[i].volume, t, dt * (i == 3 ? 2.2f : .5f)); if (folk[i].volume > .002f && !folk[i].isPlaying) folk[i].Play(); else if (folk[i].volume <= .002f && folk[i].isPlaying) folk[i].Stop(); folk[i].GetComponent<AudioLowPassFilter>().cutoffFrequency = cut; }
             if (near > .3f && full > .05f && Time.time > talk) { talk = Time.time + Random.Range(2.5f, 9f) / (1 + up * 6); if (Random.value < .4f + up) Shot("whoo", Site.At(Random.Range(-6f, 6), 0, Random.Range(-11f, -2)), false, .3f + up * .5f); }
         }
 
@@ -106,7 +106,7 @@ namespace DS
         void Do(string a) { act = a; steps = Acts_.TryGetValue(a, out var s) ? s : null; stepAt = 1; stepWhen = Time.time + .1f; if (steps != null && steps[0] != "") { doing.clip = Res.Load<AudioClip>("Show/Bed/" + steps[0].Substring(1)); doing.Play(); } }
         void Doing(float dt)
         {
-            bool on = steps != null && Tour.me != null && Tour.me.act == act; doing.volume = Mathf.MoveTowards(doing.volume, on && steps[0] != "" ? .7f * duck : 0, dt * .9f); if (doing.volume <= 0 && doing.isPlaying && !on) doing.Stop();
+            bool on = steps != null && Tour.me != null && Tour.me.act == act; doing.volume = Mathf.MoveTowards(doing.volume, on && steps[0] != "" ? .7f * duck * Level.room : 0, dt * .9f); if (doing.volume <= 0 && doing.isPlaying && !on) doing.Stop();
             if (!on) { steps = null; return; } if (Time.time < stepWhen) return; var c = stepAt < steps.Length ? steps[stepAt] : steps[Mathf.Max(1, steps.Length - 1)]; if (stepAt >= steps.Length && (act == "toilet" || act == "shower" || act == "coffee" || act == "sleep")) { steps = act == "shower" ? steps : null; stepWhen = Time.time + 999; return; } stepAt++; var a = c == "" ? null : Shot(c, Vector3.zero, true, .5f); stepWhen = Time.time + (a != null ? Mathf.Min(a.clip.length, 5) : 2.5f) + Random.Range(.3f, 1.6f);
         }
         // A sound that goes on until told otherwise: cases rolling, a tap.

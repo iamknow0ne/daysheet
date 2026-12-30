@@ -14,6 +14,7 @@ namespace DS
     // It answers in <folder>/said.txt and puts its own pictures beside it. Without the argument none of this exists. Tests keep their own save.
     public class Remote : MonoBehaviour
     {
+        static int wrote; static float F(string x) => float.Parse(x, System.Globalization.CultureInfo.InvariantCulture);
         public static string dir; readonly StringBuilder said = new StringBuilder(); readonly List<float> frames = new List<float>(); bool counting; readonly FrameTiming[] ft = new FrameTiming[1]; double cpu, main, draw, gpu; int fts;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -21,7 +22,7 @@ namespace DS
         {
             var a = Environment.GetCommandLineArgs(); int i = Array.IndexOf(a, "-ds.remote"); if (i < 0 || i + 1 >= a.Length) return;
             dir = a[i + 1]; Directory.CreateDirectory(dir); SaveFile.dir = dir; Application.runInBackground = true; var g = new GameObject("Remote"); DontDestroyOnLoad(g); g.AddComponent<Remote>();
-            Application.logMessageReceived += (m, s, t) => { if (t == LogType.Exception || t == LogType.Error) File.AppendAllText(dir + "/errors.txt", m + "\n" + s + "\n"); };
+            Application.logMessageReceived += (m, s, t) => { if ((t == LogType.Exception || t == LogType.Error) && wrote++ < 300) File.AppendAllText(dir + "/errors.txt", m + "\n" + s + "\n"); };
         }
         void Update() { if (!counting) return; frames.Add(Time.unscaledDeltaTime); FrameTimingManager.CaptureFrameTimings(); if (FrameTimingManager.GetLatestTimings(1, ft) > 0) { cpu += ft[0].cpuFrameTime; main += ft[0].cpuMainThreadFrameTime; draw += ft[0].cpuRenderThreadFrameTime; gpu += ft[0].gpuFrameTime; fts++; } }
 
@@ -78,6 +79,10 @@ namespace DS
                 case "key": { var q = a.Split(' '); float s = q.Length > 1 ? float.Parse(q[1], System.Globalization.CultureInfo.InvariantCulture) : .06f; yield return Strike(q[0], s); } break;
                 case "job?": said.AppendLine(Jobs.Now == null ? "no job, last: " + Job.last : Jobs.Now.GetType().Name + " " + (Tour.world != null ? Tour.world.Clock : "") + " worth " + ((Jobs.Now as Job)?.Now ?? 0).ToString("0.00") + " " + (Gig.It != null && Gig.It.playing ? Gig.It.song.id + " " + Gig.It.time.ToString("0") + " " + Gig.It.part?.kind : "-")); break;
                 case "leave": Jobs.Now?.Cancel(); break;
+                // bot 0.9 6: somebody with that much practice, six times as fast (0: hands in the pockets). bot off. play mix 3: the job three times over.
+                case "bot": { var q = a.Split(' '); if (q[0] == "off") { Paw.bot = null; Time.timeScale = Deck.rate = 1; } else { Paw.bot = new Auto { skill = F(q[0]) }; Time.timeScale = Deck.rate = q.Length > 1 ? F(q[1]) : 1; Time.maximumDeltaTime = .1f; QualitySettings.vSyncCount = 0; Application.targetFrameRate = 400; } } break;
+                case "play": { var q = a.Split(' '); int n = q.Length > 1 ? int.Parse(q[1]) : 1; var was = Tour.world.t; Tour.road.story.hold = true; float sum = 0, lo = 9, hi = 0, secs = 0; for (int i = 0; i < n; i++) { Tour.world.t = was; if (Tour.paused) { said.AppendLine("  was paused"); Tour.paused = false; } float got = -1, t0 = Time.time, real = Time.realtimeSinceStartup; Tour.road?.story.Pass(); Jobs.Now?.Cancel(); Jobs.All[q[0]]().Begin(v => got = v); while (got < 0 && Time.realtimeSinceStartup - real < 400 && (Jobs.Now != null || got >= 0)) yield return null; if (got < 0) { got = Jobs.Now is Job j ? j.Now : 0; said.AppendLine("  not finished"); Jobs.Now?.Cancel(); } Tour.world.t = was; sum += got; lo = Mathf.Min(lo, got); hi = Mathf.Max(hi, got); secs += Time.time - t0; yield return null; } said.AppendLine("PLAY " + q[0] + " skill " + (Paw.bot != null ? Paw.bot.skill.ToString("0.00") : "-") + ": " + (sum / n).ToString("0.00") + "  (" + lo.ToString("0.00") + " to " + hi.ToString("0.00") + ", " + n + " times, " + (secs / n).ToString("0") + " s each)"); } break;
+                case "until": { float real = Time.realtimeSinceStartup; while (Jobs.Now == null && Time.realtimeSinceStartup - real < 60) yield return null; while (Jobs.Now != null && Time.realtimeSinceStartup - real < 400) yield return null; said.AppendLine("ended: " + Job.last); } break;
                 case "testlamp": { var q = a.Split(' ').Select(x => float.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray(); var old = GameObject.Find("testlamp"); if (old != null) Destroy(old); var eye_ = Camera.main.transform; var g = new GameObject("testlamp"); g.transform.SetPositionAndRotation(eye_.position + Vector3.up * q[3], eye_.rotation); var l = g.AddComponent<Light>(); l.type = LightType.Spot; l.spotAngle = 60; l.innerSpotAngle = 40; l.range = q[2];
 #if DS_HDRP
                     var h = g.AddComponent<UnityEngine.Rendering.HighDefinition.HDAdditionalLightData>(); if (q.Length > 4) h.lightlayersMask = (UnityEngine.Rendering.HighDefinition.RenderingLayerMask)(uint)q[0];

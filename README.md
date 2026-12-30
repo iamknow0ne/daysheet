@@ -10,16 +10,16 @@ The full version is for the Mac: Unity 6000.5.1f1 with HDRP. The route is whole:
 
 | | The work you do with your hands |
 |---|---|
-| Sound, front of house | the load-in, the soundcheck line by line, the mix of the whole show: find what rings, stay under the limit, echo on the last word |
-| Sound, monitors | read faces and hands from the side of the stage, give each of them what they ask for in their ears |
+| Sound, front of house | the load-in, ring the empty room out, the soundcheck line by line, the mix of the whole show: find what rings, stay under the limit, echo on the last word |
+| Sound, monitors | ring the wedges out, then read faces and hands from the side of the stage, give each of them what they ask for in their ears |
 | Lights | focus five lamps, then play the looks and the hits by hand, on the turn of the song |
-| Backline, roadie | cases down the stairs, the changeover with a torch, side of stage with a spare of everything |
+| Backline, roadie | cases down the stairs, the line check ("nothing on five": find what is dead), the changeover with a torch, side of stage with a spare of everything |
 | Stage manager | twenty-five minutes, nine jobs, six people; then call the start of the show on the headset |
-| Tour manager | the load-in, the settlement with the promoter, the head count on the bus |
+| Tour manager | the load-in, the guest list (twelve places, everybody knows somebody), the settlement with the promoter, the head count on the bus |
 | Promoter | the box office window and the guest list, the settlement from the other side of the table |
 | Catering | lunch and dinner for nineteen, and the list of what each of them can't eat |
-| Merch | the table, the queue, the sums |
-| Driver | sleep by day, walk round the bus, then the night drive: lane, wind, lorries, coffee, the law on rest |
+| Merch | counting the piles in, the table, the queue, the sums, the cash box at the end |
+| Driver | sleep by day, once round the bus with a torch (what you miss, you hear forty kilometres later), then the night drive: lane, wind, lorries, coffee, the law on rest |
 
 **Play:** build it (below), then open `Builds/Day Sheet.app`. The people think with a model on this Mac: the Gemma 4 12B from LM Studio's folder, run by the game itself with the program inside Ollama's app (about 9 GB of memory while you play). If that file or Ollama is gone, the game takes a smaller model from Ollama, and without any model they still talk, from written lines.
 
