@@ -37,18 +37,18 @@ namespace DS
         public static string As(Person p)
         {
             if (p == null || p.isPlayer) return null; if (all.ContainsKey(p.id)) return p.id; var me = Me; if (me == null) return null; string free = null; int mark = Mark(p.id), role = 0; string r = p.role.ToString(); char x = p.look.woman ? 'f' : 'm';
-            foreach (var t in town) if (t.role == r && (t.sex == ' ' || t.sex == x)) { if (!me.last.TryGetValue("t:" + t.key, out int who)) { if (free == null || (mark >> role & 1) == 1) free = t.key; role++; } else if (who == mark) return t.key; } return free;
+            foreach (var t in town) if (t.role == r && (t.sex == ' ' || t.sex == x)) { if (!me.last.TryGetValue("=who " + t.key, out int who)) { if (free == null || (mark >> role & 1) == 1) free = t.key; role++; } else if (who == mark) return t.key; } return free;
         }
-        public static void Take(Person p) { var k = As(p); if (k != null && k[0] == '*' && Me != null) Me.last["t:" + k] = Mark(p.id); }
+        public static void Take(Person p) { var k = As(p); if (k != null && k[0] == '*' && Me != null) Me.last["=who " + k] = Mark(p.id); }
         public static List<Beat> Of(Person p) { var k = As(p); return k != null && all.TryGetValue(k, out var l) && l.Count > 0 ? l : null; }
         // Where they are: the number of the next beat. Who is interrupted goes on another time. After a talk there is a pause, after the last one it takes many days before they begin again.
         static Dictionary<string, int> Book(Person p, out string k) { k = As(p); if (k == null) return null; if (k[0] != '*') { k = ""; return p.last; } k = " " + k; return Me?.last; }
         static bool Again(int n, List<Beat> l, int since) => n >= l.Count && since > 10 * 1440;
-        public static int At(Person p) { var b = Book(p, out var k); var l = Of(p); if (b == null || l == null || !b.TryGetValue("talk" + k, out int n)) return 0; return Again(n, l, Now - (b.TryGetValue("talkt" + k, out int t) ? t : Now)) ? 0 : n; }
-        public static void Set(Person p, int n) { Take(p); var b = Book(p, out var k); var l = Of(p); if (b == null || l == null) return; b["talk" + k] = n; if (n > 0 && l[n - 1].last) b["talkt" + k] = Now; }
+        public static int At(Person p) { var b = Book(p, out var k); var l = Of(p); if (b == null || l == null || !b.TryGetValue("=told" + k, out int n)) return 0; return Again(n, l, Now - (b.TryGetValue("=when" + k, out int t) ? t : Now)) ? 0 : n; }
+        public static void Set(Person p, int n) { Take(p); var b = Book(p, out var k); var l = Of(p); if (b == null || l == null) return; b["=told" + k] = n; if (n > 0 && l[n - 1].last) b["=when" + k] = Now; }
         public static bool Left(Person p)
         {
-            var l = Of(p); if (l == null) return false; int n = At(p); if (n >= l.Count) return false; if (n == 0 || !l[n - 1].last) return true; var b = Book(p, out var k); return !b.TryGetValue("talkt" + k, out int t) || Now - t >= (p.party == Party.Home ? 180 : 12) || Now < t;
+            var l = Of(p); if (l == null) return false; int n = At(p); if (n >= l.Count) return false; if (n == 0 || !l[n - 1].last) return true; var b = Book(p, out var k); return !b.TryGetValue("=when" + k, out int t) || Now - t >= (p.party == Party.Home ? 180 : 12) || Now < t;
         }
         // For the recordings: everybody who speaks, and everything they say.
         public static IEnumerable<(string who, char sex, Turn says)> Every() { foreach (var a in all) { char x = town.Where(t => t.key == a.Key).Select(t => t.sex).DefaultIfEmpty(' ').First(); foreach (var b in a.Value) { yield return (a.Key, x, b.says); foreach (var w in b.ways) yield return (a.Key, x, w.them); } } }

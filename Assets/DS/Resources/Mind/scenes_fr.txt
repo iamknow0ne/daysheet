@@ -703,7 +703,7 @@ Elles tiennent debout toutes seules, maintenant.
 T'as qu'à casser un truc. Ce serait fini.
 J'ai ma fierté. Et tes chaussettes.
 
-# pair a:@theo b:@sacha
+# pair a:@sacha b:@theo
 T'as changé la troisième ligne.
 T'as entendu ça ?
 T'as respiré avant. Tu respires jamais avant.
@@ -935,11 +935,10 @@ Comment tu le sais ?
 Tu sens le poireau et t'as l'air coupable.
 C'est ma constitution.
 
-# pair a:@theo b:@malik
+# pair a:@malik b:@theo
 Dis quelque chose.
 Non.
-C'est déjà quelque chose.
-...Deux « non » aujourd'hui. T'es en forme.
+Ça fait deux « non » aujourd'hui. T'es en forme.
 
 # pair a:@malik b:@theo
 Et si ça commençait fort ?
@@ -1498,7 +1497,7 @@ Le sandwich.
 Quel sandwich ?
 ...Celui sur le transfo.
 
-# pair a:@dylan b:@priya
+# pair a:@priya b:@dylan
 Troisième fois.
 Quoi ?
 Tu portes avec le dos. J'avais dit que je le dirais à Nadia.
@@ -1577,8 +1576,7 @@ T'en es déjà à sept.
 # pair a:@priya b:@callum
 T'as pas mangé.
 Ça va.
-Cligne deux fois si tu veux de la soupe.
-Oh, ça a pas traîné.
+Cligne deux fois si tu veux de la soupe. ...Oh, ça a pas traîné.
 
 # pair a:@callum b:@reece
 Beth a dessiné le camion.
@@ -1618,7 +1616,7 @@ J'ai pris un café.
 Y'avait du lait dedans.
 Assieds-toi, chef.
 
-# deep a:@theo b:@sacha
+# deep a:@sacha b:@theo
 T'as encore écrit « la mer ».
 Je sais.
 Il serait fier, tu sais.

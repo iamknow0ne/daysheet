@@ -704,7 +704,7 @@ They stand up on their own now.
 You could break something. End it.
 I've got my pride. And your socks.
 
-# pair a:@theo b:@sacha
+# pair a:@sacha b:@theo
 You changed the third line.
 You heard that?
 You breathed before it. You never breathe before it.
@@ -936,11 +936,10 @@ How do you know?
 You smell of leek and you look guilty.
 It's my constitution.
 
-# pair a:@theo b:@malik
+# pair a:@malik b:@theo
 Say something.
 No.
-That's something.
-...Two no's today. You're in form.
+That's two no's today. You're in form.
 
 # pair a:@malik b:@theo
 What if it started loud?
@@ -1499,7 +1498,7 @@ The sandwich.
 What sandwich?
 ...The one on the transformer.
 
-# pair a:@dylan b:@priya
+# pair a:@priya b:@dylan
 Third time.
 What?
 You lift with your back. I said I'd tell Nadia.
@@ -1578,8 +1577,7 @@ You're up to seven already.
 # pair a:@priya b:@callum
 You haven't eaten.
 I'm fine.
-Blink twice if you want soup.
-Oh, that was fast.
+Blink twice if you want soup. ...Oh, that was fast.
 
 # pair a:@callum b:@reece
 Beth drew the van.
@@ -1619,7 +1617,7 @@ That's a drink.
 It had milk in it.
 Sit down, boss.
 
-# deep a:@theo b:@sacha
+# deep a:@sacha b:@theo
 You wrote "sea" again.
 I know.
 He'd be proud, you know.
