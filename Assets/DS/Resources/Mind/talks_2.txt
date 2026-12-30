@@ -1,0 +1,1073 @@
+// More of it: a second long talk with everybody, and small moments for when you just pass by. Same form as talks.txt; a name may come back as often as it likes, they are told in this order.
+
+# theo
+= amused | Don't look at my hand. || Regarde pas ma main.
+> Ask | What's on your hand? || Y'a quoi sur ta main ?
+< shy | Today's town. In pen. In case. || La ville du jour. Au stylo. Au cas où.
+> Joke | Is it a phone number? || C'est un numéro de téléphone ?
+< amused | It's got four letters too few for that. || Il manque quelques chiffres.
+> Snap | I wasn't. || Je regardais pas.
+< calm | You are now. || Maintenant, si.
+
+# theo
+= calm | In Lille I walked out and said "Good evening, Liège". Eight hundred people. You could hear the ice machine. || À Lille, je suis entré et j'ai dit « Bonsoir Liège ». Huit cents personnes. On entendait la machine à glaçons.
+> Ask | What did you do? || T'as fait quoi ?
+< shy | I sang. What else do you do. The first song's about shame anyway. || J'ai chanté. Tu veux faire quoi d'autre. De toute façon la première parle de honte.
+> Joke | Did Liège mind? || Et Liège, ils l'ont mal pris ?
+< amused | They sent a card. "Good evening, Lille." || Ils m'ont envoyé une carte. « Bonsoir Lille. »
+> Confide | I once thanked the wrong band. || Moi, une fois, j'ai remercié le mauvais groupe.
+< amused | On stage? Out loud? Oh, I like you better now. || Sur scène ? À voix haute ? Ah, là, tu me plais.
+= calm | It's not that you forget. It's that they all start with the same car park. || C'est pas qu'on oublie. C'est qu'elles commencent toutes par le même parking.
+> Confide | I collect car parks by now. || J'en suis à faire collection de parkings.
+< amused | Mine's Dortmund. There was a horse. || Le mien, c'est Dortmund. Y'avait un cheval.
+> Ask | So how do you tell them apart? || Alors tu les reconnais comment ?
+< calm | The hotel paintings. I photograph them. I've got a hundred and six terrible boats. || Les tableaux d'hôtel. Je les prends en photo. J'ai cent six bateaux affreux.
+> Joke | That's the title of the album. || Ça, c'est le titre de l'album.
+< surprised | "The Same Car Park." ...Damn. || « Le Même Parking. » ...Merde.
+= warm | You know what I do in the hour after? When you're all shouting? I count to a hundred in a cupboard. Any cupboard. || Tu sais ce que je fais, dans l'heure d'après ? Quand vous gueulez tous ? Je compte jusqu'à cent dans un placard. N'importe quel placard.
+> Ask | What happens at a hundred? || Il se passe quoi, à cent ?
+< calm | I'm a person again. It used to be sixty. || Je redeviens quelqu'un. Avant, soixante, ça suffisait.
+> OfferHelp | Tonight I'll guard the cupboard. || Ce soir, je garde le placard.
+< warm | You'd do that? Knock if it's on fire. Only then. || Tu ferais ça ? Tu frappes si ça brûle. Seulement si ça brûle.
+> Joke | That was you? In the broom cupboard? || C'était toi ? Dans le placard à balais ?
+< amused | You said "excuse me" and closed the door. That was perfect. || T'as dit « pardon » et t'as refermé. C'était parfait.
+
+# theo
+= calm | If you had to throw away one word for ever. Which one. || Si tu devais jeter un mot pour toujours. Lequel.
+> Joke | "Soundcheck." || « Balances ».
+< amused | We'd just call it "waiting", then. Which is what it is. || On dirait « attente », alors. C'est ce que c'est, d'ailleurs.
+> Confide | "Sorry." I use it like salt. || « Pardon ». J'en mets partout, comme du sel.
+< warm | Keep that one. Just buy a smaller shaker. || Garde-le. Prends juste une salière plus petite.
+> Ask | Which one's yours? || Et toi, c'est lequel ?
+< calm | "Vibe." I'd bury it at sea. || « Vibe ». Je le jetterais en mer.
+
+# malik
+= excited | Pick a card. No, not that one. That one. No. ...Yes. Don't show me. It's the seven of hearts. || Prends une carte. Non, pas celle-là. Celle-là. Non. ...Oui. Montre pas. C'est le sept de cœur.
+> Snap | It's the queen of spades. || C'est la dame de pique.
+< amused | She's IN DISGUISE. That's the trick. || Elle est DÉGUISÉE. C'est ça, le tour.
+> Joke | Incredible. It is. || Incroyable. C'est ça.
+< surprised | It IS? It's never... Nobody move. Nobody touch anything. || C'est ÇA ? C'est jamais... Personne bouge. Personne touche à rien.
+> Ask | How long have you been practising? || Ça fait combien de temps que tu t'entraînes ?
+< amused | Nine years. I'm nearly at one. || Neuf ans. J'en suis presque à un.
+
+# malik
+= amused | Ask me why I don't eat kebab in Ghent any more. || Demande-moi pourquoi je mange plus de kebab à Gand.
+> Ask | Why don't you eat kebab in Ghent any more? || Pourquoi tu manges plus de kebab à Gand ?
+< excited | Because it cost me a hundred and forty euros. Sit down. || Parce qu'il m'a coûté cent quarante balles. Assieds-toi.
+> Joke | Food poisoning. || Intoxication.
+< amused | Worse. Punctuality. || Pire. La ponctualité.
+> Snap | I'm busy. || J'ai du boulot.
+< amused | You're standing in a corridor holding nothing. Listen. || T'es dans un couloir et tu tiens rien. Écoute.
+= amused | Bus call, midnight. I'm sixth in the queue. I can SEE the bus. At one minute past, I can see it leaving. || Départ du bus, minuit. Je suis sixième dans la file. Je VOIS le bus. À minuit une, je le vois partir.
+> Confide | I'd have cried into the sauce. || J'aurais pleuré dans la sauce.
+< warm | I did. Garlic. It made it worse. || C'est ce que j'ai fait. Sauce à l'ail. Ça a pas aidé.
+> Joke | Was the kebab good, at least? || Il était bon, au moins ?
+< annoyed | It was the best of my life. That's what hurts. || Le meilleur de ma vie. C'est ça qui fait mal.
+> Ask | They really left without you? || Ils sont vraiment partis sans toi ?
+< amused | She waved. The tour manager. With the laminate. || Elle m'a fait coucou. La régisseuse. Avec le badge.
+= warm | So I take a taxi. And the driver's got an oud on the passenger seat, with the seat belt on. He played at every red light. We still write. || Alors je prends un taxi. Et le chauffeur, il a un oud sur le siège passager, avec la ceinture. Il jouait à chaque feu rouge. On s'écrit encore.
+> Ask | What do you write about? || Vous vous écrivez quoi ?
+< warm | Red lights. He sends me the long ones. || Des feux rouges. Il m'envoie les longs.
+> Joke | So miss the bus more often. || Alors rate-le plus souvent.
+< amused | Say that louder. No, don't. She's got ears in the walls. || Dis-le plus fort. Non, le dis pas. Elle a des oreilles dans les murs.
+> Confide | That's better than the concert. || C'est mieux que le concert.
+< calm | It was, you know. Best gig of that tour. Audience of one, with a meter running. || Ouais, en vrai. Le meilleur concert de la tournée. Un spectateur, et le compteur qui tourne.
+
+# malik
+= calm | What do you listen to when you're sure nobody can hear? The truth. I'm not going to laugh. || T'écoutes quoi, quand personne peut entendre ? La vérité. Je vais pas rire.
+> Confide | The songs from my mum's car. || Les chansons de la voiture de ma mère.
+< warm | ...Yeah. Me too. Raï, windows down, her singing the wrong words. || ...Ouais. Moi aussi. Du raï, fenêtres ouvertes, et elle qui chante les mauvaises paroles.
+> Joke | You. On repeat. || Toi. En boucle.
+< amused | Good taste. A bit loud in the middle. || Bon goût. Un peu fort au milieu.
+> Snap | You're already laughing. || Tu rigoles déjà.
+< amused | That's my face! My face is made like that! || C'est ma tête ! Elle est faite comme ça, ma tête !
+
+# sacha
+= calm | Quick vote. Window open or closed. You're the casting vote. || Vote rapide. Fenêtre ouverte ou fermée. C'est toi qui départages.
+> Joke | Half. || À moitié.
+< amused | Coward. ...It's actually the right answer. || Lâcheur. ...C'est la bonne réponse, en plus.
+> Snap | Open. || Ouverte.
+< calm | Noted. The drummer will hate you by name. || Noté. Le batteur va te détester personnellement.
+> Ask | What did you vote? || Et toi, t'as voté quoi ?
+< amused | I never tell. That's how I'm still alive. || Je le dis jamais. C'est comme ça que je suis encore en vie.
+
+# sacha
+= amused | My girlfriend writes crime novels. Terrible ones. In the last one the murderer's a tour bus. || Ma copine écrit des polars. Très mauvais. Dans le dernier, l'assassin, c'est un bus de tournée.
+> Ask | How does a bus kill someone? || Comment un bus tue quelqu'un ?
+< amused | Slowly. Everybody gets a cold and then somebody says "we'll see". || Lentement. Tout le monde s'enrhume, et puis quelqu'un dit « on verra ».
+> Joke | Am I in it? || Je suis dedans ?
+< amused | Page forty. You find the body and ask if there's lunch. || Page quarante. Tu trouves le corps et tu demandes s'il y a à manger.
+> Confide | I'd read it. || Moi je le lirais.
+< warm | She'll cry. She's got eleven readers and one's her dentist. || Elle va pleurer. Elle a onze lecteurs, dont son dentiste.
+= calm | She sends me the chapters on tour. I'm supposed to find the mistakes. I found one: nobody in it ever goes home. || Elle m'envoie les chapitres en tournée. Je dois chercher les erreurs. J'en ai trouvé une : personne rentre jamais chez soi, là-dedans.
+> Ask | Did you tell her? || Tu lui as dit ?
+< sad | She said: "Write what you know." || Elle a dit : « On écrit sur ce qu'on connaît. »
+> Confide | That's not about the book, is it. || Ça parle pas du livre, hein.
+< calm | ...I walked round the car park for an hour before I got there. You took four seconds. || ...J'ai mis une heure à faire le tour du parking pour comprendre. Toi, quatre secondes.
+> Joke | Tell her about the lifts. || Parle-lui des ascenseurs.
+< amused | Chapter nine. A man dies of hold music. || Chapitre neuf. Un type meurt à cause de la musique d'attente.
+= warm | So I bought a map. Paper. I marked the day I'm back, in ink. It's the first time I've used ink. || Alors j'ai acheté une carte. En papier. J'ai marqué le jour où je rentre, à l'encre. C'est la première fois que je mets de l'encre.
+> Compliment | That's better than flowers. || C'est mieux que des fleurs.
+< shy | She said the same. And then: "Which year?" || Elle a dit pareil. Et après : « De quelle année ? »
+> Ask | And if the tour gets longer? || Et si la tournée est prolongée ?
+< calm | Then somebody else plays. I've told nobody that. Now I've told you. || Alors quelqu'un d'autre joue. Je l'avais dit à personne. Maintenant je te l'ai dit.
+> OfferHelp | I'll remind you of that day. || Ce jour-là, je te le rappellerai.
+< warm | Good. Be horrible about it. || Bien. Sois sans pitié.
+
+# sacha
+= calm | On the days you don't know what it's for. What do you do? || Les jours où tu sais plus à quoi ça sert. Tu fais quoi ?
+> Confide | I look at the front row. One face. || Je regarde le premier rang. Un seul visage.
+< warm | One. Yes. I do shoes, but it's the same idea. || Un seul. Ouais. Moi c'est les chaussures, mais c'est la même idée.
+> Joke | Laundry. || La lessive.
+< amused | It's the only thing on tour that's ever finished. || C'est la seule chose qui soit jamais finie, en tournée.
+> Ask | Is today one? || C'est un jour comme ça ?
+< calm | It was, till about here. || Ça l'était. Jusqu'à peu près maintenant.
+
+# ruben
+= excited | That car there. Look at her. What's her name? || La voiture, là. Regarde-la. Elle s'appelle comment ?
+> Joke | Odette. || Odette.
+< excited | ODETTE! Of course! She's got a bad hip and she's been to Biarritz! || ODETTE ! Mais oui ! Elle a mal à la hanche et elle est allée à Biarritz !
+> Ask | You name cars? || Tu donnes des noms aux voitures ?
+< warm | Somebody has to. They wait all day. || Faut bien. Elles attendent toute la journée.
+> Snap | It's a car. || C'est une voiture.
+< sad | She heard that. || Elle t'a entendu.
+
+# ruben
+= amused | Look at this finger. See how it goes off to the left? That's three strings, that. || Regarde ce doigt. Tu vois comme il part à gauche ? Ça, c'est trois cordes.
+> Ask | Three strings? || Trois cordes ?
+< amused | My first bass. The fourth one cost nine euros. We didn't have nine euros. || Ma première basse. La quatrième, elle coûtait neuf euros. On les avait pas.
+> Joke | Have you seen a doctor? || T'as vu un médecin ?
+< amused | He plays drums. He said it was normal. || Il est batteur. Il a dit que c'était normal.
+> Confide | I learned on something broken too. || Moi aussi, j'ai appris sur un truc cassé.
+< warm | It's the best school. You never miss what you never had, and then one day, BAM, a fourth string. || C'est la meilleure école. Ce que t'as jamais eu te manque pas, et un jour, BAM, une quatrième corde.
+= warm | A whole year. When I finally got it, my aunts bought it together. Three each. They put it in an envelope like it was a wedding. || Un an entier. Quand je l'ai eue, c'est mes tantes qui l'ont achetée. Trois euros chacune. Dans une enveloppe, comme pour un mariage.
+> Ask | Did you play for them? || T'as joué pour elles ?
+< excited | In the salon! Under the dryers! They couldn't hear a thing! They cried! || Dans le salon ! Elles étaient sous les casques ! Elles entendaient rien ! Elles ont pleuré !
+> Confide | Nobody ever bought me a string. || On m'a jamais acheté de corde, à moi.
+< warm | ...What gauge? No, really. What gauge. || ...Quel tirant ? Non, vraiment. Quel tirant.
+> Joke | You still owe them nine euros. || Tu leur dois toujours neuf euros.
+< amused | With interest? I'd have to sell a kidney. || Avec les intérêts ? Faudrait que je vende un rein.
+= calm | I still play that first year on three. At home, when I write. I take the low one off. It's stupid. It's where the good ones are. || Quand j'écris, chez moi, j'enlève la grave. Je joue sur trois. C'est bête. C'est là qu'elles sont, les bonnes.
+> Compliment | That's not stupid at all. || C'est pas bête du tout.
+< shy | Don't tell them. They think I use all four. || Leur dis pas. Ils croient que je me sers des quatre.
+> Joke | So we could pay you three quarters. || Donc on peut te payer aux trois quarts.
+< amused | HEY. Who sent you? Was it the tour manager? || HÉ. Qui t'envoie ? C'est la régisseuse ?
+> Ask | What do you do with the fourth? || Et la quatrième, t'en fais quoi ?
+< warm | She hangs on the kitchen door. For luck. || Elle est accrochée à la porte de la cuisine. Ça porte bonheur.
+
+# ruben
+= warm | What did your house smell of? When you were small. First thing. Don't think. || Ça sentait quoi, chez toi, quand t'avais six ans ? Le premier truc. Réfléchis pas.
+> Confide | Floor polish and soup. || La cire et la soupe.
+< warm | Ooh. That's a Sunday house. I'd have come every week. || Oh. Ça, c'est une maison du dimanche. Je serais venu toutes les semaines.
+> Joke | Dog. || Le chien.
+< excited | What was he called? No. Wait. Gaston. It was Gaston. || Il s'appelait comment ? Non. Attends. Gaston. C'était Gaston.
+> Ask | And yours? || Et chez toi ?
+< warm | Hairspray and cabbage. I smell either of them and I'm nine. || La laque et le chou. Je sens l'un ou l'autre et j'ai neuf ans.
+
+# kevin
+= calm | Fourteen sandwiches on this motorway. I've ranked them. You want the top or the bottom? || Quatorze sandwichs sur cette autoroute. Je les ai classés. Tu veux le premier ou le dernier ?
+> Ask | The bottom. || Le dernier.
+< calm | Egg. Beaune. It was looking at me. || Œuf. Beaune. Il me regardait.
+> Joke | You've got a problem. || T'as un problème.
+< amused | I've got fourteen. That's a system. || J'en ai quatorze. C'est un système.
+> Confide | I eat the same one everywhere. || Moi je prends toujours le même.
+< surprised | The same... You could be hurt. You could be missing the one at Mâcon. || Le même... Mais tu te fais du mal. Tu passes à côté de celui de Mâcon.
+
+# kevin
+= amused | See that riser? I built that. That's the second one. Ask about the first. || Tu vois ce praticable ? C'est moi qui l'ai fait. C'est le deuxième. Demande pour le premier.
+> Ask | What happened to the first? || Il lui est arrivé quoi, au premier ?
+< calm | Nancy. Second song. Left leg. || Nancy. Deuxième morceau. Le pied gauche.
+> Joke | I'm standing well back. || Je me recule, au cas où.
+< amused | Sensible. That's what the bass player said. After. || C'est prudent. C'est ce qu'a dit le bassiste. Après.
+> Snap | Is it safe? || C'est solide ?
+< annoyed | It's oak. The first one was optimism. || C'est du chêne. Le premier, c'était de l'optimisme.
+= amused | It went down like a ship. And I kept playing. At an angle. Forty minutes. My right leg was a metre above my left. || Il a coulé comme un bateau. Et j'ai continué. De travers. Quarante minutes. J'avais la jambe droite un mètre au-dessus de la gauche.
+> Ask | Did anyone help? || Quelqu'un t'a aidé ?
+< amused | They thought it was the show! The review said the staging was "daring"! || Ils ont cru que c'était le spectacle ! La critique a écrit : « une scénographie audacieuse » !
+> Confide | I'd have stopped. || Moi j'aurais arrêté.
+< calm | You can't stop. If you stop, it's an accident. || Tu peux pas arrêter. Si t'arrêtes, c'est un accident.
+> Joke | Best you've ever played. || T'as jamais aussi bien joué.
+< annoyed | Everybody says that. EVERYBODY says that. || Tout le monde me le dit. TOUT LE MONDE me le dit.
+= warm | I cut the review out. It's glued inside the bass drum. When it's a bad night I look down and I think: you've played this at thirty degrees. || J'ai découpé la critique. Elle est collée dans la grosse caisse. Les mauvais soirs, je baisse les yeux et je me dis : t'as joué ça à trente degrés.
+> Compliment | That's the best advice I've had all week. || C'est le meilleur conseil de ma semaine.
+< shy | It's not advice. It's glue. ...You can borrow it. || C'est pas un conseil. C'est de la colle. ...Je te le prête.
+> Joke | Do you still have the leg? || T'as encore le pied ?
+< amused | My daughter's got it. It's a horse now. || C'est ma fille qui l'a. C'est un cheval, maintenant.
+> Confide | Mine would be my first bad review. || Moi, ce serait ma première mauvaise critique.
+< calm | Glue it in too. Next to it. You need both or it doesn't hold. || Colle-la aussi. À côté. Il faut les deux, sinon ça tient pas.
+
+# kevin
+= whisper | Don't put your left shoe on yet. || Mets pas ta chaussure gauche tout de suite.
+> Ask | Why? || Pourquoi ?
+< amused | No reason. It's just that eggs are fragile. || Pour rien. C'est juste que c'est fragile, un œuf.
+> Snap | What have you done? || T'as fait quoi ?
+< calm | Me? I'm thirty-five. I'm a father. ...Left. || Moi ? J'ai trente-cinq ans. Je suis père de famille. ...La gauche.
+> Joke | I already did. || Trop tard.
+< surprised | Then where's... Oh no. Then it's in the driver's. || Mais alors où est... Oh non. Alors il est dans celle du chauffeur.
+
+# nadia
+= calm | You've got something on your laminate. No. It's upside down. There. Now you exist. || T'as un truc sur ton badge. Non. Il est à l'envers. Voilà. Maintenant t'existes.
+> Joke | I felt a difference. || J'ai senti une différence.
+< amused | It's the only magic I can do. || C'est le seul tour de magie que je connais.
+> Thank | Thank you. || Merci.
+< calm | Walk. || Marche.
+> Ask | Do people really get stopped? || On se fait vraiment arrêter ?
+< amused | The singer. Twice. At his own concert. || Le chanteur. Deux fois. À son propre concert.
+
+# nadia
+= tired | Every tour, one thing goes missing. Never the same. This time I'm waiting for it. || À chaque tournée, y'a un truc qui disparaît. Jamais le même. Là, je l'attends.
+> Ask | What was it last time? || C'était quoi, la dernière fois ?
+< amused | A door. || Une porte.
+> Joke | My motivation. || Ma motivation.
+< calm | I've got spares. Third drawer. || J'en ai de rechange. Troisième tiroir.
+> Confide | My passport's in a shoe. || Mon passeport est dans une chaussure.
+< worried | Which shoe. WHICH shoe. ...I'm joking. I know which shoe. || Laquelle. LAQUELLE. ...Je rigole. Je sais laquelle.
+= calm | The time before, it was a man. Lighting. He went for cigarettes in Ostrava and rang from Lisbon. He'd met someone. || La fois d'avant, c'était un homme. Le lumière. Il est sorti acheter des clopes à Ostrava et il a appelé de Lisbonne. Il avait rencontré quelqu'un.
+> Joke | Did you bill him? || Tu lui as envoyé la facture ?
+< amused | I sent flowers. With the invoice inside. || J'ai envoyé des fleurs. Avec la facture dedans.
+> Confide | I dream of that sometimes. || J'en rêve, des fois.
+< calm | Everybody does. Wednesdays, mostly. I do a head count on Wednesdays. || Comme tout le monde. Surtout le mercredi. Le mercredi, je compte les gens.
+> Ask | Are they still together? || Ils sont toujours ensemble ?
+< warm | Two kids. He's got a bakery. I hate him. I've got his number. || Deux enfants. Il a une boulangerie. Je le déteste. J'ai son numéro.
+= calm | You know what I looked at, the night he rang? Trains. Not to go. Just to see that they exist. || Tu sais ce que j'ai regardé, le soir où il a appelé ? Les trains. Pas pour partir. Juste pour vérifier que ça existe.
+> Ask | Where to? || Pour aller où ?
+< shy | Anywhere with a change. I like the ten minutes on the platform in between. || N'importe où, avec un changement. J'aime bien les dix minutes sur le quai, entre les deux.
+> Snap | You'd be back by Tuesday. || Tu serais revenue mardi.
+< amused | Monday. I'd have left the charger. || Lundi. J'aurais oublié le chargeur.
+> Confide | Tell me if you ever do. I'd cover. || Dis-le-moi, si un jour tu pars. Je te couvre.
+< warm | ...That's the second nicest thing anyone's said to me on a tour. The first was "it's cancelled". || ...C'est la deuxième plus belle phrase qu'on m'ait dite en tournée. La première, c'était « c'est annulé ».
+
+# nadia
+= calm | What did you notice today that I didn't? One thing. It's a game. I always lose it on purpose. || T'as remarqué quoi, aujourd'hui, que moi j'ai pas vu ? Un truc. C'est un jeu. Je perds toujours exprès.
+> Confide | The driver shaved. || Le chauffeur s'est rasé.
+< surprised | He... For whom? ...I'll look into it. || Il... Pour qui ? ...Je vais me renseigner.
+> Joke | You're smiling. || Tu souris.
+< annoyed | That's wind. || C'est le vent.
+> Ask | What did you see? || Et toi, t'as vu quoi ?
+< calm | That you've been carrying that same cup since this morning and it's empty. || Que tu te balades avec le même gobelet depuis ce matin et qu'il est vide.
+
+# gareth
+= calm | You hear that? That hum? || T'entends ça ? Le petit bruit, là ?
+> Ask | No. Where? || Non. Où ça ?
+< amused | Lucky you. ...Fifty hertz. It's the ice machine. She's in love with the left stack. || T'as de la chance. ...Cinquante hertz. C'est la machine à glaçons. Elle est amoureuse de la façade gauche.
+> Joke | That's my stomach. || C'est mon ventre.
+< amused | It's in tune, then. More than I can say for the bass. || Alors il est accordé. On peut pas en dire autant de la basse.
+> Confide | I hear it even in bed. || Je l'entends jusque dans mon lit.
+< warm | Aye. That one doesn't switch off. You get fond of it. || Ouais. Celui-là, il s'éteint pas. On s'y attache.
+
+# gareth
+= warm | I've fourteen pigeons. All named after singers. Go on. Laugh. || J'ai quatorze pigeons. Tous avec des noms de chanteurs. Vas-y. Rigole.
+> Joke | Do they need a monitor mix? || Il leur faut des retours ?
+< amused | "More of me." All fourteen. || « Plus de moi. » Tous les quatorze.
+> Ask | Why pigeons? || Pourquoi des pigeons ?
+< calm | They go away and they come back. I thought I'd see how that's done. || Ils partent et ils reviennent. Je voulais voir comment on fait.
+> Confide | I'm scared of pigeons. || J'ai peur des pigeons.
+< amused | They speak highly of you. || Eux, ils disent du bien de toi.
+= amused | One of them, Freddie, was gone eleven months. Came home fat as a football, with a Portuguese ring on his leg. || Y'en a un, Freddie, il est parti onze mois. Il est rentré gros comme un ballon, avec une bague portugaise à la patte.
+> Ask | What had he been doing? || Il faisait quoi, là-bas ?
+< amused | Eating! There was an address. So I wrote. "Dear sir, is this your pigeon or mine?" || Il mangeait ! Y'avait une adresse. Alors j'ai écrit. « Cher monsieur, c'est votre pigeon ou le mien ? »
+> Joke | A solo career. || Une carrière solo.
+< amused | They all try it. He came back for the band. They all do that and all. || Ils essaient tous. Il est revenu pour le groupe. Ça aussi, ils le font tous.
+> Confide | Eleven months. Did you wait? || Onze mois. T'as attendu ?
+< shy | I left the hatch open. All winter. The wife was thrilled. || J'ai laissé la trappe ouverte. Tout l'hiver. Ma femme était ravie.
+= warm | An old fella wrote back. In pencil. "He eats too much. You can have him." And then, at the bottom: "But he was good company." || Un vieux monsieur a répondu. Au crayon. « Il mange trop. Vous pouvez le garder. » Et puis, en bas : « Mais il était de bonne compagnie. »
+> Ask | Did you write again? || Tu lui as réécrit ?
+< warm | Every Christmas. I send him a feather. || Tous les ans à Noël. Je lui envoie une plume.
+> Confide | That got me, Gaz. || Là, tu m'as eu, Gaz.
+< calm | Aye. It's the pencil. Gets me and all. || Ouais. C'est le crayon. Moi aussi, ça me fait ça.
+> Joke | Send Freddie back for a summer. || Renvoie-lui Freddie, un été.
+< surprised | ...D'you know. That's not daft. That's not daft at all. || ...Tu sais que. C'est pas bête. C'est pas bête du tout.
+
+# gareth
+= calm | Last record you listened to start to end. Sitting down. Doing nowt else. || Le dernier disque que t'as écouté en entier. Assis. Sans rien faire d'autre.
+> Confide | I can't remember. || Je sais plus.
+< calm | No. Nobody can. I asked the whole bus. The driver said "nineteen eighty-eight". || Non. Personne sait. J'ai demandé à tout le bus. Le chauffeur a dit « mille neuf cent quatre-vingt-huit ».
+> Joke | Yours. By accident. || Le tien. Par accident.
+< amused | I'm sorry for your loss. || Mes condoléances.
+> Ask | You? || Et toi ?
+< warm | Rain. Side A. Forty minutes, in the shed. Didn't skip a thing. || La pluie. Face A. Quarante minutes, dans la cabane. J'ai rien sauté.
+
+# ilse
+= calm | Shh. ...There. A redstart. On the fire escape. || Chut. ...Là. Un rouge-queue. Sur l'escalier de secours.
+> Ask | How do you know? || Comment tu sais ?
+< calm | It sounds like somebody screwing up paper. Listen. ...There. || On dirait quelqu'un qui froisse du papier. Écoute. ...Là.
+> Joke | Does he need ears? || Il lui faut des retours ?
+< amused | He's the only one here who's happy with his mix. || C'est le seul ici qui soit content de son mix.
+> Confide | I've never looked up there. || J'avais jamais regardé là-haut.
+< warm | Nobody does. That's why they like it. || Personne regarde. C'est pour ça qu'ils s'y plaisent.
+
+# ilse
+= calm | My brother bakes bread. He posts it to me. In every second town there's a loaf waiting, hard as a brick. || Mon frère fait du pain. Il me l'envoie par la poste. Une ville sur deux, y'a une miche qui m'attend, dure comme une brique.
+> Ask | What do you do with it? || T'en fais quoi ?
+< amused | I knock on it. If it sounds right, I ring him. || Je toque dessus. Si ça sonne bien, je l'appelle.
+> Joke | He could send a letter. || Il pourrait envoyer une lettre.
+< calm | It is a letter. || C'est une lettre.
+> Compliment | That's lovely. || C'est beau.
+< calm | It's eleven euros postage. It's idiotic. ...Yes. || C'est onze euros de port. C'est idiot. ...Oui.
+= calm | We don't talk much. Our mother talked for all of us. When she stopped, it was very quiet, and Bram started to bake. || On se parle peu. Notre mère parlait pour tout le monde. Quand elle s'est arrêtée, y'a eu un grand silence, et Bram s'est mis au pain.
+> Confide | Mine took up jigsaws. || Le mien, c'était les puzzles.
+< warm | Yes. Something for the hands. I bought a desk with sixteen channels. || Oui. Quelque chose pour les mains. Moi, j'ai acheté une console seize voies.
+> Ask | And you? || Et toi ?
+< calm | I went to places where it's loud. And I stand at the side. || Je suis allée là où c'est fort. Et je reste sur le côté.
+> OfferHelp | Next loaf, I'll eat a slice with you. || La prochaine miche, je mange une tranche avec toi.
+< surprised | You'll lose a tooth. ...Bring butter. || Tu vas y laisser une dent. ...Apporte du beurre.
+= shy | I send him something back. A sound from each town. Ten seconds. He plays them in the bakery at four in the morning. || Je lui renvoie quelque chose. Un son de chaque ville. Dix secondes. Il les passe à la boulangerie, à quatre heures du matin.
+> Ask | What's today's? || Et celui d'aujourd'hui ?
+< calm | I haven't decided. ...Say something. || J'ai pas choisi. ...Dis quelque chose.
+> Joke | Send him the drummer. || Envoie-lui le batteur.
+< amused | I did. The dough rose. || Je l'ai fait. La pâte a levé.
+> Confide | I'd like to hear them. || J'aimerais bien les entendre.
+< warm | Sit. Left ear, right ear. This is Oslo. It's mostly a bicycle. || Assieds-toi. Oreille gauche, oreille droite. Ça, c'est Oslo. C'est surtout un vélo.
+
+# ilse
+= calm | Don't turn round. Behind you they're about to have a fight. || Te retourne pas. Derrière toi, ils vont se disputer.
+> Ask | How can you tell? || Comment tu vois ça ?
+< calm | He's coiling a cable that was already coiled. || Il est en train d'enrouler un câble qui était déjà enroulé.
+> Joke | Who's going to win? || Qui va gagner ?
+< amused | The cable. || Le câble.
+> OfferHelp | Should I do something? || Je fais quelque chose ?
+< calm | Drop something. ...Thank you. Now they're looking at you. It's over. || Fais tomber un truc. ...Merci. Maintenant ils te regardent. C'est fini.
+
+# tomasz
+= calm | You've got plankton on your shoulder. || T'as du plancton sur l'épaule.
+> Ask | What? || Quoi ?
+< warm | Dust. In that beam. Don't move. You're the bottom of the sea. || De la poussière. Dans le rayon. Bouge pas. T'es le fond de la mer.
+> Joke | I knew I felt wet. || Je me disais que j'étais humide.
+< amused | Everybody's an ocean at the right angle. || Tout le monde est un océan, sous le bon angle.
+> Snap | I've got to go. || Faut que j'y aille.
+< sad | And there goes the sea. || Et voilà la mer qui se retire.
+
+# tomasz
+= calm | I've been playing chess for three years with a man in Osaka. By message. I know nothing about him. || Ça fait trois ans que je joue aux échecs avec un homme à Osaka. Par messages. Je sais rien de lui.
+> Ask | Who's winning? || Qui gagne ?
+< calm | It's the same game. || C'est la même partie.
+> Joke | So you're losing. || Donc tu perds.
+< amused | Slowly. It's a kind of friendship. || Lentement. C'est une forme d'amitié.
+> Confide | I couldn't stand not knowing. || Moi, ça me rendrait dingue de pas savoir.
+< calm | I know when he sleeps. I know he's careful with his knights. That's more than I know about my father. || Je sais quand il dort. Je sais qu'il fait attention à ses cavaliers. C'est plus que ce que je sais de mon père.
+= sad | Last month he didn't answer. A week. Then one message, the first in words. "Sorry. Hospital." || Le mois dernier, il répondait plus. Une semaine. Et puis un message, le premier avec des mots. « Désolé. Hôpital. »
+> Ask | What did you write? || T'as écrit quoi ?
+< shy | I wrote eleven answers and sent none. I moved a pawn. I thought: he'll understand. || J'ai écrit onze réponses et j'en ai envoyé aucune. J'ai bougé un pion. Je me suis dit : il comprendra.
+> Confide | I never know what to say either. || Moi non plus, je sais jamais quoi dire.
+< warm | Yes. So I moved a pawn. One square. || Oui. Alors j'ai bougé un pion. D'une case.
+> Snap | You should have rung him. || Fallait l'appeler.
+< calm | With what name? "Hello, is that the black pieces?" ...I moved a pawn. || Sous quel nom ? « Allô, c'est les noirs ? » ...J'ai bougé un pion.
+= warm | Nine days. At four in the morning, at a petrol station near Brno, it buzzes. "Knight f6." I bought everybody a hot dog. || Neuf jours. À quatre heures du matin, dans une station-service près de Brno, ça vibre. « Cavalier f6. » J'ai payé un hot-dog à tout le monde.
+> Compliment | So that was why. || C'était donc pour ça.
+< amused | You all thought I was drunk. || Vous avez tous cru que j'avais bu.
+> Joke | Is it a good move? || C'est un bon coup ?
+< amused | It's a terrible move. I've never been so happy. || C'est un coup affreux. J'ai jamais été aussi heureux.
+> Ask | Will you ever go there? || T'iras le voir, un jour ?
+< shy | When the game's over. So I play very, very slowly. || Quand la partie sera finie. Alors je joue très, très lentement.
+
+# tomasz
+= calm | When did you last see the sun come up because you wanted to? || C'était quand, la dernière fois que t'as regardé le soleil se lever parce que t'en avais envie ?
+> Confide | Years ago. On a roof. || Y'a des années. Sur un toit.
+< warm | With somebody. You don't have to say. It's in your voice. || Avec quelqu'un. Dis rien. Ça s'entend.
+> Joke | I've only ever seen it by mistake. || Je l'ai toujours vu par erreur.
+< amused | That's how you see it best. Shoes in your hand. || C'est comme ça qu'on le voit le mieux. Les chaussures à la main.
+> Invite | Tomorrow. From the bus. || Demain. Depuis le bus.
+< surprised | You'd wake up? ...Front window. Left side. I bring the tea. || Tu te réveillerais ? ...Vitre avant. Côté gauche. J'apporte le thé.
+
+# dylan
+= excited | Do you want to know how hurling works? It'll only take four minutes. || Tu veux savoir comment on joue au hurling ? Ça prend que quatre minutes.
+> Joke | No. || Non.
+< excited | So there's fifteen of you, right, and everyone's got an axe. || Alors vous êtes quinze, d'accord, et tout le monde a une hache.
+> Ask | Is it dangerous? || C'est dangereux ?
+< amused | It's grand. My cousin got his teeth back. || Mais non. Mon cousin a récupéré ses dents.
+> Snap | I've got two. || J'en ai que deux.
+< excited | Two's enough! Fifteen people. Axes. A ball. No helmet till two thousand and ten. Questions? || Deux, ça suffit ! Quinze personnes. Des haches. Une balle. Pas de casque jusqu'en deux mille dix. Des questions ?
+
+# dylan
+= shy | Can I ask you something? When it goes right. The change. In the dark, eleven seconds. Does anyone see that? || Je peux te demander un truc ? Quand ça se passe bien. Le changement de guitare. Dans le noir, onze secondes. Y'a quelqu'un qui voit ça ?
+> Confide | I count along. || Moi, je compte avec toi.
+< surprised | You do not. ...Do you? What did you have last night? || C'est pas vrai. ...Si ? T'avais combien, hier ?
+> Joke | See what? || Qui voit quoi ?
+< sad | ...Yeah. No. That's what I thought. || ...Ouais. Voilà. C'est ce que je pensais.
+> Compliment | Everyone would see it if it went wrong. || Si ça ratait, tout le monde le verrait.
+< calm | That's what my da says about bridges. He builds them. || C'est ce que dit mon père pour les ponts. Il en construit.
+= calm | I had one at nine and a half. In Cologne. I was over the moon. Told nobody. Wrote it on the inside of the guitar box. || J'en ai fait une en neuf et demi. À Cologne. J'étais comme un fou. Je l'ai dit à personne. Je l'ai écrit à l'intérieur de la caisse.
+> Ask | What else is written in there? || Y'a quoi d'autre d'écrit, là-dedans ?
+< shy | "Nine and a half." And my nan's birthday. And "don't talk so much". || « Neuf et demi. » Et l'anniversaire de ma nan. Et « parle moins ».
+> OfferHelp | Show me. || Montre.
+< surprised | Now? It's just a box. ...Mind the hinge. There. See? Biro. || Maintenant ? C'est qu'une caisse. ...Attention à la charnière. Là. Tu vois ? Au stylo.
+> Joke | I'm telling everybody. || Je vais le dire à tout le monde.
+< worried | Don't! ...Well. If it came up. Naturally. In conversation. || Non ! ...Enfin. Si ça venait. Comme ça. Dans la conversation.
+= warm | My first boss, he'd put his thumb up. Without looking. One thumb, in the dark. I'd have walked to China for that thumb. || Mon premier patron, il levait le pouce. Sans regarder. Un pouce, dans le noir. Je serais allé en Chine à pied, pour ce pouce.
+> Compliment | Tonight, look left. || Ce soir, regarde à gauche.
+< warm | ...Left. Right. I mean, left. Yes. Grand. || ...À gauche. Bon. À gauche, d'accord. Super.
+> Ask | Where's he now? || Il est où, maintenant ?
+< sad | He does garden furniture. He says the chairs don't thank him either. || Il fait des meubles de jardin. Il dit que les chaises lui disent pas merci non plus.
+> Joke | I've only got the other finger. || Moi j'ai que l'autre doigt.
+< amused | I'd take it! At nine and a half, I'd take it! || Je prends ! En neuf et demi, je prends !
+
+# dylan
+= calm | My nan says there's two sorts of people: them that label, and them that look for the other sort's tape. || Ma nan dit qu'y a deux sortes de gens : ceux qui étiquettent, et ceux qui piquent le scotch aux premiers.
+> Confide | I've got your tape. || C'est moi qui ai ton scotch.
+< surprised | I KNEW it! ...Keep it. No, give it back. No. Keep it. || JE LE SAVAIS ! ...Garde-le. Non, rends-le. Non. Garde-le.
+> Joke | Which sort's the singer? || Et le chanteur, il est de quelle sorte ?
+< amused | There's a third sort. They ARE the tape. || Y'a une troisième sorte. Eux, c'est LE scotch.
+> Ask | What have you labelled today? || T'as étiqueté quoi, aujourd'hui ?
+< shy | The labels. ...It's a long day. || Les étiquettes. ...C'est long, une journée.
+
+# clea
+= amused | Six letters. "Never comes back." Third one's an R. || Six lettres. « Ne revient jamais. » La troisième, c'est un R.
+> Joke | "Ferry." || « Prêté ».
+< amused | That's five. But I like how you think. || Ça rentre pas. Mais j'aime bien ta façon de penser.
+> Ask | In pen? || Tu fais ça au stylo ?
+< calm | Pencil's for people who plan to be wrong. || Le crayon, c'est pour les gens qui prévoient de se tromper.
+> Confide | I only ever do the corners. || Moi je fais que les coins.
+< warm | Do them. Corners are where I get stuck. || Fais-les. C'est là que je bloque.
+
+# clea
+= annoyed | On my second day I left two boxes of hoodies on the quay at Bastia. The ferry was moving. I could SEE them. || Le deuxième jour, j'ai laissé deux cartons de sweats sur le quai à Bastia. Le ferry partait. Je les VOYAIS.
+> Joke | Did they wave? || Ils t'ont fait coucou ?
+< amused | One sleeve did. I'll never forgive it. || Une manche, oui. Je lui pardonnerai jamais.
+> Ask | What did you tell the boss? || T'as dit quoi à la patronne ?
+< worried | That the stock was "travelling separately". || Que le stock « voyageait séparément ».
+> Confide | I'd have jumped. || Moi j'aurais sauté.
+< amused | I took one shoe off. That's as far as I got. || J'ai enlevé une chaussure. Je suis pas allée plus loin.
+= calm | Next morning in Marseille there's a man on the quay. Rubber boots. Both boxes. He'd driven all night with the fish. || Le lendemain matin, à Marseille, y'a un homme sur le quai. Des bottes en caoutchouc. Les deux cartons. Il avait pris le bateau de nuit, avec le poisson.
+> Ask | Why? || Pourquoi ?
+< warm | "My son likes the band." That was it. He wouldn't even take a coffee. || « Mon fils aime bien le groupe. » C'est tout. Il a même pas voulu un café.
+> Joke | So the hoodies smelled of... || Donc les sweats sentaient le...
+< amused | Sea bass. We sold them all. Limited edition. || Le loup. On a tout vendu. Édition limitée.
+> Compliment | There are good people. || Y'a des gens bien.
+< calm | There are three. I keep a list. He's got boots on. || Y'en a trois. Je tiens une liste. Lui, il a des bottes.
+= warm | He's on the guest list. For life. Every town. "Plus one." He's never come. I still print it. || Il est sur la guest list. À vie. Toutes les villes. « Plus un. » Il est jamais venu. Je l'imprime quand même.
+> Ask | What if he comes? || Et s'il vient ?
+< shy | Then I'll cry in front of four hundred people, and after that I'll have to leave the country. || Alors je pleure devant quatre cents personnes, et après je dois quitter le pays.
+> Confide | I'd like to be on a list like that. || J'aimerais bien être sur une liste comme ça.
+< amused | You? You steal the pens. ...I'll think about it. || Toi ? Tu piques les stylos. ...Je vais y réfléchir.
+> Joke | Can I have his plus one? || Je peux prendre son « plus un » ?
+< annoyed | It's for his son. ...Hands off my man in the boots. || C'est pour son fils. ...Touche pas à mon monsieur en bottes.
+
+# clea
+= shy | Don't look. ...I said don't look. It's a drawing. It's nothing. It's a shirt. || Regarde pas. ...J'ai dit regarde pas. C'est un dessin. C'est rien. C'est un t-shirt.
+> Compliment | I'd buy that. || Je l'achèterais, celui-là.
+< surprised | How much? No. HOW much? Say it to the band. In front of me. Slowly. || Combien ? Non. COMBIEN ? Dis-le au groupe. Devant moi. Lentement.
+> Joke | Is that a goat? || C'est une chèvre ?
+< annoyed | It's a WAVE. ...It could be a goat. Oh no. It's a goat. || C'est une VAGUE. ...Ça pourrait être une chèvre. Oh non. C'est une chèvre.
+> Ask | Do they know you draw? || Ils savent que tu dessines ?
+< calm | They know I count. || Ils savent que je compte.
+
+# horst
+= calm | A tomato is ready when it does not resist. With people it is the same, only the other way round. || Une tomate est mûre quand elle ne résiste pas. Avec les gens, c'est pareil, mais à l'envers.
+> Ask | How many have you got? || Vous en avez combien ?
+< warm | Eleven sorts. My wife says ten. She does not count the black one. || Onze sortes. Ma femme dit dix. Elle ne compte pas la noire.
+> Joke | Am I ready? || Je suis à point, moi ?
+< amused | You need another week. In the sun. || Encore une semaine. Au soleil.
+> Confide | Everything I plant dies. || Tout ce que je plante, ça meurt.
+< calm | You water it when you think of it. It must be the other way: think of it when you water. || Vous arrosez quand vous y pensez. Il faut faire l'inverse : y penser quand vous arrosez.
+
+# horst
+= calm | I collect road maps. Only of countries that are gone. You can still see the roads. || Je collectionne les cartes routières. Seulement des pays qui n'existent plus. On voit encore les routes.
+> Ask | Which one do you like best? || Laquelle vous préférez ?
+< warm | Nineteen eighty-six. It was free, at a petrol station. Now it is history. || Mille neuf cent quatre-vingt-six. Elle était gratuite, dans une station-service. Maintenant c'est de l'histoire.
+> Joke | No wonder we get lost. || Pas étonnant qu'on se perde.
+< annoyed | We have never been lost. We have once been elsewhere. || Nous ne nous sommes jamais perdus. Une fois, nous avons été ailleurs.
+> Confide | I can't even fold them. || Je sais même pas les replier.
+< amused | Nobody can. That is why the countries end. || Personne ne sait. C'est pour ça que les pays finissent.
+= amused | I once drove a brass band home. To a village. And while they were away the border had moved. Two kilometres. On paper. || Une fois, j'ai ramené une fanfare chez elle. Dans un village. Et pendant leur absence, la frontière avait bougé. De deux kilomètres. Sur le papier.
+> Ask | What did you do? || Vous avez fait quoi ?
+< calm | I switched the engine off. In such cases one switches the engine off. || J'ai coupé le moteur. Dans ces cas-là, on coupe le moteur.
+> Joke | Whose tubas were they? || Et les tubas, ils étaient à quel pays ?
+< amused | That was the question! The guard had a form for cows. || C'était bien la question ! Le garde avait un formulaire pour les vaches.
+> Confide | I'd have panicked. || Moi j'aurais paniqué.
+< calm | With thirty trombones behind you, you may not panic. They hear it. || Avec trente trombones derrière vous, on n'a pas le droit. Ils l'entendent.
+= warm | The guard had played the horn. As a boy. So the tuba player gets out, and the guard fetches his horn, and they play. At the barrier. In the snow. Then he lifted it. || Le garde avait joué du cor. Enfant. Alors le tubiste descend, le garde va chercher son cor, et ils jouent. À la barrière. Dans la neige. Et puis il l'a levée.
+> Ask | What did they play? || Ils ont joué quoi ?
+< warm | I do not know. I had my hands on the wheel, and they were wet. || Je ne sais pas. J'avais les mains sur le volant, et elles étaient mouillées.
+> Compliment | That should be in a museum. || Ça devrait être dans un musée.
+< calm | It is in a bus. That is better. A museum closes at five. || C'est dans un bus. C'est mieux. Un musée, ça ferme à cinq heures.
+> Joke | So you have seen a concert. || Donc vous avez déjà vu un concert.
+< surprised | ...From the front. Yes. That is true. I must tell my wife. || ...De devant. Oui. C'est vrai. Il faut que je le dise à ma femme.
+
+# horst
+= calm | At three in the morning there is a radio show. People ring in who cannot sleep. A baker. A nurse. A man who only says good night to his dog. || À trois heures du matin, il y a une émission. Des gens qui ne dorment pas appellent. Un boulanger. Une infirmière. Un homme qui dit juste bonne nuit à son chien.
+> Ask | Have you ever rung? || Vous avez déjà appelé ?
+< shy | Once. I said: "Here is the A7. It is dry." They played me a song. || Une fois. J'ai dit : « Ici l'A7. La route est sèche. » Ils m'ont passé une chanson.
+> Joke | What did the dog say? || Et le chien, il a dit quoi ?
+< amused | Nothing. He is a good listener. That is why he has a radio show. || Rien. Il écoute bien. C'est pour ça qu'il a une émission.
+> Invite | Wake me tonight. I'll sit with you. || Réveillez-moi cette nuit. Je viens m'asseoir.
+< warm | At three? ...There is a second cushion. Without shoes. || À trois heures ? ...Il y a un deuxième coussin. Sans chaussures.
+
+# ffion
+= amused | Best biscuit. You've got five seconds and I'll judge you for life. || Le meilleur biscuit. T'as cinq secondes et je te juge pour la vie.
+> Joke | The last one. || Le dernier.
+< excited | Oh, that's GOOD. That's going on the arm. || Oh, c'est BON, ça. Ça va sur le bras.
+> Confide | The plain ones. In a tin. || Les tout simples. Dans une boîte en fer.
+< warm | With buttons in it, when you open it. Every time. I know. || Et quand tu l'ouvres, c'est des boutons. À chaque fois. Je sais.
+> Snap | I don't like biscuits. || J'aime pas les biscuits.
+< surprised | ...I've never met one before. Can I touch your sleeve? || ...J'en avais jamais rencontré. Je peux toucher ta manche ?
+
+# ffion
+= calm | What's the worst song you'd still play? The really bad one. The one you love. || C'est quoi, la pire chanson que tu jouerais encore ? La vraiment mauvaise. Celle que t'aimes.
+> Confide | One about a dolphin. || Une sur un dauphin.
+< excited | Is he ALL RIGHT? The dolphin? Don't tell me. I couldn't bear it. || Il va BIEN ? Le dauphin ? Non, dis rien. Je supporterais pas.
+> Joke | Ask me after the show. || Demande-moi après le concert.
+< amused | I'll have heard it by then, you mean. || Je l'aurai entendue, tu veux dire.
+> Ask | You first. || Toi d'abord.
+< calm | Mine's called "Tuesday". It rhymes "Tuesday" with "Tuesday". Four times. || La mienne, elle s'appelle « Mardi ». Ça rime avec « mardi ». Quatre fois.
+= amused | I wrote it at fifteen for a boy who fixed bicycles. I left it in his letter box. On cassette. He hadn't got a cassette player. || Je l'ai écrite à quinze ans pour un garçon qui réparait des vélos. Je l'ai mise dans sa boîte aux lettres. Sur cassette. Il avait pas de lecteur.
+> Ask | Did he ever hear it? || Il l'a entendue, un jour ?
+< amused | He asked his gran. She'd got one. So SHE heard it. || Il a demandé à sa grand-mère. Elle en avait un. Donc c'est ELLE qui l'a entendue.
+> Joke | Still in the letter box, then. || Elle y est toujours, alors.
+< calm | No. His gran had a player. She rang me. She did. On the landline. || Non. Sa grand-mère avait un lecteur. C'est elle qui m'a appelée. Si. Sur le fixe.
+> Confide | I never even posted mine. || Moi je l'ai jamais envoyée, la mienne.
+< warm | Clever. Mine got as far as his gran. || Pas bête. La mienne est allée jusqu'à sa grand-mère.
+= warm | She said: "It's a dreadful song, love. But you mean it. Come for tea." I went every Tuesday till I was twenty. Never once saw the boy. || Elle a dit : « Elle est affreuse, ta chanson, ma belle. Mais tu la penses. Viens goûter. » J'y suis allée tous les mardis jusqu'à mes vingt ans. J'ai jamais revu le garçon.
+> Compliment | So it worked, the song. || Donc elle a marché, la chanson.
+< surprised | ...Bloody hell. It did. It just rang the wrong bell. || ...Bon sang. Oui. Elle a juste sonné à la mauvaise porte.
+> Joke | And the cake? || Et le gâteau ?
+< amused | Dry as a bone. Every week. I'd kill for a slice. || Sec comme un os. Toutes les semaines. Je tuerais pour une part.
+> Confide | Play it tonight. || Joue-la ce soir.
+< shy | "Tuesday"? It's not even Tuesday. ...That's the best reason I've heard. || « Mardi » ? On est même pas mardi. ...C'est la meilleure raison que j'aie entendue.
+
+# ffion
+= calm | My arm says: "It's not the rain, it's the shoes." I've no idea who said it. Was it you? || Y'a écrit sur mon bras : « C'est pas la pluie, c'est les chaussures. » Je sais plus qui a dit ça. C'est toi ?
+> Joke | It was the shoes. || C'est les chaussures.
+< amused | Then they'll want royalties. || Alors elles vont vouloir des droits d'auteur.
+> Confide | It might have been. || C'est possible.
+< warm | You say things like that and just walk off. It's very annoying. || Tu sors des trucs comme ça et tu t'en vas. C'est très énervant.
+> Snap | It wasn't. || Non.
+< calm | Shame. You'd have been the second verse. || Dommage. T'aurais été le deuxième couplet.
+
+# callum
+= excited | You hear that? The buzz? It's a blackbird. I ran a blackbird through a distortion. || T'entends ? Le grésillement ? C'est un merle. J'ai passé un merle dans une distorsion.
+> Ask | Why? || Pourquoi ?
+< shy | He asked for it. He was showing off. || Il l'a cherché. Il faisait son malin.
+> Joke | Is he in a band? || Il a un groupe ?
+< amused | He's better than us. He doesn't tune either. || Il est meilleur que nous. Et il s'accorde pas non plus.
+> Compliment | That's beautiful. || C'est magnifique.
+< warm | ...Aye? I've got a wren. I've got a wren, wait, don't go, I've got a wren. || ...Ouais ? J'ai un troglodyte. J'ai un troglodyte, attends, pars pas, j'ai un troglodyte.
+
+# callum
+= shy | I've got a notebook. It's not weird. ...It's everybody's settings. Everybody I've ever stood next to. || J'ai un carnet. C'est pas bizarre. ...C'est les réglages de tout le monde. Tous ceux à côté de qui j'ai été.
+> Snap | That's a bit weird. || C'est un peu bizarre.
+< shy | Aye. Beth says that as well. She made the cover, though. || Ouais. Beth dit ça aussi. C'est quand même elle qui a fait la couverture.
+> Ask | Am I in it? || Je suis dedans ?
+< worried | ...Page sixty. Don't read page sixty. It's all good. Mostly. || ...Page soixante. Lis pas la page soixante. C'est que du bien. Presque.
+> Joke | What am I set at? || Et mes réglages, c'est quoi ?
+< amused | Bass at four. Treble... high. In the mornings. || Graves à quatre. Aigus... très haut. Le matin.
+= calm | You can tell people from it. There's a lad in Hull has everything on ten. And right at the end of the knob he's put a bit of tape. So it won't go further. || On voit les gens, là-dedans. À Hull, y'a un gars, il met tout à dix. Et au bout du bouton, il a collé un bout de scotch. Pour pas que ça aille plus loin.
+> Ask | What did you write about him? || T'as écrit quoi sur lui ?
+< calm | "Kind. Loud. Worried about it." || « Gentil. Bruyant. Ça l'inquiète. »
+> Confide | I know that bit of tape. || Je le connais, ce bout de scotch.
+< warm | Aye. I think we've all got one. Mine's on the talking knob. || Ouais. Je crois qu'on en a tous un. Le mien, il est sur le bouton de la parole.
+> Joke | You should do horoscopes. || Tu devrais faire des horoscopes.
+< amused | "This week: check your cables." It's always right. || « Cette semaine : vérifie tes câbles. » Ça marche à tous les coups.
+= shy | I never wrote mine down. Page one's empty. Beth noticed. She said: "You've done four hundred people and missed one." || J'ai jamais noté les miens. La page un est vide. C'est Beth qui l'a vu. Elle a dit : « T'as fait quatre cents personnes et t'en as oublié une. »
+> OfferHelp | Give me the pencil. I'll do it. || Donne-moi le crayon. Je le fais.
+< surprised | You? Now? ...What are you writing? Is it long? It's long. || Toi ? Là ? ...T'écris quoi ? C'est long ? C'est long.
+> Ask | What would it say? || Y'aurait quoi, dessus ?
+< shy | "Still turning it." ...That's not bad, that. That can stay. || « Il tourne encore. » ...C'est pas mal, ça. Ça peut rester.
+> Joke | Everything on two. || Tout à deux.
+< amused | Except one pedal. Nobody's found it yet. || Sauf une pédale. Personne l'a encore trouvée.
+
+# callum
+= shy | What do you do when you go red? || Tu fais comment, toi, quand tu rougis ?
+> Confide | I look for something on the floor. || Je cherche un truc par terre.
+< warm | That was YOU? I thought you'd lost a contact lens. All week. || C'était ÇA ? Je croyais que t'avais perdu une lentille. Depuis lundi.
+> Joke | I blame the lighting. || Je dis que c'est la lumière.
+< excited | The lighting! That's brilliant. He never uses red, though. He'll know. || La lumière ! C'est génial. Mais il met jamais de rouge. Il va savoir.
+> Snap | I don't go red. || Je rougis pas.
+< shy | You are now. Sorry. A bit. It's nice. Sorry. || Là, si. Pardon. Un peu. Ça te va bien. Pardon.
+
+# priya
+= calm | Seven hours. Exactly. Six fifty and I bite, seven ten and I'm soup. || Sept heures. Pile. Six heures cinquante, je mords. Sept heures dix, je suis une soupe.
+> Ask | And last night? || Et cette nuit ?
+< annoyed | Six fifty. || Six heures cinquante.
+> Joke | I'll come back in ten minutes. || Je reviens dans dix minutes.
+< amused | You learn fast. || T'apprends vite.
+> Confide | I don't remember what seven feels like. || Je sais plus ce que ça fait, sept heures.
+< calm | Warm. A bit smug. Tonight you get the good earplugs. That's an order. || C'est chaud. On se la raconte un peu. Ce soir, je te donne les bons bouchons. C'est un ordre.
+
+# priya
+= amused | In Sheffield I ran up a hill so steep a man came out of his house to look. || À Sheffield, j'ai couru dans une côte tellement raide qu'un homme est sorti de chez lui pour regarder.
+> Joke | Did he clap? || Il a applaudi ?
+< amused | He had a banana. He held it out. Like a relay. || Il avait une banane. Il me l'a tendue. Comme un relais.
+> Ask | Why do you run up hills? || Pourquoi tu cours dans les côtes ?
+< calm | Because at the top nobody can ask you anything. || Parce qu'en haut, personne peut rien te demander.
+> Confide | I'd have gone round it. || Moi j'aurais fait le tour.
+< calm | It's Sheffield. There's no round. || C'est Sheffield. Y'a pas de tour.
+= amused | "You're running from something, love," he says. "Yes," I say. "Six years of night shifts." And he says: "Then you want the next street. It's worse." || « Vous fuyez quelque chose, ma petite », il me dit. « Oui », je dis. « Six ans de nuits. » Et lui : « Alors prenez la rue d'après. Elle est pire. »
+> Ask | Did you take it? || Tu l'as prise ?
+< warm | Twice. He came along the second time. In slippers. || Deux fois. La deuxième, il est venu. En chaussons.
+> Joke | Best doctor in England. || Le meilleur médecin d'Angleterre.
+< warm | Retired bus driver. It's nearly the same. You get people somewhere. || Chauffeur de bus à la retraite. C'est presque pareil. T'emmènes les gens quelque part.
+> Confide | What are you running from now? || Et maintenant, tu fuis quoi ?
+< calm | Nothing. That's the funny thing. I just never stopped. || Rien. C'est ça qui est drôle. J'ai juste jamais arrêté.
+= calm | At the top he said: "What did you see up there, in your nights?" Nobody asks that. They ask if I miss it. || En haut, il m'a dit : « Vous avez vu quoi, dans vos nuits ? » Personne demande ça. On me demande si ça me manque.
+> Ask | What did you see? || T'as vu quoi ?
+< warm | That people get very polite at four in the morning. All of them. Even the bad ones. || Que les gens deviennent très polis, à quatre heures du matin. Tous. Même les affreux.
+> Confide | I'd have asked if you miss it. || J'aurais demandé si ça te manque.
+< calm | The hands. I miss knowing what to do with my hands. ...That's what the sticks are for. || Les mains. Ça me manque de savoir quoi faire de mes mains. ...C'est à ça que servent les baguettes.
+> Joke | And the banana? || Et la banane ?
+< amused | Overripe. I ate it. You don't refuse a relay. || Trop mûre. Je l'ai mangée. Un relais, ça se refuse pas.
+
+# priya
+= calm | Quick. Somebody faints in the second row. What do you do? || Vite. Quelqu'un tombe dans les pommes au deuxième rang. Tu fais quoi ?
+> Ask | Stop the song? || J'arrête la chanson ?
+< warm | You stop the song. Yes. You'd be amazed how many say "finish the chorus". || T'arrêtes la chanson. Oui. C'est fou le nombre de gens qui disent « on finit le refrain ».
+> Joke | Bow. || Je salue.
+< annoyed | ...Legs up, light down, stop the song. Say it. || ...Les jambes en l'air, on baisse la lumière, on arrête la chanson. Répète.
+> OfferHelp | Shout for you. || Je t'appelle.
+< warm | Good answer. And stop the song. || Bonne réponse. Et t'arrêtes la chanson.
+
+# reece
+= calm | A nap's an instrument. People think you just lie down. || La sieste, c'est un instrument. Les gens croient qu'on fait que s'allonger.
+> Ask | What's the trick? || C'est quoi, le truc ?
+< calm | One shoe off. If you take both, you're asleep. If you take none, you're lying. || Une chaussure en moins. Si t'enlèves les deux, tu dors. Si t'en enlèves aucune, tu mens.
+> Joke | I'm a beginner. || Je débute.
+< amused | You did a lovely one on the flight case. I didn't wake you. I filmed it. || T'en as fait une magnifique sur le flight-case. J'ai rien dit. J'ai filmé.
+> Confide | I can't. My head won't. || J'y arrive pas. Ma tête veut pas.
+< warm | Give it something boring to hold. I count amps. || Donne-lui un truc ennuyeux à tenir. Moi je compte les amplis.
+
+# reece
+= calm | I learned bass off a church organist. Mrs Boateng. She had a hymn book. || J'ai appris la basse avec l'organiste de l'église. Madame Boateng. Elle avait un livre de cantiques.
+> Ask | To play from? || Pour jouer dedans ?
+< amused | To hit me with. || Pour me taper dessus.
+> Joke | Funky hymns. || Des cantiques qui groovent.
+< amused | Not with her about. If it grooved, you got the book. || Pas quand elle était là. Si ça groovait, tu prenais le livre.
+> Confide | Mine threw chalk. || Le mien lançait des craies.
+< calm | Chalk's got no weight behind it. She'd got four hundred pages. || La craie, ça a pas de poids. Elle, elle avait quatre cents pages.
+= amused | Every note that wasn't needed. Whack. On the wrist. I played one note a bar for a year. || À chaque note de trop. Clac. Sur le poignet. J'ai joué une note par mesure pendant un an.
+> Joke | You still do. || C'est toujours le cas.
+< amused | Yeah. And what a note, though. || Ouais. Mais quelle note.
+> Ask | Which one? || Laquelle ?
+< warm | The one they'd miss. "Play the one they'd miss, Reece." That's it. That's the whole lesson. || Celle qui leur manquerait. « Joue celle qui leur manquerait, Reece. » C'est tout. C'est toute la leçon.
+> Confide | I play too many. || Moi, j'en fais trop.
+< calm | Everybody does. It's nerves. You're filling the room so it won't look at you. || Tout le monde. C'est le trac. Tu remplis la pièce pour pas qu'elle te regarde.
+= warm | She came to a show once. Eighty. Sat on a crate, arms folded. After, she says: "Second song. Bar nine." And she was right. || Elle est venue à un concert, une fois. Quatre-vingts ans. Assise sur une caisse, les bras croisés. Après, elle me dit : « Deuxième morceau. Mesure neuf. » Et elle avait raison.
+> Ask | What was in bar nine? || Y'avait quoi, à la mesure neuf ?
+< amused | Two notes. || Deux notes.
+> Joke | Did she bring the book? || Elle avait apporté le livre ?
+< warm | In her handbag. She patted it. || Dans son sac. Elle a tapoté dessus.
+> Compliment | She must be proud. || Elle doit être fière.
+< shy | She said "it'll do". I've got it on a mug. || Elle a dit « ça ira ». Je l'ai fait imprimer sur une tasse.
+
+# reece
+= amused | There's a vending machine in the corridor with one packet left. It's been stuck since we got here. Everybody's had a go. || Dans le couloir, y'a un distributeur avec un seul paquet. Il est coincé depuis qu'on est là. Tout le monde a essayé.
+> OfferHelp | Give me a coin. || File-moi une pièce.
+< warm | That's what the drummer said. And the other drummer. There's fourteen euros in there. || C'est ce qu'a dit le batteur. Et l'autre batteur. Y'a quatorze euros là-dedans.
+> Joke | Film it for your son. || Filme-le pour ton fils.
+< warm | I've got nine minutes. It's called "Hope". || J'en ai neuf minutes. Ça s'appelle « L'Espoir ».
+> Snap | Kick it. || Donne un coup de pied.
+< calm | No. It's trying. || Non. Il fait ce qu'il peut.
+
+# bastien
+= calm | My son's learning the trumpet. Eight months. || Mon fils apprend la trompette. Ça fait huit mois.
+> Ask | How is it? || Et ça donne quoi ?
+< tired | It's long. || C'est long.
+> Joke | I'm sorry. || Mes condoléances.
+< amused | The neighbours say that too. Less nicely. || Les voisins aussi disent ça. Moins gentiment.
+> Confide | Everyone starts like that. || On a tous commencé comme ça.
+< warm | That's what I tell the neighbours. I say: "Wait ten years, you'll be buying tickets." || C'est ce que je dis aux voisins. Je leur dis : « Attendez dix ans, vous achèterez des places. »
+
+# bastien
+= calm | Somebody lives above. Over the ceiling. Third floor. Every room like this has got a somebody. || Y'a quelqu'un qui habite au-dessus. Troisième étage. Toutes les salles ont quelqu'un au-dessus.
+> Ask | Do they complain? || Il se plaint ?
+< tired | She. Every night for six years. At ten forty. || Elle. Tous les soirs pendant six ans. À vingt-deux heures quarante.
+> Joke | Does she at least know the songs? || Elle connaît les chansons, au moins ?
+< amused | She sings along when she's angry. || Elle les chante, quand elle est en colère.
+> Confide | I've been that neighbour. || Le voisin qui râle, une fois, c'était moi.
+< surprised | Then you'll know. It isn't the noise. It's not being invited. || Alors tu sais. C'est pas le bruit. C'est de pas être invité.
+= warm | So one night I went up. With a chair. I said: "Madame, come down. One song." She put on lipstick. || Alors un soir je suis monté. Avec une chaise. J'ai dit : « Madame, descendez. Une chanson. » Elle a mis du rouge à lèvres.
+> Ask | And? || Et alors ?
+< warm | She stayed for the lot. Fingers in her ears, crying with laughter. || Elle est restée jusqu'au bout. Les doigts dans les oreilles, à pleurer de rire.
+> Joke | A new regular. || Une habituée de plus.
+< amused | She's got her own chair. With her name on. She brings a cushion. || Elle a sa chaise. Avec son nom. Elle vient avec un coussin.
+> Compliment | That's the best thing I've heard about this place. || C'est ce que j'ai entendu de plus beau sur cette salle.
+< shy | It cost me a chair. The lawyer cost four thousand. || Ça m'a coûté une chaise. L'avocat, c'était quatre mille.
+= amused | Now when it's too quiet, she rings. "Bastien. Are you ill?" || Maintenant, quand c'est trop calme, elle appelle. « Bastien. Vous êtes malade ? »
+> Joke | Will she like us? || Elle va nous aimer, nous ?
+< calm | She asked if there's a slow one. Look up, during the slow one. Third floor. The light goes on. || Elle a demandé s'il y avait un slow. Lève la tête pendant le slow. Troisième étage. La lumière s'allume.
+> OfferHelp | Shall I say hello from the stage? || On lui dit bonjour, depuis la scène ?
+< surprised | "Good evening to the third floor." ...She'd never stop talking about it. Do it. || « Bonsoir au troisième étage. » ...Elle en parlerait jusqu'à Noël. Faites-le.
+> Confide | I'd like a chair like that somewhere. || J'aimerais bien avoir ma chaise, quelque part.
+< warm | You've got one. It's the crate by the pillar. I've seen you. || Tu l'as. C'est la caisse près du poteau. Je t'ai vu.
+
+# ines
+= amused | This phone's called Colette, that one's Jean-Pierre. Colette's good news. || Ce téléphone-là, c'est Colette. L'autre, c'est Jean-Pierre. Colette, c'est les bonnes nouvelles.
+> Joke | Jean-Pierre's ringing. || Jean-Pierre sonne.
+< worried | Jean-Pierre always rings. Don't look him in the eye. || Jean-Pierre sonne toujours. Le regarde pas dans les yeux.
+> Ask | Who's got Colette's number? || Et qui a le numéro de Colette ?
+< warm | Four people. My mum, two bands, and a cheese shop. || Quatre personnes. Ma mère, deux groupes et une fromagerie.
+> Snap | You need a holiday. || T'as besoin de vacances.
+< amused | I took one. Jean-Pierre came too. || J'en ai pris. Jean-Pierre est venu.
+
+# ines
+= excited | You know how I found my first band? The wrong date on a poster. In a bus shelter. || Tu sais comment j'ai trouvé mon premier groupe ? Une erreur de date sur une affiche. Dans un abribus.
+> Ask | How does that work? || Comment ça, une erreur ?
+< amused | It said Thursday. It was Friday. I went on Thursday. I'm a very obedient person. || Y'avait écrit jeudi. C'était vendredi. J'y suis allée le jeudi. Je suis très obéissante.
+> Joke | So you're always early. || Donc t'es toujours en avance.
+< amused | A day early. It's my whole career. || D'un jour. C'est toute ma carrière.
+> Confide | I love empty bus shelters. || J'adore les abribus vides.
+< warm | Yes! They're like churches with adverts. || Mais oui ! C'est des églises avec de la pub.
+= warm | So I go in. No audience. Four people rehearsing in their coats. They think I'm from the council. And they play me the whole set. || Alors j'entre. Personne. Quatre personnes qui répètent en manteau. Ils croient que je suis de la mairie. Et ils me jouent tout le set.
+> Joke | To get a permit. || Pour avoir l'autorisation.
+< amused | They asked me at the end: "Is it too loud?" I said: "It's not loud enough. Sign here." || À la fin, ils m'ont demandé : « C'est trop fort ? » J'ai dit : « Pas assez. Signez là. »
+> Ask | On what? || Sur quoi ?
+< amused | A napkin. From a pizza place. I still get invoices from the pizza place. || Une serviette. D'une pizzeria. La pizzeria m'envoie encore des factures.
+> Compliment | You were the only one there. || T'étais toute seule à les voir.
+< shy | I still am, sometimes. The best bit is before anyone else comes. || Des fois, je le suis encore. Le meilleur moment, c'est avant que les autres arrivent.
+= calm | They've split up. The singer teaches swimming. But every year on that Thursday, one of us rings. We say: "Wrong day." And we hang up. || Ils se sont séparés. Le chanteur est maître-nageur. Mais chaque année, ce jeudi-là, y'en a un qui appelle. On dit : « C'est pas le bon jour. » Et on raccroche.
+> Confide | I'd give up a hit for that. || Je donnerais un tube pour avoir ça.
+< warm | Don't. ...Actually, do. I'd sign you. || Fais pas ça. ...Enfin, si. Je te signerais.
+> Ask | On Colette? || Sur Colette ?
+< warm | On Colette. Obviously. || Sur Colette. Évidemment.
+> Joke | Have you still got the napkin? || T'as encore la serviette ?
+< amused | Next to the ninety-nine euros. It's got tomato on it. The lawyers hate it. || À côté des quatre-vingt-dix-neuf euros. Y'a de la tomate dessus. Les avocats la détestent.
+
+# momo
+= amused | My daughters have a new band name. Sit down. "Leftover Couscous." || Mes filles ont trouvé un nouveau nom de groupe. Assieds-toi. « Couscous d'hier ».
+> Joke | I'd buy the shirt. || J'achète le t-shirt.
+< excited | Don't tell them that! They've got a printer! || Leur dis pas ça ! Elles ont une imprimante !
+> Ask | What was the last one? || C'était quoi, celui d'avant ?
+< warm | "Dad's Asleep." I came in and there was a poster. I was on it. || « Papa dort ». Je suis rentré, y'avait une affiche. J'étais dessus.
+> Compliment | That's better than most names I know. || C'est mieux que la plupart des noms que je connais.
+< warm | They're sixteen. They've got forty names and one song. That's the right way round. || Elles ont seize ans. Quarante noms et une chanson. C'est dans le bon ordre.
+
+# momo
+= warm | You drink tea? Not a bag. Tea. You've got to pour it from high up or it stays sad. || Tu bois du thé ? Pas un sachet. Du thé. Faut le verser de haut, sinon il reste triste.
+> Invite | Pour me one. || Sers-moi un verre.
+< warm | Hold the glass. Lower. Lower! Trust me! ...See? It's laughing. || Tiens le verre. Plus bas. Plus bas ! Fais-moi confiance ! ...Tu vois ? Il rigole.
+> Joke | Near the desk? || À côté de la console ?
+< amused | Twenty-two years. Not one drop. The desk drinks first, that's why. || Vingt-deux ans. Pas une goutte. C'est la console qui boit la première.
+> Ask | Who taught you? || Qui t'a appris ?
+< warm | My father. In Oran. He was a radio repairman. He said: tea first, then the fuse. || Mon père. À Oran. Il réparait des radios. Il disait : d'abord le thé, après le fusible.
+= calm | He'd have a radio open on the table, all its insides out, and he'd just listen. An hour. He said: "It'll tell you where it hurts." || Il avait une radio ouverte sur la table, les tripes à l'air, et il écoutait. Une heure. Il disait : « Elle va te dire où elle a mal. »
+> Ask | And did it? || Et elle le disait ?
+< amused | Always. It was always the fuse. But you had to listen first. || Toujours. C'était toujours le fusible. Mais fallait écouter d'abord.
+> Confide | I always start unscrewing. || Moi je dévisse tout de suite.
+< warm | Everybody does. I did. I've got a drawer full of screws from those years. || Comme tout le monde. Moi aussi. J'ai un tiroir plein de vis de cette époque.
+> Joke | Can you do that with people? || Ça marche avec les gens ?
+< amused | With people it's not the fuse. It's lunch. || Les gens, c'est pas le fusible. C'est le déjeuner.
+= shy | When he died they gave me the last one. Off the table. Open. I've never closed it. I've got all the parts. I know what's wrong with it. || Quand il est mort, on m'a donné la dernière. Celle de la table. Ouverte. Je l'ai jamais refermée. J'ai toutes les pièces. Je sais ce qu'elle a.
+> Ask | What's wrong with it? || Elle a quoi ?
+< sad | The fuse. || Le fusible.
+> Confide | I'd leave it open too. || Je la laisserais ouverte aussi.
+< warm | Yes. If I fix it, it's a radio. || Oui. Si je la répare, c'est une radio.
+> OfferHelp | One day we'll have tea with it. || Un jour, on prendra le thé avec elle.
+< warm | ...You bring the glasses. From high up, eh. || ...Tu apportes les verres. De haut, hein.
+
+# lucile
+= calm | From up here you've all got the same problem. You think the top of your head doesn't exist. || D'ici, vous avez tous le même problème. Vous croyez que le dessus de votre tête existe pas.
+> Ask | What's mine like? || Et la mienne, elle est comment ?
+< amused | Hopeful. || Pleine d'espoir.
+> Joke | I've never been up there. || J'ai jamais vérifié.
+< amused | There's dust. Socrates would've loved it. || Y'a de la poussière. Socrate aurait adoré.
+> Snap | Come down, then. || Alors descends.
+< calm | No. Down there people say "we'll see". || Non. En bas, les gens disent « on verra ».
+
+# lucile
+= amused | They took my ladder. Have I told you? A whole soundcheck up there. So I gave them notes. || On m'a piqué mon échelle. Je te l'ai dit ? Toute une balance là-haut. Alors je leur ai fait des remarques.
+> Ask | What did you say? || T'as dit quoi ?
+< amused | "The drummer hates the singer." It was a lighting note. || « Le batteur déteste le chanteur. » C'était une remarque sur la lumière.
+> Joke | From heaven. || Du ciel.
+< amused | The bassist crossed himself. || Le bassiste a fait le signe de croix.
+> Confide | I'd have cried up there. || J'aurais pleuré, là-haut.
+< calm | You can't. It drips on the desk. || Tu peux pas. Ça goutte sur la console.
+= amused | I told them the third song was too long and that they played it like people looking for their keys. Silence. Then they cut a verse. || Je leur ai dit que la troisième était trop longue et qu'ils la jouaient comme des gens qui cherchent leurs clés. Silence. Et puis ils ont coupé un couplet.
+> Compliment | You should do that for a living. || Tu devrais en faire ton métier.
+< calm | I do. I just add a lamp. || C'est mon métier. J'ajoute juste une lampe.
+> Ask | And us? What are we like? || Et nous ? On ressemble à quoi ?
+< calm | People who've found them. And can't remember which door. || À des gens qui les ont trouvées. Et qui savent plus quelle porte.
+> Joke | I'm hiding the ladder tonight. || Ce soir je planque l'échelle.
+< annoyed | Do that and I'll do your set list in Latin. || Fais ça et je t'éclaire en latin.
+= calm | It's the only time anyone's ever listened to me. Because they couldn't see me. Nobody argues with a ceiling. || C'est la seule fois où on m'a vraiment écoutée. Parce qu'on me voyait pas. Personne discute avec un plafond.
+> Confide | I listen to you from here. || Je t'écoute, moi, d'en bas.
+< surprised | ...You're holding the ladder. It doesn't count. ...It counts a bit. || ...Tu tiens l'échelle. Ça compte pas. ...Ça compte un peu.
+> Joke | Yes, ceiling. || Oui, plafond.
+< amused | Good. Pass me the spanner, my child. || Bien. Passe-moi la clé de douze, mon enfant.
+> Ask | Is that why you stay up there? || C'est pour ça que tu restes là-haut ?
+< calm | Partly. The other part's the view. You're all so busy. || En partie. L'autre partie, c'est la vue. Vous êtes tellement occupés.
+
+# yanis
+= calm | Careful of the shoes. || Attention aux chaussures.
+> Ask | Mine? || Les miennes ?
+< calm | Mine. They're new. ...They've been new for two years. || Les miennes. Elles sont neuves. ...Ça fait deux ans qu'elles sont neuves.
+> Joke | You can see yourself in them. || On se voit dedans.
+< amused | That's the idea. I check who's behind me. || C'est fait pour. Je regarde qui arrive derrière.
+> Compliment | They're beautiful. || Elles sont belles.
+< shy | ...My sister cleans the left one. It's a deal. I do her maths. || ...Ma sœur fait la gauche. C'est un deal. Moi je fais ses maths.
+
+# yanis
+= calm | The back stairs, second floor, there's a step that sings. Do you know that? || L'escalier de derrière, deuxième étage, y'a une marche qui chante. Tu savais ça ?
+> Ask | Which note? || Quelle note ?
+< surprised | ...Nobody's ever asked which note. A flat. A bit low. || ...Personne m'a jamais demandé quelle note. La bémol. Un peu bas.
+> Joke | Is she signed? || Elle a un label ?
+< amused | She's independent. || Elle est indé.
+> Snap | I take the lift. || Je prends l'ascenseur.
+< calm | It doesn't work. It's never worked. You've been walking. || Il marche pas. Il a jamais marché. Tu montes à pied.
+= shy | One night I'm playing there. Lights off. An hour, easy. I stop. And upstairs, somebody claps. Slowly. Four times. || Un soir, je joue là. Lumière éteinte. Une heure, facile. Je m'arrête. Et là-haut, quelqu'un applaudit. Lentement. Quatre fois.
+> Ask | Who was it? || C'était qui ?
+< calm | I ran up. Nobody. The door was still moving. || J'ai couru. Personne. La porte bougeait encore.
+> Joke | The step. || La marche.
+< amused | She's got no hands. I checked. || Elle a pas de mains. J'ai vérifié.
+> Confide | I'd have hidden. || Moi, direct derrière une caisse.
+< calm | I did. For ten minutes. Then I ran. Then there was nobody. || C'est ce que j'ai fait. Dix minutes. Après j'ai couru. Et y'avait plus personne.
+= warm | Since then I play a bit better on those stairs. In case. It's stupid, no? || Depuis, dans cet escalier, je joue un peu mieux. Au cas où. C'est débile, non ?
+> Confide | I do every concert for one person like that. || Moi, tous les concerts, je les fais pour une personne comme ça.
+< surprised | ...You too? With four hundred in front of you? || ...Toi aussi ? Avec quatre cents devant toi ?
+> OfferHelp | Tonight I'll be on the third floor. || Ce soir, je serai au troisième.
+< shy | ...Then I need new strings. No. It's fine. Third floor. After midnight. || ...Alors il me faut des cordes neuves. Non. C'est bon. Troisième. Après minuit.
+> Joke | It was the manager. || C'était le patron.
+< worried | Don't say that. ...He does clap slowly. || Dis pas ça. ...C'est vrai qu'il applaudit lentement.
+
+# franck
+= calm | Soup. Eleven in the morning. If you're not eating soup at eleven, what are you even lifting for. || La soupe. Onze heures du matin. Si tu manges pas de soupe à onze heures, à quoi ça sert de porter.
+> Joke | Is it heavy? || Elle est lourde ?
+< amused | Leek. It lifts itself. || Poireaux. Elle se porte toute seule.
+> Ask | Who makes it? || Qui la fait ?
+< calm | I do. She cooks, I do soup. Thirty years. It's a constitution. || Moi. Elle fait la cuisine, moi la soupe. Trente ans. C'est une constitution.
+> Invite | Is there any left? || Il en reste ?
+< warm | ...In the flask. The lid's the cup. Don't tell the young ones. || ...Dans la thermos. Le bouchon, c'est la tasse. Dis rien aux jeunes.
+
+# franck
+= annoyed | You know what's in this one? Nobody does. It's been on this tour since the first day. Forty kilos. Nobody's opened it. || Tu sais ce qu'il y a dans celle-là ? Personne sait. Elle est là depuis le premier jour. Quarante kilos. Personne l'a ouverte.
+> Ask | What's written on it? || Y'a quoi d'écrit dessus ?
+< amused | "IMPORTANT." So it's nothing. || « IMPORTANT ». Donc c'est rien.
+> Joke | The first roadie. || Le premier roadie.
+< amused | I knew him. He'd weigh more. || Je l'ai connu. Il pèserait plus.
+> Snap | Leave it here. || Laisse-la ici.
+< calm | That's what they said in Nantes. And Nantes sent it on. || C'est ce qu'ils ont dit à Nantes. Et Nantes l'a renvoyée.
+= amused | In ninety-one we had one like it. A whole tour. Fifty towns, up and down the stairs. In the end the driver opens it. || En quatre-vingt-onze, on en avait une pareille. Toute la tournée. Cinquante villes, à monter et descendre. À la fin, le chauffeur l'ouvre.
+> Ask | What was in it? || Y'avait quoi dedans ?
+< amused | Weights. For the stand. So the stand doesn't fall over. We'd left the stand in Rouen. || Des poids. Pour le pied. Pour que le pied tombe pas. Le pied, on l'avait laissé à Rouen.
+> Joke | A smaller case. || Une caisse plus petite.
+< amused | You're a professional. No. Weights. For a stand we'd left in Rouen. || T'es du métier, toi. Non. Des poids. Pour un pied resté à Rouen.
+> Confide | I don't want to know. || Je préfère pas savoir.
+< calm | It was weights. For a stand. The stand was in Rouen. See? You sleep worse now. || C'était des poids. Pour un pied. Le pied était à Rouen. Tu vois ? Maintenant tu dormiras moins bien.
+= warm | Fifty towns I'd sworn at that box. And when we put it down I missed it. My arm went up by itself for a week. || Cinquante villes que je l'insultais, cette caisse. Et quand on l'a posée, elle m'a manqué. Pendant une semaine, mon bras montait tout seul.
+> Confide | I've got people like that. || J'ai des gens comme ça, dans ma vie.
+< calm | Everybody has. You put them down gently. From the knees. || Comme tout le monde. Tu les poses doucement. Avec les genoux.
+> Joke | You should've married it. || Fallait l'épouser.
+< amused | My wife's lighter. Don't repeat that. || Ma femme est plus légère. Ça, tu le répètes pas.
+> OfferHelp | Let's open this one. || On ouvre celle-là.
+< surprised | ...No. No. What if it's really important? || ...Non. Non. Et si c'est vraiment important ?
+
+# fatou
+= amused | My son rang. The engineer. He's building a bridge. He says it holds without anybody eating anything. I said: we'll see. || Mon fils a appelé. L'ingénieur. Il construit un pont. Il dit que ça tient sans que personne mange. J'ai dit : on verra.
+> Joke | Did you send him something? || Vous lui avez envoyé quelque chose ?
+< amused | Four kilos. By post. For the bridge. || Quatre kilos. Par la poste. Pour le pont.
+> Ask | Is he a good boy? || Il est gentil ?
+< warm | He's too thin. But he rings. || Il est trop maigre. Mais il appelle.
+> Confide | I haven't rung mine this week. || J'ai pas appelé chez moi cette semaine.
+< calm | The phone's there. Your plate will stay warm. Go. || Le téléphone est là. Ton assiette restera chaude. Va.
+
+# fatou
+= calm | You taste first, then you salt. You see this one? He salts first. I don't trust him. || On goûte d'abord, après on sale. Tu vois celui-là ? Il sale d'abord. J'ai pas confiance.
+> Joke | He's the drummer. || C'est le batteur.
+< amused | That explains it. He hits before he looks. || Ah, d'accord. Il tape avant de regarder.
+> Confide | I salt first. || Moi aussi je sale d'abord.
+< surprised | ...Put your hand on the table. No. Say you're sorry to the rice. || ...Pose ta main sur la table. Non. Demande pardon au riz.
+> Compliment | It doesn't need any. || Y'en a pas besoin.
+< warm | There. You can stay. || Voilà. Toi, tu peux rester.
+= calm | People tell me things because I've got my back to them. That's the secret. You stir, you don't turn round. || Les gens me racontent des choses parce que je leur tourne le dos. C'est ça, le secret. Tu remues, tu te retournes pas.
+> Ask | What do they tell you? || Ils vous racontent quoi ?
+< calm | Nothing. I've got my back turned, I told you. I've heard nothing for thirty years. || Rien. Je leur tourne le dos, je te dis. Ça fait trente ans que j'ai rien entendu.
+> Confide | Turn round then. I've got one. || Alors retournez-vous. J'en ai une.
+< warm | I'm stirring. I'm listening. Go on, slowly. ...Mm. ...Mm. That wants eating with, that one. || Je remue. J'écoute. Vas-y, doucement. ...Mm. ...Mm. Celle-là, faut manger avec.
+> Joke | You should be a priest. || Vous devriez être curé.
+< amused | They've got no kitchen. How do they manage? || Ils ont pas de cuisine. Comment ils font ?
+= warm | Tonight I want them all at the table. All. Fifteen minutes. Even the one who eats standing up. My mother said: who eats standing is already leaving. || Ce soir, je les veux tous à table. Tous. Un quart d'heure. Même celui qui mange debout. Ma mère disait : qui mange debout est déjà parti.
+> OfferHelp | I'll bring them. || Je vous les amène.
+< warm | By the ear, if you have to. I've got nineteen chairs. I've counted. || Par l'oreille, s'il faut. J'ai dix-neuf chaises. J'ai compté.
+> Confide | I always eat standing. || Je mange toujours debout.
+< calm | I know. I put the chair behind you on purpose. || Je sais. La chaise, je l'ai mise derrière toi exprès.
+> Joke | What if they don't come? || Et s'ils viennent pas ?
+< amused | Then there's no dessert. They'll come. || Alors y'a pas de dessert. Ils viendront.
+
+# enzo
+= worried | Quick question, it's not urgent, it's a bit urgent: is a "gobo" food? || Petite question, c'est pas urgent, c'est un peu urgent : un « gobo », ça se mange ?
+> Joke | Yes. With mustard. || Oui. Avec de la moutarde.
+< excited | Okay! For how many? || OK ! Pour combien ?
+> Ask | Who asked you for one? || Qui t'a demandé ça ?
+< worried | The lady on the ladder. She said "bring me the gobo". I brought her a sandwich. She ate it. || La dame sur l'échelle. Elle a dit « ramène-moi le gobo ». Je lui ai ramené un sandwich. Elle l'a mangé.
+> OfferHelp | It's a metal disc. For the light. || C'est un disque en métal. Pour la lumière.
+< surprised | ...Then what have I just thrown away? || ...Mais alors qu'est-ce que je viens de jeter ?
+
+# enzo
+= shy | There's a plant in the office. I look after it. It's called Bastien. || Y'a une plante dans le bureau. C'est moi qui m'en occupe. Elle s'appelle Bastien.
+> Ask | Like the manager? || Comme le patron ?
+< worried | ...He doesn't know. Please. || ...Il le sait pas. S'il te plaît.
+> Joke | How's Bastien? || Et il va comment, Bastien ?
+< warm | Better! He's put on a leaf! || Mieux ! Il a fait une feuille !
+> Confide | Mine was called Kevin. He died. || La mienne s'appelait Kevin. Elle est morte.
+< sad | Oh no. How old? || Oh non. Quel âge ?
+= amused | So yesterday I'm watering him and I say: "Come on, Bastien, stand up straight, nobody's cross with you." And behind me somebody says: "Thank you." || Alors hier je l'arrose et je dis : « Allez, Bastien, tiens-toi droit, personne t'en veut. » Et derrière moi, y'a quelqu'un qui dit : « Merci. »
+> Joke | The plant. || La plante.
+< excited | I thought so too! For one second! || Moi aussi j'ai cru ! Pendant une seconde !
+> Ask | What did you do? || T'as fait quoi ?
+< shy | I watered him as well. The manager. A bit. From the shock. || Je l'ai arrosé aussi. Le patron. Un peu. Sous le choc.
+> Confide | I'd have resigned. || J'aurais démissionné.
+< worried | I wrote the letter! I've got it on me! He won't take it! || J'ai écrit la lettre ! Je l'ai sur moi ! Il veut pas la prendre !
+= warm | He sat down. With his wet trousers. He looked at the plant and he said: "How am I doing?" So I told him. || Il s'est assis. Avec son pantalon mouillé. Il a regardé la plante et il a dit : « Je vais comment ? » Alors je lui ai dit.
+> Ask | What did you say? || T'as dit quoi ?
+< warm | "You need more light, and you should be turned round once a week." He wrote it down. || « Vous avez besoin de plus de lumière, et il faudrait vous tourner une fois par semaine. » Il l'a noté.
+> Compliment | That's the job, you know. || C'est ça, le métier, tu sais.
+< surprised | Watering? ...Oh. Oh! || Arroser ? ...Ah. Ah !
+> Joke | And who's looking after Enzo? || Et Enzo, qui l'arrose ?
+< shy | The lady in the kitchen. A lot. || La dame de la cuisine. Beaucoup.
+
+# solene
+= calm | This one's ginger. I make it at home. It either wakes you up or it takes the varnish off. || Celle-là, c'est au gingembre. Je la fais chez moi. Soit ça réveille, soit ça décape.
+> Ask | Which is it today? || Et aujourd'hui, c'est lequel ?
+< amused | You'll be the one to tell me. || C'est toi qui vas me le dire.
+> Confide | I need waking up. || J'aurais besoin de me réveiller.
+< calm | Then hold on to the bar. || Alors tiens-toi au comptoir.
+> Joke | I've got varnish to spare. || J'ai du vernis en trop.
+< warm | Everybody who comes off a stage has. Drink. || Comme tous ceux qui sortent de scène. Bois.
+
+# solene
+= calm | There's ten minutes, before the doors. The music's already on and there's nobody. That's when the room tells the truth. || Y'a dix minutes, avant l'ouverture. La musique tourne déjà et y'a personne. C'est là que la salle dit la vérité.
+> Ask | What does it say? || Elle dit quoi ?
+< calm | Today: that the third lamp's tired and somebody's been crying in the cloakroom. || Aujourd'hui : que la troisième lampe est fatiguée et que quelqu'un a pleuré au vestiaire.
+> Joke | Does it say who's paying? || Elle dit qui paie ?
+< amused | It says you never do. || Elle dit que c'est jamais toi.
+> Confide | I like those ten minutes too. || Je les aime aussi, ces dix minutes.
+< warm | I know. You stand by the pillar with your coat on. As if you'd come to see yourself. || Je sais. Tu te mets près du poteau, avec ton manteau. Comme si tu venais te voir.
+= calm | There was a woman who came in those ten minutes. Every month. I shouldn't have let her in. She'd put one coin in the old jukebox. It's been broken since ninety-four. || Y'avait une femme qui venait pendant ces dix minutes. Tous les mois. J'aurais pas dû la laisser entrer. Elle mettait une pièce dans le vieux juke-box. Il est cassé depuis quatre-vingt-quatorze.
+> Ask | Did it play? || Il jouait ?
+< calm | No. She stood there as long as a song lasts. Then she said "thank you" and left. || Non. Elle restait là le temps d'une chanson. Et puis elle disait « merci » et elle partait.
+> Joke | You owe her a lot of coins. || Tu lui dois beaucoup de pièces.
+< calm | Thirty-one. They're in a glass. || Trente et une. Elles sont dans un verre.
+> Confide | I know which song I'd stand there for. || Moi je sais pour quelle chanson je resterais.
+< warm | Don't tell me. ...Tell the jukebox. || Me la dis pas. ...Dis-la au juke-box.
+= sad | She doesn't come any more. So I do it. Once a month. One coin. I've no idea which song I'm standing there for. || Elle vient plus. Alors c'est moi qui le fais. Une fois par mois. Une pièce. J'ai aucune idée de la chanson pour laquelle je reste là.
+> Ask | Is it in the book? || C'est dans le livre ?
+< calm | It's the only chapter that's finished. It's got no words in it yet. || C'est le seul chapitre terminé. Y'a pas encore de mots dedans.
+> OfferHelp | I'll do it with you today. || Aujourd'hui, je le fais avec toi.
+< surprised | ...You've got a coin? No. Take one of hers. She won't mind. || ...T'as une pièce ? Non. Prends-en une à elle. Ça la dérangera pas.
+> Compliment | That's a beautiful song. || C'est une très belle chanson.
+< warm | Isn't it. Three minutes forty. I timed her. || Hein. Trois minutes quarante. Je l'ai chronométrée.
+
+# moussa
+= calm | My two are debating tonight. Whether a hot dog is a sandwich. I'm on the door here and I'm on the door there. || Mes deux filles débattent ce soir. Si le hot-dog est un sandwich. Je fais la porte ici et je fais la porte là-bas.
+> Joke | It isn't. || Non.
+< excited | On what grounds? No, careful, she'll ask you that. On what GROUNDS? || Sur quelle base ? Non, attention, c'est ce qu'elle va vous demander. Sur quelle BASE ?
+> Ask | Who's winning? || Qui gagne ?
+< warm | Their mother. She ate it. || Leur mère. Elle l'a mangé.
+> Confide | Nobody argued at our table. || Chez nous, on discutait pas à table.
+< calm | It's not arguing. It's how they say they're there. || C'est pas des disputes. C'est leur façon de dire qu'elles sont là.
+
+# moussa
+= warm | You play chess? No? Good. Then you'll have ideas. Black to move. || Vous jouez aux échecs ? Non ? Très bien. Alors vous aurez des idées. Aux noirs de jouer.
+> Joke | The horse. || Le cheval.
+< amused | Which horse? ...The horse. Hm. That's not stupid. || Lequel ? ...Le cheval. Hm. C'est pas bête.
+> Ask | Who are you playing? || Vous jouez contre qui ?
+< calm | The man in the kiosk opposite. We've never spoken. He holds up his fingers. || Le monsieur du kiosque d'en face. On s'est jamais parlé. Il me montre avec les doigts.
+> Confide | I always lose. || Je perds toujours.
+< warm | Somebody has to. It's half of the game. || Il en faut. C'est la moitié du jeu.
+= calm | You know who else played? The kings of Mali. They found a set, all sand and camel bone. And one pawn was missing. Seven hundred years, and I think about that pawn. || Vous savez qui jouait aussi ? Les rois du Mali. On a retrouvé un jeu, en os de chameau. Il manquait un pion. Sept cents ans, et moi je pense à ce pion.
+> Joke | He didn't have a ticket. || Il avait pas son billet.
+< amused | HA! He's still outside! He's still in the queue! || HA ! Il est encore dehors ! Il est encore dans la file !
+> Ask | Where do you think it is? || Il est où, à votre avis ?
+< calm | In somebody's pocket. A child's. "Look what I found." And the empire goes on without it. || Dans une poche. Celle d'un enfant. « Regarde ce que j'ai trouvé. » Et l'empire continue sans lui.
+> Snap | Is that true? || C'est vrai, ça ?
+< amused | The kings are true. The camel, I'd like it to be. || Les rois, c'est vrai. Le chameau, j'aimerais bien.
+= warm | That's why I look at everybody who comes in. Nineteen times out of twenty it's a ticket. But one is the missing pawn. You can tell. They look surprised that the door opens. || C'est pour ça que je regarde tous ceux qui entrent. Dix-neuf fois sur vingt, c'est un billet. Mais y'en a un, c'est le pion qui manquait. Ça se voit. Il est tout étonné que la porte s'ouvre.
+> Confide | I was one of those once. || Moi, une fois, c'était comme ça.
+< warm | Once? You did it again just now. I held it for you. || Une fois ? Vous l'avez refait à l'instant. C'est moi qui tenais la porte.
+> Ask | What do you say to them? || Vous leur dites quoi ?
+< calm | "Good evening. We were waiting for you." It costs nothing. || « Bonsoir. On vous attendait. » Ça coûte rien.
+> Joke | Check. || Échec.
+< excited | Where? WHERE? ...Oh, that's very good. He'll be furious, over there. || Où ça ? OÙ ÇA ? ...Oh, c'est très fort. Il va être furieux, en face.
+
+# diane
+= amused | There's a cat on the roof of your bus. It isn't mine. It isn't yours. It's posing. || Y'a un chat sur le toit de votre bus. C'est pas le mien. C'est pas le tien. Il pose.
+> Ask | Did you get him? || Tu l'as eu ?
+< calm | Four hundred times. He's never moved. He's the only professional here. || Quatre cents fois. Il a pas bougé. C'est le seul professionnel ici.
+> Joke | He's the driver. || C'est le chauffeur.
+< amused | I thought he'd got smaller. || Je me disais qu'il avait rétréci.
+> Confide | I had one like that. || J'en avais un comme ça.
+< warm | Grey, with one bad ear? They're all the same one. He gets about. || Gris, avec une oreille abîmée ? C'est toujours le même. Il voyage.
+
+# diane
+= calm | Once my flash went off by itself. In the quietest second of the whole concert. I wanted the floor to open. || Une fois, mon flash est parti tout seul. Dans la seconde la plus calme de tout le concert. J'aurais voulu un trou dans le sol.
+> Ask | What did the singer do? || Il a fait quoi, le chanteur ?
+< calm | She. She looked straight at me. As if I'd said her name. || C'était une femme. Elle m'a regardée droit dans les yeux. Comme si je l'avais appelée.
+> Joke | Good timing. || Bien joué, le timing.
+< amused | That's what the bassist said. With other words. || C'est ce qu'a dit le bassiste. Avec d'autres mots.
+> Confide | I'd have crawled under the stage. || Moi, direct sous la scène.
+< warm | I did. There's quite a lot of us down there. || J'y étais. On est nombreux, là-dessous.
+= calm | Three weeks later she rings. I think: here comes the lawyer. She says: "Have you still got it? I've never seen that face on me." || Trois semaines après, elle appelle. Je me dis : c'est l'avocat. Elle dit : « Vous l'avez encore ? J'ai jamais vu cette tête sur moi. »
+> Ask | What was the face? || C'était quoi, comme tête ?
+< warm | Somebody who's been found. In a cupboard. Playing hide and seek. || Quelqu'un qu'on vient de trouver. Dans un placard. À cache-cache.
+> Joke | How much did you ask? || T'as demandé combien ?
+< amused | Nothing. I'm an idiot. It was on the cover of the record. It sold ninety thousand. || Rien. Je suis une idiote. C'était la pochette du disque. Il s'en est vendu quatre-vingt-dix mille.
+> Compliment | Then you took it, not the flash. || Alors c'est toi qui l'as prise, pas le flash.
+< shy | ...No. I'd like to think so. No. || ...Non. J'aimerais bien. Non.
+= shy | What does your face do when nobody's there? You don't know. Nobody knows. I know it of four hundred people and not of me. || Il fait quoi, ton visage, quand y'a personne ? Tu sais pas. Personne sait. Moi, je connais celui de quatre cents personnes, et pas le mien.
+> OfferHelp | Give me the camera. || Donne-moi l'appareil.
+< worried | No. ...No. ...Is it focused? It's the ring at the front. Tell me when. No, don't tell me. || Non. ...Non. ...C'est net ? C'est la bague de devant. Dis-moi quand. Non, me dis pas.
+> Confide | I don't want to know mine. || Je veux pas savoir, pour le mien.
+< calm | I've got it. It's a kind one. I'll keep it for you. || Je l'ai. Il est doux. Je te le garde.
+> Joke | It pulls faces. || Il fait des grimaces.
+< amused | The drummer's does. Honestly. All alone, in the corridor. || Celui du batteur, oui. Je te jure. Tout seul, dans le couloir.
+
+# arthur
+= excited | They've got our name on the poster! It's this big! You need to know where to look! || Y'a notre nom sur l'affiche ! Il est grand comme ça ! Faut savoir où regarder !
+> Joke | Under the barcode? || Sous le code-barres ?
+< excited | YES! You've seen it! || OUI ! Tu l'as vu !
+> Confide | I kept my first one. || J'ai gardé la première avec le mien.
+< warm | Really? I've taken four. And the bus shelter's. Don't tell anyone about the bus shelter. || C'est vrai ? J'en ai pris quatre. Et celle de l'abribus. Le dis à personne, pour l'abribus.
+> Ask | Has your mum got one? || Ta mère en a une ?
+< amused | She's laminated it. It's a place mat. || Elle l'a plastifiée. C'est un set de table.
+
+# arthur
+= worried | What do you do with your hands? When you're not singing. I've got two and I don't know where to put them. || Tu fais quoi de tes mains ? Quand tu chantes pas. J'en ai deux et je sais pas où les mettre.
+> Joke | Check them in at the cloakroom. || Laisse-les au vestiaire.
+< excited | Is that allowed? ...Oh. Ha. Ha! || On peut ? ...Ah. Ha. Ha !
+> Confide | I hold on to something. Always. || Je m'accroche à un truc. Toujours.
+< warm | Me too! The stand! It came off, last time. || Moi aussi ! Le pied de micro ! La dernière fois, il est venu avec.
+> OfferHelp | Show me what you do. || Montre-moi ce que tu fais.
+< shy | This. ...It looks like I'm waiting for a bus, doesn't it. || Ça. ...On dirait que j'attends le bus, hein.
+= amused | I tried pockets. But then I look like my dad at a christening. I tried pointing. I pointed at a man. He came up on stage. || J'ai essayé les poches. Mais là je ressemble à mon père à un baptême. J'ai essayé de montrer du doigt. J'ai montré un monsieur. Il est monté sur scène.
+> Ask | What did he do? || Il a fait quoi ?
+< amused | He sang! Better than me! He knew all the words! || Il a chanté ! Mieux que moi ! Il connaissait toutes les paroles !
+> Joke | Is he in the band now? || Il est dans le groupe, maintenant ?
+< warm | He's our bass player's uncle. He comes every time and he stands on the left, just in case. || C'est l'oncle de notre bassiste. Il vient à chaque fois et il se met à gauche, au cas où.
+> Confide | I'd have paid for that. || J'aurais payé pour voir ça.
+< excited | It's four euros! It was four euros! || C'était quatre euros ! C'est quatre euros, l'entrée !
+= shy | Is it always like this? Before? The stomach? Does it stop, one day? || C'est toujours comme ça ? Avant ? Le ventre ? Ça s'arrête, un jour ?
+> Confide | No. You just get to know it. || Non. Tu finis par le connaître.
+< warm | ...Oh, good. I thought I was doing it wrong. || ...Ah, tant mieux. Je croyais que je faisais mal.
+> Joke | Yes. At the encore. || Oui. Au rappel.
+< amused | We've never had an encore! That's why! || On a jamais eu de rappel ! C'est pour ça !
+> Compliment | It means you care. || Ça veut dire que ça compte.
+< shy | That's what my sister says. She says it to the hamster as well. || C'est ce que dit ma sœur. Elle le dit aussi au hamster.
+
+# lena
+= calm | Can I sharpen something of yours? It calms me. || Je peux te tailler quelque chose ? Ça me calme.
+> Joke | My tongue. || Ma langue.
+< amused | That one's sharp enough. I've got notes on it. || Elle est assez pointue. J'ai des notes là-dessus.
+> OfferHelp | Here. A pencil. || Tiens. Un crayon.
+< warm | ...Who did this to it? With a knife? With TEETH? || ...Qui lui a fait ça ? Au couteau ? Avec les DENTS ?
+> Ask | Are you nervous? || T'as le trac ?
+< calm | No. I've got eleven sharp pencils. || Non. J'ai onze crayons bien taillés.
+
+# lena
+= excited | Do you know how old that wall is? The stone. Guess. || Tu sais quel âge il a, ce mur ? La pierre. Devine.
+> Joke | Older than the coffee. || Plus vieux que le café.
+< amused | Only just. Forty-five million. || De peu. Quarante-cinq millions.
+> Ask | How old? || Quel âge ?
+< excited | Forty-five million years! It was a beach! You're leaning on a beach! || Quarante-cinq millions d'années ! C'était une plage ! T'as le dos contre une plage !
+> Snap | It's a wall. || C'est un mur.
+< calm | It's a wall now. Forty-five million years ago you'd have been wearing trunks. || Maintenant, c'est un mur. Y'a quarante-cinq millions d'années, t'aurais été en maillot.
+= calm | Look. There. That's a shell. No bigger than a full stop. People have been leaning on it for a hundred years, to smoke. || Regarde. Là. C'est un coquillage. Pas plus gros qu'un point. Ça fait cent ans que les gens s'appuient dessus pour fumer.
+> Confide | That makes me dizzy. || Ça me donne le vertige.
+< warm | It calms me down. When I play a wrong note, I think: forty-five million. || Moi, ça me calme. Quand je fais une fausse note, je me dis : quarante-cinq millions.
+> Joke | He's heard some soundchecks, then. || Il en a entendu, des balances.
+< amused | He's fossilised. I'd understand if he did it on purpose. || Il est fossilisé. Je comprendrais qu'il l'ait fait exprès.
+> Compliment | I'd never have seen it. || Je l'aurais jamais vu.
+< calm | Nobody looks at walls. That's why they're so relaxed. || Personne regarde les murs. C'est pour ça qu'ils sont si détendus.
+= shy | How long did it take? Till your hands did it by themselves? In years. I'm making a graph. || Ça a mis combien de temps ? Avant que tes mains le fassent toutes seules ? En années. Je fais une courbe.
+> Confide | They still don't. || Elles le font toujours pas.
+< surprised | ...That's going to ruin my graph. That's wonderful. || ...Ça va foutre en l'air ma courbe. C'est merveilleux.
+> Joke | Forty-five million. || Quarante-cinq millions.
+< amused | I'll put you next to the shell. || Je te mets à côté du coquillage.
+> Ask | How long is it for you? || Et toi, t'en es où ?
+< calm | Nine. The left hand's done it since March. The right one's still asking questions. || Neuf ans. La main gauche y arrive depuis mars. La droite pose encore des questions.

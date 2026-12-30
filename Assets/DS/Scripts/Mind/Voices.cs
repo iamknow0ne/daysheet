@@ -80,6 +80,8 @@ namespace DS
         }
         // What a feeling does to a mouth: how long it takes over the words, and how high it goes. (throat: smaller is higher)
         static (float slow, float throat) Mouth(string feel) => feel switch { "excited" => (.88f, .955f), "amused" => (.96f, .98f), "angry" => (.92f, .985f), "annoyed" => (.97f, 1.01f), "sad" => (1.12f, 1.02f), "tired" => (1.14f, 1.03f), "worried" => (.98f, .985f), "shy" => (1.05f, .985f), "whisper" => (1.1f, 1.01f), "surprised" => (.95f, .96f), "warm" => (1.05f, 1.01f), "proud" => (1.03f, 1f), _ => (1, 1) };
+        // For the recordings of the browser version: one line, taking its time.
+        public static float[] Record(Larynx l, Person p, string words, string lang, string feel, int steps, out int rate) { var (rush, lift) = Mouth(feel); var t = Lift(Of(p), lift); rate = l.Rate(t); return l.Speak(Aloud(words, lang), lang, t, steps, rush); }
         static Tone Lift(Tone t, float k) => k == 1 ? t : new Tone { a = t.a, b = t.b, mix = t.mix, throat = t.throat * k, pace = t.pace };
         public static float Loud(Person p, string words) => Feel(p, words) switch { "whisper" => .5f, "shy" => .8f, "sad" => .82f, "tired" => .85f, "excited" => 1.15f, "angry" => 1.2f, _ => 1 };
         // Whose sample the better voice speaks after: their own, or one that suits their age and is always the same.
@@ -129,7 +131,7 @@ namespace DS
         readonly Dictionary<string, Mouth> mouths = new Dictionary<string, Mouth>();
         void Said(Person p, string words, float seconds)
         {
-            Mind.voiced = Res.browser ? Level.voices > .01f && Recorded.Has(p, words) : Voices.on && Voices.Ready; if (p == null || p.isPlayer || !Mind.voiced) return; if (!mouths.TryGetValue(p.id, out var m)) mouths[p.id] = m = new Mouth(); if (m.lines.Count > 5) return;
+            Mind.voiced = Res.browser ? Level.voices > .01f && Recorded.Has(p, words) : Voices.on && Voices.Ready; if (Res.browser && p != null && !p.isPlayer) { Recorded.asked++; if (Mind.voiced) Recorded.found++; else Recorded.mute = p.Short + ": " + words + " / " + (Recorded.mute.Length > 1500 ? Recorded.mute.Substring(0, 1500) : Recorded.mute); } if (p == null || p.isPlayer || !Mind.voiced) return; if (!mouths.TryGetValue(p.id, out var m)) mouths[p.id] = m = new Mouth(); if (m.lines.Count > 5) return;
             var l = new Line { p = p, words = words, asked = Time.time, patience = Mathf.Max(Voices.better != null || Res.browser ? 6 : 1.6f, seconds * .7f) }; m.lines.Add(l); Voices.Say(p, words, u => { l.u = u; l.back = true; }); if (!m.busy) StartCoroutine(Speak(m));
         }
         void Hush(Person p) { if (p != null && mouths.TryGetValue(p.id, out var m) && m.busy) { m.lines.Clear(); m.hush = true; } }

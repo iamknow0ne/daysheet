@@ -14,11 +14,11 @@ namespace DS.Brain
     public sealed class Larynx : IDisposable
     {
         readonly Ort ort; readonly string dir; readonly IntPtr duration, text, estimator, vocoder; readonly int[] letters; readonly Dictionary<string, (float[] ttl, float[] dp)> styles = new Dictionary<string, (float[], float[])>();
-        public readonly int rate, chunk, width; readonly Random rng = new Random(5); static readonly Regex Space = new Regex(@"\s+", RegexOptions.Compiled);
+        public readonly int rate, chunk, width; readonly Random rng; static readonly Regex Space = new Regex(@"\s+", RegexOptions.Compiled);
 
-        public Larynx(string dir, int threads)
+        public Larynx(string dir, int threads, int seed = 5)
         {
-            this.dir = dir; var c = JObject.Parse(File.ReadAllText(dir + "/tts.json")); rate = (int)c["ae"]["sample_rate"]; chunk = (int)c["ae"]["base_chunk_size"] * (int)c["ttl"]["chunk_compress_factor"]; width = (int)c["ttl"]["latent_dim"] * (int)c["ttl"]["chunk_compress_factor"];
+            rng = new Random(seed);             this.dir = dir; var c = JObject.Parse(File.ReadAllText(dir + "/tts.json")); rate = (int)c["ae"]["sample_rate"]; chunk = (int)c["ae"]["base_chunk_size"] * (int)c["ttl"]["chunk_compress_factor"]; width = (int)c["ttl"]["latent_dim"] * (int)c["ttl"]["chunk_compress_factor"];
             letters = Ints(File.ReadAllText(dir + "/unicode_indexer.json")); ort = new Ort(threads);
             duration = ort.Load(dir + "/duration_predictor.onnx"); text = ort.Load(dir + "/text_encoder.onnx"); estimator = ort.Load(dir + "/vector_estimator.onnx"); vocoder = ort.Load(dir + "/vocoder.onnx");
         }

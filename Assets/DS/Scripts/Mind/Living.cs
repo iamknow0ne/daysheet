@@ -34,7 +34,7 @@ namespace DS
         public Living(Func<string, string> file, string url)
         {
             net = new Ollama(url); queue = new MindQueue(net, main); foreach (var l in new[] { "en", "fr" }) { lines[l] = new Bank(file("lines_" + l)); scenes[l] = new Bank(file("scenes_" + l), true); }
-            Souls.Read(file("souls")); Souls.Read(file("souls_more")); Talks.Read(file("talks")); Heard.Load(file("risk")); Guard.never = (file("never") ?? "").Split('\n').Select(s => s.Trim().ToLowerInvariant()).Where(s => s != "" && !s.StartsWith("//")).ToArray();
+            Souls.Read(file("souls")); Souls.Read(file("souls_more")); Talks.Read(file("talks"), file("talks_2"), file("talks_3")); Talks.world = () => W; Heard.Load(file("risk")); Guard.never = (file("never") ?? "").Split('\n').Select(s => s.Trim().ToLowerInvariant()).Where(s => s != "" && !s.StartsWith("//")).ToArray();
         }
         public Bank Lines(string lang) => lines[lang]; public Bank Scenes(string lang) => scenes[lang];
 
@@ -95,21 +95,21 @@ namespace DS
         Person calls; double calledAt; static bool Present_(Person p) => p != null && !p.isPlayer && p.act != "sleep" && Talks.Left(p);
         bool Tell(Person who, Person me, Action<string> partial, Action<Reply> done)
         {
-            var w = W; if (w == null || !Present_(who)) return false; bool said = calls == who && now - calledAt < 60; calls = null; int my = ++turn, n = Talks.At(who); var b = Talks.Of(who)[n]; Social.Do(w, me, who, Intent.Greet); talk = new Session { who = who, told = n }; Written?.Invoke(who, b.says.Text, b.says.feel);
+            var w = W; if (w == null || !Present_(who)) return false; bool said = calls == who && now - calledAt < 60; calls = null; Talks.Take(who); int my = ++turn, n = Talks.At(who); var b = Talks.Of(who)[n]; Social.Do(w, me, who, Intent.Greet); talk = new Session { who = who, told = n }; Written?.Invoke(who, b.says.Text, b.says.feel);
             After(said ? 0 : .45, () => { if (my != turn) return; Keep(who, b.says.Text); talk.turns.Add(Prompts.First(me.Short, who.Short)); talk.turns.Add(b.says.Text); done(new Reply { text = b.says.Text, heard = Intent.Greet, feel = b.says.feel, said = said, face = Mimic(b.says.feel, null, "neutral"), you = Ways(b) }); }); return true;
         }
         static List<(string, Intent)> Ways(Talks.Beat b) => b.ways.Select(x => (x.me.Text, x.me.i)).ToList();
         bool Follow(int my, Person who, Person me, string words, Action<string> partial, Action<Reply> done)
         {
             var l = Talks.Of(who); if (talk == null || talk.told < 0 || l == null || talk.told >= l.Count) return false; var way = l[talk.told].ways.FirstOrDefault(x => x.me.Text == words); if (way.me == null) return false;      /* something else was said: that gets its answer, and then they are back where they were */
-            Social.Do(W, me, who, way.me.i); int n = talk.told + 1; bool over = n >= l.Count; Talks.Set(who, n); talk.told = over ? -1 : n; var a = way.them; var b = over ? null : l[n]; Written?.Invoke(who, a.Text, a.feel); if (b != null) Written?.Invoke(who, b.says.Text, b.says.feel); talk.count++;
+            Social.Do(W, me, who, way.me.i); int n = talk.told + 1; bool over = l[talk.told].last || n >= l.Count; Talks.Set(who, n); talk.told = over ? -1 : n; var a = way.them; var b = over ? null : l[n]; Written?.Invoke(who, a.Text, a.feel); if (b != null) Written?.Invoke(who, b.says.Text, b.says.feel); talk.count++;
             string both = b == null ? a.Text : a.Text + " " + b.says.Text; After(.5, () => { if (my == turn) partial?.Invoke(a.Text); }); After(.75, () => { if (my != turn) return; Keep(who, a.Text); Remember(words, me, both); done(new Reply { text = both, heard = way.me.i, feel = (b?.says ?? a).feel, face = Mimic(a.feel, null, "neutral"), you = b == null ? new List<(string, Intent)>() : Ways(b), ends = over }); }); return true;
         }
 
         // Somebody has something on their mind and the player is walking past. got: what they call out, null when they let it be.
         public void Call(Person who, Person me, Action<string, string> got)
         {
-            if (!(Awake && Fluent)) { bool can = Present_(who) && (who.speaks.Contains(Lang) || who.party == Party.Home); if (can) { calls = who; calledAt = now; var b = Talks.Of(who)[Talks.At(who)].says; Written?.Invoke(who, b.Text, b.feel); got(b.Text, b.feel); } else got(null, null); return; } var o = Prepare(who, me, true); if (o == null) { got(null, null); return; } void Tell() { if (ahead != o || o.lines.Count == 0) { got(null, null); return; } o.said = true; Keep(who, string.Join(" ", o.lines)); got(string.Join(" ", o.lines), Feel(o.ask)); } if (o.r != null) Tell(); else o.ready = Tell;
+            if (!(Awake && Fluent)) { bool can = Present_(who); if (can) { Talks.Take(who); calls = who; calledAt = now; var b = Talks.Of(who)[Talks.At(who)].says; Written?.Invoke(who, b.Text, b.feel); got(b.Text, b.feel); } else got(null, null); return; } var o = Prepare(who, me, true); if (o == null) { got(null, null); return; } void Tell() { if (ahead != o || o.lines.Count == 0) { got(null, null); return; } o.said = true; Keep(who, string.Join(" ", o.lines)); got(string.Join(" ", o.lines), Feel(o.ask)); } if (o.r != null) Tell(); else o.ready = Tell;
         }
 
         // A line as it may be shown: checked, not one of the examples, not something they have just said.
@@ -279,9 +279,13 @@ namespace DS
             var w = W; var about = Subject(w, a, b, c.about); var t = new HashSet<string> { "a:@" + a.id, "b:@" + b.id, "a:" + a.role.ToString().ToLowerInvariant(), "b:" + b.role.ToString().ToLowerInvariant(), "a:" + a.party.ToString().ToLowerInvariant(), "b:" + b.party.ToString().ToLowerInvariant(), Direct.Hour(w), "?" + Theme(w, a, b, c), c.tone > .2f ? "yes" : "no" };
             if (a.party == Party.Band && b.party == Party.Band) t.Add("bandmates"); if (w.places[a.place]?.zone == "bus") t.Add("bus"); if (about != null) t.Add(about.isPlayer ? "ofplayer" : "ofother"); if (about != null && !a.To(about.id).introduced) t.Add("noname"); if (Direct.Low(a)) t.Add("low"); if (w.show?.city != null) t.Add("show");
             var slots = Slots(a, w.Player ?? b, about); slots["a"] = a.Short; slots["b"] = b.Short;
+            // these two in particular; the other one may have begun
+            string own = w.places["home_bed"] != null ? null : c.kind == "confide" ? "deep" : c.kind == "small" || c.kind == "joke" && c.tone > .2f ? "pair" : null; if (own != null)
+                for (int turned = 0; turned < 2; turned++) { var s = scenes[Lang].Pick(own, turned == 0 ? t : new HashSet<string> { "a:@" + b.id, "b:@" + a.id }, a.id, w.t, true); if (s == null) continue; var r = (turned == 1 ? "\t" + s : s).Split('\t'); if (r.Any(x => x != "" && !Timely(x))) continue; for (int i = 0; i < r.Length; i++) if (r[i] != "") Written?.Invoke(i % 2 == 0 ? a : b, r[i], "calm"); return r; }
+            float Heard(string s) { var l = s.Split('\t'); for (int i = 0; i < l.Length; i++) { var x = Bank.Fill(l[i], (i % 2 == 0 ? b : a).look.woman, (i % 2 == 0 ? a : b).look.woman, about != null && about.look.woman, slots); if (x == null || !Recorded.Has(i % 2 == 0 ? a : b, x)) return 0; } return 6; } Func<string, float> like = Res.browser ? Heard : null;      /* in a browser: rather something that can be heard */
             for (int n = 0; n < 8; n++)
             {
-                bool near = w.places["home_bed"] != null; var s = near ? scenes[Lang].Pick("near", t, a.id, w.t) : scenes[Lang].Pick(c.kind, t, a.id, w.t) ?? scenes[Lang].Pick("small", t, a.id, w.t); if (s == null) { if (near) return null; break; }      /* in your own street nobody talks like a crew */ var l = s.Split('\t'); var r = new string[l.Length]; bool ok = true;
+                bool near = w.places["home_bed"] != null; var s = near ? scenes[Lang].Pick("near", t, a.id, w.t) : scenes[Lang].Pick(c.kind, t, a.id, w.t, false, like) ?? scenes[Lang].Pick("small", t, a.id, w.t, false, like); if (s == null) { if (near) return null; break; }      /* in your own street nobody talks like a crew */ var l = s.Split('\t'); var r = new string[l.Length]; bool ok = true;
                 for (int i = 0; i < l.Length && ok; i++) { var me = i % 2 == 0 ? a : b; var you = i % 2 == 0 ? b : a; r[i] = Bank.Fill(l[i], you.look.woman, me.look.woman, about != null && about.look.woman, slots); ok = r[i] != null && Timely(r[i]); }
                 if (ok) { for (int i = 0; i < r.Length; i++) Written?.Invoke(i % 2 == 0 ? a : b, r[i], "calm"); return r; }
             }

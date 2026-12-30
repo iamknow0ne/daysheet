@@ -689,3 +689,1098 @@ I'm open until I close.
 Someone was playing the guitar last night. Very quietly.
 Did it bother you?
 It stopped too soon.
+
+// ---- Two who know each other. pair: any time. deep: when one of them opens up. Either of them can begin.
+
+# pair a:@kevin b:@malik
+You touched my sticks.
+I tuned them.
+They're sticks.
+And yet you noticed.
+
+# pair a:@kevin b:@malik
+Day nine. How are the socks?
+They stand up on their own now.
+You could break something. End it.
+I've got my pride. And your socks.
+
+# pair a:@theo b:@sacha
+You changed the third line.
+You heard that?
+You breathed before it. You never breathe before it.
+It's a new comma.
+
+# pair a:@sacha b:@theo
+Is it "sea" again?
+It's a lake.
+Théo.
+...It's the sea.
+
+# pair a:@ruben b:@kevin
+Give me a hand with this pot.
+Where's the kitchen?
+We haven't got one yet. I like to be ready.
+What's in it?
+Hope. And three onions.
+
+# pair a:@kevin b:@ruben
+What's a carrot worth, on this bus?
+Peeled?
+Peeled.
+Two songs.
+
+# pair a:@malik b:@theo
+What about opening with the riff?
+No.
+You haven't heard the end of the sentence.
+...Play it again.
+
+# pair a:@sacha b:@malik
+You owe me eleven euros.
+In what currency?
+Euros, Malik.
+See, that's where it gets complicated.
+
+# pair a:@ruben b:@sacha
+Which pool is it today?
+Closed. The lockers get a four.
+Out of?
+Out of pity.
+
+# pair a:@nadia b:@dylan
+Where's the van key?
+On the hook. With the label.
+Which hook?
+The one with the label. "Hook."
+
+# pair a:@dylan b:@nadia
+I've got everything ready for the day off.
+It's a day off, Dylan. There's nothing to get ready.
+I know. It's ready anyway.
+Go to bed, Dylan.
+
+# pair a:@gareth b:@ilse
+D'you hear that hum?
+Fifty hertz. It's you, Gaz.
+Me?
+You hum. Since Hamburg.
+
+# pair a:@ilse b:@gareth
+They're happy, these days.
+How d'you know?
+Nobody's looked at me for an hour.
+Romantic, your job.
+
+# pair a:@gareth b:@nadia
+What time's the van?
+You know what time the van is.
+I like hearing you say it.
+...Quarter past.
+
+# pair a:@tomasz b:@gareth
+Less light on the fourth.
+There's none on it now.
+Then less than that.
+What d'you want, a hole?
+A hole would be beautiful.
+
+# pair a:@gareth b:@tomasz
+I can't see my desk, lad.
+You don't need to see it. You've had it thirty years.
+I can't see my tea.
+...I'll give you two per cent.
+
+# pair a:@clea b:@horst
+You took two of the mustard ones.
+For the tomatoes. The birds respect them.
+Can I quote you on that?
+The birds, please. Not me.
+
+# pair a:@horst b:@clea
+Shoes, please.
+I've got forty kilos of hoodies in my arms, Horst.
+I can wait.
+...Left one first or right one?
+
+# pair a:@dylan b:@gareth
+Did you see the change last night?
+No.
+Oh.
+That's how I know it was good.
+
+# pair a:@clea b:@nadia
+We're out of bags.
+Since when?
+Since a man bought eleven shirts and cried.
+...Give him a bag from me.
+
+# pair a:@horst b:@nadia
+We leave at one.
+At one, Horst.
+One is one.
+That's the nicest thing I've heard all day.
+
+# pair a:@ffion b:@callum
+Say something to him, then.
+I nodded.
+At his amp, Callum.
+It nodded back.
+
+# pair a:@callum b:@ffion
+Is it too loud, my guitar?
+It's never been loud in its life.
+It's on seven.
+Then you're on two, love.
+
+# pair a:@priya b:@reece
+You're lying on the drum case.
+It's lying under me.
+I need it in ten minutes.
+Then I've got nine.
+
+# pair a:@reece b:@priya
+Have you had something to eat?
+I had a banana.
+When?
+In Sheffield.
+
+# pair a:@ffion b:@reece
+What's the baby doing?
+He's discovered his foot.
+And?
+He's a fan.
+
+# pair a:@bastien b:@lucile
+You're still up there.
+You still haven't replaced the lamp.
+Which lamp?
+A hundred and five days, Bastien.
+
+# pair a:@lucile b:@yanis
+Who's holding my ladder?
+Me.
+Since when?
+Since the last one left. You were talking to him.
+
+# pair a:@momo b:@bastien
+You sound tired.
+You can hear that?
+You've lost four decibels since September.
+It's the door, Momo.
+
+# pair a:@franck b:@yanis
+From the knees.
+I know, Franck.
+You know with your head. Your back doesn't know.
+...It's lighter.
+It's always been that heavy.
+
+# pair a:@yanis b:@franck
+What did you play, when you were young?
+Who says I played?
+You put the bass down differently.
+...Mind the step.
+
+# pair a:@fatou b:@enzo
+Sit down.
+I've got to fetch the...
+Sit. Eat. Then you'll know what you've got to fetch.
+...The batteries.
+You see.
+
+# pair a:@enzo b:@bastien
+There's a lion on the list.
+A what?
+A lion. I've rung two places.
+Enzo. Who gave you that list?
+
+# pair a:@solene b:@moussa
+What's it like out there?
+Polite. Two hundred and ten. One poet.
+How can you tell?
+He's got no umbrella and he's happy about it.
+
+# pair a:@moussa b:@solene
+A ginger one, please. And the news.
+Locksmith at table two.
+Again?
+He's sat with his back to the door.
+
+# pair a:@diane b:@ines
+You blinked.
+You're not taking pictures of me.
+You blinked while you were lying.
+I said it was nearly sold out!
+
+# pair a:@ines b:@momo
+How's it going to sound?
+Like money, my dear.
+Really?
+No. Better.
+
+# pair a:@arthur b:@lena
+What do I say after the second one?
+"Thank you."
+And after that?
+The third one, Arthur.
+
+# pair a:@lena b:@arthur
+Your string's flat.
+Which one?
+The one you're looking at.
+I'm looking at all of them!
+
+# pair a:@fatou b:@franck
+You've had soup.
+How do you know?
+You smell of leek and you look guilty.
+It's my constitution.
+
+# pair a:@theo b:@malik
+Say something.
+No.
+That's something.
+...Two no's today. You're in form.
+
+# pair a:@malik b:@theo
+What if it started loud?
+It starts quiet.
+What if it started quiet, but loud?
+...I'll think about it.
+He'll think about it! Everybody heard that!
+
+# pair a:@theo b:@kevin
+You were fast in the third one.
+You were slow.
+Then who was right?
+Whoever's got the sticks.
+
+# pair a:@kevin b:@theo
+Lou asks if you're ever happy.
+What did you say?
+I said: Thursdays.
+...What day is it?
+
+# pair a:@theo b:@ruben
+You're counting again.
+Fifteen. That was a smile.
+It was the sun.
+I'm writing down fifteen.
+
+# pair a:@ruben b:@theo
+I'm making the soup on Sunday.
+In what kitchen?
+Faith, Théo.
+I've got faith. I asked about the kitchen.
+
+# pair a:@theo b:@nadia
+What time?
+You know.
+I like it when it's you who says it.
+Nine sharp. Eat something.
+
+# pair a:@nadia b:@theo
+Write the city on your hand.
+It's written.
+Show me.
+...That's yesterday's.
+
+# pair a:@theo b:@gareth
+More of that reverb.
+That's not reverb. That's you being scared.
+Then more of that.
+Right you are.
+
+# pair a:@gareth b:@theo
+One bar.
+Not this again.
+One bar of nothing. For an old man.
+You're not old.
+I was younger when I first asked.
+
+# pair a:@theo b:@ilse
+I'm fine.
+Wrong ear.
+What?
+When you're fine you touch the other one.
+
+# pair a:@theo b:@tomasz
+You found me again last night.
+You were hiding in the only dark spot.
+On purpose.
+I know. I leave it for you.
+
+# pair a:@tomasz b:@theo
+One lamp. One song.
+And if they can't see me?
+Then they'll listen.
+...That's unfair.
+
+# pair a:@theo b:@horst
+Good night, Horst.
+Good night, Théo. Dry road.
+And the tomatoes?
+They wait. Like good people.
+
+# pair a:@theo b:@ffion
+I heard your last song.
+And?
+And I heard it.
+I'm going to kill him. I'm actually going to kill him.
+
+# pair a:@ffion b:@theo
+Did you like it? Yes or no.
+The second verse.
+What about the second verse?
+I wish it was mine.
+...Well, now I don't know what to do with my face.
+
+# pair a:@malik b:@sacha
+Am I still a line in your spreadsheet?
+You're a colour now.
+Which one?
+Red, Malik.
+
+# pair a:@sacha b:@malik
+You're quiet.
+I'm resting.
+From what?
+From me.
+
+# pair a:@malik b:@ruben
+What've you got in the bag?
+Nothing.
+It smells of chorizo.
+...It's a private nothing.
+
+# pair a:@ruben b:@malik
+Brother. Taste this.
+What's in it?
+My grandmother's secret.
+She forgot to tell you the rest of it.
+
+# pair a:@kevin b:@malik
+There's an egg in my shoe.
+Boiled?
+Not any more.
+That one wasn't me. That worries me.
+
+# pair a:@malik b:@nadia
+Trust me.
+What have you done?
+Why do you always...
+Malik. What have you done.
+It's nearly repaired.
+
+# pair a:@nadia b:@malik
+Bus call is at one.
+And kebabs close at ten to.
+I've left you behind before.
+Best evening of the tour.
+
+# pair a:@malik b:@gareth
+Was I loud?
+You were in Belgium and I could hear you in Holland.
+So it carries.
+Oh, it carries.
+
+# pair a:@gareth b:@malik
+Turn it down one, lad.
+It's on one.
+Then turn the guitar round.
+That's hurtful, that.
+
+# pair a:@malik b:@ilse
+Bit more of me?
+There.
+...Bit less of me.
+There.
+You didn't touch anything.
+No.
+
+# pair a:@malik b:@dylan
+Another string gone.
+Seventh fret.
+How d'you know?
+It's always the seventh. I've got a graph.
+
+# pair a:@dylan b:@malik
+Somebody made this pedal. Would you try it?
+Who?
+Somebody.
+...Somebody solders just like you, Dylan.
+
+# pair a:@malik b:@clea
+I've signed the shirts.
+As who?
+Does it matter?
+"Cleopatra", Malik. You've signed forty "Cleopatra".
+
+# pair a:@malik b:@horst
+How long still, Horst?
+The road is as long as this morning.
+That's deep.
+No. It is a road.
+
+# pair a:@malik b:@callum
+Go on, ask me.
+...The plaster. On the knob.
+I cut my finger.
+...That can't be it.
+
+# pair a:@callum b:@malik
+Is it the third pickup?
+It hasn't got a third pickup.
+That's what I thought.
+He's getting closer. I'm frightened.
+
+# pair a:@sacha b:@ruben
+That's my last ten euros.
+I gave them to a lady with a dog.
+Why?
+The dog had a jumper, Sacha. A JUMPER.
+
+# pair a:@ruben b:@sacha
+Next day off! What are we doing?
+Nothing. That's what it's for.
+Nothing with music?
+Nothing with nothing, Ruben.
+
+# pair a:@sacha b:@kevin
+You're late.
+I'm a drummer.
+You count for a living.
+Up to four.
+
+# pair a:@kevin b:@sacha
+How big is a shark's brain?
+Why?
+Lou's on the phone.
+...Shaped like a Y. Tell her that.
+
+# pair a:@sacha b:@nadia
+The next day off. Is it off?
+Yes.
+Really off, or "just a quick thing at eleven" off?
+...I'll cancel eleven.
+
+# pair a:@nadia b:@sacha
+Have you got the receipts?
+Sorted by city, by day, and by shame.
+Who's at the top?
+Kebab. Ghent.
+
+# pair a:@sacha b:@clea
+You're four euros over.
+Somebody tipped me.
+Then write "tip".
+I wrote "love".
+...It's a column. I'll make a column.
+
+# pair a:@clea b:@sacha
+You looked at my count.
+Yes.
+And?
+And I went to bed.
+That's the nicest thing you've ever said to me.
+
+# pair a:@sacha b:@horst
+Is that country still on your map?
+On this one, yes.
+Does the road still go through?
+The road does not know.
+
+# pair a:@sacha b:@priya
+There's a pool. Outdoors.
+How cold?
+Rude.
+What time?
+
+# pair a:@ruben b:@nadia
+Smile, chief!
+It's on the list.
+For when?
+Sixteen forty.
+I'll be there.
+
+# pair a:@ruben b:@gareth
+Nice bass last night, eh?
+Which of the notes?
+All six.
+Then yes.
+
+# pair a:@gareth b:@ruben
+You sang in the lounge last night.
+Did you like it?
+There were three of you.
+No, Gaz. That was all me.
+
+# pair a:@ruben b:@horst
+How are the girls?
+The yellow ones are late.
+Talk to them.
+I am not that kind of man. ...I called. My neighbour held the telephone.
+
+# pair a:@horst b:@ruben
+You have named my bus.
+Gertrude.
+Why Gertrude?
+She sighs going uphill.
+...It is true.
+
+# pair a:@ruben b:@ilse
+What are you looking at?
+A wagtail.
+Where?
+There. It dances like you.
+That's the best thing anybody's ever said about birds.
+
+# pair a:@ruben b:@reece
+Two basses. One bus.
+It isn't fair on the windows.
+Slow or fast?
+Brother. Slow.
+
+# pair a:@reece b:@ruben
+One note. You've got one note. Which?
+The one I miss.
+...Mrs Boateng would've liked you.
+
+# pair a:@ruben b:@clea
+I sold three!
+You danced with three.
+And they bought!
+They bought to sit down, Ruben.
+
+# pair a:@kevin b:@nadia
+Technically, is this a prank?
+Is that my clipboard?
+Technically it's in jelly.
+Kévin.
+It's lime.
+
+# pair a:@nadia b:@kevin
+Who put an egg in my kettle?
+What time was it put there?
+Why?
+It should be done by now.
+
+# pair a:@kevin b:@ilse
+Kick?
+You have kick.
+More kick?
+You have had more kick since Tuesday.
+...I love you, Ilse.
+
+# pair a:@ilse b:@kevin
+You've got a new bruise.
+The riser.
+The one you built?
+It's getting to know me.
+
+# pair a:@kevin b:@horst
+Quiet, these boots, eh?
+Yes.
+I bought them for you.
+I have noticed it. Every day. Since 2023.
+
+# pair a:@horst b:@kevin
+Your daughter asks if I sleep.
+And?
+I said: like the shark.
+...You're her hero now. You know that.
+
+# pair a:@kevin b:@dylan
+Toolbox all right?
+There's an egg in it.
+That was August.
+I KNOW it was August, Kéké.
+
+# pair a:@dylan b:@kevin
+I've labelled your sticks.
+What's it say?
+"Left." "Right."
+...And how do I know which is which?
+
+# pair a:@kevin b:@priya
+You nicked my fill.
+Which one?
+WHICH one?
+I've got two of yours. I need to know which you've noticed.
+
+# pair a:@priya b:@kevin
+Show me your wrist.
+It's nothing.
+I've heard "it's nothing" from people with an arm missing.
+...It's a bit something.
+
+# pair a:@kevin b:@reece
+Does he sleep, yours?
+In instalments.
+Mine wanted to know if clouds get tired.
+...What did you tell her? I'll need it.
+
+# pair a:@gareth b:@nadia
+They've put a pillar in front of my desk.
+The pillar's from 1911.
+Then it's had its turn.
+
+# pair a:@nadia b:@gareth
+Sit down, Gareth.
+Is it bad?
+No. You've been standing all day.
+...Don't tell the others I can sit.
+
+# pair a:@gareth b:@dylan
+That'll do.
+...Can I write that down?
+You've written it down twice.
+Three times. There's one for me da.
+
+# pair a:@dylan b:@gareth
+Were you ever nervous?
+Once.
+When?
+Hang on. What time is it?
+
+# pair a:@gareth b:@clea
+What do folk say about the sound?
+"Loud."
+And?
+"And you could hear everything."
+...I'll take a shirt. Mustard.
+
+# pair a:@clea b:@gareth
+Do your pigeons know you?
+Freddie does.
+And the other thirteen?
+They respect the bucket.
+
+# pair a:@gareth b:@horst
+Radio good last night?
+Two hours about bridges.
+Lovely.
+There is a second part on Thursday.
+
+# pair a:@gareth b:@ffion
+You were in tune.
+On the whole?
+...No. Just in tune.
+Oh God. I'll need a bigger shirt for that.
+
+# pair a:@ffion b:@gareth
+What d'you listen to at home?
+Rain.
+Which album?
+Yorkshire.
+
+# pair a:@gareth b:@reece
+Naps, then.
+What about them?
+Where's best?
+Drum carpet, half five. I'll save you a corner.
+
+# pair a:@ilse b:@tomasz
+The cactus has a flower.
+That's not possible.
+It has a flower, Tomasz.
+...I'm happy for both of you.
+
+# pair a:@tomasz b:@ilse
+Is it dark enough for you?
+I can't see my hands.
+And?
+They know the way.
+
+# pair a:@ilse b:@nadia
+Théo hasn't slept.
+Did he say so?
+His thumb did.
+...I'll move the interview.
+
+# pair a:@nadia b:@ilse
+Everything all right with you?
+Yes.
+You'd tell me?
+No.
+...Thanks for being honest.
+
+# pair a:@ilse b:@horst
+A buzzard. Left. On the post.
+I have seen it.
+You always see it.
+I drive slower for the birds. Do not tell Nadia.
+
+# pair a:@ilse b:@callum
+You record birds.
+...Through a distortion pedal.
+Which one was the blackbird?
+...You listened to it?
+Twice.
+
+# pair a:@ilse b:@priya
+You count under your breath.
+Do I?
+Even when you're not playing.
+Old habit. Pulses.
+
+# pair a:@tomasz b:@nadia
+I'd like the house completely dark.
+There's an exit sign.
+I know. It ruins everything.
+It's the law, Tomasz.
+The law has no taste.
+
+# pair a:@tomasz b:@dylan
+Who labelled my lamp?
+Me.
+It says "LAMP".
+In case it goes out.
+
+# pair a:@dylan b:@tomasz
+How's the chess?
+He's moved a pawn.
+Is that good?
+It took him four days. He's worried.
+
+# pair a:@tomasz b:@clea
+What colour is that shirt, really?
+Mustard.
+Under my light it's gold.
+...Can I borrow a lamp?
+
+# pair a:@tomasz b:@horst
+Coffee?
+Yes.
+Black?
+It is four in the morning. Everything is black.
+
+# pair a:@horst b:@tomasz
+You did not say anything all night.
+No.
+It was a good talk.
+It was.
+
+# pair a:@tomasz b:@priya
+You run in the morning.
+You're up?
+I'm still up. We nod at each other.
+That was YOU?
+
+# pair a:@tomasz b:@ffion
+Where do you want your light?
+Where I'm not.
+Behind you, then.
+...You're good, you are.
+
+# pair a:@dylan b:@clea
+You're flying it.
+I've lost a box of size L.
+It's under your chair. With a label.
+...I love you and your labels.
+
+# pair a:@clea b:@dylan
+Why did you label the tea towel?
+There were two.
+They're both called "tea towel".
+One's "tea towel 2".
+
+# pair a:@dylan b:@callum
+D'you want to hold the iron?
+...Yes.
+If it smokes, step back and say nothing.
+...I never say anything.
+That's why I'm asking you.
+
+# pair a:@callum b:@dylan
+It hums at fifty.
+The earth, or the cable?
+The sandwich.
+What sandwich?
+...The one on the transformer.
+
+# pair a:@dylan b:@priya
+Third time.
+What?
+You lift with your back. I said I'd tell Nadia.
+Ah, Priya. No. Not Nadia.
+
+# pair a:@dylan b:@horst
+Can I help with the tyres?
+They are finished.
+The water?
+Also.
+...Is there anything I can do?
+Sit. It is allowed.
+
+# pair a:@clea b:@ffion
+They want you to sign a baby.
+A what?
+A babygrow. With the baby in it.
+What does the baby say?
+He's a fan of the bass.
+
+# pair a:@ffion b:@clea
+How many did we sell?
+Nine. And a mug.
+We don't have a mug.
+He wanted yours. The one you were drinking from.
+
+# pair a:@clea b:@horst
+The fisherman wrote again.
+The one with the boxes?
+He's asking what a driver earns.
+Tell him: tomatoes.
+
+# pair a:@clea b:@callum
+You've been looking at that shirt for ten minutes.
+...It's the amp. On the drawing. The knobs are wrong.
+How many people have noticed?
+...Me. And now you. Sorry.
+
+# pair a:@clea b:@priya
+You folded them.
+Hospital corners.
+They look like patients.
+They're stable.
+
+# pair a:@ffion b:@priya
+You ran. Before breakfast. On purpose.
+It was beautiful.
+Were you being chased?
+Only by you, asking that. Every morning.
+
+# pair a:@priya b:@ffion
+You're being very funny today.
+Thank you.
+What are you scared of?
+...I hate that you were a nurse.
+
+# pair a:@ffion b:@horst
+What's the Welsh for "driver", d'you know?
+No.
+It's "gyrrwr".
+That is the sound of second gear.
+
+# pair a:@ffion b:@nadia
+Is there a museum near here?
+What kind?
+Terrible.
+...Museum of buttons. Closes at five.
+You angel.
+
+# pair a:@callum b:@priya
+...Nineteen.
+Nineteen what?
+Words. Reece counted. Yesterday.
+You're up to seven already.
+
+# pair a:@priya b:@callum
+You haven't eaten.
+I'm fine.
+Blink twice if you want soup.
+Oh, that was fast.
+
+# pair a:@callum b:@reece
+Beth drew the van.
+Let's see. ...Is that me?
+That's the van.
+Right. And that's...
+That's you. Lying down.
+
+# pair a:@reece b:@callum
+What would you tell someone who's just arrived?
+Is it on?
+It's always on.
+...Bring your own plug adaptor.
+
+# pair a:@reece b:@ffion
+One sentence for the film.
+For the baby?
+For when he's big.
+...Say thank you to the driver. ...Turn it off, I'm not crying.
+
+# pair a:@reece b:@horst
+Say it again. For the camera.
+"Look where you are going."
+Perfect.
+And eat a vegetable. Is this too long?
+
+# pair a:@horst b:@reece
+How is the small one?
+He's got a tooth.
+Which?
+You're the first person to ask which.
+
+# pair a:@reece b:@nadia
+Did you eat?
+I had a coffee.
+That's a drink.
+It had milk in it.
+Sit down, boss.
+
+# deep a:@theo b:@sacha
+You wrote "sea" again.
+I know.
+He'd be proud, you know.
+...He'd say the rhyme's lazy.
+And then he'd listen to it twice.
+
+# deep a:@malik b:@theo
+Can I say a true thing?
+One.
+When you don't talk for two days I think it's me.
+...It's never been you.
+You could say that on day one.
+
+# deep a:@kevin b:@ruben
+She lost a tooth. Lou. I saw it on a phone.
+Did she cry?
+No. I did.
+Come here, you big wardrobe.
+
+# deep a:@ruben b:@kevin
+D'you ever get tired of it? Me?
+When you're not being funny, you mean?
+When I'm being funny.
+...You can be boring with me. I snore anyway.
+
+# deep a:@nadia b:@ilse
+I forgot what I like to eat. A waiter asked me. I had no idea.
+What did you say?
+"What's quickest."
+...You like aubergines. You told me in Ghent.
+
+# deep a:@gareth b:@tomasz
+Sian's letter hasn't come.
+How long?
+Four days. Never been more than three.
+We've moved, Gareth. She's writing to the last town.
+...Aye. She'll be doing that.
+
+# deep a:@dylan b:@clea
+What if they find out I'm just fast?
+And not what?
+Good.
+Dylan. Nobody labels a tea towel twice who isn't good.
+
+# deep a:@clea b:@dylan
+I cried in the van. For four minutes. I timed it.
+Why four?
+Doors were in five.
+Next time come and get me. I'll hold the watch.
+
+# deep a:@ffion b:@callum
+What if this is as good as we get?
+...It's quite good.
+That's not comforting.
+...Last night a woman in the second row knew all your words.
+...Which song?
+
+# deep a:@priya b:@reece
+I miss the nights. At the hospital. Isn't that mad?
+What d'you miss?
+Somebody needing me at four a.m.
+...Callum had cramp at four. You were asleep. He was very brave.
+
+# deep a:@horst b:@tomasz
+In 1994 I closed my eyes. One second.
+And?
+And nothing. That is what I still hear.
+That's why I sit in front.
+I know. I have never said thank you.
+
+# pair a:@bastien b:@franck
+How are the knees?
+Which one?
+The good one.
+There isn't a good one. There's one that lies.
+
+# pair a:@franck b:@bastien
+They've left a case on the stairs.
+Who?
+The stairs didn't see.
+I'll have a word with the stairs.
+
+# pair a:@ines b:@bastien
+I said four hundred and fifty.
+It's four hundred and twelve.
+I said it with confidence.
+The fire officer counts without.
+
+# pair a:@momo b:@gareth
+It's yours if you want it. The room.
+What does she like?
+Nothing at two hundred hertz.
+Who does, Momo.
+
+# pair a:@gareth b:@momo
+Do you remember the console?
+Two in the morning. In the rain.
+I never gave you the cable back.
+I know. That's why you keep coming.
+
+# pair a:@lucile b:@tomasz
+It's hung.
+Straight?
+Look at me, Tomasz.
+...Forgive me.
+
+# pair a:@tomasz b:@lucile
+Up there, what do you see?
+Bald patches.
+And the light?
+It's beautiful on the bald patches.
+
+# pair a:@fatou b:@ruben
+Take your hands out of my pan.
+I'm only smelling it.
+With a spoon?
+...What's in it? Please.
+Peel those. Then we'll see.
+
+# pair a:@ruben b:@fatou
+Marry me.
+Onions first.
+And then?
+Then the carrots, my boy.
+
+# pair a:@yanis b:@dylan
+You coil it which way?
+Over, under. Like that.
+Franck says it goes by itself.
+It does. After ten years.
+
+# pair a:@enzo b:@nadia
+I've got the batteries, the lemons, the honey, and there's no lion.
+Lion?
+On the list. "One lion."
+...Malik!
+
+# pair a:@moussa b:@yanis
+You're on the list.
+I work here, Moussa.
+I know. I like saying it to somebody.
+
+# pair a:@diane b:@clea
+Look tired.
+I AM tired.
+Perfect. Don't lose it.
+
+# pair a:@arthur b:@malik
+How long have you been playing?
+Since a wedding.
+Yours?
+Nobody's. We're still playing.
+
+# pair a:@lena b:@ffion
+Are you ever not nervous?
+Once. It was terrible.
+Why?
+I'd forgotten to care. Be nervous, love.
+
+# pair a:@solene b:@horst
+A coffee? For the road?
+A water, please. For the driver.
+On the house.
+Then I will take off my cap.

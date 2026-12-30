@@ -17,7 +17,7 @@ First playable screen under 40 MB of download; every file under 95 MB; whole sit
 3. The phone, day sheet, diary, talk, character form look the same as on the Mac.
 4. Keyboard and mouse, pad, and **touch**: the owner is often on a phone. A stick under the left thumb, look with the right, tap on people and things, a phone button.
 5. Typed talk uses `Direct` and the written bank; no key, no server, nothing leaves the browser.
-6. Sound starts after the first click. No voices (the voice model is too big): murmur or silence with subtitles.
+6. Sound starts after the first click. The voice model is too big for a page, so everything written by hand is recorded beforehand (Web/Voice, one small file per line, fetched when it is needed).
 7. If the browser cannot run it, a plain sentence says so.
 
 ## Learn from what is there

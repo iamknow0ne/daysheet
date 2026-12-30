@@ -36,18 +36,18 @@ namespace DS.Brain
         static bool Has(HashSet<string> t, string n) { if (n.IndexOf('|') < 0) return t.Contains(n); foreach (var x in n.Split('|')) if (t.Contains(x)) return true; return false; }
 
         // The best lines are drawn more often, never the same one twice within three days by the same person, nor within two hours by anybody (a whole exchange: once in ten days).
-        public string Pick(string kind, HashSet<string> tags, string who, int now)
+        public string Pick(string kind, HashSet<string> tags, string who, int now, bool fresh = false, Func<string, float> like = null)
         {
             string best = null; float top = -1; Block from = null;
             bool foreign = tags.Contains("foreign"), far = tags.Contains("far");     // someone without the language, or at home on the phone, only gets lines written for them
-            for (int round = 0; round < 3 && best == null; round++)
+            for (int round = 0; round < (fresh ? 1 : 3) && best == null; round++)
                 foreach (var b in blocks)
                 {
                     if (far && round < 2 && Array.IndexOf(b.need, "far") < 0 || foreign && round < 2 && !b.need.Any(n => n[0] == '@' || n == "foreign")) continue; if (Array.IndexOf(b.kinds, kind) < 0 || !b.need.All(n => Has(tags, n)) || b.not.Any(n => Has(tags, n))) continue;
                     foreach (var l in b.lines)
                     {
                         if (round == 0 && ((used.TryGetValue(who + l, out int t) && now - t < 4320) || (used.TryGetValue(l, out t) && now - t < again))) continue;
-                        float v = (float)rng.NextDouble() * 4 + b.fit; if (round > 0) { int old = Math.Min(now - (used.TryGetValue(l, out int g) ? g : now - 99999), 99999); if (again > 1000 && old < 2880) continue; v += old / 1440f; }      /* everything said before: then what was said longest ago */
+                        float v = (float)rng.NextDouble() * 4 + b.fit; if (like != null) v += like(l); if (round > 0) { int old = Math.Min(now - (used.TryGetValue(l, out int g) ? g : now - 99999), 99999); if (again > 1000 && old < 2880) continue; v += old / 1440f; }      /* everything said before: then what was said longest ago */
                         if (v > top) { top = v; best = l; from = b; }
                     }
                 }

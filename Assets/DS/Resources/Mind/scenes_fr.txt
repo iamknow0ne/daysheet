@@ -688,3 +688,1098 @@ J'ouvre jusqu'à ce que je ferme.
 Quelqu'un jouait de la guitare, hier soir. Tout doucement.
 Ça vous a gêné ?
 Ça s'est arrêté trop tôt.
+
+// ---- Two who know each other. pair: any time. deep: when one of them opens up. Either of them can begin.
+
+# pair a:@kevin b:@malik
+T'as touché à mes baguettes.
+Je les ai accordées.
+C'est des baguettes.
+Et pourtant t'as remarqué.
+
+# pair a:@kevin b:@malik
+Jour neuf. Elles vont comment, les chaussettes ?
+Elles tiennent debout toutes seules, maintenant.
+T'as qu'à casser un truc. Ce serait fini.
+J'ai ma fierté. Et tes chaussettes.
+
+# pair a:@theo b:@sacha
+T'as changé la troisième ligne.
+T'as entendu ça ?
+T'as respiré avant. Tu respires jamais avant.
+C'est une nouvelle virgule.
+
+# pair a:@sacha b:@theo
+C'est encore « la mer » ?
+C'est un lac.
+Théo.
+...C'est la mer.
+
+# pair a:@ruben b:@kevin
+File-moi un coup de main avec cette casserole.
+Elle est où, la cuisine ?
+On en a pas encore. J'aime bien être prêt.
+Y'a quoi dedans ?
+De l'espoir. Et trois oignons.
+
+# pair a:@kevin b:@ruben
+Ça vaut combien, une carotte, dans ce bus ?
+Épluchée ?
+Épluchée.
+Deux morceaux.
+
+# pair a:@malik b:@theo
+Et si on ouvrait avec le riff ?
+Non.
+T'as pas entendu la fin de la phrase.
+...Refais voir.
+
+# pair a:@sacha b:@malik
+Tu me dois onze euros.
+Dans quelle monnaie ?
+En euros, Malik.
+Voilà, c'est là que ça se complique.
+
+# pair a:@ruben b:@sacha
+C'est laquelle, la piscine, aujourd'hui ?
+Fermée. Les casiers ont quatre.
+Sur ?
+Par pitié.
+
+# pair a:@nadia b:@dylan
+Elle est où, la clé du camion ?
+Au crochet. Avec l'étiquette.
+Quel crochet ?
+Celui avec l'étiquette. « Crochet ».
+
+# pair a:@dylan b:@nadia
+J'ai tout préparé pour le jour off.
+C'est un jour off, Dylan. Y'a rien à préparer.
+Je sais. C'est prêt quand même.
+Va te coucher, Dylan.
+
+# pair a:@gareth b:@ilse
+T'entends ce ronflement ?
+Cinquante hertz. C'est toi, Gaz.
+Moi ?
+Tu fredonnes. Depuis Hambourg.
+
+# pair a:@ilse b:@gareth
+Ils sont contents, en ce moment.
+Comment tu le sais ?
+Personne m'a regardée depuis une heure.
+C'est romantique, ton métier.
+
+# pair a:@gareth b:@nadia
+Il est à quelle heure, le camion ?
+Tu sais à quelle heure il est.
+J'aime bien te l'entendre dire.
+...Et quart.
+
+# pair a:@tomasz b:@gareth
+Moins de lumière sur la quatrième.
+Y'en a déjà pas.
+Alors encore moins.
+Tu veux quoi, un trou ?
+Un trou, ce serait magnifique.
+
+# pair a:@gareth b:@tomasz
+Je vois pas ma console, mon grand.
+T'as pas besoin de la voir. Ça fait trente ans que tu l'as.
+Je vois pas mon thé.
+...Je te donne deux pour cent.
+
+# pair a:@clea b:@horst
+Vous avez pris deux t-shirts moutarde.
+Pour les tomates. Les oiseaux les respectent.
+Je peux vous citer ?
+Citez les oiseaux. Pas moi.
+
+# pair a:@horst b:@clea
+Les chaussures, s'il vous plaît.
+J'ai quarante kilos de sweats dans les bras, Horst.
+J'ai le temps.
+...La gauche d'abord, ou la droite ?
+
+# pair a:@dylan b:@gareth
+T'as vu le changement, hier ?
+Non.
+Ah.
+C'est comme ça que je sais qu'il était bon.
+
+# pair a:@clea b:@nadia
+On a plus de sacs.
+Depuis quand ?
+Depuis qu'un type a pris onze t-shirts en pleurant.
+...Donne-lui un sac de ma part.
+
+# pair a:@horst b:@nadia
+Nous partons à une heure.
+À une heure, Horst.
+Une heure, c'est une heure.
+C'est la plus belle phrase de ma journée.
+
+# pair a:@ffion b:@callum
+Dis-lui quelque chose, alors.
+J'ai fait oui de la tête.
+À son ampli, Callum.
+Il m'a répondu.
+
+# pair a:@callum b:@ffion
+Elle est trop forte, ma guitare ?
+Elle a jamais été forte de sa vie.
+Elle est à sept.
+Alors c'est toi qui es à deux, mon cœur.
+
+# pair a:@priya b:@reece
+T'es couché sur ma caisse.
+C'est elle qui est couchée sous moi.
+J'en ai besoin dans dix minutes.
+Alors il m'en reste neuf.
+
+# pair a:@reece b:@priya
+T'as mangé un truc ?
+Une banane.
+Quand ?
+À Sheffield.
+
+# pair a:@ffion b:@reece
+Il fait quoi, le petit ?
+Il a découvert son pied.
+Et alors ?
+Il est fan.
+
+# pair a:@bastien b:@lucile
+T'es encore là-haut.
+T'as toujours pas changé la lampe.
+Quelle lampe ?
+Cent cinq jours, Bastien.
+
+# pair a:@lucile b:@yanis
+Qui tient mon échelle ?
+Moi.
+Depuis quand ?
+Depuis que l'autre est parti. Tu lui parlais.
+
+# pair a:@momo b:@bastien
+T'as la voix fatiguée.
+Ça s'entend ?
+T'as perdu quatre décibels depuis septembre.
+C'est la porte, Momo.
+
+# pair a:@franck b:@yanis
+Les genoux.
+Je sais, Franck.
+Tu le sais avec la tête. Ton dos, il sait pas.
+...C'est plus léger.
+Ça a toujours pesé pareil.
+
+# pair a:@yanis b:@franck
+Tu jouais de quoi, toi, quand t'étais jeune ?
+Qui te dit que je jouais ?
+La basse, tu la poses pas pareil.
+...Attention à la marche.
+
+# pair a:@fatou b:@enzo
+Assieds-toi.
+Faut que j'aille chercher les...
+Assis. Mange. Après tu sauras ce que tu dois aller chercher.
+...Les piles.
+Tu vois.
+
+# pair a:@enzo b:@bastien
+Y'a un lion sur la liste.
+Un quoi ?
+Un lion. J'ai appelé deux endroits.
+Enzo. Qui t'a donné cette liste ?
+
+# pair a:@solene b:@moussa
+Ça dit quoi, dehors ?
+C'est poli. Deux cent dix. Un poète.
+Comment tu le vois ?
+Il a pas de parapluie et ça lui plaît.
+
+# pair a:@moussa b:@solene
+Un gingembre, s'il te plaît. Et les nouvelles.
+Serrurier à la table deux.
+Encore ?
+Il s'est mis dos à la porte.
+
+# pair a:@diane b:@ines
+T'as cligné.
+C'est pas moi que tu prends.
+T'as cligné en mentant.
+J'ai dit que c'était presque complet !
+
+# pair a:@ines b:@momo
+Ça va sonner comment ?
+Comme de l'argent, ma chère.
+C'est vrai ?
+Non. Mieux.
+
+# pair a:@arthur b:@lena
+Je dis quoi après la deuxième ?
+« Merci. »
+Et après ?
+La troisième, Arthur.
+
+# pair a:@lena b:@arthur
+T'as une corde trop basse.
+Laquelle ?
+Celle que tu regardes.
+Je les regarde toutes !
+
+# pair a:@fatou b:@franck
+T'as mangé de la soupe.
+Comment tu le sais ?
+Tu sens le poireau et t'as l'air coupable.
+C'est ma constitution.
+
+# pair a:@theo b:@malik
+Dis quelque chose.
+Non.
+C'est déjà quelque chose.
+...Deux « non » aujourd'hui. T'es en forme.
+
+# pair a:@malik b:@theo
+Et si ça commençait fort ?
+Ça commence doucement.
+Et si ça commençait doucement, mais fort ?
+...Je vais y réfléchir.
+Il va y réfléchir ! Tout le monde a entendu !
+
+# pair a:@theo b:@kevin
+T'étais rapide sur la troisième.
+C'est toi qui étais lent.
+Alors qui avait raison ?
+Celui qui a les baguettes.
+
+# pair a:@kevin b:@theo
+Lou demande si t'es content, des fois.
+T'as répondu quoi ?
+J'ai dit : le jeudi.
+...On est quel jour ?
+
+# pair a:@theo b:@ruben
+Tu comptes encore.
+Quinze. Ça, c'était un sourire.
+C'était le soleil.
+Je note quinze.
+
+# pair a:@ruben b:@theo
+Dimanche, je fais la soupe.
+Dans quelle cuisine ?
+Un peu de foi, Théo.
+J'ai la foi. Je demandais pour la cuisine.
+
+# pair a:@theo b:@nadia
+Quelle heure ?
+Tu sais.
+J'aime bien quand c'est toi qui le dis.
+Neuf heures pile. Mange un truc.
+
+# pair a:@nadia b:@theo
+Écris la ville sur ta main.
+C'est écrit.
+Montre.
+...Ça, c'est celle d'hier.
+
+# pair a:@theo b:@gareth
+Encore un peu de cette réverbe.
+C'est pas de la réverbe. C'est toi qui as peur.
+Alors encore de ça.
+C'est noté.
+
+# pair a:@gareth b:@theo
+Une mesure.
+Ah non, pas encore.
+Une mesure de rien. Pour un vieux monsieur.
+T'es pas vieux.
+J'étais plus jeune quand j'ai commencé à demander.
+
+# pair a:@theo b:@ilse
+Ça va très bien.
+Mauvaise oreille.
+Quoi ?
+Quand ça va, tu touches l'autre.
+
+# pair a:@theo b:@tomasz
+Tu m'as encore trouvé, hier.
+Tu t'étais mis dans le seul coin noir.
+Exprès.
+Je sais. Je te le laisse.
+
+# pair a:@tomasz b:@theo
+Une lampe. Une chanson.
+Et s'ils me voient pas ?
+Alors ils écouteront.
+...C'est pas du jeu.
+
+# pair a:@theo b:@horst
+Bonne nuit, Horst.
+Bonne nuit, Théo. Route sèche.
+Et les tomates ?
+Elles attendent. Comme les gens bien.
+
+# pair a:@theo b:@ffion
+J'ai entendu ta dernière chanson.
+Et alors ?
+Et je l'ai entendue.
+Je vais le tuer. Je vais vraiment le tuer.
+
+# pair a:@ffion b:@theo
+T'as aimé ? Oui ou non.
+Le deuxième couplet.
+Quoi, le deuxième couplet ?
+J'aurais aimé que ce soit le mien.
+...Ben là, je sais plus quoi faire de ma tête.
+
+# pair a:@malik b:@sacha
+Je suis toujours une ligne dans ton tableau ?
+T'es une couleur, maintenant.
+Laquelle ?
+Rouge, Malik.
+
+# pair a:@sacha b:@malik
+T'es bien silencieux.
+Je me repose.
+De quoi ?
+De moi.
+
+# pair a:@malik b:@ruben
+T'as quoi dans le sac ?
+Rien.
+Ça sent le chorizo.
+...C'est un rien privé.
+
+# pair a:@ruben b:@malik
+Frère. Goûte ça.
+Y'a quoi dedans ?
+Le secret de ma grand-mère.
+Elle a oublié de te dire la suite.
+
+# pair a:@kevin b:@malik
+Y'a un œuf dans ma chaussure.
+Dur ?
+Plus maintenant.
+Celui-là, c'est pas moi. Et ça, ça m'inquiète.
+
+# pair a:@malik b:@nadia
+Fais-moi confiance.
+T'as fait quoi ?
+Pourquoi tu commences toujours par...
+Malik. T'as fait quoi.
+C'est presque réparé.
+
+# pair a:@nadia b:@malik
+Départ du bus à une heure.
+Et le kebab ferme à moins dix.
+Je t'ai déjà laissé une fois.
+Meilleure soirée de la tournée.
+
+# pair a:@malik b:@gareth
+J'étais fort ?
+T'étais en Belgique et on t'entendait en Hollande.
+Donc ça porte.
+Ah ça, pour porter.
+
+# pair a:@gareth b:@malik
+Baisse d'un cran, mon gars.
+Il est à un.
+Alors retourne la guitare.
+C'est blessant, ça.
+
+# pair a:@malik b:@ilse
+Un peu plus de moi ?
+Voilà.
+...Un peu moins de moi.
+Voilà.
+T'as touché à rien.
+Non.
+
+# pair a:@malik b:@dylan
+Encore une corde de morte.
+Septième case.
+Comment tu sais ?
+C'est toujours la septième. J'ai fait un graphique.
+
+# pair a:@dylan b:@malik
+Quelqu'un a fabriqué cette pédale. Tu l'essaierais ?
+Qui ça ?
+Quelqu'un.
+...Quelqu'un soude exactement comme toi, Dylan.
+
+# pair a:@malik b:@clea
+J'ai signé les t-shirts.
+En tant que qui ?
+C'est important ?
+« Cléopâtre », Malik. T'en as signé quarante « Cléopâtre ».
+
+# pair a:@malik b:@horst
+C'est encore loin, Horst ?
+La route est aussi longue que ce matin.
+C'est profond.
+Non. C'est une route.
+
+# pair a:@malik b:@callum
+Vas-y, demande.
+...Le pansement. Sur le bouton.
+Je m'étais coupé le doigt.
+...C'est pas possible que ce soit ça.
+
+# pair a:@callum b:@malik
+C'est le troisième micro ?
+Y'a pas de troisième micro.
+C'est bien ce que je pensais.
+Il se rapproche. J'ai peur.
+
+# pair a:@sacha b:@ruben
+C'est mes dix derniers euros.
+Je les ai donnés à une dame avec un chien.
+Pourquoi ?
+Le chien avait un pull, Sacha. Un PULL.
+
+# pair a:@ruben b:@sacha
+Prochain jour off ! On fait quoi ?
+Rien. C'est fait pour ça.
+Rien avec de la musique ?
+Rien avec rien, Ruben.
+
+# pair a:@sacha b:@kevin
+T'es en retard.
+Je suis batteur.
+Compter, c'est ton métier.
+Jusqu'à quatre.
+
+# pair a:@kevin b:@sacha
+C'est gros comment, un cerveau de requin ?
+Pourquoi ?
+J'ai Lou au téléphone.
+...En forme de Y. Dis-lui ça.
+
+# pair a:@sacha b:@nadia
+Le prochain jour off. Il est off ?
+Oui.
+Vraiment off, ou off « juste un petit truc à onze heures » ?
+...J'annule onze heures.
+
+# pair a:@nadia b:@sacha
+T'as les tickets ?
+Triés par ville, par jour et par honte.
+Qui est en tête ?
+Kebab. Gand.
+
+# pair a:@sacha b:@clea
+T'as quatre euros de trop.
+On m'a laissé un pourboire.
+Alors écris « pourboire ».
+J'ai écrit « amour ».
+...C'est une colonne. Je vais faire une colonne.
+
+# pair a:@clea b:@sacha
+T'as regardé ma caisse.
+Oui.
+Et ?
+Et je suis allée me coucher.
+C'est le plus beau compliment que tu m'aies fait.
+
+# pair a:@sacha b:@horst
+Il est encore sur votre carte, ce pays ?
+Sur celle-ci, oui.
+Et la route, elle passe toujours ?
+La route n'est pas au courant.
+
+# pair a:@sacha b:@priya
+Y'a une piscine. Dehors.
+Froide comment ?
+Vexante.
+À quelle heure ?
+
+# pair a:@ruben b:@nadia
+Un sourire, chef !
+C'est sur la liste.
+Pour quand ?
+Seize heures quarante.
+J'y serai.
+
+# pair a:@ruben b:@gareth
+Belle basse, hier soir, hein ?
+Laquelle des notes ?
+Les six.
+Alors oui.
+
+# pair a:@gareth b:@ruben
+T'as chanté dans le salon cette nuit.
+T'as aimé ?
+Vous étiez trois.
+Non, Gaz. C'était que moi.
+
+# pair a:@ruben b:@horst
+Comment vont les filles ?
+Les jaunes sont en retard.
+Faut leur parler.
+Je ne suis pas ce genre d'homme. ...J'ai appelé. Mon voisin a tenu le téléphone.
+
+# pair a:@horst b:@ruben
+Vous avez donné un nom à mon bus.
+Gertrude.
+Pourquoi Gertrude ?
+Elle soupire dans les montées.
+...C'est exact.
+
+# pair a:@ruben b:@ilse
+Tu regardes quoi ?
+Une bergeronnette.
+Où ça ?
+Là. Elle danse comme toi.
+C'est la plus belle chose qu'on ait dite sur un oiseau.
+
+# pair a:@ruben b:@reece
+Deux basses. Un seul bus.
+C'est pas sympa pour les vitres.
+Lent ou rapide ?
+Frère. Lent.
+
+# pair a:@reece b:@ruben
+Une note. T'as droit à une note. Laquelle ?
+Celle que je rate.
+...Mme Boateng t'aurait bien aimé.
+
+# pair a:@ruben b:@clea
+J'en ai vendu trois !
+T'as dansé avec trois.
+Et ils ont acheté !
+Ils ont acheté pour pouvoir s'asseoir, Ruben.
+
+# pair a:@kevin b:@nadia
+Techniquement, c'est une blague, ça ?
+C'est mon porte-documents ?
+Techniquement, il est dans la gelée.
+Kévin.
+C'est au citron vert.
+
+# pair a:@nadia b:@kevin
+Qui a mis un œuf dans ma bouilloire ?
+On l'a mis à quelle heure ?
+Pourquoi ?
+Il doit être cuit.
+
+# pair a:@kevin b:@ilse
+Grosse caisse ?
+T'as la grosse caisse.
+Plus de grosse caisse ?
+T'as plus de grosse caisse depuis mardi.
+...Je t'aime, Ilse.
+
+# pair a:@ilse b:@kevin
+T'as un nouveau bleu.
+Le praticable.
+Celui que t'as construit ?
+On apprend à se connaître.
+
+# pair a:@kevin b:@horst
+Silencieuses, ces chaussures, hein ?
+Oui.
+Je les ai achetées pour vous.
+Je l'ai remarqué. Chaque jour. Depuis 2023.
+
+# pair a:@horst b:@kevin
+Votre fille demande si je dors.
+Et alors ?
+J'ai dit : comme le requin.
+...Vous êtes son héros, maintenant. Vous le savez, ça.
+
+# pair a:@kevin b:@dylan
+Ça va, la caisse à outils ?
+Y'a un œuf dedans.
+Ça, c'était en août.
+Je SAIS que c'était en août, Kéké.
+
+# pair a:@dylan b:@kevin
+J'ai étiqueté tes baguettes.
+Y'a écrit quoi ?
+« Gauche ». « Droite ».
+...Et comment je sais laquelle est laquelle ?
+
+# pair a:@kevin b:@priya
+Tu m'as piqué mon break.
+Lequel ?
+Comment ça, LEQUEL ?
+J'en ai deux à toi. Faut que je sache lequel t'as remarqué.
+
+# pair a:@priya b:@kevin
+Montre ton poignet.
+C'est rien.
+J'ai entendu « c'est rien » de gens à qui il manquait un bras.
+...C'est un petit quelque chose.
+
+# pair a:@kevin b:@reece
+Il dort, le tien ?
+En plusieurs fois.
+La mienne voulait savoir si les nuages se fatiguent.
+...T'as répondu quoi ? Je vais en avoir besoin.
+
+# pair a:@gareth b:@nadia
+Ils ont mis un poteau devant ma console.
+Le poteau est de 1911.
+Alors il a eu son tour.
+
+# pair a:@nadia b:@gareth
+Assieds-toi, Gareth.
+C'est grave ?
+Non. T'es debout depuis ce matin.
+...Dis pas aux autres que je sais m'asseoir.
+
+# pair a:@gareth b:@dylan
+Ça ira.
+...Je peux le noter ?
+Tu l'as noté deux fois.
+Trois. Y'en a un pour mon père.
+
+# pair a:@dylan b:@gareth
+T'as déjà eu le trac, toi ?
+Une fois.
+Quand ça ?
+Attends. Il est quelle heure ?
+
+# pair a:@gareth b:@clea
+Les gens disent quoi, du son ?
+« Fort. »
+Et ?
+« Et on entendait tout. »
+...Donne-moi un t-shirt. Moutarde.
+
+# pair a:@clea b:@gareth
+Tes pigeons te reconnaissent ?
+Freddie, oui.
+Et les treize autres ?
+Ils respectent le seau.
+
+# pair a:@gareth b:@horst
+C'était bien, la radio, cette nuit ?
+Deux heures sur les ponts.
+Magnifique.
+Il y a une deuxième partie jeudi.
+
+# pair a:@gareth b:@ffion
+T'étais juste.
+Dans l'ensemble ?
+...Non. Juste, c'est tout.
+Oh là là. Il va me falloir un plus grand t-shirt.
+
+# pair a:@ffion b:@gareth
+Tu écoutes quoi, chez toi ?
+La pluie.
+Quel album ?
+Le Yorkshire.
+
+# pair a:@gareth b:@reece
+Alors, les siestes.
+Quoi, les siestes ?
+Le meilleur endroit ?
+Le tapis de batterie, cinq heures et demie. Je te garde un coin.
+
+# pair a:@ilse b:@tomasz
+Le cactus a une fleur.
+C'est pas possible.
+Il a une fleur, Tomasz.
+...Je suis content pour vous deux.
+
+# pair a:@tomasz b:@ilse
+C'est assez sombre pour toi ?
+Je vois plus mes mains.
+Et alors ?
+Elles connaissent le chemin.
+
+# pair a:@ilse b:@nadia
+Théo a pas dormi.
+Il te l'a dit ?
+Son pouce, oui.
+...Je décale l'interview.
+
+# pair a:@nadia b:@ilse
+Tout va bien, de ton côté ?
+Oui.
+Tu me le dirais ?
+Non.
+...Merci de ta franchise.
+
+# pair a:@ilse b:@horst
+Une buse. À gauche. Sur le poteau.
+Je l'ai vue.
+Vous la voyez toujours.
+Je roule moins vite pour les oiseaux. Ne le dites pas à Nadia.
+
+# pair a:@ilse b:@callum
+T'enregistres les oiseaux.
+...À travers une pédale de disto.
+C'était laquelle, le merle ?
+...Tu l'as écouté ?
+Deux fois.
+
+# pair a:@ilse b:@priya
+Tu comptes tout bas.
+Ah bon ?
+Même quand tu joues pas.
+Vieille habitude. Le pouls des gens.
+
+# pair a:@tomasz b:@nadia
+J'aimerais la salle complètement noire.
+Y'a le panneau de sortie.
+Je sais. Il gâche tout.
+C'est la loi, Tomasz.
+La loi n'a aucun goût.
+
+# pair a:@tomasz b:@dylan
+Qui a étiqueté ma lampe ?
+Moi.
+Y'a écrit « LAMPE ».
+Au cas où elle s'éteigne.
+
+# pair a:@dylan b:@tomasz
+Et les échecs ?
+Il a avancé un pion.
+C'est bien ?
+Ça lui a pris quatre jours. Il est inquiet.
+
+# pair a:@tomasz b:@clea
+Il est de quelle couleur, en vrai, ce t-shirt ?
+Moutarde.
+Sous ma lumière, il est doré.
+...Tu me prêtes une lampe ?
+
+# pair a:@tomasz b:@horst
+Café ?
+Oui.
+Noir ?
+Il est quatre heures du matin. Tout est noir.
+
+# pair a:@horst b:@tomasz
+Vous n'avez rien dit de toute la nuit.
+Non.
+C'était une bonne conversation.
+Très bonne.
+
+# pair a:@tomasz b:@priya
+Tu cours le matin.
+T'es réveillé ?
+Je suis encore debout. On se fait un signe.
+C'était TOI ?
+
+# pair a:@tomasz b:@ffion
+Tu la veux où, ta lumière ?
+Là où je suis pas.
+Derrière toi, alors.
+...T'es fort, toi.
+
+# pair a:@dylan b:@clea
+Tu gères.
+J'ai perdu un carton de taille L.
+Il est sous ta chaise. Avec une étiquette.
+...Je vous aime, toi et tes étiquettes.
+
+# pair a:@clea b:@dylan
+Pourquoi t'as étiqueté le torchon ?
+Y'en avait deux.
+Ils s'appellent tous les deux « torchon ».
+Y en a un, c'est « torchon 2 ».
+
+# pair a:@dylan b:@callum
+Tu veux tenir le fer ?
+...Oui.
+Si ça fume, tu recules et tu dis rien.
+...Je dis jamais rien.
+C'est pour ça que je te demande à toi.
+
+# pair a:@callum b:@dylan
+Ça ronfle à cinquante.
+La masse ou le câble ?
+Le sandwich.
+Quel sandwich ?
+...Celui sur le transfo.
+
+# pair a:@dylan b:@priya
+Troisième fois.
+Quoi ?
+Tu portes avec le dos. J'avais dit que je le dirais à Nadia.
+Ah non, Priya. Pas Nadia.
+
+# pair a:@dylan b:@horst
+Je peux aider pour les pneus ?
+C'est fait.
+L'eau ?
+Aussi.
+...Je peux faire quelque chose ?
+Vous asseoir. C'est autorisé.
+
+# pair a:@clea b:@ffion
+Ils veulent que tu signes un bébé.
+Un quoi ?
+Un body. Avec le bébé dedans.
+Et le bébé, il en dit quoi ?
+Il est fan de la basse.
+
+# pair a:@ffion b:@clea
+On en a vendu combien ?
+Neuf. Et une tasse.
+On a pas de tasse.
+Il voulait la tienne. Celle dans laquelle tu buvais.
+
+# pair a:@clea b:@horst
+Le pêcheur a réécrit.
+Celui des cartons ?
+Il demande combien gagne un chauffeur.
+Dites-lui : des tomates.
+
+# pair a:@clea b:@callum
+Ça fait dix minutes que tu regardes ce t-shirt.
+...C'est l'ampli. Sur le dessin. Les boutons sont faux.
+Combien de gens l'ont remarqué ?
+...Moi. Et maintenant toi. Pardon.
+
+# pair a:@clea b:@priya
+Tu les as pliés.
+Façon lit d'hôpital.
+On dirait des patients.
+Leur état est stable.
+
+# pair a:@ffion b:@priya
+T'as couru. Avant le petit déj. Volontairement.
+C'était magnifique.
+On te poursuivait ?
+Seulement toi, avec cette question. Tous les matins.
+
+# pair a:@priya b:@ffion
+T'es très drôle, aujourd'hui.
+Merci.
+T'as peur de quoi ?
+...Je déteste que t'aies été infirmière.
+
+# pair a:@ffion b:@horst
+Tu sais comment on dit « chauffeur » en gallois ?
+Non.
+C'est « gyrrwr ».
+C'est le bruit de la deuxième.
+
+# pair a:@ffion b:@nadia
+Y'a un musée dans le coin ?
+Quel genre ?
+Nul.
+...Musée du bouton. Ferme à cinq heures.
+T'es un ange.
+
+# pair a:@callum b:@priya
+...Dix-neuf.
+Dix-neuf quoi ?
+Mots. Reece a compté. Hier.
+T'en es déjà à sept.
+
+# pair a:@priya b:@callum
+T'as pas mangé.
+Ça va.
+Cligne deux fois si tu veux de la soupe.
+Oh, ça a pas traîné.
+
+# pair a:@callum b:@reece
+Beth a dessiné le camion.
+Fais voir. ...C'est moi, ça ?
+Ça, c'est le camion.
+D'accord. Et ça, c'est...
+Ça, c'est toi. Couché.
+
+# pair a:@reece b:@callum
+Tu dirais quoi à quelqu'un qui vient d'arriver ?
+Ça tourne ?
+Ça tourne toujours.
+...Viens avec ton adaptateur.
+
+# pair a:@reece b:@ffion
+Une phrase pour le film.
+Pour le petit ?
+Pour quand il sera grand.
+...Dis merci au chauffeur. ...Coupe, je pleure pas.
+
+# pair a:@reece b:@horst
+Redites-le. Pour la caméra.
+« Regarde où tu vas. »
+Parfait.
+Et mange un légume. C'est trop long ?
+
+# pair a:@horst b:@reece
+Comment va le petit ?
+Il a une dent.
+Laquelle ?
+Vous êtes le premier à demander laquelle.
+
+# pair a:@reece b:@nadia
+T'as mangé ?
+J'ai pris un café.
+Ça, c'est une boisson.
+Y'avait du lait dedans.
+Assieds-toi, chef.
+
+# deep a:@theo b:@sacha
+T'as encore écrit « la mer ».
+Je sais.
+Il serait fier, tu sais.
+...Il dirait que la rime est paresseuse.
+Et après il l'écouterait deux fois.
+
+# deep a:@malik b:@theo
+Je peux te dire un truc vrai ?
+Un seul.
+Quand tu parles pas pendant deux jours, je crois que c'est moi.
+...Ça a jamais été toi.
+Tu pourrais le dire le premier jour.
+
+# deep a:@kevin b:@ruben
+Elle a perdu une dent. Lou. J'ai vu ça sur un téléphone.
+Elle a pleuré ?
+Non. Moi, si.
+Viens là, grande armoire.
+
+# deep a:@ruben b:@kevin
+Ça te fatigue pas, des fois ? Moi ?
+Quand t'es pas drôle, tu veux dire ?
+Quand je suis drôle.
+...T'as le droit d'être chiant avec moi. De toute façon je ronfle.
+
+# deep a:@nadia b:@ilse
+J'ai oublié ce que j'aime manger. Un serveur m'a demandé. Aucune idée.
+T'as dit quoi ?
+« Ce qui est le plus rapide. »
+...T'aimes les aubergines. Tu me l'as dit à Gand.
+
+# deep a:@gareth b:@tomasz
+La lettre de Sian est pas arrivée.
+Depuis quand ?
+Quatre jours. Ça a jamais dépassé trois.
+On a bougé, Gareth. Elle écrit à la ville d'avant.
+...Ouais. C'est sûrement ça.
+
+# deep a:@dylan b:@clea
+Et s'ils se rendent compte que je suis juste rapide ?
+Et pas quoi ?
+Bon.
+Dylan. Quelqu'un qui étiquette deux torchons, il est forcément bon.
+
+# deep a:@clea b:@dylan
+J'ai pleuré dans le camion. Quatre minutes. J'ai chronométré.
+Pourquoi quatre ?
+Les portes ouvraient dans cinq.
+La prochaine fois, viens me chercher. Je tiendrai la montre.
+
+# deep a:@ffion b:@callum
+Et si on devait jamais être meilleurs que ça ?
+...C'est pas mal, ça.
+C'est pas rassurant.
+...Hier, une femme au deuxième rang connaissait toutes tes paroles.
+...Quelle chanson ?
+
+# deep a:@priya b:@reece
+Les nuits me manquent. À l'hôpital. C'est fou, non ?
+Qu'est-ce qui te manque ?
+Que quelqu'un ait besoin de moi à quatre heures du matin.
+...Callum a eu une crampe à quatre heures. Tu dormais. Il a été très courageux.
+
+# deep a:@horst b:@tomasz
+En 1994, j'ai fermé les yeux. Une seconde.
+Et ?
+Et rien. C'est ça que j'entends encore.
+C'est pour ça que je m'assieds devant.
+Je sais. Je ne vous ai jamais dit merci.
+
+# pair a:@bastien b:@franck
+Et les genoux ?
+Lequel ?
+Le bon.
+Y'a pas de bon. Y'en a un qui ment.
+
+# pair a:@franck b:@bastien
+Ils ont laissé une caisse dans l'escalier.
+Qui ça ?
+L'escalier a rien vu.
+Je vais lui parler, à l'escalier.
+
+# pair a:@ines b:@bastien
+J'ai dit quatre cent cinquante.
+C'est quatre cent douze.
+Je l'ai dit avec assurance.
+Le pompier compte sans.
+
+# pair a:@momo b:@gareth
+Elle est à toi, si tu veux. La salle.
+Elle aime quoi ?
+Rien à deux cents hertz.
+Qui aime ça, Momo.
+
+# pair a:@gareth b:@momo
+Tu te souviens de la console ?
+Deux heures du matin. Sous la pluie.
+Je t'ai jamais rendu le câble.
+Je sais. C'est pour ça que tu reviens.
+
+# pair a:@lucile b:@tomasz
+C'est accroché.
+Droit ?
+Regarde-moi, Tomasz.
+...Pardon.
+
+# pair a:@tomasz b:@lucile
+De là-haut, tu vois quoi ?
+Des débuts de calvitie.
+Et la lumière ?
+Elle est très belle sur les calvities.
+
+# pair a:@fatou b:@ruben
+Enlève tes mains de ma casserole.
+Je sens, c'est tout.
+Avec une cuillère ?
+...Y'a quoi dedans ? S'il te plaît.
+Épluche ça. Après on verra.
+
+# pair a:@ruben b:@fatou
+Épouse-moi.
+Les oignons d'abord.
+Et après ?
+Après, les carottes, mon petit.
+
+# pair a:@yanis b:@dylan
+Tu l'enroules dans quel sens ?
+Dessus, dessous. Comme ça.
+Franck dit que ça va tout seul.
+C'est vrai. Au bout de dix ans.
+
+# pair a:@enzo b:@nadia
+J'ai les piles, les citrons, le miel, et y'a pas de lion.
+De lion ?
+Sur la liste. « Un lion ».
+...Malik !
+
+# pair a:@moussa b:@yanis
+T'es sur la liste.
+Je travaille ici, Moussa.
+Je sais. J'aime bien le dire à quelqu'un.
+
+# pair a:@diane b:@clea
+Prends l'air fatigué.
+Je SUIS fatiguée.
+Parfait. Garde ça.
+
+# pair a:@arthur b:@malik
+Tu joues depuis combien de temps ?
+Depuis un mariage.
+Le tien ?
+Celui de personne. On joue encore.
+
+# pair a:@lena b:@ffion
+Ça t'arrive de pas avoir le trac ?
+Une fois. C'était affreux.
+Pourquoi ?
+Je m'en fichais. Aie le trac, ma belle.
+
+# pair a:@solene b:@horst
+Un café ? Pour la route ?
+Une eau, s'il vous plaît. Pour le chauffeur.
+C'est offert.
+Alors j'enlève ma casquette.
