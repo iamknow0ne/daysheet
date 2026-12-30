@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="description" content="One day on tour, from the bunk to bus call, and then the next. A tour life simulator in your browser.">
+<meta name="theme-color" content="#1b1a18">
+<title>Day Sheet</title>
+<link rel="icon" href="page/icon.png"><link rel="manifest" href="manifest.json">
+<style>
+@font-face{font-family:Strong;src:url(page/strong.woff2) format('woff2');font-display:block}
+@font-face{font-family:Text;src:url(page/text.woff2) format('woff2');font-display:block}
+@font-face{font-family:Pen;src:url(page/pen.woff2) format('woff2');font-display:block}
+html,body{margin:0;height:100%;background:#1b1a18;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none;touch-action:none}
+#load{position:fixed;inset:0;display:grid;place-items:center;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));box-sizing:border-box;background:#1b1a18;transition:opacity .6s}
+#load.off{opacity:0;pointer-events:none}
+#sheet{position:relative;width:min(560px,100%);max-height:100%;overflow:hidden;box-sizing:border-box;padding:clamp(16px,3.4vh,34px) clamp(18px,4vw,38px) clamp(14px,3vh,30px);background:#efece3;color:#191816;font:400 clamp(13px,2vh,16px)/1.45 Text,Helvetica,sans-serif;box-shadow:0 26px 60px #000a;transform:rotate(-.5deg)}
+#sheet:before,#sheet:after{content:"";position:absolute;top:-9px;width:86px;height:24px;background:#d8d2bfcc}#sheet:before{left:26px;transform:rotate(-5deg)}#sheet:after{right:22px;transform:rotate(4deg)}
+h1{font:400 clamp(30px,7vh,52px)/.95 Strong,Impact,sans-serif;letter-spacing:-.01em;margin:0 0 .15em;text-transform:uppercase}
+#where{display:flex;justify-content:space-between;gap:1em;border-bottom:3px solid #191816;padding-bottom:.5em;margin:0 0 .3em}
+table{width:100%;border-collapse:collapse}td{padding:clamp(3px,.85vh,8px) 0;border-bottom:1px solid #1918162b;vertical-align:baseline}td:first-child{width:4.6em;font-variant-numeric:tabular-nums}
+tr{color:#19181680;transition:color .4s}tr.on{color:#191816}tr.on td:last-child:after{content:"\2713";font-family:Pen;color:#1f3f9c;font-size:1.5em;line-height:0;margin-left:.45em}tr.now{color:#191816}
+#note{font:400 clamp(19px,3.3vh,27px)/1.2 Pen,cursive;color:#1f3f9c;margin:clamp(8px,1.8vh,18px) 0 0;transform:rotate(-1.2deg);min-height:1.2em}
+#foot{display:flex;justify-content:space-between;gap:1em;margin-top:clamp(6px,1.4vh,14px);font-size:.82em;color:#191816b0}#foot a{color:inherit;text-underline-offset:3px}
+#sheet.stop tr{display:none}#sheet.stop #note{color:#191816;font:400 clamp(16px,2.6vh,20px)/1.45 Text,sans-serif;transform:none}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="-1"></canvas>
+<div id="load"><div id="sheet"><h1>Day Sheet</h1><p id="where"><span id="w1"></span><span id="w2"></span></p><table id="t"></table><p id="note"></p><p id="foot"><span id="mb"></span><a href="credits.html" id="cred"></a></p></div></div>
+<script>
+const $=q=>document.querySelector(q),V='202612301731',fr=/^fr/i.test(navigator.language||'');
+const T=fr?{w1:'Aujourd\u2019hui : ton navigateur',w2:'Tournée de fin d\u2019hiver',rows:[['08:00','Les camions roulent'],['10:00','Load-in'],['12:00','La lumière'],['14:00','Line check'],['16:00','L\u2019équipe se réveille']],note:'Le café est en haut.',cred:'Crédits et licences',of:' sur ',mb:' Mo',nogl:'Ce navigateur ne sait pas afficher le jeu (il lui manque WebGL 2). Essaie avec un Chrome, Edge, Firefox ou Safari récent.',old:'Ce navigateur est trop ancien pour le jeu. Mets-le à jour et reviens.',bad:'Le jeu n\u2019a pas pu démarrer : ',bye:'Ta tournée est gardée dans ce navigateur. Tu peux fermer la page.',back:'Y retourner'}
+:{w1:'Today: your browser',w2:'Late winter tour',rows:[['08:00','Trucks on the road'],['10:00','Load-in'],['12:00','Lights up'],['14:00','Line check'],['16:00','Everybody wakes up']],note:'Coffee is upstairs.',cred:'Credits and licences',of:' of ',mb:' MB',nogl:'This browser cannot show the game (it lacks WebGL 2). Try a recent Chrome, Edge, Firefox or Safari.',old:'This browser is too old for the game. Please update it and come back.',bad:'The game could not start: ',bye:'Your tour is kept in this browser. You can close the page.',back:'Go back to it'};
+document.documentElement.lang=fr?'fr':'en'; $('#w1').textContent=T.w1; $('#w2').textContent=T.w2; $('#cred').textContent=T.cred; $('#note').textContent=T.note; $('#t').innerHTML=T.rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join(''); const rows=[...document.querySelectorAll('#t tr')];
+const step=k=>rows.forEach((r,i)=>{ r.className=i<k?'on':i==k?'now':''; }); step(0);
+const stop=t=>{ $('#sheet').classList.add('stop'); $('#note').textContent=t; $('#mb').textContent=''; $('#load').classList.remove('off'); };
+let ratio=1,got=0,all=0,book=null,t0=performance.now(); window.dsTimes={}; const mark=n=>{ window.dsTimes[n]=Math.round(performance.now()-t0); };
+async function again(f){ for(let i=0;;i++) try{ return await f(); }catch(e){ if(i>3) throw e; await new Promise(r=>setTimeout(r,700*(i+1))); } }
+// parts of a file, one after another, unpacked on the way: the page keeps nothing twice
+async function take(names,count,blob){ return again(async()=>{ const parts=[]; let mine=0; for(const n of names){ const r=await fetch(n+'?v='+V); if(!r.ok) throw Error(n+' '+r.status); parts.push(r.body.getReader()); }
+ const s=new ReadableStream({async pull(c){ try{ while(parts.length){ const {done,value}=await parts[0].read(); if(done){ parts.shift(); continue; } if(count){ got+=value.length; mine+=value.length; $('#mb').textContent=(got/1e6).toFixed(0)+T.of+(all/1e6).toFixed(0)+T.mb; step(Math.min(3,Math.floor(got/all*4))); } c.enqueue(value); return; } c.close(); }catch(e){ got-=mine; c.error(e); } }});
+ const n=names[0],type=n.includes('.wasm')?'application/wasm':n.includes('.js')?'text/javascript':'application/octet-stream'; const b=await new Response(s.pipeThrough(new DecompressionStream('gzip'))).blob(); return blob?b:URL.createObjectURL(new Blob([b],{type})); }); }
+// packets: people, bus, house, towns. Fetched while the title is up; the game is told where each one lies.
+const early={}; window.dsGet=async n=>{ try{ await (early[n]||(early[n]=take(book.packets[n],false,true))); mark(n); window.game.SendMessage('Packets','Got',n+'|here'); }catch(e){ delete early[n]; console.error(e); window.game&&window.game.SendMessage('Packets','Got',n+'|'); } };
+window.dsList=()=>Object.keys(book.packets).join(); window.dsForget=n=>{ delete early[n]; }; window.dsBlob=n=>early[n];
+window.dsReady=()=>{ window.game&&window.game.SendMessage('Fit','Ratio',String(ratio)); step(5); mark('title'); $('#load').classList.add('off'); $('#c').focus(); };
+window.dsLeave=()=>{ stop(T.bye); const a=document.createElement('a'); a.href='./'; a.textContent=T.back; a.style.color='inherit'; $('#note').append(' ',a); setTimeout(()=>window.game&&window.game.Quit&&window.game.Quit(),900); };
+(async()=>{ const probe=document.createElement('canvas').getContext('webgl2'); if(!probe) return stop(T.nogl); const dxt=!!probe.getExtension('WEBGL_compressed_texture_s3tc')&&!/set=phone/.test(location.search); const x=probe.getExtension('WEBGL_lose_context'); x&&x.loseContext(); if(!('DecompressionStream' in window)||!('WebAssembly' in window)) return stop(T.old);
+ try{ book=await again(async()=>{ const r=await fetch('files.json?v='+V+'&t='+Date.now()); if(!r.ok) throw Error('files.json '+r.status); return r.json(); }); if(!dxt&&book.phone) Object.assign(book.packets,book.phone); all=book.first; const [d,w,f,l]=await Promise.all([book.data,book.code,book.framework,book.loader].map(n=>take(n,true))); mark('download'); await new Promise((ok,no)=>{ const s=document.createElement('script'); s.src=l; s.onload=ok; s.onerror=()=>no(Error('loader')); document.body.append(s); });
+  step(4); for(const n of ['cast','wear']) early[n]=take(book.packets[n],false,true); const touch=matchMedia('(pointer: coarse)').matches; ratio=Math.min(window.devicePixelRatio||1,touch?1.5:1.35); const u=await createUnityInstance($('#c'),{dataUrl:d,codeUrl:w,frameworkUrl:f,streamingAssetsUrl:'StreamingAssets',companyName:'hostin',productName:'DaySheet',productVersion:V,matchWebGLToCanvasSize:true,devicePixelRatio:ratio,autoSyncPersistentDataPath:false,showBanner:(t,k)=>console.log(k,t)},()=>{}); window.game=u; u.SendMessage('Fit','Ratio',String(ratio)); mark('started'); for(const n of [d,w,f,l]) URL.revokeObjectURL(n);
+ }catch(e){ console.error(e); stop(T.bad+(e.message||e)); } })();
+{ const s=document.createElement('script'); s.src='page/band.js?v='+V; s.onload=()=>fetch('band/band.json?v='+V).then(r=>r.ok?r.json():null).then(b=>{ window.dsBand.book=b; }).catch(()=>{}); document.head.append(s); }
+addEventListener('contextmenu',e=>e.preventDefault()); addEventListener('keydown',e=>{ if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','Tab','F1'].includes(e.key)&&!e.metaKey&&!e.ctrlKey) e.preventDefault(); }); document.addEventListener('visibilitychange',()=>{ if(document.hidden&&window.game) window.game.SendMessage('Packets','Hide'); });
+</script>
+</body>
+</html>
