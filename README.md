@@ -2,7 +2,7 @@
 
 One day on tour, from the bunk to bus call, and then the next. You choose who you are on it; everybody else has a life of their own.
 
-**In the browser: https://iamknow0ne.github.io/daysheet/** (a computer with a graphics chip, a big phone at most; about 200 MB, so not on a train). It plays the same tour with simpler pictures: written lines instead of a model, and only the first towns have a place of their own; later ones borrow La Maroquinerie.
+**In the browser: https://iamknow0ne.github.io/daysheet/** (a computer with a graphics chip, a big phone at most; about 200 MB, so not on a train). It plays the same tour with simpler pictures: written and recorded talks instead of a model, and only the first towns have a place of their own; later ones borrow La Maroquinerie.
 
 The full version is for the Mac: Unity 6000.5.1f1 with HDRP. The route is whole: 27 shows in 26 rooms, from Paris round Europe and back to Paris, six days off, then eight days at home, one field in June, and October. The towns, the people and their stories are here, the built app is not (3.5 GB). The rooms are invented, apart from what a venue publishes about itself; so are the bands, the people and the brands.
 
@@ -21,7 +21,11 @@ The full version is for the Mac: Unity 6000.5.1f1 with HDRP. The route is whole:
 | Merch | counting the piles in, the table, the queue, the sums, the cash box at the end |
 | Driver | sleep by day, once round the bus with a torch (what you miss, you hear forty kilometres later), then the night drive: lane, wind, lorries, coffee, the law on rest |
 
-**Play:** build it (below), then open `Builds/Day Sheet.app`. The people think with a model on this Mac: the Gemma 4 12B from LM Studio's folder, run by the game itself with the program inside Ollama's app (about 9 GB of memory while you play). If that file or Ollama is gone, the game takes a smaller model from Ollama, and without any model they still talk, from written lines.
+**Play:** build it (below), then open `Builds/Day Sheet.app`. The people think with a model on this Mac, run by the game itself with the program inside Ollama's app: the biggest `.gguf` in `~/Library/Application Support/iamknow0ne/Day Sheet/minds` (made for Gemma 4 26B A4B, `google/gemma-4-26B-A4B-it-qat-q4_0-gguf`, 14.4 GB; it needs a Mac with 48 GB or more), otherwise the Gemma 4 12B from LM Studio's folder, otherwise a smaller one from Ollama. Without any model they tell the talks that were written for them (`Resources/Mind/talks.txt`).
+
+They speak with Ming 3.0 (0.5B, `mlx-community/Ming-3.0-tts-0.5B-8bit`, 1.6 GB), which can laugh, sigh and whisper. `Tools/Voice/serve.py` runs it on the graphics chip; `voices/run.json` beside the minds says where Python, script, model and samples are. Without it the small voices inside the game speak. `Tools/Voice/design.py` made the cast from descriptions, `Tools/Voice/bake.py` records the written talks for the browser.
+
+Who somebody is stands in `Resources/Mind/souls.txt`: what they want, what they love, what they think of the others, what happened to them once, how they sound.
 
 | | Keyboard and mouse (by position: on AZERTY it is ZQSD) | Pad |
 |---|---|---|

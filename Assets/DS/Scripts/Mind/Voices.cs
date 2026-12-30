@@ -12,11 +12,18 @@ namespace DS
 {
     // Speech for the people, made on the processor while the picture and the minds share the graphics chip. One thread, one line at a time.
     // Say gives null when there is no voice: subtitles carry on alone.
+    // A line as sound. It can be played while its end is still being made.
+    public sealed class Utter
+    {
+        public AudioClip clip; public int filled, rate; public bool done; public float guess, used; public float Seconds => done ? filled / (float)rate : Mathf.Max(guess, filled / (float)rate + .3f);
+        public void Add(float[] f) { if (clip == null || f.Length == 0) return; int n = Mathf.Min(f.Length, clip.samples - filled); if (n <= 0) return; if (n < f.Length) Array.Resize(ref f, n); clip.SetData(f, filled); filled += n; }
+    }
+
     public static class Voices
     {
-        public static bool on = true, Ready; public static int steps = 5, threads = 2; public static string state = "not loaded", folder; public static float lastMs, lastSeconds;
-        sealed class Order { public string key, words, lang; public Tone tone; public float slow; public bool wanted; public readonly List<Action<AudioClip>> got = new List<Action<AudioClip>>(); public float[] samples; public int rate; }
-        static readonly List<Order> orders = new List<Order>(); static readonly AutoResetEvent bell = new AutoResetEvent(false); static Thread thread; static volatile bool stop; static readonly Dictionary<string, (AudioClip clip, float used)> clips = new Dictionary<string, (AudioClip, float)>(); static MainThread main;
+        public static Ming better; public static bool on = true, Ready; public static int steps = 5, threads = 2; public static string state = "not loaded", folder; public static float lastMs, lastSeconds;
+        sealed class Order { public string key, words, lang, who, feel; public Tone tone; public float slow; public bool wanted; public readonly List<Action<Utter>> got = new List<Action<Utter>>(); public Utter u; public bool told; }
+        static readonly List<Order> orders = new List<Order>(); static readonly AutoResetEvent bell = new AutoResetEvent(false); static Thread thread; static volatile bool stop; static readonly Dictionary<string, Utter> clips = new Dictionary<string, Utter>(); static Order now; static MainThread main;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void Clear() { End(); clips.Clear(); on = true; Ready = false; state = "not loaded"; }
 
@@ -35,34 +42,49 @@ namespace DS
             using (l) while (!stop)
             {
                 Order o = null; lock (orders) if (orders.Count > 0) { o = orders.FirstOrDefault(x => x.wanted) ?? orders[0]; orders.Remove(o); } if (o == null) { bell.WaitOne(500); continue; }
-                var w = System.Diagnostics.Stopwatch.StartNew(); for (int go = 0; go < 2 && o.samples == null; go++)      // when the Mac is out of memory a run can fail once and work the next time
-                    try { o.samples = l.Speak(Aloud(o.words, o.lang), o.lang, o.tone, steps, o.slow); o.rate = l.Rate(o.tone); lastMs = w.ElapsedMilliseconds; lastSeconds = o.samples.Length / (float)o.rate; state = "ready"; } catch (Exception e) { state = "error: " + e.Message; }
-                main.Post(() => Deliver(o));
+                var w = System.Diagnostics.Stopwatch.StartNew(); var m = better; int made = 0; now = o;
+                if (m != null && m.Up) { bool first = true; made = m.Speak(o.who, Plainly(o.words, o.lang), o.lang, o.feel, (f, rate) => { if (first) { first = false; lastMs = w.ElapsedMilliseconds; } main.Post(() => Piece(o, f, rate)); }); if (made > 0 && !m.cut) { lastSeconds = made / 44100f; main.Post(() => Piece(o, null, 0)); } }
+                bool cut = m != null && made > 0 && m.cut; if (cut) made = 0;      // it broke off: whoever has not begun to speak says it with the small voice
+                float[] samples = null; for (int go = 0; go < 2 && made == 0 && samples == null; go++)      // when the Mac is out of memory a run can fail once and work the next time
+                    try { samples = l.Speak(Aloud(o.words, o.lang), o.lang, o.tone, steps, o.slow); int rate = l.Rate(o.tone); lastMs = w.ElapsedMilliseconds; lastSeconds = samples.Length / (float)rate; state = "ready"; var x = samples; main.Post(() => { if (cut) { if (o.told) { if (o.u != null) o.u.done = true; return; } o.u = null; clips.Remove(o.key); } Piece(o, x, rate); Piece(o, null, 0); }); } catch (Exception e) { state = "error: " + e.Message; }
+                if (made == 0 && samples == null) main.Post(() => Piece(o, null, 0)); lock (orders) now = null;
             }
+        }
+        // A piece has arrived; null: that was all. Whoever waits for the line hears of it as soon as it can be played without running dry.
+        static bool Enough(Utter u) { float have = u.filled / (float)u.rate, v = Mathf.Clamp(Ming.speed, .15f, 9); return have > .34f && have > (u.guess - have) * (1 / v - 1) + .1f; }
+        static void Piece(Order o, float[] f, int rate)
+        {
+            if (f != null) { if (o.u == null) { float guess = .35f + o.words.Length * .062f; o.u = new Utter { rate = rate, guess = guess, clip = AudioClip.Create("voice", Mathf.Max(f.Length, (int)(rate * (3 + o.words.Length * .13f))), 1, rate, false), used = Now }; clips[o.key] = o.u; Tidy(); } o.u.Add(f); }
+            else if (o.u != null) o.u.done = true; if (!o.told && (f == null || Enough(o.u))) { o.told = true; foreach (var g in o.got) g(o.u); }
         }
         static void Fail() { List<Order> l; lock (orders) { l = orders.ToList(); orders.Clear(); } main.Post(() => { foreach (var o in l) foreach (var g in o.got) g(null); }); }
 
-        static void Deliver(Order o)
-        {
-            AudioClip c = null; if (o.samples != null && o.samples.Length > 0) { c = AudioClip.Create("voice", o.samples.Length, 1, o.rate, false); c.SetData(o.samples, 0); clips[o.key] = (c, Now); Tidy(); } foreach (var g in o.got) g(c);
-        }
         static float Now => Time.realtimeSinceStartup;
-        static void Tidy() { while (clips.Count > 40) { var k = clips.OrderBy(x => x.Value.used).First(); if (Now - k.Value.used < 30) return; if (Application.isPlaying) UnityEngine.Object.Destroy(k.Value.clip); else UnityEngine.Object.DestroyImmediate(k.Value.clip); clips.Remove(k.Key); } }
+        static void Tidy() { while (clips.Count > 24) { var k = clips.OrderBy(x => x.Value.used).First(); if (Now - k.Value.used < 30) return; if (Application.isPlaying) UnityEngine.Object.Destroy(k.Value.clip); else UnityEngine.Object.DestroyImmediate(k.Value.clip); clips.Remove(k.Key); } }
 
-        public static void Say(Person p, string words, Action<AudioClip> got) => Order_(p, words, got, true);
+        public static void Forget() => clips.Clear();
+        public static void Say(Person p, string words, Action<Utter> got) => Order_(p, words, got, true);
         // The line will be needed in a moment: start now.
-        public static void Prepare(Person p, string words) => Order_(p, words, null, false);
+        public static void Prepare(Person p, string words, string feel) { if (Res.browser) Mind.voiced = Level.voices > .01f && Recorded.Has(p, words); if (p != null) feels[p.id + "|" + words] = feel; if (feels.Count > 400) feels.Clear(); Order_(p, words, null, false); }
+        static readonly Dictionary<string, string> feels = new Dictionary<string, string>(); static string Feel(Person p, string words) => feels.TryGetValue(p.id + "|" + words, out var f) ? f : "calm";
 
-        static void Order_(Person p, string words, Action<AudioClip> got, bool wanted)
+        static void Order_(Person p, string words, Action<Utter> got, bool wanted)
         {
-            if (!on || thread == null || p == null || string.IsNullOrEmpty(words) || !words.Any(char.IsLetter)) { got?.Invoke(null); return; } string lang = DS.Say.french ? "fr" : "en"; float slow = Slow(p); string key = p.id + "|" + lang + "|" + slow.ToString("0.00") + "|" + words;
-            if (clips.TryGetValue(key, out var c) && c.clip != null) { clips[key] = (c.clip, Now); got?.Invoke(c.clip); return; }
+            if (Res.browser) { Recorded.Get(p, words, got); return; } if (!on || thread == null || p == null || string.IsNullOrEmpty(words) || !words.Any(char.IsLetter)) { got?.Invoke(null); return; } string lang = DS.Say.french ? "fr" : "en", feel = Feel(p, words); var (rush, lift) = Mouth(feel); float slow = Mathf.Round(Slow(p) * rush * 50) / 50; string key = p.id + "|" + lang + "|" + slow.ToString("0.00") + "|" + words;
+            if (clips.TryGetValue(key, out var c) && c.clip != null) { c.used = Now; if (c.done || Enough(c)) { got?.Invoke(c); return; } }
             lock (orders)
             {
-                var o = orders.FirstOrDefault(x => x.key == key); if (o == null) { if (!wanted && orders.Count > 6) return; o = new Order { key = key, words = words, lang = lang, tone = Of(p), slow = slow }; orders.Add(o); } if (wanted) o.wanted = true; if (got != null) o.got.Add(got);
+                var o = orders.FirstOrDefault(x => x.key == key) ?? (now != null && now.key == key && !now.told ? now : null); if (o == null) { if (!wanted && orders.Count > 6) return; o = new Order { key = key, words = words, lang = lang, tone = Lift(Of(p), lift), slow = slow, who = Sample(p), feel = feel }; orders.Add(o); } if (wanted) o.wanted = true; if (got != null) o.got.Add(got);
             }
             bell.Set();
         }
+        // What a feeling does to a mouth: how long it takes over the words, and how high it goes. (throat: smaller is higher)
+        static (float slow, float throat) Mouth(string feel) => feel switch { "excited" => (.88f, .955f), "amused" => (.96f, .98f), "angry" => (.92f, .985f), "annoyed" => (.97f, 1.01f), "sad" => (1.12f, 1.02f), "tired" => (1.14f, 1.03f), "worried" => (.98f, .985f), "shy" => (1.05f, .985f), "whisper" => (1.1f, 1.01f), "surprised" => (.95f, .96f), "warm" => (1.05f, 1.01f), "proud" => (1.03f, 1f), _ => (1, 1) };
+        static Tone Lift(Tone t, float k) => k == 1 ? t : new Tone { a = t.a, b = t.b, mix = t.mix, throat = t.throat * k, pace = t.pace };
+        public static float Loud(Person p, string words) => Feel(p, words) switch { "whisper" => .5f, "shy" => .8f, "sad" => .82f, "tired" => .85f, "excited" => 1.15f, "angry" => 1.2f, _ => 1 };
+        // Whose sample the better voice speaks after: their own, or one that suits their age and is always the same.
+        static string Sample(Person p) { if (better == null || better.Knows(p.id)) return p.id; int n = Math.Abs(p.id.Aggregate(7, (h, c) => h * 31 + c) + p.look.seed); int[] fit = p.age < 27 ? new[] { 3, 3, 5 } : p.age > 47 ? new[] { 2, 2, 4 } : new[] { 1, 4, 5 }; return (p.look.woman ? "_f" : "_m") + fit[n % fit.Length]; }
+        static string Plainly(string s, string lang) { loans = false; try { return Aloud(s.Replace("—", ", ").Replace("…", "..."), lang); } finally { loans = true; } } [ThreadStatic] static bool noLoans; static bool loans { set => noLoans = !value; }
         static float Slow(Person p) => Mathf.Round((1 + (p[Need.Sleep] > .7f ? .07f : 0) + (p.mood < .3f ? .06f : 0) + (p.body.drunk > .45f ? .08f : 0) - (p.body.rush > .4f ? .05f : 0)) * 20) / 20;
 
         // ---- Who sounds like what. Mixed by hand for the people we know, by seed for everybody else.
@@ -92,7 +114,7 @@ namespace DS
         static readonly Regex Hour = new Regex(@"\b(\d{1,2})\s?[:h]\s?(\d{2})?\b(?!\d)", RegexOptions.Compiled), Digits = new Regex(@"\d+", RegexOptions.Compiled);
         public static string Aloud(string s, string lang)
         {
-            bool fr = lang == "fr"; if (fr) foreach (var (w, how) in Loan) s = w.Replace(s, how); s = Hour.Replace(s, m => { int h = int.Parse(m.Groups[1].Value), min = m.Groups[2].Success ? int.Parse(m.Groups[2].Value) : 0; if (h > 24 || min > 59) return m.Value; if (fr) return (h == 0 ? "minuit" : h == 1 || h == 21 ? (h == 1 ? "une" : "vingt et une") + " heure" + (h == 1 ? "" : "s") : Number(h, true) + " heures") + (min > 0 ? " " + Number(min, true) : ""); if (h % 24 == 0) return "midnight" + (min > 0 ? " " + Number(min, false) : ""); return Number((h + 11) % 12 + 1, false) + (min == 0 ? "" : min < 10 ? " oh " + Number(min, false) : " " + Number(min, false)); });
+            bool fr = lang == "fr"; if (fr && !noLoans) foreach (var (w, how) in Loan) s = w.Replace(s, how); s = Hour.Replace(s, m => { int h = int.Parse(m.Groups[1].Value), min = m.Groups[2].Success ? int.Parse(m.Groups[2].Value) : 0; if (h > 24 || min > 59) return m.Value; if (fr) return (h == 0 ? "minuit" : h == 1 || h == 21 ? (h == 1 ? "une" : "vingt et une") + " heure" + (h == 1 ? "" : "s") : Number(h, true) + " heures") + (min > 0 ? " " + Number(min, true) : ""); if (h % 24 == 0) return "midnight" + (min > 0 ? " " + Number(min, false) : ""); return Number((h + 11) % 12 + 1, false) + (min == 0 ? "" : min < 10 ? " oh " + Number(min, false) : " " + Number(min, false)); });
             return Digits.Replace(s, m => m.Value.Length < 5 ? Number(int.Parse(m.Value), fr) : m.Value);
         }
     }
@@ -101,15 +123,38 @@ namespace DS
     public class VoiceBox : MonoBehaviour
     {
         readonly Dictionary<string, (Actor body, AudioSource ear)> heads = new Dictionary<string, (Actor, AudioSource)>(); public static float volume = 1;
-        void OnEnable() { Ev.Said += Said; Living.Written += Voices.Prepare; } void OnDisable() { Ev.Said -= Said; Living.Written -= Voices.Prepare; }
+        void OnEnable() { Ev.Said += Said; Living.Written += Voices.Prepare; Mind.Hush += Hush; } void OnDisable() { Ev.Said -= Said; Living.Written -= Voices.Prepare; Mind.Hush -= Hush; }
+        sealed class Line { public Person p; public string words; public Utter u; public bool back; public float asked, patience; }
+        sealed class Mouth { public readonly List<Line> lines = new List<Line>(); public bool busy, hush; public AudioSource ear; }
+        readonly Dictionary<string, Mouth> mouths = new Dictionary<string, Mouth>();
         void Said(Person p, string words, float seconds)
         {
-            if (p == null || p.isPlayer || !Voices.on || !Voices.Ready) return; float asked = Time.time;
-            Voices.Say(p, words, c => { if (c == null || this == null || Time.time - asked > Mathf.Max(1.6f, seconds * .7f)) return; var (body, ear) = Head(p); if (ear == null) return; ear.Stop(); ear.clip = c; ear.volume = Level.voices * volume * (p.role == Role.Vocals && p.body.voice < .6f ? .55f : 1); ear.Play(); body.Speak(c.length, ear); });
+            Mind.voiced = Res.browser ? Level.voices > .01f && Recorded.Has(p, words) : Voices.on && Voices.Ready; if (p == null || p.isPlayer || !Mind.voiced) return; if (!mouths.TryGetValue(p.id, out var m)) mouths[p.id] = m = new Mouth(); if (m.lines.Count > 5) return;
+            var l = new Line { p = p, words = words, asked = Time.time, patience = Mathf.Max(Voices.better != null || Res.browser ? 6 : 1.6f, seconds * .7f) }; m.lines.Add(l); Voices.Say(p, words, u => { l.u = u; l.back = true; }); if (!m.busy) StartCoroutine(Speak(m));
         }
+        void Hush(Person p) { if (p != null && mouths.TryGetValue(p.id, out var m) && m.busy) { m.lines.Clear(); m.hush = true; } }
+        // One line after the other, and not over the words of whoever stands next to them.
+        System.Collections.IEnumerator Speak(Mouth m)
+        {
+            m.busy = true; while (m.lines.Count > 0)
+            {
+                var l = m.lines[0]; m.hush = false; while (!l.back && Time.time - l.asked < l.patience && !m.hush) yield return null; if (m.lines.Count == 0 || m.hush) continue; m.lines.RemoveAt(0); if (l.u == null || l.u.clip == null) continue; var (body, ear) = Head(l.p); if (ear == null) continue;
+                for (float t = 0; t < 4 && !m.hush && mouths.Values.Any(o => o != m && o.ear != null && o.ear.isPlaying && Vector3.Distance(o.ear.transform.position, ear.transform.position) < 3); t += Time.deltaTime) yield return null; if (m.hush) continue;
+                float loud = Voices.Loud(l.p, l.words) * Level.voices * volume * (l.p.role == Role.Vocals && l.p.body.voice < .6f ? .55f : 1); var u = l.u; Recorded.log += $" | {l.p.Short} {loud:0.00}, {Vector3.Distance(ear.transform.position, Camera.main != null ? Camera.main.transform.position : Vector3.zero):0.0} m"; if (Recorded.log.Length > 400) Recorded.log = ""; ear.Stop(); ear.clip = u.clip; if (ear != line) { bool with = Mind.With == l.p; ear.spatialBlend = with ? .55f : 1; ear.minDistance = with ? 2.4f : 1.1f; } ear.volume = loud; ear.time = 0; ear.Play(); m.ear = ear; body?.Speak(u.Seconds, ear); Mind.Began?.Invoke(l.p); bool told = u.done, held = false; float end = Time.time + 40, began = Time.time;
+                while (ear != null && Time.time < end)
+                {
+                    int at = ear.timeSamples; if (u.done && !told) { told = true; body?.Speak(Mathf.Max(.05f, (u.filled - at) / (float)u.rate), ear); } if (held) { if (u.done || u.filled - at > u.rate * .4f) { held = false; ear.UnPause(); } } else if (!u.done && u.filled - at < u.rate * .05f) { held = true; ear.Pause(); }
+                    if (!held && (at >= u.filled - u.rate / 90 || !ear.isPlaying && Time.time - began > (Res.browser ? u.Seconds + .3f : .3f))) break;      /* a browser says so before it has begun */ if (m.hush) { for (float t = 1; t > 0 && ear != null; t -= Time.deltaTime / .14f) { ear.volume = loud * t; yield return null; } break; } yield return null;
+                }
+                if (ear != null) ear.Stop(); if (m.hush) body?.Speak(0, null); m.ear = null; for (float t = 0; t < .1f; t += Time.deltaTime) yield return null;
+            }
+            m.busy = false;
+        }
+        // At the other end of a telephone: small, close and a little torn.
+        AudioSource line; AudioSource Line_() { if (line != null) return line; var g = new GameObject("telephone"); g.transform.SetParent(transform, false); line = g.AddComponent<AudioSource>(); line.playOnAwake = false; line.spatialBlend = 0; line.panStereo = .25f; line.priority = 20; g.AddComponent<AudioHighPassFilter>().cutoffFrequency = 380; g.AddComponent<AudioLowPassFilter>().cutoffFrequency = 3300; var d = g.AddComponent<AudioDistortionFilter>(); d.distortionLevel = .12f; return line; }
         (Actor, AudioSource) Head(Person p)
         {
-            if (heads.TryGetValue(p.id, out var h) && h.body != null && h.ear != null) return h; var a = FindObjectsByType<Actor>(FindObjectsInactive.Exclude, FindObjectsSortMode.None).FirstOrDefault(x => x.who == p); if (a == null) return (null, null);
+            if (Mind.OnPhone == p) return (null, Line_()); if (heads.TryGetValue(p.id, out var h) && h.body != null && h.ear != null) return h; var a = FindObjectsByType<Actor>(FindObjectsInactive.Exclude, FindObjectsSortMode.None).FirstOrDefault(x => x.who == p); if (a == null) return (null, null);
             var g = new GameObject("voice"); g.transform.SetParent(a.head != null ? a.head : a.transform, false); var s = g.AddComponent<AudioSource>(); s.playOnAwake = false; s.spatialBlend = 1; s.minDistance = 1.1f; s.maxDistance = 22; s.dopplerLevel = 0; s.priority = 40; heads[p.id] = (a, s); return (a, s);
         }
     }

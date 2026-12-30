@@ -41,13 +41,26 @@ namespace DS
 
         void Start_(Person p, bool byPhone)
         {
-            StopAllCoroutines(); Open = true; Who = p; Warmth = 0; phone = byPhone; said.Clear(); used.Clear(); last = null; full = ""; seenChars = 0; silences = 0; turn++; waiting = false; known = Words.Knows(Tour.me, p); words.text = ""; mine.text = ""; who.text = Words.Name(p); who.alpha = 1; body = byPhone ? null : Ui.BodyOf(p); at.gameObject.SetActive(true); listening.color = Color.clear; Place(true); Choices(); Mind.It?.Ready(p, Tour.me); StartCoroutine(Fade(all, 1, .25f));
+            StopAllCoroutines(); Open = true; Who = p; Warmth = 0; phone = byPhone; Mind.OnPhone = byPhone ? p : null; Mind.With = p; said.Clear(); used.Clear(); last = null; full = ""; seenChars = 0; silences = 0; turn++; waiting = false; known = Words.Knows(Tour.me, p); words.text = ""; mine.text = ""; who.text = Words.Name(p); who.alpha = 1; body = byPhone ? null : Ui.BodyOf(p); at.gameObject.SetActive(true); listening.color = Color.clear; Place(true); if (!They()) Choices(); StartCoroutine(Fade(all, 1, .25f));
             if (body != null) body.Look(Camera.main != null ? Camera.main.transform : null);
         }
 
+        // They speak first, when there is somebody thinking behind the face: you walked up to them, not they to you.
+        bool They()
+        {
+            if (Mind.It == null || Tour.me == null) return false; int mark = turn; var p = Who; Reply got = null; bool back = false; aloud = 0; if (!Mind.It.Open(p, Tour.me, s => { if (mark == turn) Hear(p, s); }, r => { got = r; back = true; })) return false; waiting = true; K.Empty(options); choice.alpha = 0; StartCoroutine(Wait()); return true;
+            IEnumerator Wait()
+            {
+                while (!back) yield return null; if (mark != turn || !Open) yield break; if (got == null) { waiting = false; Choices(); yield break; } if (got.said) { aloud = got.text.Length; full = K.Clean(Subs.Own(got.text)); seenChars = full.Length; } else Hear(p, got.text); said.Add("them: " + got.text); last = got; if (body != null) body.Feel(got.face); Turn?.Invoke(p, "", Intent.Greet);
+                while (seenChars < full.Length - 1) yield return null; waiting = false; yield return new WaitForSecondsRealtime(.25f); if (mark == turn && Open) Choices();
+            }
+        }
+        // A sentence is said as soon as it is there, not when the whole answer is.
+        int aloud; float hold; void OnEnable() => Mind.Began += Now_; void OnDisable() => Mind.Began -= Now_; void Now_(Person p) { if (p == Who) hold = 0; } void Hear(Person p, string s) { if (string.IsNullOrEmpty(s)) return; full = K.Clean(Subs.Own(s)); if (s.Length <= aloud) return; var fresh = s.Substring(aloud).Trim(); if (aloud == 0 && Mind.voiced) hold = Time.unscaledTime + 1.9f; aloud = s.Length; if (fresh != "" && fresh != "…") Ev.Said?.Invoke(p, fresh, Seconds(fresh)); }
+
         void Close()
         {
-            Open = false; turn++; Mind.It?.Stop(); if (pen != null) pen.DeactivateInputField(); if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null); StopAllCoroutines(); StartCoroutine(Leave()); if (body != null) body.Look(null); Ev.TalkEnded?.Invoke(); Who = null;
+            Open = false; turn++; if (phone) Mind.Hush?.Invoke(Who); Mind.OnPhone = Mind.With = null; Mind.It?.Stop(); if (pen != null) pen.DeactivateInputField(); if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null); StopAllCoroutines(); StartCoroutine(Leave()); if (body != null) body.Look(null); Ev.TalkEnded?.Invoke(); Who = null;
         }
         IEnumerator Leave() { yield return Fade(all, 0, .35f); if (!Open) { K.Empty(options); at.gameObject.SetActive(false); } }
         static IEnumerator Fade(CanvasGroup g, float to, float s) { float from = g.alpha; for (float t = 0; t < 1; t += Time.unscaledDeltaTime / s) { g.alpha = Mathf.Lerp(from, to, t); yield return null; } g.alpha = to; }
@@ -70,17 +83,17 @@ namespace DS
 
         void Say_(string text, Intent? i)
         {
-            if (!Open || waiting) return; waiting = true; if (i != null) used.Add(i.Value); if (pen != null) pen.DeactivateInputField(); if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null); choice.interactable = choice.blocksRaycasts = false; StartCoroutine(Fade(choice, 0, .15f)); mine.text = text; mine.color = Color.white.A(.5f); words.text = full = ""; seenChars = 0; if (text != "") Ev.Said?.Invoke(Tour.me, text, Seconds(text)); int mark = ++turn; running = StartCoroutine(Turn_(text, i, mark));
+            if (!Open || waiting) return; waiting = true; Mind.Hush?.Invoke(Who); if (i != null) used.Add(i.Value); if (pen != null) pen.DeactivateInputField(); if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null); choice.interactable = choice.blocksRaycasts = false; StartCoroutine(Fade(choice, 0, .15f)); mine.text = text; mine.color = Color.white.A(.5f); words.text = full = ""; seenChars = 0; if (text != "") Ev.Said?.Invoke(Tour.me, text, Seconds(text)); int mark = ++turn; running = StartCoroutine(Turn_(text, i, mark));
         }
         static float Seconds(string s) => 1.1f + s.Length * .055f;
 
         IEnumerator Turn_(string text, Intent? i, int mark)
         {
-            var me = Tour.me; var p = Who; Reply got = null; var before = new List<string>(said); if (Mind.It != null) Mind.It.Talk(p, me, before, text, i, s => { if (mark == turn && s != null) full = K.Clean(Subs.Own(s)); }, r => { if (mark == turn) got = r; });
+            var me = Tour.me; var p = Who; Reply got = null; var before = new List<string>(said); aloud = 0; if (Mind.It != null) Mind.It.Talk(p, me, before, text, i, s => { if (mark == turn) Hear(p, s); }, r => { if (mark == turn) got = r; });
             else { yield return new WaitForSecondsRealtime(.5f); var heard = i ?? Guess(text); if (Tour.world != null) { var o = Social.Do(Tour.world, me, p, heard); Warmth = Mathf.Clamp(Warmth + (o.like + o.respect + o.trust - o.strain) * 2, -1, 1); } var r = Words.Plain(Tour.world, p, me, heard); if (silences > 1) r.ends = true; for (int n = 1; n <= r.text.Length; n += 2) { full = r.text.Substring(0, n); yield return new WaitForSecondsRealtime(.03f); } full = r.text; got = r; }
             for (float t = 0; got == null && t < 45; t += Time.unscaledDeltaTime) yield return null; if (mark != turn) yield break; if (got == null) { full = "…"; got = new Reply { text = "…" }; }
             if (string.IsNullOrEmpty(got.text)) { Close(); yield break; }                       // Mind has put up its own plain page (DS.Safe): step back quietly
-            full = K.Clean(Subs.Own(got.text)); if (text != "") said.Add("me: " + text); said.Add("them: " + got.text); last = got; if (Mind.It != null) Warmth = Mathf.Clamp(Warmth + Tone(got.heard), -1, 1); if (body != null) body.Feel(got.face); Ev.Said?.Invoke(p, got.text, Seconds(got.text)); Turn?.Invoke(p, text, got.heard); Named();
+            full = K.Clean(Subs.Own(got.text)); if (text != "") said.Add("me: " + text); said.Add("them: " + got.text); last = got; if (Mind.It != null) Warmth = Mathf.Clamp(Warmth + Tone(got.heard), -1, 1); if (body != null) body.Feel(got.face); Hear(p, got.text); Turn?.Invoke(p, text, got.heard); Named();
             while (seenChars < full.Length - 1) yield return null; waiting = false; if (got.ends) { yield return new WaitForSecondsRealtime(Mathf.Min(1.2f + full.Length * .03f, 4)); if (mark == turn && Open) Close(); yield break; } yield return new WaitForSecondsRealtime(.25f); if (mark == turn && Open) Choices();
         }
         static float Tone(Intent i) => i switch { Intent.Snap => -.5f, Intent.Ignore => -.15f, Intent.Complain => -.1f, Intent.Apologise => .3f, Intent.Thank => .2f, Intent.Confide => .25f, Intent.HowAreYou => .15f, _ => .08f };
@@ -91,7 +104,7 @@ namespace DS
         void Named() { if (known || !Words.Knows(Tour.me, Who)) return; known = true; StartCoroutine(Rename()); }
         IEnumerator Rename() { for (float t = 1; t > 0; t -= Time.unscaledDeltaTime / .3f) { who.alpha = t * .72f; yield return null; } who.text = Words.Name(Who); for (float t = 0; t < 1; t += Time.unscaledDeltaTime / .5f) { who.alpha = Mathf.Lerp(0, .95f, t); yield return null; } }
 
-        void Cut() { if (waiting && running != null) StopCoroutine(running); turn++; if (full.Length > 0) { int n = Mathf.Min(full.Length, (int)seenChars); full = full.Substring(0, n).TrimEnd(' ', ',', '.') + " —"; words.text = full; words.maxVisibleCharacters = 9999; } StartCoroutine(Fade(choice, 0, .15f)); StartCoroutine(Gone()); }
+        void Cut() { Mind.Hush?.Invoke(Who); if (waiting && running != null) StopCoroutine(running); turn++; if (full.Length > 0) { int n = Mathf.Min(full.Length, (int)seenChars); full = full.Substring(0, n).TrimEnd(' ', ',', '.') + " —"; words.text = full; words.maxVisibleCharacters = 9999; } StartCoroutine(Fade(choice, 0, .15f)); StartCoroutine(Gone()); }
         IEnumerator Gone() { int mark = turn; if (body != null) body.Look(null); yield return new WaitForSecondsRealtime(1.3f); if (mark == turn && Open) Close(); }
 
         // ---- every frame
@@ -99,7 +112,7 @@ namespace DS
         {
             if (!Open) return; float dt = Time.unscaledDeltaTime; if (Who != null && !phone && !Who.here) { Cut(); return; }
             // words arrive at the speed of speech, however fast or slow the mind is
-            if (seenChars < full.Length) seenChars = Mathf.Min(full.Length, seenChars + dt * Mathf.Max(34, (full.Length - seenChars) * .9f)); if (words.text != full) words.text = full; words.maxVisibleCharacters = Mathf.CeilToInt(seenChars); Flow(); Place(false);
+            if (seenChars < full.Length && Time.unscaledTime > hold) seenChars = Mathf.Min(full.Length, seenChars + dt * Mathf.Max(Mind.voiced ? 19 : 34, (full.Length - seenChars) * (Mind.voiced ? .22f : .9f))); if (words.text != full) words.text = full; words.maxVisibleCharacters = Mathf.CeilToInt(seenChars); Flow(); Place(false);
             bool listen = waiting && full == ""; listening.color = Color.white.A(listen ? .25f + .5f * Mathf.Abs(Mathf.Sin(Time.unscaledTime * 2.4f)) : 0);
             if (!waiting && choice.alpha > .9f) { if (Keyboard.current != null && !Ui.Typing) { for (int i = 0; i < 4; i++) if (Keyboard.current[Key.Digit1 + i].wasPressedThisFrame) { var t = options.Find("say " + (i + 1)); if (t != null) t.GetComponent<Tap>().did(); break; } if (Keyboard.current.enterKey.wasPressedThisFrame && !Ui.pad) pen.ActivateInputField(); } bool typing = pen != null && pen.isFocused; if (!typing && patience < 1e6f) { quiet += dt; if (thread != null) { thread.rectTransform.sizeDelta = new Vector2(130 * Mathf.Clamp01(1 - quiet / patience), 1.5f); } if (quiet > patience) Silence(); } }
         }

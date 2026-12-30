@@ -24,8 +24,9 @@ namespace DS.Cast
             if (!isActiveAndEnabled) { transform.SetPositionAndRotation(to, f); Finish(); return; }
             if (!Floor(to, f, false, out way)) way = to;
             if (Floor(transform.position, transform.rotation, pose == "lie", out var h)) { var d = transform.position - h; if (!up && d.sqrMagnitude < .3f) slide += d; else if (!up) CastSystem.Fresh(slot); transform.position = mine = h; } if (!Route()) { lost = Time.time + Mathf.Clamp(Vector3.Distance(transform.position, to) / 1.3f, .3f, 12); return; }      // no floor to walk on: be there a little later
-            bool tired = who.mood < .35f || who[Need.Sleep] > .7f; late = act == "walk" || who.traits.drive > .85f; cruise = Pace(Style(), tired) * Mathf.Clamp(height / 1.76f, .92f, 1.08f) * R(.95f, 1.05f); if (up) begin = Time.time + Motions.clips[Motions.Id("sitout")].Length - .15f; if (up || !Hand(doing) && !carrying) doing = "idle"; string clip = up ? "sitout" : carrying ? "case" : doing; Play(clip, up ? .2f : .3f); prop?.For(clip);
+            bool tired = who.mood < .35f || who[Need.Sleep] > .7f; late = act == "walk" || who.traits.drive > .85f; cruise = Pace(Style(), tired) * Mathf.Clamp(height / 1.76f, .92f, 1.08f) * R(.95f, 1.05f); if (up) begin = Time.time + Motions.clips[Motions.Id("sitout")].Length - .15f; if (up || !Hand(doing) && !carrying) doing = "idle"; string clip = up ? "sitout" : carrying ? "case" : doing; Play(clip, up ? .2f : .3f); prop?.For(clip); full = Left(transform.position); mouth = 0; near.Clear();
         }
+        float full;
         // every manner of walking has its own speed
         float Pace(string style, bool tired) { switch (style) { case "drunk": return .95f; case "sad": return .80f; case "phone": return .98f; case "pockets": return 1.08f; case "heavy": return 1.10f; case "proud": return 1.20f; case "glad": return 1.38f; case "rush": return who.look.woman ? 1.45f : 1.58f; default: return tired ? 1.10f : who.look.woman ? 1.22f : 1.30f; } }
         static bool Hand(string c) => c == "phone" || c == "hold" || c == "drink" || c == "smoke" || c == "call";      // things one keeps in the hand while walking
@@ -56,7 +57,7 @@ namespace DS.Cast
 
         void Update()
         {
-            if (who == null || who.isPlayer) return; float dt = Time.deltaTime; if (dt <= 0) return; if (going && lost > 0) { if (Time.time > lost) { lost = 0; Finish(); } return; }
+            Tally(); if (who == null || who.isPlayer) return; float dt = Time.deltaTime; if (dt <= 0) return; if (going && lost > 0) { if (Time.time > lost) { lost = 0; Finish(); } return; }
             var p = transform.position; float y = transform.eulerAngles.y; if ((p - mine).sqrMagnitude > .0009f || Mathf.Abs(Mathf.DeltaAngle(y, facing)) > 1.5f) Placed(p, y); squeezed -= dt; if (squeezed <= 0) { squeezed = .1f; Squeeze(); }
             if (going) Travel(dt); else Stand(dt); mine = transform.position; transform.rotation = Quaternion.Euler(0, facing, 0);
         }
@@ -80,8 +81,8 @@ namespace DS.Cast
                 if (!arriving) { arriving = true; there = Time.time; } want = Vector3.ClampMagnitude(Flat(way - p) * 3, .4f); turnTo = face.eulerAngles.y; if (Mathf.Abs(Mathf.DeltaAngle(facing, turnTo)) < 9 && vel.sqrMagnitude < .03f && Time.time - there > .25f || Time.time - there > 1.6f) { Finish(); return; }
             }
             else { think -= dt; if (think <= 0) { think = .1f; Think(p, left); } if (want.sqrMagnitude > .03f) turnTo = Mathf.Abs(off) < 9 ? Yaw(Along(p, .40f, out _)) : Yaw(want); }
-            if (left < .28f && begin >= 0) turnTo = face.eulerAngles.y; Spring.Move(ref p, ref vel, ref acc, want, halfV, dt); if (NavMesh.SamplePosition(p, out var h, .4f, -1) && Mathf.Abs(h.position.y - p.y) < .5f) p = h.position; else p = transform.position; var real = Flat(p - transform.position); float gone = real.magnitude; transform.position = p; if (gone < vel.magnitude * dt * .8f) { vel = Vector3.Lerp(vel, real / dt, 1 - Mathf.Exp(-12 * dt)); acc *= .6f; } Spring.Turn(ref facing, ref spin, turnTo, arriving ? .20f : halfF, dt);
-            if (gone < .3f * want.magnitude * dt + .05f * dt && !arriving) { stuck += dt; if (stuck > 2.5f && stuck - dt <= 2.5f) Route(); } else stuck = Mathf.Max(0, stuck - dt * 2); if (stuck > 7 || Time.time - since > 150) Finish();
+            if (left < .28f && begin >= 0) turnTo = face.eulerAngles.y; Spring.Move(ref p, ref vel, ref acc, want, halfV, dt); if (polite && !arriving) p = Apart(p, dt); if (NavMesh.SamplePosition(p, out var h, .4f, -1) && Mathf.Abs(h.position.y - p.y) < .5f) p = h.position; else p = transform.position; var real = Flat(p - transform.position); float gone = real.magnitude; transform.position = p; if (gone < vel.magnitude * dt * .8f) { vel = Vector3.Lerp(vel, real / dt, 1 - Mathf.Exp(-12 * dt)); acc *= .6f; } Spring.Turn(ref facing, ref spin, turnTo, arriving ? .20f : halfF, dt);
+            if (gone < .3f * want.magnitude * dt + .05f * dt && !arriving && mouth == 0) { stuck += dt; if (stuck > 2.5f && stuck - dt <= 2.5f) Route(); } else stuck = Mathf.Max(0, stuck - dt * 2); if (stuck > 7 || Time.time - since > 150) { gave++; Finish(); }
         }
         float Left(Vector3 p) { if (at >= count) return 0; float s = Flat(line[at] - p).magnitude; for (int i = at; i < count - 1; i++) s += Flat(line[i + 1] - line[i]).magnitude; return s; }
         // where one is after so many metres along the way
@@ -95,7 +96,7 @@ namespace DS.Cast
         static readonly float[] Fan = { 0, 9, -9, 18, -18, 30, -30, 45, -45, 65, -65, 90, -90 }, Speeds = { 1, .55f, .12f }; static readonly List<Human> close = new List<Human>();
         void Think(Vector3 p, float left)
         {
-            if (at < count - 1 && Mathf.Abs(line[at + 1].y - p.y) < 1 && !NavMesh.Raycast(p, line[at + 1], out _, -1)) at++; var dir = Along(p, .35f, out _); float v0 = Mathf.Min(cruise, .22f + Mathf.Sqrt(left * 1.7f)); close.Clear();
+            if (at < count - 1 && Mathf.Abs(line[at + 1].y - p.y) < 1 && !NavMesh.Raycast(p, line[at + 1], out _, -1)) at++; var dir = Along(p, .35f, out _); float v0 = Mathf.Min(cruise, .22f + Mathf.Sqrt(left * 1.7f)); if (polite && Passage(p, dir, left)) return; close.Clear();
             foreach (var o in all) { if (o == this || !o.Upright) continue; var d = o.transform.position - p; if (Mathf.Abs(d.y) > .9f || d.sqrMagnitude > 20 || o.vel.sqrMagnitude < .01f && Vector3.Dot(Flat(d), dir) < -.2f) continue; if ((o.transform.position - way).sqrMagnitude < .1f && left < 1) continue; close.Add(o); }
             float best = 1e9f, a1 = 0, k1 = 1; if (close.Count == 0 && patience <= 0) { off = 0; keep = 1; want = dir * v0; return; } float need = Mathf.Lerp(.52f, .24f, patience / 1.4f), len = .40f + .45f * v0, shy = Mathf.Lerp(1, .10f, Mathf.InverseLerp(.9f, 1.6f, patience));      /* after a while one squeezes through */
             foreach (float a in Fan)
@@ -120,7 +121,7 @@ namespace DS.Cast
 
         void Finish()
         {
-            going = arriving = false; homed = false; stuck = patience = off = 0; keep = 1; vel = acc = want = Vector3.zero; var p = transform.position; transform.position = mine = goal; if (slot < 0) { transform.rotation = face; facing = face.eulerAngles.y; } var d = p - goal; slide = d.magnitude > .9f ? Vector3.zero : slide + d; slow = 4; if (d.magnitude > .9f) CastSystem.Fresh(slot); if (Mathf.Abs(d.y) < .5f) rise = p.y; var f = done; done = null; f?.Invoke();
+            if (counting && going && count > 1 && full > 1.5f) { trips++; taken += Time.time - Mathf.Max(since, begin); ideal += full / cruise + .6f; } mouth = 0; near.Clear(); going = arriving = false; homed = false; stuck = patience = off = 0; keep = 1; vel = acc = want = Vector3.zero; var p = transform.position; transform.position = mine = goal; if (slot < 0) { transform.rotation = face; facing = face.eulerAngles.y; } var d = p - goal; slide = d.magnitude > .9f ? Vector3.zero : slide + d; slow = 4; if (d.magnitude > .9f) CastSystem.Fresh(slot); if (Mathf.Abs(d.y) < .5f) rise = p.y; var f = done; done = null; f?.Invoke();
         }
 
         // ---------- the player's body is steered from outside ----------

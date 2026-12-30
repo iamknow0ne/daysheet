@@ -1,0 +1,236 @@
+{
+ "theo": {
+  "seed": 3,
+  "pitch": 125,
+  "pace": 16.8,
+  "lang": "fr"
+ },
+ "gareth": {
+  "seed": 3,
+  "pitch": 143,
+  "pace": 18.4,
+  "lang": "en"
+ },
+ "clea": {
+  "seed": 3,
+  "pitch": 255,
+  "pace": 21.3,
+  "lang": "fr"
+ },
+ "nadia": {
+  "seed": 3,
+  "pitch": 238,
+  "pace": 22.9,
+  "lang": "fr"
+ },
+ "malik": {
+  "seed": 3,
+  "pitch": 174,
+  "pace": 22.6,
+  "lang": "fr"
+ },
+ "sacha": {
+  "seed": 1,
+  "pitch": 246,
+  "pace": 21.2,
+  "lang": "fr"
+ },
+ "ruben": {
+  "seed": 2,
+  "pitch": 177,
+  "pace": 15.2,
+  "lang": "fr"
+ },
+ "kevin": {
+  "seed": 2,
+  "pitch": 158,
+  "pace": 18.8,
+  "lang": "fr"
+ },
+ "ilse": {
+  "seed": 1,
+  "pitch": 186,
+  "pace": 13.6,
+  "lang": "en"
+ },
+ "tomasz": {
+  "seed": 3,
+  "pitch": 126,
+  "pace": 14.9,
+  "lang": "en"
+ },
+ "dylan": {
+  "seed": 3,
+  "pitch": 345,
+  "pace": 20.4,
+  "lang": "en"
+ },
+ "horst": {
+  "seed": 2,
+  "pitch": 128,
+  "pace": 15.6,
+  "lang": "de"
+ },
+ "ffion": {
+  "seed": 2,
+  "pitch": 225,
+  "pace": 17.4,
+  "lang": "en"
+ },
+ "callum": {
+  "seed": 3,
+  "pitch": 285,
+  "pace": 20.1,
+  "lang": "en"
+ },
+ "priya": {
+  "seed": 1,
+  "pitch": 253,
+  "pace": 16.3,
+  "lang": "en"
+ },
+ "reece": {
+  "seed": 1,
+  "pitch": 121,
+  "pace": 16.2,
+  "lang": "en"
+ },
+ "bastien": {
+  "seed": 3,
+  "pitch": 124,
+  "pace": 18.2,
+  "lang": "fr"
+ },
+ "ines": {
+  "seed": 3,
+  "pitch": 208,
+  "pace": 19.7,
+  "lang": "fr"
+ },
+ "momo": {
+  "seed": 3,
+  "pitch": 154,
+  "pace": 19.6,
+  "lang": "fr"
+ },
+ "lucile": {
+  "seed": 3,
+  "pitch": 247,
+  "pace": 18.8,
+  "lang": "fr"
+ },
+ "yanis": {
+  "seed": 7,
+  "pitch": 117,
+  "pace": 20.0,
+  "lang": "fr"
+ },
+ "franck": {
+  "seed": 3,
+  "pitch": 198,
+  "pace": 17.8,
+  "lang": "fr"
+ },
+ "fatou": {
+  "seed": 6,
+  "pitch": 175,
+  "pace": 15.4,
+  "lang": "fr"
+ },
+ "enzo": {
+  "seed": 2,
+  "pitch": 320,
+  "pace": 21.3,
+  "lang": "fr"
+ },
+ "solene": {
+  "seed": 1,
+  "pitch": 158,
+  "pace": 16.6,
+  "lang": "fr"
+ },
+ "moussa": {
+  "seed": 2,
+  "pitch": 137,
+  "pace": 23.1,
+  "lang": "fr"
+ },
+ "diane": {
+  "seed": 3,
+  "pitch": 216,
+  "pace": 17.6,
+  "lang": "fr"
+ },
+ "arthur": {
+  "seed": 2,
+  "pitch": 230,
+  "pace": 15.7,
+  "lang": "fr"
+ },
+ "lena": {
+  "seed": 2,
+  "pitch": 298,
+  "pace": 17.6,
+  "lang": "fr"
+ },
+ "_m1": {
+  "seed": 3,
+  "pitch": 125,
+  "pace": 15.1,
+  "lang": "en"
+ },
+ "_m2": {
+  "seed": 1,
+  "pitch": 89,
+  "pace": 17.6,
+  "lang": "en"
+ },
+ "_m3": {
+  "seed": 1,
+  "pitch": 172,
+  "pace": 19.1,
+  "lang": "en"
+ },
+ "_m4": {
+  "seed": 2,
+  "pitch": 160,
+  "pace": 18.1,
+  "lang": "en"
+ },
+ "_m5": {
+  "seed": 1,
+  "pitch": 170,
+  "pace": 15.3,
+  "lang": "en"
+ },
+ "_f1": {
+  "seed": 3,
+  "pitch": 141,
+  "pace": 15.7,
+  "lang": "en"
+ },
+ "_f2": {
+  "seed": 2,
+  "pitch": 216,
+  "pace": 17.0,
+  "lang": "en"
+ },
+ "_f3": {
+  "seed": 3,
+  "pitch": 240,
+  "pace": 16.6,
+  "lang": "en"
+ },
+ "_f4": {
+  "seed": 2,
+  "pitch": 181,
+  "pace": 20.5,
+  "lang": "en"
+ },
+ "_f5": {
+  "seed": 2,
+  "pitch": 201,
+  "pace": 15.8,
+  "lang": "en"
+ }
+}

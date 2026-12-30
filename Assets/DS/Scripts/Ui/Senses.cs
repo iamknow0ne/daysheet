@@ -61,7 +61,7 @@ namespace DS
         void Thoughts(Person me)
         {
             if (Time.unscaledTime < nextThought || Ui.Busy) return; nextThought = Time.unscaledTime + 9; string worst = null; float top = .8f; void T(string id, float v) { if (v > top) { top = v; worst = id; } }
-            foreach (var s in signs) T(s.id, s.v(me)); T("wash", me[Need.Wash]); T("quiet", me[Need.Quiet]); T("company", me[Need.Company]); if (worst == null) return; Hud.Think(Words.Thought(worst, thoughts++)); nextThought = Time.unscaledTime + 150;
+            foreach (var s in signs) T(s.id, s.id == "toilet" ? s.v(me) - .14f : s.v(me)); T("wash", me[Need.Wash]); T("quiet", me[Need.Quiet]); T("company", me[Need.Company]); if (worst == null) return; Hud.Think(Words.Thought(worst, thoughts++)); nextThought = Time.unscaledTime + 150;
         }
     }
 }

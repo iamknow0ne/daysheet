@@ -52,7 +52,7 @@ namespace DS
                 case "go": { Talk.End(); var q = a.Split(' '); said.AppendLine(Bench.Go(q[0], q.Length > 1 ? q[1] : null)); } break;
                 case "look": { var q = a.Split(' ').Select(x => float.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray(); Bench.Look(q[0], q.Length > 1 ? q[1] : 0); } break;
                 case "meet": said.AppendLine(Bench.Meet(a)); break;
-                case "talk": Talk.Begin(Tour.world.people[a]); break;
+                case "talk": Talk.Begin(Tour.world.people[a]); break; case "call": Talk.Begin(Pocket.Voice(a), true); break;
                 case "phone": if (Phone.Up) Phone.Lower(); else Phone.Raise(); break;
                 case "eyes": Pilot.eyes = a == "first" ? Eyes.First : Eyes.Shoulder; break;
                 case "rise": Pilot.It.Rise(); break;
@@ -92,7 +92,32 @@ namespace DS
                 case "mats": { var q = a.Split(' ').Select(x => float.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray(); var at = new Vector3(q[0], q[1], q[2]); foreach (var r in FindObjectsByType<Renderer>(FindObjectsSortMode.None).Where(r => r.bounds.SqrDistance(at) < q[3] * q[3] && r.bounds.size.magnitude < 12).OrderBy(r => r.bounds.size.magnitude)) said.AppendLine(r.name + " L" + r.renderingLayerMask + " " + r.bounds.center.ToString("0.0") + " " + r.bounds.size.ToString("0.0") + " | " + string.Join(", ", r.sharedMaterials.Where(m => m != null).Select(m => m.name))); } break;
                 case "weeks": { var q = a.Split(' '); said.AppendLine(Weeks((Role)System.Enum.Parse(typeof(Role), q[0]), q.Length > 1 ? int.Parse(q[1]) : 5)); } break;
                 case "spots": foreach (var x in Spot.All.Where(x => a.Split(' ').Contains(x.place))) said.AppendLine(x.place + " " + x.pose + " [" + x.only + "] " + x.transform.position.ToString("0.00") + " " + x.transform.eulerAngles.y.ToString("0") + " " + x.name); break;
-                case "mind": said.AppendLine(Host.State + " | " + (Mind.It as Living)?.log); break;
+                // a talk with somebody, the answers picked by chance: converse gareth 4      and two of them on their own: between gareth ilse joke
+                case "converse":
+                {
+                    var q = a.Split(' '); var p = Tour.world.people.TryGetValue(q[0], out var p0) ? p0 : Pocket.Voice(q[0]); int n = q.Length > 1 ? int.Parse(q[1]) : 4; var before = new List<string>(); Reply r = null; bool back = false; float t0 = Time.realtimeSinceStartup, first = 0; void Part(string s) { if (first == 0 && !string.IsNullOrEmpty(s)) first = Time.realtimeSinceStartup - t0; }
+                    void Tell() { said.AppendLine($"  {p.Short} ({r.feel}, {r.face}{(r.ends ? ", ends" : "")}) [{first:0.0}s/{Time.realtimeSinceStartup - t0:0.0}s] {r.text}"); foreach (var (t, i) in r.you) said.AppendLine($"        {i}: {t}"); }
+                    if (!Mind.It.Open(p, Tour.me, Part, x => { r = x; back = true; })) { said.AppendLine("no opening"); r = new Reply(); back = true; } while (!back) yield return null; if (r != null) { if (!string.IsNullOrEmpty(r.text)) { Tell(); before.Add("them: " + r.text); } } else r = new Reply();
+                    for (int k = 1; k < n && !r.ends; k++) { var give = DS.Words.Offers(Tour.world, Tour.me, p, new HashSet<Intent>(), r.you.Count > 0 ? r : null); if (r.you.Count > 0) give.RemoveAt(give.Count - 1); var mine = give[UnityEngine.Random.Range(0, give.Count)]; said.AppendLine("  > " + mine.text); before.Add("me: " + mine.text); back = false; first = 0; t0 = Time.realtimeSinceStartup; Mind.It.Talk(p, Tour.me, before, mine.text, mine.intent, Part, x => { r = x; back = true; }); while (!back) yield return null; Tell(); before.Add("them: " + r.text); }
+                    Mind.It.Stop(); for (float t = 0; t < 12; t += Time.unscaledDeltaTime) yield return null; said.AppendLine("  " + (Mind.It as Living)?.log);
+                }
+                break;
+                case "between": { var q = a.Split(' '); bool back = false; float t0 = Time.realtimeSinceStartup; Mind.It.Overhear(Tour.world.people[q[0]], Tour.world.people[q[1]], new Chat { kind = q.Length > 2 ? q[2] : "small", tone = .5f, about = "" }, l => { back = true; if (l != null) for (int i = 0; i < l.Length; i++) said.AppendLine("  " + Tour.world.people[q[i % 2]].Short + ": " + l[i]); }); while (!back && Time.realtimeSinceStartup - t0 < 20) yield return null; said.AppendLine("  " + (Time.realtimeSinceStartup - t0).ToString("0.0") + " s, " + (Mind.It as Living)?.log); for (float t = 0; t < 9; t += Time.unscaledDeltaTime) yield return null; } break;
+                case "wav":      // wav new|old|id|feel|fr or en|file|words: one line as a sound file, with the new voice or the old one
+                {
+                    var q = a.Split('|'); var keep = Voices.better; Voices.Forget(); if (q[0] == "old") Voices.better = null; bool fr0 = Say.french; Say.french = q[3] == "fr"; var p = Tour.world.people[q[1]]; Voices.Prepare(p, q[5], q[2]); Utter u = null; bool back = false; float t0 = Time.realtimeSinceStartup, t1 = 0; Voices.Say(p, q[5], x => { u = x; back = true; t1 = Time.realtimeSinceStartup - t0; }); while (!back) yield return null; while (u != null && !u.done) yield return null; Say.french = fr0; Voices.better = keep;
+                    if (u == null) { said.AppendLine("nothing: " + Voices.state); break; } var d = new float[u.filled]; u.clip.GetData(d, 0); using (var o = new System.IO.BinaryWriter(System.IO.File.Create(q[4]))) { o.Write("RIFF".ToCharArray()); o.Write(36 + d.Length * 2); o.Write("WAVEfmt ".ToCharArray()); o.Write(16); o.Write((short)1); o.Write((short)1); o.Write(u.rate); o.Write(u.rate * 2); o.Write((short)2); o.Write((short)16); o.Write("data".ToCharArray()); o.Write(d.Length * 2); foreach (var x in d) o.Write((short)(Mathf.Clamp(x, -1, 1) * 32000)); }
+                    said.AppendLine($"{q[0]} {q[1]} {q[2]}: first sound after {t1:0.00} s, all after {Time.realtimeSinceStartup - t0:0.00} s, {u.filled / (float)u.rate:0.00} s of speech"); break;
+                }
+                case "french": Say.french = a != "off"; said.AppendLine("french " + Say.french); break;
+                case "tell":      // tell <id> <words>: something typed, and what comes back
+                {
+                    var q = a.Split(new[] { ' ' }, 2); var p = Tour.world.people.TryGetValue(q[0], out var p0) ? p0 : Pocket.Voice(q[0]); Reply r = null; float t0 = Time.realtimeSinceStartup, first = 0; Mind.It.Talk(p, Tour.me, new List<string>(), q[1], null, x => { if (first == 0) first = Time.realtimeSinceStartup - t0; }, x => r = x); while (r == null && Time.realtimeSinceStartup - t0 < 40) yield return null;
+                    said.AppendLine($"  > {q[1]}\n  {p.Short}: " + (r == null ? "nothing" : $"({r.feel}, {r.face}{(r.ends ? ", ends" : "")}, heard {r.heard}) [{first:0.0}s/{Time.realtimeSinceStartup - t0:0.0}s] {r.text}") + "   | " + (Mind.It as Living)?.log); break;
+                }
+                case "manners": DS.Cast.Human.polite = a != "old"; DS.Cast.Human.Count(); said.AppendLine(a); break;      // manners old|new: how they make way, counted from now on
+                case "bumps": said.AppendLine(DS.Cast.Human.Counted); break;
+                case "mind": said.AppendLine(Host.State + " | " + Recorded.log + " | " + (Mind.It as Living)?.log); break;
                 case "job": Jobs.All[a]().Begin(q => said.AppendLine("job " + a + " " + q)); break;
                 case "speed": Tour.speed = float.Parse(a, System.Globalization.CultureInfo.InvariantCulture); break;
                 case "where": { var w = Tour.world; said.AppendLine(w == null ? "no tour" : w.Clock + " day " + Tour.road.Day + ", " + Tour.me.place + " " + Tour.me.act + ", at " + Pilot.It.transform.position.ToString("0.0") + " facing " + Mathf.Repeat(Pilot.It.yaw, 360).ToString("0") + ", story " + (Tour.road.story.now?.sit.id ?? "-") + ", bodies " + Lives.It.bodies.Values.Count(b => b.isActiveAndEnabled) + ", in " + Sites.Id + " " + Tour.road.Stop.city + (Tour.road.Moving ? " (on the road)" : "") + ", prompt " + (Hands.prompt ?? "-") + ", duty " + (Hands.duty ?? "-") + ", mind " + (Host.Minds ? "on" : "off")); } break;

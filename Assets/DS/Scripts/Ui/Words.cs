@@ -49,7 +49,8 @@ namespace DS
             ["thank.0"] = ("Thanks for this morning. I mean it.", "Merci pour ce matin. Vraiment."), ["thank.1"] = ("Cheers for the load-in.", "Merci pour le load-in."),
             ["joke.0"] = ("Did a drummer carry anything? No? Good. Tradition.", "Un batteur a porté quelque chose ? Non ? Ouf, la tradition."), ["joke.1"] = ("What city is it again?", "On est où, déjà ?"), ["joke.2"] = ("I'm told there's a stage somewhere.", "Il paraît qu'il y a une scène quelque part."),
             ["nice.0"] = ("You make that look easy.", "Avec toi, ça a l'air facile."), ["nice.1"] = ("It sounds good in here. That's you, right?", "Ça sonne bien, ici. C'est toi, non ?"),
-            ["toilet"] = ("Where's the nearest toilet? A real one.", "Les toilettes les plus proches ? Des vraies."), ["shower"] = ("Is there a shower that works?", "Y a une douche qui marche ?"), ["ask.0"] = ("Have you worked here long?", "Ça fait longtemps que tu bosses ici ?"), ["ask.1"] = ("What's the plan?", "C'est quoi le programme ?"),
+            ["toilet"] = ("Where's the nearest toilet? A real one.", "Les toilettes les plus proches ? Des vraies."), ["shower"] = ("Is there a shower that works?", "Y a une douche qui marche ?"), ["ask.h.0"] = ("Who's the best band you ever had in here?", "C'est qui, le meilleur groupe que t'aies vu ici ?"), ["ask.h.1"] = ("What goes wrong in this room? There's always something.", "Qu'est-ce qui cloche dans cette salle ? Y a toujours un truc."), ["ask.h.2"] = ("Do you stay and watch, or do you go home?", "Tu restes regarder, ou tu rentres ?"), ["ask.h.3"] = ("What did the last band do that we shouldn't?", "Le dernier groupe, il a fait quoi qu'on devrait pas faire ?"), ["ask.h.4"] = ("What do you do when it's empty in here?", "Tu fais quoi, quand c'est vide, ici ?"),
+            ["ask.b.0"] = ("Which city would you go back to?", "Tu retournerais dans quelle ville, toi ?"), ["ask.b.1"] = ("What are you listening to?", "T'écoutes quoi ?"), ["ask.b.2"] = ("If you weren't doing this, what would you do?", "Si tu faisais pas ça, tu ferais quoi ?"), ["ask.b.3"] = ("Who's getting on your nerves today?", "Qui te tape sur les nerfs, aujourd'hui ?"), ["ask.b.4"] = ("What was the best bit yesterday? One thing.", "C'était quoi le meilleur moment, hier ? Un seul."),
             ["confide.0"] = ("Honestly? Not great today.", "Franchement ? Pas la grande forme."), ["confide.1"] = ("Can I tell you something?", "Je peux te dire un truc ?"),
             ["snap.0"] = ("Not now.", "Pas maintenant."), ["snap.1"] = ("Give me a break.", "Lâche-moi."), ["sorry.0"] = ("About earlier. I was out of line. Sorry.", "Pour tout à l'heure. J'ai été con. Pardon."), ["sorry.1"] = ("I owe you an apology.", "Je te dois des excuses."),
             ["invite.0"] = ("Coffee?", "Un café ?"), ["invite.1"] = ("Something to eat, after?", "On mange un truc, après ?"), ["bye.0"] = ("See you in a bit.", "À tout'."), ["bye.1"] = ("I'll let you work.", "Je te laisse bosser."), ["bye.2"] = ("Later.", "À plus."),
@@ -65,7 +66,7 @@ namespace DS
                 case Intent.Introduce: return me.role == Role.Vocals ? T($"Hi. {me.Short}, I sing. We haven't met.", $"Salut. {me.Short}, je chante. On s'est pas présentés.") : Craft.Plays(me) && minute > 675 && minute < 960 && busy ? T($"Hi, I'm {me.Short}, {Plays(me.role)}. I slept through load-in, that's on me.", $"Salut, moi c'est {me.Short}, {Plays(me.role)}. Je dormais pendant le load-in, c'est pour moi.") : T($"Hi, I'm {me.Short}, {Plays(me.role)}. We haven't met.", $"Salut, moi c'est {me.Short}, {Plays(me.role)}. On s'est pas présentés.");
                 case Intent.HowAreYou: return W("how", seed, 3); case Intent.OfferHelp: return W("help", seed, 3); case Intent.Thank: return W("thank", seed, 2); case Intent.Joke: return W("joke", me.role == Role.Drums ? 1 + Math.Abs(seed) % 2 : seed, 3);
                 case Intent.Compliment: return W("nice", o.role == Role.FrontOfHouse || o.role == Role.HouseSound || o.role == Role.Monitors ? 1 : 0, 2);
-                case Intent.Ask: return me[Need.Toilet] > .5f ? T(words["toilet"].Item1, words["toilet"].Item2) : me[Need.Wash] > .7f ? T(words["shower"].Item1, words["shower"].Item2) : W("ask", o.party == Party.House ? 0 : 1, 2);
+                case Intent.Ask: return me[Need.Toilet] > .9f ? T(words["toilet"].Item1, words["toilet"].Item2) : W(o.party == Party.House ? "ask.h" : "ask.b", seed, 5);
                 case Intent.Confide: return W("confide", seed, 2); case Intent.Snap: return W("snap", seed, 2); case Intent.Apologise: return W("sorry", seed, 2); case Intent.Invite: return W("invite", seed, 2); case Intent.Bye: return W("bye", busy ? 1 : seed * 2, busy ? 2 : 3);
                 default: return T("Right.", "D'accord.");
             }
@@ -78,16 +79,20 @@ namespace DS
         {
             var l = new List<Offer>(); int m = w?.Minute ?? 600, seed = o.id.Sum(c => c) + (w?.Day ?? 0) * 7 + used.Count; var b = me.To(o.id); var theirs = o.To(me.id); bool busy = Busy(o), first = last == null;
             void Add(Intent i) { if (l.Count < 4 && !used.Contains(i) && l.All(x => x.intent != i)) l.Add(new Offer(For(i, me, o, m, seed + (int)i), i)); }
+            if (last?.you != null && last.you.Count > 1)
+            {
+                foreach (var (t, i) in last.you.Take(3)) l.Add(new Offer(t, i)); if (!b.introduced && o.party != Party.Home && !l.Any(x => x.intent == Intent.Introduce)) { if (l.Count > 2) l.RemoveAt(2); l.Add(new Offer(For(Intent.Introduce, me, o, m, seed), Intent.Introduce)); } if (last.offers != null) foreach (var s in last.offers.Where(s => !string.IsNullOrWhiteSpace(s)).Take(1)) { if (l.Count > 2) l.RemoveAt(l.Count - 1); l.Add(new Offer(Deed(s.Trim()), null)); }
+                l.Add(new Offer(For(Intent.Bye, me, o, m, seed), Intent.Bye)); return l;
+            }
             if (last?.offers != null) foreach (var s in last.offers.Where(s => !string.IsNullOrWhiteSpace(s)).Take(3)) l.Add(new Offer(Deed(s.Trim()), null));
             if (theirs.strain > .15f) Add(Intent.Apologise);
             if (!b.introduced) Add(Intent.Introduce);
             if (first) Add(Intent.Greet);
-            if (me[Need.Toilet] > .6f && !Phone.KnowsA("toilet")) Add(Intent.Ask);
             if (busy) Add(Intent.OfferHelp);
             if (!first || b.introduced) Add(Intent.HowAreYou);
             if (b.introduced && theirs.trust > .3f && me.mood < .42f) Add(Intent.Confide);
             if ((o.party == Party.Crew || o.party == Party.House) && m > 690) Add(Intent.Thank);
-            if (l.Count < 3) Add(theirs.known > .2f ? Intent.Joke : Intent.Ask);
+            Add(Intent.Ask); if (l.Count < 3) Add(Intent.Joke);
             if (l.Count < 3) Add(Intent.Invite);
             if (theirs.strain > .3f && l.Count < 4) Add(Intent.Snap);
             if (!first) { if (l.Count == 4) l.RemoveAt(3); l.Add(new Offer(For(Intent.Bye, me, o, m, seed), Intent.Bye)); }

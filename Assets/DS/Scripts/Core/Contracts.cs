@@ -40,20 +40,21 @@ namespace DS
     }
 
     // What someone answers. Always valid, whoever wrote it.
-    public class Reply { public string text, face = "neutral"; public bool ends; public Intent heard = Intent.Ask; public List<string> offers = new List<string>(); }
+    public class Reply { public string text, face = "neutral"; public bool ends; public Intent heard = Intent.Ask; public List<string> offers = new List<string>(); public string feel = "calm"; public List<(string text, Intent intent)> you = new List<(string, Intent)>(); /* what the player could say next, when a mind has thought of it */ public bool said; /* already heard: they called it out */ }
 
     public interface IMind
     {
         bool Awake { get; }                                                     // is a model answering, or the written lines?
         // said: the conversation so far, "me: ..." / "them: ...". partial gets the text as it grows.
         void Talk(Person who, Person to, IReadOnlyList<string> said, string words, Intent? intent, Action<string> partial, Action<Reply> done);
+        bool Open(Person who, Person to, Action<string> partial, Action<Reply> done);     // the player has walked up and they speak first. false: nobody is thinking; done(null): it took too long
         void Ready(Person who, Person to);                                      // they are about to talk: get to know them
         void Overhear(Person a, Person b, Chat chat, Action<string[]> lines);   // two to four lines between two others
         void Text(string from, string about, Action<string> done);              // a message on the phone
         void Reflect(Person p, Action done);                                    // end of day
         void Stop();
     }
-    public static class Mind { public static IMind It; }
+    public static class Mind { public static IMind It; public static bool voiced; /* people can be heard: words wait a moment for the voice */ public static Action<Person> Began, /* a voice has started */ Hush; /* they stop talking: somebody else has the word */ public static Person OnPhone, With; /* who the player is talking to: close to the ear */ }
 
     // Something the player can use: look at it, read the prompt, press the key.
     public interface IUse { string Prompt { get; } bool Can { get; } void Use(); Vector3 Point { get; } }

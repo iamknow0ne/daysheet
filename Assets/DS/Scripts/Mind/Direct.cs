@@ -21,28 +21,22 @@ namespace DS.Brain
 
         public static string Takes(World w, Person me, Person o, Intent i, Outcome x)
         {
-            var b = o.To(me.id); bool busy = Busy(o), rough = Low(o), close = Close(b), cold = Cold(b); string s;
+            var b = o.To(me.id); bool busy = Busy(o); string s = "";
             switch (i)
             {
-                case Intent.Greet: s = b.known < .08f ? "never spoke to them before, a short hello back, that's all" : cold ? "answers because they have to" : close ? "says hello with a tease, the way old friends do" : "a normal hello, no more"; break;
-                case Intent.Introduce: s = x.landed ? "respects that they came over, gives their own first name and what they do here" : "they have met before; a bit hurt, lets it show with a dry remark"; break;
-                case Intent.HowAreYou: s = Opens(w, me, o, i, x) ? "nobody else is listening: says what is under PRIVATE in half a sentence, then stops" : rough ? "not good, won't talk about it, was glad to be asked" : "fine, says so in a few words"; break;
-                case Intent.OfferHelp: s = busy ? "glad, doesn't show it, gives one simple thing to do" : "nothing to do right now, likes that they asked"; break;
-                case Intent.Thank: s = cold ? "surprised, a short answer" : "pleased, waves it away"; break;
-                case Intent.Joke: s = x.landed ? "it's funny, throws one back" : busy ? "not now, doesn't laugh, keeps working" : "it falls flat, lets it hang"; break;
-                case Intent.Compliment: s = cold ? "doesn't quite believe it" : "pleased, hides behind a technical detail or a joke"; break;
-                case Intent.Ask: s = busy && rough ? "annoyed at being asked right now, answers in three words" : "gives a straight answer if it is under KNOWS or ANSWER, otherwise says they don't know"; break;
-                case Intent.Confide: s = Opens(w, me, o, i, x) ? "listens, then gives something back: what is under PRIVATE, in half a sentence" : x.landed ? "stops what they are doing, listens, says very little, no advice" : "embarrassed, doesn't know them well enough for this, kind but short"; break;
-                case Intent.Complain: s = x.landed ? "agrees, complains right along" : busy ? "thinks: try my job" : "lets them talk, isn't on their side"; break;
-                case Intent.Snap: s = close ? "hurt, says so once, then goes quiet" : "offended, goes cold"; break;
-                case Intent.Apologise: s = x.landed ? "the apology lands, stays cool about it, done" : b.strain > .05f ? "too early, still angry, says so" : "doesn't know what they're sorry for"; break;
-                case Intent.Gossip: s = x.landed ? "enjoys it, adds nothing dangerous" : "doesn't like this, closes the subject"; break;
-                case Intent.Invite: s = x.landed ? "says yes in a few words" : "says no, short, a real reason: work or tiredness"; break;
-                case Intent.Bye: s = "a word or a nod"; break;
-                case Intent.Ignore: s = "they were just met with silence; waits a second, then says one short thing or goes back to what they were doing"; break;
-                default: s = "barely notices"; break;
+                case Intent.Joke: s = x.landed ? "this makes them laugh" : "this isn't funny to them, and they let it hang"; break;
+                case Intent.Confide: s = x.landed ? "they put down what they are doing and listen; no advice; perhaps something of their own in return" : "too much, too early, from somebody they hardly know; kind, but short"; break;
+                case Intent.HowAreYou: if (Opens(w, me, o, i, x)) s = "nobody else is listening: they say what is UNDERNEATH, in half a sentence, and stop"; else if (Low(o)) s = "not good; won't say it; was glad to be asked"; break;
+                case Intent.Snap: s = Close(b) ? "this hurts; they say so once" : "this is out of line, and they let it be felt"; break;
+                case Intent.Apologise: s = x.landed ? "the apology is accepted, without a hug" : b.strain > .05f ? "too early; still angry" : "they have no idea what for"; break;
+                case Intent.Gossip: s = x.landed ? "they enjoy this more than they should" : "they don't talk about people behind their backs"; break;
+                case Intent.Invite: s = x.landed ? "yes, gladly" : "no, for a real reason"; break;
+                case Intent.OfferHelp: s = busy ? "there is something to hold, lift or fetch, and they say what" : ""; break;
+                case Intent.Bye: s = "a last word, and it's over"; break;
+                case Intent.Ignore: s = "the player says nothing. They fill the silence with one thing, or go back to what they were doing"; break;
+                case Intent.Ask: if (busy && Low(o)) s = "a bad moment for questions"; break;
             }
-            if (busy && i != Intent.OfferHelp) s += "; no time, eyes on the work"; else if (o[Need.Sleep] > .7f) s += "; worn out"; if (o.body.drunk > .45f) s += "; has been drinking, looser than usual"; if (b.strain > .3f && i != Intent.Apologise && i != Intent.Snap) s += "; still sore about earlier"; return s;
+            if (b.strain > .3f && i != Intent.Apologise && i != Intent.Snap) s += (s == "" ? "" : "; ") + "still sore about earlier"; return s;
         }
 
         // ---- Tags for the written lines: everything that may make a line right or wrong here.
@@ -112,20 +106,24 @@ namespace DS.Brain
 
         static readonly Dictionary<string, string> Sees = new Dictionary<string, string> { ["annoyed"] = "is annoyed with them right now", ["stranger"] = "doesn't know them, never talked", ["can't stand you"] = "can't stand them", ["unimpressed"] = "thinks they don't pull their weight", ["wary"] = "is wary of them", ["family"] = "they are family by now", ["friend"] = "a friend", ["friendly"] = "likes them", ["colleague"] = "a colleague, fine", ["polite"] = "barely knows them, polite" };
 
-        public static string Card(World w, Person me, Person o, bool fr, string privateLine)
+        public static string Card(World w, Person me, Person o, bool fr, string privateLine, Drive drive = null)
         {
-            var s = new StringBuilder(); var b = o.To(me.id); 
-            s.Append("PERSON\n").Append(o.name).Append(string.IsNullOrEmpty(o.nick) ? "" : " (called " + o.nick + ")").Append(", ").Append(o.age).Append(", ").Append(Sex(o)).Append(", ").Append(Job(o)).Append(o.band != null && o.band != "" ? " of " + o.band : "").Append(", from ").Append(o.from).Append(". ").Append(o.manner).Append('\n');
+            var s = new StringBuilder(); var b = o.To(me.id); var soul = Souls.Of(o); string Join(string[] l) => string.Join("; ", l);
+            s.Append("WHO\n").Append(o.name).Append(string.IsNullOrEmpty(o.nick) ? "" : " (called " + o.nick + ")").Append(", ").Append(o.age).Append(", ").Append(Sex(o)).Append(", ").Append(Job(o)).Append(o.band != null && o.band != "" ? " of " + o.band : "").Append(", from ").Append(o.from).Append(". ").Append(o.manner).Append('\n');
+            if (soul != null) { s.Append(soul.core).Append("\nLoves: ").Append(Join(soul.loves)).Append(".\nCan't stand: ").Append(Join(soul.peeves)).Append(".\nWants: ").Append(soul.want).Append("\n\nHOW THEY SOUND (for the ear; never say these)\n"); foreach (var l in soul.Sound(fr)) s.Append("- ").Append(l).Append('\n'); }
             if (!o.speaks.Contains(fr ? "fr" : "en")) s.Append(fr ? "Their French is rough and quick, with English words thrown in (mate, cheers, fuck's sake).\n" : "Speaks almost no English: very few simple words, some French in between.\n");
-            if (o.party == Party.Home || o.place == null) s.Append("\nRIGHT NOW\n").Append(w.Clock).Append(". At home in ").Append(o.home.city ?? o.from).Append(", on the phone with ").Append(me.Short).Append(", who is on tour in ").Append(w.show.city).Append(". Mood: ").Append(Mood(o)).Append('.');
-            else {
-            s.Append("\nRIGHT NOW\n").Append(w.Clock).Append(". ").Append(Cap(Place(w, o.place, false))).Append(", ").Append(w.show.venue).Append(", ").Append(w.show.city).Append(". ").Append(o.Short).Append(' ').Append(Acts.All.TryGetValue(o.act ?? "", out var a) ? a.says : "is standing around").Append(". Mood: ").Append(Mood(o)).Append('.');
-            if (o[Need.Sleep] > .85f) s.Append(" Can hardly stand."); else if (o[Need.Sleep] > .62f) s.Append(" Slept badly."); if (o[Need.Food] > .7f) s.Append(" Hungry."); if (o.body.drunk > .7f) s.Append(" Drunk."); else if (o.body.drunk > .35f) s.Append(" Has been drinking."); if (o.body.rush > .4f) s.Append(" Still high from the show."); if (o.body.health < .6f) s.Append(" Ill."); if (o.role == Role.Vocals && o.body.voice < .6f) s.Append(" Voice nearly gone, saves words."); if (Busy(o)) s.Append(" Busy.");
-            var others = w.At(o.place).Where(p => p != o && p != me).Take(5).Select(p => p.Short).ToList(); s.Append(others.Count > 0 ? " Also here: " + string.Join(", ", others) + "." : " Nobody else here."); }
-            s.Append("\nPRIVATE: ").Append(privateLine ?? Hint(o)).Append('\n');
-            s.Append("\nTHE PLAYER\n").Append(me.Short).Append(", ").Append(Sex(me)).Append(", ").Append(Job(me)).Append(Craft.Plays(me) ? " of " + me.band + (o.band == me.band && o.party == Party.Band ? ", same band" : ", tonight's headliner") : " on this tour: " + Craft.Trade(me.role) + ". NOT a musician, works in the crew").Append(". ").Append(o.Short).Append(": ").Append(Sees.TryGetValue(Social.Word(b), out var see) ? see : "a colleague").Append('.');
-            if (!b.introduced && o.party != Party.Home) s.Append(" Doesn't know their name, must not use it."); if (b.known > .1f && !o.onTour && b.met != null) s.Append(" They met before: ").Append(b.met).Append('.'); if (Craft.Plays(me) && Busy(me) == false && !me.last.ContainsKey("load") && w.Minute > 625 && w.Minute < 830 && (o.party == Party.Crew || o.party == Party.House)) s.Append(" The band slept through load-in this morning.");
-            s.Append("\n\nKNOWS\n").Append(Known(w, me, o)).Append("\nREMEMBERS\n"); var mem = Recall(w, o, me).ToList(); if (mem.Count == 0) s.Append("- nothing about them\n"); foreach (var m in mem) s.Append("- ").Append(When(w, m)).Append(m.what).Append(m.n > 2 ? " (again and again)" : "").Append('\n'); return s.ToString();
+            s.Append("\nNOW\n").Append(w.Clock).Append(". ");
+            if (o.party == Party.Home || o.place == null) s.Append("At home in ").Append(o.home.city ?? o.from).Append(", on the phone with ").Append(me.Short).Append(", who is on tour in ").Append(w.show.city).Append(". Mood: ").Append(Mood(o)).Append(".\n");
+            else
+            {
+                s.Append(Cap(Place(w, o.place, false))).Append(", ").Append(w.show.venue).Append(", ").Append(w.show.city).Append(". ").Append(o.Short).Append(' ').Append(Acts.All.TryGetValue(o.act ?? "", out var a) ? a.says : "is standing around").Append(". Mood: ").Append(Mood(o)).Append('.');
+                if (o.body.drunk > .7f) s.Append(" Drunk."); else if (o.body.drunk > .35f) s.Append(" Has been drinking."); if (o.body.rush > .4f) s.Append(" Still high from the show."); if (o.body.health < .6f) s.Append(" Ill."); if (o.role == Role.Vocals && o.body.voice < .6f) s.Append(" Voice nearly gone, saves words."); if (Busy(o)) s.Append(" In the middle of work, eyes on it, answers shorter.");
+                var others = w.At(o.place).Where(p => p != o && p != me).Take(5).Select(p => p.Short).ToList(); s.Append(others.Count > 0 ? " Also here: " + string.Join(", ", others) + "." : " Nobody else here.").Append('\n').Append(Known(w, me, o));
+            }
+            s.Append("\nTHE PLAYER\n").Append(me.Short).Append(", ").Append(me.age).Append(", ").Append(Sex(me)).Append(", ").Append(Job(me)).Append(Craft.Plays(me) ? " of " + me.band + (o.band == me.band && o.party == Party.Band ? ", same band" : ", tonight's headliner") : " on this tour: " + Craft.Trade(me.role) + ". NOT a musician, works in the crew").Append(". For ").Append(o.Short).Append(": ").Append(Sees.TryGetValue(Social.Word(b), out var see) ? see : "a colleague").Append('.');
+            if (!b.introduced && o.party != Party.Home) s.Append(" They have never met; doesn't know the name and must not use it."); if (b.known > .1f && !o.onTour && b.met != null) s.Append(" They met before: ").Append(b.met).Append('.'); if (Craft.Plays(me) && Busy(me) == false && !me.last.ContainsKey("load") && w.Minute > 625 && w.Minute < 830 && (o.party == Party.Crew || o.party == Party.House)) s.Append(" The band slept through load-in this morning.");
+            s.Append("\n\nREMEMBERS\n"); var mem = Recall(w, o, me).ToList(); foreach (var f in o.memory.Where(m => m.kind == "fact" && m.who == me.id).OrderByDescending(m => m.t).Take(4)) s.Append("- ").Append(f.what).Append('\n'); if (mem.Count == 0) s.Append("- nothing else about them\n"); foreach (var m in mem) s.Append("- ").Append(When(w, m)).Append(m.what).Append(m.n > 2 ? " (again and again)" : "").Append('\n');
+            string hint = privateLine ?? Hint(o); if (hint != "nothing special") s.Append("\nUNDERNEATH (never said)\n").Append(hint).Append('\n'); s.Append("\nON THEIR MIND\n").Append(o.Short).Append(' ').Append(drive?.text ?? "has nothing special to say, and says so in their own way.").Append('\n'); return s.ToString();
         }
         static string Cap(string s) => char.ToUpperInvariant(s[0]) + s.Substring(1);
         // What they carry shows, but the model is never told what it is until they trust the player: it cannot leak what it was not given.
@@ -133,16 +131,16 @@ namespace DS.Brain
 
         static string Known(World w, Person me, Person o)
         {
-            var s = new StringBuilder(); var d = w.sheet; if (d == null) return "- nothing much\n"; int m = w.Minute;
+            var s = new StringBuilder(); var d = w.sheet; if (d == null) return ""; int m = w.Minute; s.Append("Knows, if asked:\n");
             var now = d.items.LastOrDefault(i => m >= i.Start && m < i.End && i.title != ""); if (now != null) s.Append("- Going on now: ").Append(now.title).Append(", until ").Append(M.Clock(now.End)).Append('\n');
-            foreach (var i in d.items.Where(i => i.title != "" && i.Start > m).OrderBy(i => i.Start).Take(4)) s.Append("- ").Append(i.title).Append(": ").Append(M.Clock(i.Start)).Append(i.late > 4 ? " (running late)" : "").Append('\n');
+            foreach (var i in d.items.Where(i => i.title != "" && i.Start > m).OrderBy(i => i.Start).Take(3)) s.Append("- ").Append(i.title).Append(": ").Append(M.Clock(i.Start)).Append(i.late > 4 ? " (running late)" : "").Append('\n');
             s.Append("- Bus leaves at ").Append(M.Clock(d.busCall)).Append(".\n"); return s.ToString();
         }
 
         // Tagged by the engine, so no clever search is needed: strong, about this person, from this place.
         public static IEnumerable<Memo> Recall(World w, Person o, Person me)
         {
-            var got = new List<Memo>(); foreach (var m in o.memory.Where(m => m.kind != "thought" && m.kind != "plan" && (m.who == me.id || m.weight > .3f)).OrderByDescending(m => Social.Keep(w, m) + (m.who == me.id ? .5f : 0) + (m.place != null && m.place == o.place ? .15f : 0) + (m.keep ? .15f : 0)))
+            var got = new List<Memo>(); foreach (var m in o.memory.Where(m => m.kind != "thought" && m.kind != "plan" && m.kind != "fact" && (m.who == me.id || m.weight > .3f)).OrderByDescending(m => Social.Keep(w, m) + (m.who == me.id ? .5f : 0) + (m.place != null && m.place == o.place ? .15f : 0) + (m.keep ? .15f : 0)))
             { if (got.Count == 4) break; if (got.Any(g => g.what == m.what || (m.kind != null && g.kind == m.kind && g.who == m.who))) continue; got.Add(m); }
             return got.OrderBy(m => m.t);
         }

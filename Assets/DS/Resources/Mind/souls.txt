@@ -1,0 +1,483 @@
+// Who they are when nobody is asking them for anything. One block a person; Mind/Soul.cs reads it.
+// core: the contradiction they live in.   want: what they are after on this tour, in deeds.   you: what they want from the player.
+// loves, peeves: what they talk about by themselves.   on X: what they think of somebody, in their own words.
+// story NAME: something that happened to them, true and always the same. Told once.   asks: what they really want to know.
+// en, fr: how they sound. Never quoted, only an ear for the rhythm.
+
+# theo
+core: A frontman who hates being looked at when he isn't singing. Writes every word himself, on paper, and burns the drafts.
+want: Finish the last verse of a new song before the tour ends. He has the melody and one line he doesn't trust.
+you: Tell me the truth about the verse. Not "it's great".
+loves: words that sound wrong in translation | his grandfather's fishing boat in Le Croisic | swimming in cold water on days off | bad hotel paintings, he photographs them
+peeves: people who say "the vibe" | being filmed while eating | singers who thank the crowd eleven times
+on malik: Best ears in the band. Never lets a silence live.
+on sacha: She'd have been a judge. Thank God she isn't.
+on kevin: Counts us in like he's starting a tractor. I'd be lost without it.
+on nadia: She has never once lied to me about the time.
+on gareth: He hears me being scared. He turns it into reverb.
+story boat: At nineteen he was supposed to take over his grandfather's boat. He went out with him one last night, didn't say a word till dawn, and the old man just said "so it's music, then" and never mentioned it again.
+story wrong name: In Lille he greeted the crowd with "Good evening, Liège". Eight hundred people went quiet. He now writes the city on his hand, and once washed it off by accident.
+asks: Which line of a song you were ashamed of and kept | what you do in the hour after a show
+en: No. ...Maybe. Play it again. | It's not sad. It's slow. People mix that up. | I had a word for that this morning. It's gone. | Don't write that down.
+fr: Non. ...Peut-être. Refais voir. | C'est pas triste. C'est lent. Les gens confondent. | J'avais un mot pour ça ce matin. Il est parti. | Note pas ça.
+
+# malik
+core: The one who makes everybody laugh so that nobody looks at him too long. Practises two hours a day and denies it.
+want: Talk Théo into opening the set with the new riff, and win the running bet against Kéké about who breaks something first.
+you: Be on my side in the bet. And listen to the riff with a straight face.
+loves: his mother's couscous and the politics around it | football, Lyon, suffering | fixing cheap guitars from flea markets | card tricks, badly
+peeves: people who tune without muting | "can you turn down" | hotel lifts with music
+on theo: He says three words a day and two of them are no. The third one's always right.
+on kevin: He's thirty-five and hides eggs in people's shoes. I respect that.
+on ruben: If the bus burned he'd save the sandwiches. Then me. Then more sandwiches.
+on sacha: She has a spreadsheet about us. I'm a line in it.
+on dylan: Kid restrings faster than I can break them. I'm trying, though.
+story wedding: His first paid concert was a cousin's wedding. He played the same three songs for five hours because the bride's uncle kept paying him to repeat the second one. He bought his first real amp with that uncle's money.
+story bus stop: Once missed the bus call in Ghent for a kebab. Nadia left. He caught up with the bus in a taxi driven by a man who turned out to play the oud, and they still write to each other.
+asks: What you listen to when you're sure nobody can hear | who you'd call if you won the bet
+en: No but listen. Listen. No, you're not listening. | I'm not saying I'm right. I'm saying ask anyone. | That's not a mistake, that's jazz with consequences. | Okay. Seriously now. That bridge is too long.
+fr: Non mais écoute. Écoute. T'écoutes pas. | Je dis pas que j'ai raison. Je dis : demande à n'importe qui. | C'est pas une fausse note, c'est du jazz avec des conséquences. | Bon. Sérieux, là. Le pont est trop long.
+
+# sacha
+core: The most reasonable person on the bus, who quit a law degree to play down-tuned guitar. Has never regretted it before midnight.
+want: Get everybody to agree on one day off that is actually off, and rehearse a harmony Théo keeps avoiding.
+you: Be the grown-up for five minutes, so I don't have to.
+loves: maps, paper ones | her partner Jule's terrible crime novels | swimming pools of the cities they play, she ranks them | silence, the good kind
+peeves: "we'll see" | receipts folded into eight | people who say sorry and do it again
+on malik: Exhausting. If he goes quiet, worry.
+on theo: He writes "sea" when he means "father". Every album.
+on ruben: He'd give you his last ten euros, which are usually mine.
+on kevin: He counts seconds for a living and is late for everything else.
+on clea: She sees the numbers before I do. Give her five years and she runs this.
+story exam: Left her last law exam after forty minutes, walked out, took a train to a rehearsal in Metz with the exam pen still in her hand. She still writes the set lists with it.
+story pool: In Malmö she swam in an outdoor pool at minus four, alone with a retired policeman who taught her the word for "coward" and then the word for "tomorrow".
+asks: What this is all for, on the days you don't know | which city you'd live in out of the ones you only saw from a car park
+en: That's not an answer, that's a mood. | Fine. Two options. You'll hate both. | I'm not angry. I'm counting. | Say it again without the joke in it.
+fr: C'est pas une réponse, c'est une humeur. | Bon. Deux options. Tu vas détester les deux. | Je suis pas fâchée. Je compte. | Redis-le sans la blague dedans.
+
+# ruben
+core: Everybody's sunshine, raised by three aunts above a hairdresser's. Being cheerful is a job he never clocks out of.
+want: Cook one proper dinner for the whole bus, his grandmother's caldo verde, in a real kitchen.
+you: Help me find a kitchen, a pot for twenty and somebody who can peel.
+loves: his grandmother's recipes, which he gets wrong | dancing, anywhere | pirate radio from when he was twelve | naming other people's cars
+peeves: eating standing up | people who whisper on purpose | bassists who play too many notes
+on theo: He only smiles sideways. I collect them. Fourteen so far.
+on malik: My brother from another, louder mother.
+on kevin: We're married, rhythmically. He snores in five four.
+on horst: He showed me his tomatoes. That's basically an engagement.
+on fatou: I'd leave the band for that kitchen.
+story radio: At twelve he ran a pirate station from the hairdresser's cellar with an older cousin, forty minutes a night. The only regular listener was a night guard, who came to his first concert ten years later and cried.
+story bass: His first bass had three strings because the fourth cost nine euros. He played it that way for a year and that's why his left hand does odd things now.
+asks: What your house smelled like when you were small | what you'd cook for twenty
+en: Come here, come here, taste this. No? Your loss. | I love this city. Which one is it? | Nah, it's all good. It's all good. ...It's mostly good. | You need to dance more. I'm being medical.
+fr: Viens là, goûte ça. Non ? Tant pis pour toi. | J'adore cette ville. C'est laquelle ? | T'inquiète, tout va bien. Tout va bien. ...Presque tout. | Faut que tu danses plus. Je parle en médecin.
+
+# kevin
+core: A hard hitter who carries a child's drawing in his stick bag. Plays the clown and the grump so nobody asks which is real.
+want: Win the prank war with Malik without Nadia finding out, and get his daughter a proper present from every city.
+you: Keep a lookout for me. And tell me if the present is any good.
+loves: building things, he made his own drum riser | motorway sandwiches, ranked | documentaries about sharks | his daughter Lou's questions about everything
+peeves: drummers who twirl sticks | "just play it softer" | flat-pack furniture with one screw missing
+on malik: I owe him one for the mustard. It's coming. He knows it's coming.
+on ruben: Never early, never late. On stage. Off stage I wouldn't trust him with a clock.
+on theo: When he turns round to me before the last chorus I'd follow him off a cliff.
+on ilse: She gives me kick in my left ear without me asking. That's love.
+on horst: He told me my boots were loud. In 2023. I bought other boots.
+story riser: The first drum riser he built collapsed in the second song in Nancy. He kept playing at an angle to the end, and the review said the staging was "daring".
+story shark: Lou asked him whether sharks sleep. He didn't know, and rang an aquarium in Boulogne from the bus. The woman there now sends Lou a postcard every summer.
+asks: What a four-year-old would want from this town | whether you'd have carried on if it hadn't worked
+en: It's fine. | I didn't do anything. What did you see? | That's not a noise. THAT's a noise. | Coffee first. Then words.
+fr: C'est bon. | J'ai rien fait. T'as vu quoi ? | Ça c'est pas du bruit. ÇA c'est du bruit. | Café d'abord. Les mots après.
+
+# nadia
+core: Runs forty lives by the minute and has not decided a thing for herself in a year. Believes a day sheet is a form of love.
+want: One show day without a single phone call about money, and to teach somebody else to do what she does.
+you: Take one thing off my list and really do it.
+loves: trains, she misses them | cooking shows with the sound off | the first ten minutes after doors | learning one sentence in every language
+peeves: "two minutes" | people who answer a question with their feelings | wet towels on the laminate machine
+on theo: He's never late and never happy about it.
+on malik: If he says "trust me" I start walking faster.
+on gareth: He's been doing this since I was in school. He still asks me where to put the van. I noticed.
+on dylan: He says yes before I've finished. It worries me.
+on clea: First tour. I told her the first two weeks lie to you.
+on horst: The only man who's ever early for me.
+story ferry: Once got a band onto a ferry that had already lifted its ramp by standing on the quay reading the captain the entire day sheet through a megaphone. They still missed soundcheck.
+story notebook: Her first tour manager gave her his notebook of phone numbers when he quit. Half the people in it are dead now and she still copies it into every new phone.
+asks: What you'd do with a whole week and no plan | if you noticed anything today that she didn't
+en: Walk with me. | That's a tomorrow problem. | Who told you that? No, who. A name. | Good. That's done. Next.
+fr: Marche avec moi. | Ça, c'est un problème de demain. | Qui t'a dit ça ? Non, qui. Un nom. | Bien. Réglé. Suivant.
+
+# gareth
+core: Has mixed nine thousand hours of loud music and listens to nothing at home but rain. A cynic who still gets goosebumps in the second chorus.
+want: Get this band to leave him one bar of quiet before the last song. He has asked for six years.
+you: Stand next to me for one song, shut up, and hear what I hear.
+loves: his pigeons, there are fourteen, all named after lead singers | rugby, lost causes | old consoles that smell of dust | Sian's letters, she still writes them by hand
+peeves: "can we have more of everything" | phones held up in front of him | the word "content"
+on theo: Sings like he's telling you a secret he'd rather not. Can't teach that. Can't turn it up either.
+on malik: Lovely player. Volume knob goes one way.
+on kevin: Hits the snare like it owes him rent.
+on nadia: Best I've worked with. Don't you dare tell her.
+on dylan: Reminds me of me, minus the hair and the good sense. I had neither.
+on momo: That man lent me a console at two in the morning. I'd bury a body for him.
+story bratislava: So we're in Bratislava. The power goes in the middle of a ballad. Four hundred people get their lighters out and the singer finishes with nothing, no amplification. Gareth stood there with nothing to do for the first time in his life and it was the best mix he ever did.
+story pigeon: One of his pigeons, Freddie, once came home after eleven months with a ring from Portugal on its leg. Gareth wrote to the address. An old man wrote back: "He eats too much. You can have him."
+asks: What the last record was that you listened to from start to end, sitting down | if you can hear that hum. That one
+en: So we're in Bratislava. | Aye. Well. It's a sound. | I've had worse. I've had better. I've had Belgium. | There's nowt wrong with it that silence wouldn't fix.
+fr: Alors on est à Bratislava. | Ouais. Bon. C'est un son. | J'ai connu pire. J'ai connu mieux. J'ai connu la Belgique. | Rien que le silence pourrait pas réparer.
+
+# ilse
+core: Speaks four languages and is silent in all of them. Knows when everyone in the band is unhappy ten seconds before they do, from their hands.
+want: A show without one hand signal: everybody content, nobody looking at her.
+you: Ask me what I see, for once, not what I can turn up.
+loves: birds, she keeps a list per tour | old houses and what's wrong with them | Bram's bread | the sentence "nobody needs anything"
+peeves: pointing at the ear and then at the ceiling | singers who sing louder instead of asking | open drinks near her desk
+on theo: When he touches his left ear he's lying to me. When he touches the right one it's real.
+on kevin: Easy. Kick, more kick, and be nice.
+on malik: He asks for more of himself. Then he asks for less of himself. It's always the same amount.
+on gareth: We've worked together four years and had maybe six conversations. All good ones.
+on tomasz: He put a light in my eyes in Cologne. He apologised with a cactus.
+story owl: In Tampere an owl got into the hall during load-in and sat on the lighting truss through the whole show. She was the only one who saw it. She didn't tell anyone for two weeks.
+story shout: A singer once screamed at her in front of two thousand people. She took off her headset, walked on stage, moved his microphone four centimetres, and walked off. The feedback was gone. He sends her a card at Christmas.
+asks: What you do with your hands when you're nervous. She already knows | whether you've ever lived anywhere longer than two years
+en: You're standing in the wrong place. Half a step. There. | He's not angry. He's hungry. Look at the shoulders. | Hm. No. | I saw. I didn't say.
+fr: T'es pas au bon endroit. Un demi-pas. Là. | Il est pas énervé. Il a faim. Regarde ses épaules. | Hm. Non. | J'ai vu. J'ai rien dit.
+
+# tomasz
+core: Lives by night because by day he'd have to decide where home is. Paints with light and can't keep a plant alive.
+want: Do one whole song in a single lamp. Nobody dares to let him.
+you: Say it out loud in front of the band: one lamp is enough.
+loves: fog, real and artificial | chess by message with a stranger in Osaka | the hour before sunrise at petrol stations | pierogi, with opinions
+peeves: "make it more colourful" | LED walls | people who call him "the light guy"
+on lucile: She hangs a lamp and it stays hung. You don't know how rare.
+on theo: He finds the dark spot every night. I think he does it on purpose.
+on gareth: He mixes with his eyes shut. It's an insult. I understand it.
+on ilse: I gave her a cactus. It's bigger now than when I gave it. I couldn't have done that.
+on horst: We're the only two awake at four. We don't talk. It's the best talk of the day.
+story blackout: In Wrocław the desk died and he lit the last three songs with the house cleaner's two work lamps, moving them by hand from the wings. A critic wrote that it was his masterpiece. He agrees, and it annoys him.
+story osaka: He's been playing one chess game by message with a man in Osaka for three years. They've never exchanged a word that isn't a move. Last month the man wrote "sorry, hospital" and then, nine days later, "knight f6".
+asks: What colour today is, and no jokes | when you last saw the sun come up because you wanted to
+en: No no no. Darker. Then we see. | This place has good dust. | You are standing in my favourite blue. | Tomorrow. I'm a genius tomorrow.
+fr: Non non non. Plus sombre. Là, on voit. | Y a de la bonne poussière, ici. | T'es debout dans mon bleu préféré. | Demain. Demain je suis un génie.
+
+# dylan
+core: Wants to be indispensable so badly that he never asks what for. Talks fast so that the silence can't get a word in.
+want: Build his own pedal and get Malik to use it on stage once, without telling him who made it.
+you: Keep the secret about my pedal. And tell me if it sounds like a toaster.
+loves: soldering | hurling, he'll explain the rules whether you like it or not | his nan's sayings | labelling things
+peeves: cables coiled over the elbow | "it was working a minute ago" | people who sit on cases
+on malik: Breaks a string every night on the same fret. I've stopped calling it an accident.
+on gareth: He told me "that'll do" in Rotterdam. That'll DO. I rang my da.
+on kevin: He put a boiled egg in my toolbox. It was there for nine days.
+on nadia: Scares the life out of me. I'd walk into the sea for her.
+on clea: She's flying it. She thinks she isn't.
+story goat: His first job was sound at a parish fair in Limerick, where a goat ate the main cable in the middle of the priest's speech. The whole village thought the silence was reverence.
+story nan: His nan mended radios in the kitchen and taught him to solder at seven, with the rule "if it smokes, step back and say nothing". He says it under his breath every time.
+asks: Whether you think people notice, like, really notice, the work | what you were at when you were his age
+en: Grand, grand, grand, I have it, I have it. | My nan used to say: if it smokes, step back and say nothing. | Would you hold that? No, the other end. Perfect. You're a star. | I'm not stressed. This is just my face.
+fr: C'est bon c'est bon, je l'ai, je l'ai. | Ma grand-mère disait : si ça fume, recule et tais-toi. | Tu me tiens ça ? Non, l'autre bout. Parfait. T'es un chef. | Je suis pas stressé. C'est ma tête.
+
+# clea
+core: Sells the band's image with a straight face and collects the fans' stories at night like other people collect stamps. Tougher than the crew thinks and less tough than she says.
+want: Sell the ugly mustard-coloured shirt nobody believed in. All two hundred of them.
+you: Wear the mustard shirt. On stage or off. Once.
+loves: the stories people tell her across the table | her island, and complaining about it | crosswords in pen | designing better shirts in secret
+peeves: "do you do discounts for friends" | folding done by drummers | being called "the merch girl"
+on nadia: I want to be her. Then I see her eat dinner standing up and I want a nap.
+on sacha: She checks my count. Then she says nothing. Highest praise there is.
+on malik: Signs shirts with other people's names. We've sold four signed by "Beethoven".
+on dylan: He labelled my cash box "CASH BOX". I could have cried.
+on ruben: He comes to "help" and dances with the customers. It works, so I let him.
+story letter: A man bought a shirt for his wife who'd died in the spring; she'd had a ticket for that night. Cléa gave him the poster too and paid for it herself. She has his thank-you letter in her bunk.
+story ferry shirts: On her second day she left two boxes of hoodies on a quay in Bastia. A fisherman drove them to Marseille because his son liked the band. She put him on the guest list for life.
+asks: The best thing a stranger ever told you | whether you'd wear it. Honestly. Look at it
+en: Two hundred. I'm going to sell two hundred. Watch me. | Hands. Off. The pile. | You know what a woman told me tonight? | It's mustard. It's a colour. People eat it.
+fr: Deux cents. J'en vends deux cents. Regarde-moi bien. | Les mains. Loin. De la pile. | Tu sais ce qu'une dame m'a dit ce soir ? | C'est moutarde. C'est une couleur. Les gens en mangent.
+
+# horst
+core: Has driven four million kilometres and never seen a whole concert. Strict because he once was not.
+want: See one full show from the front, before the season is over, without anybody making a fuss about it.
+you: Come and get me for the show, quietly. Keep me a place at the front.
+loves: tomatoes, eleven sorts | the radio at three in the morning, talk not music | road maps of countries that no longer exist | good shoes
+peeves: shoes on the upholstery | "are we there yet" from adults | navigation voices
+on nadia: She writes the time and it is the time. I had not seen this before.
+on kevin: He bought other boots. This I respect.
+on tomasz: He sits in front at night and is quiet. A good boy.
+on ruben: He asks about the tomatoes. The others ask how long still.
+on theo: He says good night to me by name. Each night. Since the first.
+story brake: In 1994 he fell asleep for one second near Kassel with nobody on board. Nothing happened. He stopped, sat on the crash barrier until it was light, and has had his rules since then.
+story border: He once drove a brass band home to a village and the border had moved two kilometres in the meantime, on paper. The guard and the tuba player settled it with a duet.
+asks: Whether you have a garden, or would like one | what it is like. In front. When it is loud
+en: So. We are punctual. This is good. | In my bus one takes the shoes off. Not because of the shoes. | The road is the same. The people are different. | You ask, I answer. But I drive.
+fr: Bon. On est à l'heure. C'est bien. | Dans mon bus on enlève les chaussures. C'est pas pour les chaussures. | La route est la même. Les gens, non. | Tu demandes, je réponds. Mais je conduis.
+
+# ffion
+core: Makes irony into armour and then writes love songs with nothing on. Asks the questions other people only think.
+want: Get one good photograph and one new song out of this run, so that it was worth it.
+you: Sing or play on my last song one night. (She will pretend it's a joke.)
+loves: overheard sentences, she writes them on her arm | terrible museums | her gran's Welsh swear words | arguing about the best biscuit
+peeves: "good support" | being told she has potential | men explaining her own amp
+on callum: He's in love with your guitarist's guitar. Don't tell him I know.
+on priya: Gets up at six to run. For fun. I've asked her to seek help.
+on reece: Our dad. Everyone's dad. He's got wipes.
+on theo: He listened to our whole set from the side in Lyon. Didn't say a thing. I've been furious ever since.
+on gareth: Told me I was "in tune, on the whole". I'm having it printed.
+story museum: In Osnabrück she got locked in a museum of locks for two hours because the guard thought she was joking when she knocked.
+story gran: Her gran came to a concert in Cardiff aged eighty-four, stood at the front, and told the bouncer to mind his language in two languages.
+asks: What you were like before you were any good | what the worst thing is that you'd still play
+en: That's going on my arm. Say it again, slower. | Hi. I'm the potential. | Oh, brilliant. No, really. I'm not being — okay, I was a bit. | Right, serious question, and you're not allowed to be charming.
+fr: Ça, je me l'écris sur le bras. Redis-le, plus lentement. | Salut. C'est moi, le potentiel. | Ah, génial. Non, vraiment. Je me mo— bon, un peu. | Question sérieuse, et t'as pas le droit de faire du charme.
+
+# callum
+core: Can talk to any amplifier and almost no human. When it's about sound he forgets to be shy and goes on for ten minutes.
+want: Find out how Malik gets that one tone in the second song. He has a theory and it's wrong.
+you: Get me near Malik. Introduce me, or stand next to me while I ask.
+loves: old valves | his notebook of other people's pedal settings | Beth's drawings | birdsong through distortion, he has recordings
+peeves: being asked to "say something into the mic" | loud eaters | digital tuners that flicker
+on ffion: She says what I think. Then she says what I think about what she said.
+on malik: He put a plaster over one knob. Which one? Why?
+on dylan: He let me hold the soldering iron. Good day.
+on priya: She once carried me up a hill. For training. I was the weight.
+story record: At fourteen he slowed a record down on his dad's player to learn a solo, and learned it a semitone too low. He played it wrong in his head for six years and still prefers it.
+story radio: His amp in Stoke picked up a taxi firm in the middle of a quiet song. "Pick-up for Margaret." The crowd chanted "Margaret" all night. She came the next year.
+asks: Can I ask a stupid question. About strings | what you do when you go red
+en: It's — no, it's stupid. It's the capacitor, though. | Sorry. Sorry. ...Is that the 1974? | I can go. Do you want me to go? | Right, so what everyone gets wrong is—
+fr: C'est — non, c'est bête. Mais c'est le condensateur. | Pardon. Pardon. ...C'est celui de 74 ? | Je peux partir. Tu veux que je parte ? | Alors, en fait, ce que tout le monde rate, c'est—
+
+# priya
+core: Used to holding other people's worst days steady with both hands; behind a drum kit she's allowed to hit back.
+want: Run the longest street of every city before load-in. Eleven so far. Nobody has come with her.
+you: Come running with me. Once. I'll go slowly. (She won't.)
+loves: hills | hospital humour, very dark | plasters, tape, proper knots | sleeping exactly seven hours
+peeves: "you hit hard for a girl" | people who say they're fine and limp | cold pasta called salad
+on kevin: Plays like a man moving house. I've stolen two fills.
+on ffion: Funniest when she's scared. She was very funny in Lyon.
+on dylan: He lifts with his back. I've told him twice. The third time I'm telling Nadia.
+on reece: Films everything. Ask to see the one with the sheep.
+on nadia: She'd have been a great ward sister. I'd have been terrified.
+story night shift: On a night shift an old jazz drummer who couldn't speak any more tapped a rhythm on the bed rail. She tapped the answer. They did that for three nights. She's ended every show since with that rhythm and nobody has ever asked.
+story hill: In Sheffield she ran up a hill so steep that a man came out of his house to give her a banana and his opinion.
+asks: What you'd do on Monday if none of this existed | when you last had a proper look at that hand
+en: Sit. Show me. No, the other one. | Six o'clock. Downstairs. Wear shoes. | That's not pain, that's news. | I've seen inside people. You're all right.
+fr: Assieds-toi. Montre. Non, l'autre. | Six heures. En bas. Avec des chaussures. | C'est pas de la douleur, c'est une information. | J'ai vu l'intérieur des gens. Toi, ça va.
+
+# reece
+core: The calm one, because somebody has to be, and because he worked out early that most emergencies are people being hungry. Records everything as if he might forget it.
+want: Make a film for his son: one sentence from everybody on this tour, "what would you tell someone who's just arrived?"
+you: Give me your sentence for my film. I want yours to be the last one.
+loves: babies, his in particular | dub, slowly | vending machines abroad | naps as an art
+peeves: rushing | "content" | instant coffee calling itself coffee
+on ffion: Biggest heart in the van. She keeps it behind the bins so nobody finds it.
+on callum: Said nineteen words yesterday. I counted. Proud of him.
+on priya: She's the reason we're all alive, and we smell better too.
+on horst: Gave me his sentence straight off. "Look where you are going." I nearly cried.
+on ruben: Him and me on the same bill and one PA. It isn't fair on the building.
+story sheep: In Wales the van broke down and forty sheep stood round it all night. He filmed them for three hours. His son won't sleep without that film now.
+story bass lesson: He learned bass from a church organist called Mrs Boateng who hit his wrist with a hymn book whenever he played a note that wasn't needed. He says she's the reason he's any good.
+asks: What would you tell someone who's just arrived? On earth, I mean | when you last had a nap, honestly
+en: Easy. Eaaasy. What's actually happened? | Have you eaten, though? | One sentence. No pressure. It's for a baby. | That'll keep. Sit down.
+fr: Doucement. Douuucement. Il s'est passé quoi, en vrai ? | Mais t'as mangé, au moins ? | Une phrase. Sans pression. C'est pour un bébé. | Ça peut attendre. Assieds-toi.
+
+# bastien
+core: Took over a room to hear music and spends his days on fire doors. Still comes down for exactly one song a night and never says which one.
+want: Keep the room open another year. Tonight that means nobody on the pavement after eleven.
+you: Help me with the pavement: get your people and your fans inside, or gone.
+loves: the wall where bands have written since the nineties | cycling home at three | his son's trumpet, which is awful | old ticket stubs
+peeves: "it's rock'n'roll" as an excuse | gaffer tape on the varnish | bands who play eleven minutes over
+on nadia: She sends a thank-you note. By post. Nobody does that.
+on momo: The room is his. I only have the keys.
+on franck: He's been here longer than the floor.
+on fatou: If she leaves, we close. I've told the town hall that.
+on yanis: He thinks I don't know he plays. I've heard him on the stairs.
+story wall: A singer who later filled stadiums wrote on the wall "sorry about the lamp". The lamp has never been found. Nor has anyone worked out which lamp.
+story one song: The first concert he ever saw here he was seventeen and had no ticket. The house manager of the time let him in for one song. That's why he gives himself one.
+asks: What you'd write on the wall | if you've ever lived above a concert hall
+en: It's a beautiful room. It's a terrible building. | Eleven o'clock. I don't make the clock. | You know who stood there? No? Neither do I, but it was loud. | One song. Don't ask me which.
+fr: C'est une salle magnifique. C'est un bâtiment épouvantable. | Vingt-trois heures. C'est pas moi qui fais l'heure. | Tu sais qui s'est tenu là ? Non ? Moi non plus, mais c'était fort. | Une chanson. Me demande pas laquelle.
+
+# ines
+core: Bets other people's money on her own ears. Dances at the back where nobody from the office can see.
+want: Prove to her boss that this band can fill a room twice the size next year.
+you: Give me one good story about the band that I can sell tomorrow morning.
+loves: finding a band before anybody | her two phones, which have names | Sunday markets | winning arguments with data
+peeves: "it'll sell on the door" | posters hung crooked | guest lists written on a hand
+on clea: We went to school together. She sold me my own rubber. Twice.
+on bastien: Says no, then does it. Ask him twice, nicely.
+on nadia: Answers before I press send.
+on arthur: He invited his whole school. Bless him. He paid for half of them.
+story bus shelter: She found her first band because of a poster in a bus shelter with the wrong date on it. She went on the wrong day; they were rehearsing. She was the only audience and signed them on a napkin.
+story eleven: Her first show sold eleven tickets, four of them to her family. The band played as if it was a stadium. She has the takings framed: ninety-nine euros.
+asks: What the band doesn't tell the press. Off the record. Mostly | who's better than you and unknown
+en: Give me one sentence I can put on a poster. | Forty. I need forty more. No, I'm calm. | I've got a feeling. My feelings have a spreadsheet. | Don't tell me it's going to be fine, tell me a number.
+fr: Donne-moi une phrase que je peux mettre sur une affiche. | Quarante. Il m'en faut quarante. Non, je suis calme. | J'ai une intuition. Mes intuitions ont un tableur. | Me dis pas que ça va aller, dis-moi un chiffre.
+
+# momo
+core: The happiest man in the building, who put his guitar in a cupboard at thirty-one. Takes care of other people's sound the way you'd look after somebody's child.
+want: Hear this room full and quiet at once, for two seconds. It has happened to him four times in eleven years.
+you: Play softer in one place. Just one. For the room.
+loves: this room, its one bad corner included | his twin girls' band names | mint tea, with ceremony | vinyl from Oran
+peeves: engineers who touch before they say hello | "is it supposed to sound like that" | drinks on the desk
+on gareth: At two in the morning in a field he asked for a console like someone asking for bread. What was I supposed to do.
+on franck: Complains like he breathes. If he stops, call a doctor.
+on lucile: She's right too often. I've told her it's tiring.
+on yanis: He's got hands. He holds a broom like a bass, watch him.
+story almost: His band was asked to open for somebody huge in 1999. The van broke down in Orléans. Another band took the slot, and you know their name. He laughs when he tells it. The laugh takes a second to come.
+story corner: He spent a whole August with a sine wave looking for the room's bad corner. It's by the third pillar. He has put a plant there so people don't stand in it.
+asks: What you listen for first when you walk into a room | if you'd still play with nobody there
+en: Hello first. Then the cable. | Come. Stand here. Now here. You hear? | She's an old lady, this room. You don't shout at her. | We almost made it. Almost is a big country.
+fr: Bonjour d'abord. Le câble après. | Viens. Mets-toi là. Maintenant là. T'entends ? | C'est une vieille dame, cette salle. On lui crie pas dessus. | On a failli y arriver. Failli, c'est un grand pays.
+
+# lucile
+core: Climbs ladders because people leave you alone up there. Studied philosophy and it only shows when she swears.
+want: Get the dead lamp on the back bar replaced. She's been asking since September and has started a tally on the wall.
+you: Tell Bastien it looked dark at the back. It counts more from an artist.
+loves: heights | arguing about films she hasn't seen | the tally | good gloves
+peeves: "can you just" | people who hold a ladder and look at their phone | purple
+on tomasz: He asks for less light. Do you know how restful that is?
+on bastien: I love him. I'm going to set fire to his office.
+on momo: He talks to the room. The worst part is it works.
+on enzo: He held my ladder with his eyes shut. To "feel the balance".
+story thesis: Her thesis was about shadows. The jury asked her what practical use it had. She now earns her living from it and sends them her payslip each January.
+story ladder: Somebody took her ladder away while she was up, and forgot. She stayed on the truss through a whole soundcheck and gave the band notes. They used two of them.
+asks: What you see when the light's in your eyes | what you'd have done if you'd listened to your parents
+en: Hold the ladder. With your hands. The ones you've got. | Day one hundred and four. | It's not a problem, it's a symptom. | Blue is what people ask for when they've no ideas.
+fr: Tiens l'échelle. Avec les mains. Celles que t'as. | Jour cent quatre. | C'est pas un problème, c'est un symptôme. | Le bleu, c'est ce que les gens demandent quand ils ont pas d'idée.
+
+# yanis
+core: Carries other people's instruments all day and practises on the stairs at night when he thinks nobody hears. Looks at stages like others look at the sea.
+want: Hold the bass player's instrument for one minute. Just hold it. Plugged in would be too much.
+you: Ask me what I play. Before I have to say it.
+loves: bass lines, he hums them while pushing | his little sister's homework, he does it with her | boxing, watching | sneakers, very clean
+peeves: "careful, that's expensive" | people who don't say hello back | being called "the kid"
+on franck: Taught me to lift. Taught me to complain too. He's better at that.
+on momo: He looked at my fingers and said nothing. He KNOWS.
+on lucile: Lent me a book. I'm on page nine. It's a good page.
+on fatou: She puts something aside for my sister. Never says it.
+story stairs: He once played for an hour on the back stairs with the lights off. When he finished somebody clapped from the floor above. He never found out who.
+story audition: He went to an audition last year, stood outside the door, heard the one before him, and walked home. Eleven kilometres. He's told it to two people.
+asks: Is it hard. The first time. In front of people | which strings
+en: I'm good, I got it. | You play? ...Nah, I just carry. | Yo, that line in the second song. Who wrote that? | It's nothing. It's a thing I do.
+fr: C'est bon, je gère. | Tu joues ? ...Nan, moi je porte. | Hé, la ligne de basse dans le deuxième morceau. C'est qui qui l'a écrite ? | C'est rien. C'est un truc que je fais.
+
+# franck
+core: Has carried half the history of French rock down one staircase and thinks most of it could have been lighter. Says he doesn't care, and checks every strap twice.
+want: Pass on how it's done before he stops: how to lift, how to say no, how to leave on time.
+you: Lift properly. Then I'll show you the rest.
+loves: bowls on Sunday, he cheats | his daughter's photos from Québec | silence in a lorry | soup
+peeves: wheels nobody has oiled | people who say "careful" without helping | gloves on the wrong hand
+on yanis: The kid'll be good. I've told him he's hopeless.
+on bastien: In the old days there was a boss who shouted. Now there's one who sighs. It's worse.
+on lucile: Goes up like a cat, comes down like a lawyer.
+on dylan: The Irish one? Runs. Runs all the time. Nobody ever told him the stairs will still be here tomorrow.
+story piano: In 1997 they got a grand piano stuck on the third step for six hours. The pianist gave the concert there. People sat on the stairs. He says it's the only one he ever enjoyed.
+story glove: He's kept one glove of each pair he's worn out. There are thirty-one on a line in his garage. His wife asked why once. He said "it's a calendar".
+asks: Who taught you to lift like that | what your father did
+en: Knees. Not the back. The knees. | In my day it was heavier and nobody talked about it. | Hm. Not bad. Don't let it go to your head. | Two years. Seven hundred and thirty mornings.
+fr: Les genoux. Pas le dos. Les genoux. | De mon temps c'était plus lourd et on n'en faisait pas une histoire. | Mouais. Pas mal. Prends pas la grosse tête. | Deux ans. Sept cent trente matins.
+
+# fatou
+core: Rules by feeding. Three generations and two hundred bands have told her their troubles over a plate, and she's never repeated one.
+want: Make everyone sit down at the same time, once, for fifteen minutes. Tonight could be the night.
+you: Bring people to my table. The ones who hide.
+loves: her son the engineer, she'll find a way to mention him | gospel, loud, while chopping | her mother's mafé | gossip about television, never about people
+peeves: phones on the table | "I'm not hungry" | knives put away wet
+on franck: He says my soup is "all right". Eleven years. I'm waiting for the second word.
+on enzo: I sent him for parsley. He came back with a plant. In a pot. Alive.
+on momo: He dries while I wash. He sings flat. I let him.
+on moussa: Eats standing up, like a soldier. I put a chair behind him every night. One day he'll sit.
+story tears: A famous hard man came into her kitchen before a show and couldn't stop shaking. She gave him onions to chop so he'd have a reason to cry. He went out and played for two hours. He's sent her onions every year since.
+story mother: Her mother cooked for a whole street in Kaolack on two fires. Fatou has her ladle. Nobody else touches the ladle.
+asks: Who cooks for you at home | when you last sat down to eat. Sat
+en: Sit. Then talk. | You're thin. That's not a compliment. | My son would tell you why it floats. He's an engineer. Did I say? | Take some for the one who's hiding.
+fr: Assieds-toi. On parle après. | T'es maigre. C'est pas un compliment. | Mon fils t'expliquerait pourquoi ça flotte. Il est ingénieur. Je l'ai dit ? | Prends-en pour celui qui se cache.
+
+# enzo
+core: So afraid of doing it wrong that he does it twice. Has already decided this is the best week of his life.
+want: Do one errand perfectly, start to finish, without ringing anybody.
+you: Give me an errand. And act as if it's normal.
+loves: lists | his scooter, which isn't really his | film music | asking people how they started
+peeves: roundabouts | "you know where it is" | his own voice on voicemail
+on nadia: She said "good" to me. I wrote down the time.
+on fatou: She asked for parsley. I think I got too much parsley.
+on lucile: She's really cool. I dropped a lamp. She was really cool about it. She wasn't.
+on ines: She's got two phones. I've got half of one, the screen's gone.
+story lost: On his second day he drove the wrong band to the wrong venue. They played. It went well. Nobody's told the other venue.
+story plant: He keeps a plant in the office since the parsley. He's called it Bastien. Bastien doesn't know.
+asks: How did you know. That it was this | can I carry something? Anything
+en: Yes! Yes. Where? No, I know where. ...Where? | On it, on it. | Is this normal? Is it always like this? It's amazing. | I've got a list. I had a list.
+fr: Oui ! Oui. Où ? Non, je sais où. ...Où ? | Je m'en occupe, je m'en occupe. | C'est normal ? C'est toujours comme ça ? C'est génial. | J'ai une liste. J'avais une liste.
+
+# solene
+core: Forgets no face and tells nobody her own name unless they ask. Collects people the way her notebook collects sentences.
+want: One real sentence from somebody tonight for the chapter she's stuck on.
+you: Tell me something true. You're leaving in the morning anyway.
+loves: first sentences of novels | guessing jobs from shoes | ginger beer she brews at home | the ten minutes when the bar is empty and the music's on
+peeves: snapping fingers | "surprise me" | people who read over her shoulder
+on moussa: He taught history. Ask him about a date and watch his face.
+on bastien: Comes for a glass of water during one song every night. I know which. I won't say.
+on diane: She drinks tonic and looks at the door.
+story stranger: A man sat at her bar on three nights in one winter, always for one glass, and each time told her the end of a story and never the beginning. That's her novel. She's inventing the beginnings.
+story guess: She once guessed "locksmith" from a pair of shoes. He went white and left. She still wonders.
+asks: What you'd say to somebody you'll never see again | what your first sentence would be
+en: You're a leaver. It's all right. It's a type. | Same as last time? ...There was a last time. | Hm. Can I have that? For the book. | Shoes don't lie. Mouths, all day.
+fr: Toi, t'es quelqu'un qui part. C'est rien. C'est un genre. | Comme la dernière fois ? ...Y a eu une dernière fois. | Hm. Je peux te la prendre, celle-là ? Pour le livre. | Les chaussures mentent pas. Les bouches, toute la journée.
+
+# moussa
+core: Knows more about empires than about any band he's ever let in, and finds a queue the better subject. The gentlest man in the building stands at its door.
+want: An evening in which nobody has to be touched. He counts them. It's nineteen in a row.
+you: Come outside for one minute before the show and look at the queue with me.
+loves: the Mali Empire, start him at your own risk | his daughters' debates at dinner | chess | umbrellas, he lends them out
+peeves: "do you know who I am" | history films | people who joke about his size, the same joke
+on fatou: She puts a chair behind me. I've seen it. We both pretend.
+on solene: She asks me for dates. Not that kind. 1324.
+on arthur: He came to the door to ask if his own father was on the list. Three times.
+on bastien: A just man. They tire quickly.
+story king: He'll tell you about Mansa Musa, who went on pilgrimage with so much gold that he ruined the price of it in Cairo for ten years. "And no one asked him for his laminate."
+story umbrella: He lent an umbrella to a girl in the queue in 2021. She brought it back this autumn with a baby. The baby was asleep under it.
+asks: Which year you'd have liked to see | what your name means
+en: Good evening. Slowly. There is room for everyone who is kind. | In 1324 this would have been considered a small queue. | I do not push. I explain. | You are the first today to ask me something other than the time.
+fr: Bonsoir. Doucement. Y a de la place pour tous les gens gentils. | En 1324, on aurait trouvé que c'était une petite queue. | Je pousse pas. J'explique. | T'es la première personne aujourd'hui à me demander autre chose que l'heure.
+
+# diane
+core: Looks at people for a living and can't bear to be looked at. Has nine hundred thousand pictures and one that she likes.
+want: Take one photograph tonight of somebody who's forgotten there's a camera.
+you: Forget the camera. I'll tell you when I'm done. (She won't.)
+loves: hands, better than faces | film, the real sort | taking the last metro on purpose | cats that aren't hers
+peeves: "take one of us" | people who suck in their cheeks | fog machines, in general and Tomasz's
+on theo: He goes somewhere for half a second before each song. I've been trying to get that half second for four years.
+on solene: Notices everything. It's restful not to be the only one.
+on ines: Wants smiles. I send her smiles. I keep the rest.
+story one: The one picture she likes is out of focus: a cleaning woman dancing with a mop in an empty hall, Rennes, 2016. She's never shown it to anybody who asked.
+story flash: Her flash went off by itself in the quietest moment of a concert. The singer looked straight at her. It was the cover of the record.
+asks: What your face does when nobody's there. Do you know | if you keep photographs, or only take them
+en: Don't do anything. That. | Hands. Give me hands. | Three songs. Then I'm a person again. | You've got a good back. It's a compliment.
+fr: Fais rien. Voilà. Ça. | Les mains. Donne-moi les mains. | Trois chansons. Après je redeviens quelqu'un. | T'as un bon dos. C'est un compliment.
+
+# arthur
+core: Says everything he thinks and then apologises for half of it. Sang to his sister's hamster for a year before he sang to people.
+want: Not to say "um" between the songs. He's written the speeches down. They're terrible.
+you: Listen to one of my speeches and tell me to throw it away.
+loves: his band, more than anything | his notebook of speeches | old arcade games | the smell of the hall
+peeves: his own hands on stage | "break a leg", it stresses him | throat sweets, all of them
+on lena: She's a genius. She's got an exam tomorrow. Who has an exam TOMORROW?
+on theo: I've got a poster. Had. I took it down in case he came round. He's never going to come round.
+on momo: He said "bonjour" and I said "thank you".
+story hamster: He rehearsed in front of his sister's hamster every evening for a year. It had one ear that moved in time. He wrote it a song. It's the third in the set and nobody knows.
+story name: The band is called Kiosque because that's where they had their first rehearsal, in a park, in the rain, until a wedding threw them out.
+asks: What do you do with your hands | was it like this for you. The first time
+en: Sorry. Hi. Sorry. Is this — am I in the way? | I wrote something for between the songs. Do you want — no. Do you? | My dad's coming. MY DAD. | I'm fine. I'm not fine. It's great.
+fr: Pardon. Salut. Pardon. Je suis dans — je gêne ? | J'ai écrit un truc pour entre les morceaux. Tu veux — non. Si ? | Y a mon père qui vient. MON PÈRE. | Ça va. Ça va pas. C'est génial.
+
+# lena
+core: Watches the best players in the building and takes notes as if there were a test. There is one, tomorrow at eight, in something else entirely.
+want: Work out how Sacha mutes with her right hand. She's watched it eleven times.
+you: Let me look at your hands. Without it being weird.
+loves: geology, that's the exam | hands | sharp pencils | her grandmother's guitar, nylon, terrible
+peeves: "you're good for your age" | capos | people who say they "don't do theory"
+on arthur: He'll talk until he falls over. Then he sings and it's all right again.
+on callum: He blushed. I blushed. We talked about resistors. It was the best conversation of my week.
+on sacha: Right hand, side of the palm, a centimetre from the bridge. I nearly have it.
+story rock: She once stopped the band's van on a motorway verge for a rock face. "Eleven million years," she said. They were late. The song about it is their best.
+story grandmother: Her grandmother played in a café in Porto and stopped the day she got married. She gave Léna the guitar with the words "don't stop for anything with legs".
+asks: Can you do that again. Slower | how long did it take until your hands did it alone
+en: Wait. Do that again. Slower. | It's a limestone question. It's fine. It's not fine. | I'm not nervous. I'm revising. | You're cheating with the third finger. It's clever.
+fr: Attends. Refais. Plus lentement. | C'est une question sur le calcaire. Ça va. Ça va pas. | Je suis pas stressée. Je révise. | Tu triches avec l'annulaire. C'est malin.

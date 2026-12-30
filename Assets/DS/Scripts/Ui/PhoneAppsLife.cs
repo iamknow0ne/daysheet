@@ -76,7 +76,7 @@ namespace DS
     {
         static int on = -1; public static event Action<string> Played;
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void Clear() { on = -1; Played = null; }
-        static readonly (string, string)[] list = { ("Halogen, mix 7 FINAL", "4:03"), ("Halogen, mix 7 FINAL 2", "4:03"), ("Halogen, mix 9, vox up", "4:05"), ("Riff in the bus toilet", "0:41"), ("Click only, Nord", "5:31"), ("Rain on the bunk, 40 min", "40:12"), ("Demo Yanis (don't tell him)", "3:20") };
+        static readonly (string, string)[] list = { ("Halogen, mix 7 FINAL", "4:03"), ("Halogen, mix 7 FINAL 2", "4:03"), ("Halogen, mix 9, vox up", "4:05"), ("Riff on the stairs, echo", "0:41"), ("Click only, Nord", "5:31"), ("Rain on the bunk, 40 min", "40:12"), ("Demo Yanis (don't tell him)", "3:20") };
         public override void Draw()
         {
             Ground(S.bg); var c = Body(Head(T("Music", "Musique")), on >= 0 ? 120 : 28); for (int i = 0; i < list.Length; i++) { int n = i; Line(c, 58, () => { on = on == n ? -1 : n; Played?.Invoke(on < 0 ? null : list[n].Item1); ph.Redraw(); }, out var r); K.Text(r, list[i].Item1, i == on ? K.OsB : K.Os, 17, S.ink, Edge, 0, 270, 58, TextAlignmentOptions.Left, false); K.Text(r, list[i].Item2, K.Os, 14.5f, S.soft, W - 90, 0, 70, 58, TextAlignmentOptions.Right, false); K.Fill(r, S.line, Edge, 57, W - Edge, 1); } Fit(c);

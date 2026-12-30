@@ -14,3 +14,5 @@ Tools/dl/
 Tools/__pycache__/
 Temp_hold.json
 Temp_queue.json
+Tools/Voice/.venv/
+__pycache__/

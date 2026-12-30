@@ -93,7 +93,7 @@ namespace DS.Ed
         // In the running game: one line in a voice, timed.
         public static string Voice(string who, string words)
         {
-            if (!EditorApplication.isPlaying || Tour.world == null) return "needs the running game"; var p = Tour.world.people[who]; double at = EditorApplication.timeSinceStartup; Status = "asked"; Voices.Say(p, words, c => { Status = c == null ? "no clip: " + Voices.state : $"{p.Short}: {c.length:0.0} s of speech, in hand after {(EditorApplication.timeSinceStartup - at) * 1000:0} ms, made in {Voices.lastMs:0} ms"; }); return Voices.state;
+            if (!EditorApplication.isPlaying || Tour.world == null) return "needs the running game"; var p = Tour.world.people[who]; double at = EditorApplication.timeSinceStartup; Status = "asked"; Voices.Say(p, words, c => { Status = c == null ? "no clip: " + Voices.state : $"{p.Short}: {c.Seconds:0.0} s of speech, in hand after {(EditorApplication.timeSinceStartup - at) * 1000:0} ms, made in {Voices.lastMs:0} ms"; }); return Voices.state;
         }
     }
 }

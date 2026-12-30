@@ -15,7 +15,7 @@ namespace DS
             if (Res.held || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "Game") return;
             foreach (var n in Res.browser ? new[] { "Bus" } : new[] { "Bus", "Street", "Venue" }) Place(n);
             Sites.Begin();
-            var g = new GameObject("Play"); g.AddComponent<Flow>(); g.AddComponent<Lives>(); g.AddComponent<Hands>(); g.AddComponent<Tale>(); g.AddComponent<Join>(); g.AddComponent<Indoors>(); if (!Application.isEditor || Res.browser) g.AddComponent<Sharp>(); var p = new GameObject("Player", typeof(CharacterController)); p.AddComponent<Pilot>();
+            var g = new GameObject("Play"); g.AddComponent<Flow>(); g.AddComponent<Lives>(); g.AddComponent<Hands>(); g.AddComponent<Callers>(); g.AddComponent<Tale>(); g.AddComponent<Join>(); g.AddComponent<Indoors>(); if (!Application.isEditor || Res.browser) g.AddComponent<Sharp>(); var p = new GameObject("Player", typeof(CharacterController)); p.AddComponent<Pilot>();
             if (Res.browser) return; if (quick || System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-ds.quick") >= 0 || Application.isEditor && PlayerPrefs.GetInt("ds.quick", 0) == 1) Quick(); else Ui.ShowTitle();
         }
 

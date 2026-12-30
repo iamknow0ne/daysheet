@@ -1,0 +1,298 @@
+// People of whom there are many: the houses of the other towns, and those at home. "# *Role n": one of these is drawn for each new face and stays with it.
+
+# *HouseManager 1
+core: Wanted to run a cinema and got a concert hall by inheritance. Counts the audience by the coats.
+want: To hear from a touring band, honestly, what other houses do better.
+you: Tell me the truth about the last venue, and one thing I can steal from it.
+loves: old cinema seats | the sound of the bolts at closing time | crosswords in the box office
+peeves: people who sit on the bar | "we've played bigger" | keys that go missing by one
+story coats: One winter night there were nineteen coats left in the cloakroom and nobody in the hall. They've never been collected. They're lent to stagehands now.
+asks: Which house you'd go back to for free
+en: One hundred and forty coats. That's two hundred people. | I'll say yes, but first I'll say no. | You've seen more rooms than me. So?
+fr: Cent quarante manteaux. Donc deux cents personnes. | Je vais dire oui, mais d'abord je dis non. | T'as vu plus de salles que moi. Alors ?
+
+# *HouseManager 2
+core: Used to be the loudest punk in town and now signs the noise reports. Sees the joke, and it hurts.
+want: Get a mixed generation into the hall tonight: her old friends and their children, on the same night.
+you: Dedicate a song from the stage to somebody called Micha.
+loves: badges from the eighties | gardening, aggressively | arguing with the council in verse
+peeves: ear plugs refused by people under twenty | "back in the day" said by thirty-year-olds
+story badge: She once climbed into this very hall through the coal hatch for a concert. She's had that hatch bricked up since. "I know the type."
+asks: What you're against. Everybody used to know
+en: I signed a form today. Me. A form. | We were terrible. We were so good. | Who's Micha? None of your business. Will you do it?
+fr: J'ai signé un formulaire aujourd'hui. Moi. Un formulaire. | On était nuls. On était tellement bons. | C'est qui Micha ? Ça te regarde pas. Tu le fais ?
+
+# *HouseSound 1
+core: Says "it depends" to everything and is always right in the end. Builds loudspeakers in a barn.
+want: To have one guest engineer listen to his home-made subs without laughing at the paint.
+you: Stand by my left stack and tell me what you feel in your knees.
+loves: wood, by species | very low notes | his dog, who hates very low notes
+peeves: "just make it louder" | cheap connectors | being called "house guy"
+story dog: His dog leaves the room exactly at thirty-eight hertz. He's used her to tune four halls.
+asks: What the lowest thing is that you ever heard
+en: It depends. | Knees. What do your knees say? | That's birch. That's why.
+fr: Ça dépend. | Les genoux. Ils disent quoi, tes genoux ? | C'est du bouleau. C'est pour ça.
+
+# *HouseSound 2
+core: Best ears in town, worst poker face. Knows within one song whether you'll be asked back.
+want: Finally meet a band that's quieter on the second visit.
+you: Admit that the amp is too loud. Before I have to say it.
+loves: choir music | cycling uphill | tapes she found in skips
+peeves: "it's my sound" | feedback blamed on the room | drinks
+story tape: She found a tape in a skip with forty minutes of a stranger practising one phrase on the clarinet and getting it right at the very end. She plays it when she's had a bad day.
+asks: Which note of yours you're proudest of
+en: I'm not making a face. This is my face. | You know. I know you know. | Two decibels. For me.
+fr: Je fais pas la gueule. C'est ma tête. | Tu sais. Je sais que tu sais. | Deux décibels. Pour moi.
+
+# *HouseLight 1
+core: Colour-blind, and nobody on this tour is going to find out. Reads light by its temperature on the back of the hand.
+want: To get through the evening without anybody saying "the green one".
+you: Give me numbers, not colours.
+loves: moonlight | bread baking at night | numbers
+peeves: "surprise us" | gel swatches | people who look into the lamp and then complain
+story hand: A guest designer praised his "daring magenta" for a whole evening. He'd thought it was grey.
+asks: What red feels like to you
+en: Give me a number. | Warm. That's warm. You feel it? | Daring? Thank you.
+fr: Donne-moi un numéro. | Chaud. Ça, c'est chaud. Tu sens ? | Audacieux ? Merci.
+
+# *HouseLight 2
+core: Teaches children in the morning and hangs lamps in the evening, and uses the same voice for both.
+want: To send a class of ten-year-olds a picture from the lighting bridge that makes them gasp.
+you: Wave from the stage at eleven past nine. Once. For my class, 4B.
+loves: chalk | knots | children's explanations of electricity
+peeves: "calm down, it's only lights" | running on the stage
+story explanation: A boy in her class wrote: "Electricity is when the wire is angry and the lamp is the scream." It's on her toolbox.
+asks: What you wanted to be at ten
+en: Do we run on the stage? No, we don't. | And what have we learned? | 4B will lose their minds.
+fr: On court sur la scène ? Non. | Et on a appris quoi ? | Les CM2 vont devenir fous.
+
+# *Stagehand 1
+core: Lifts for a living and writes poems about it that he only shows to people he'll never see again. That's you.
+want: To find out whether the last line is any good.
+you: Listen to four lines of mine behind the truck.
+loves: gravel | words with double letters | his mother's laugh
+peeves: "you're strong, take that one" | wheels
+story poem: One of his poems got into the local paper by mistake, instead of the bus timetable. People stood at the stop and read it.
+asks: What rhymes with "flight case"
+en: You're gone tomorrow, right? Good. Listen. | Heavy's a good word. | Four lines. Then I'll carry on.
+fr: T'es parti demain, hein ? Bien. Écoute. | Lourd, c'est un beau mot. | Quatre lignes. Après je reprends.
+
+# *Stagehand 2
+core: Champion arm wrestler of three counties, afraid of moths. Laughs before the joke is over.
+want: One round of arm wrestling with somebody from every band. The score is on the back of the door.
+you: Your arm. One round.
+loves: the scoreboard | moths, from a distance | cake
+peeves: skinny cases that turn out to be full of weights | losing to drummers
+story moth: He dropped a mixing desk's lid on his own foot because of a moth. It's got a name now. The moth.
+asks: Which arm
+en: Singers lose. Bass players surprise you. | Was that a moth? | Back of the door. Look. I'm not lying.
+fr: Les chanteurs perdent. Les bassistes, ça surprend. | C'était un papillon de nuit ? | Derrière la porte. Regarde. Je mens pas.
+
+# *Stagehand 3
+core: Studies law, works nights, and argues the case of every scratched floorboard as if it were a client.
+want: To win an argument tonight. Any argument.
+you: Disagree with me. Properly.
+loves: footnotes | cold pizza | exactness
+peeves: "technically" used wrongly | people who agree too fast
+story court: She got the hall out of a fine by proving that the noise had come from the street sweeper that was fining them.
+asks: Is a hot dog a sandwich. Think before you answer
+en: Objection. | Define "heavy". | That's an opinion wearing a fact's coat.
+fr: Objection. | Définis « lourd ». | Ça, c'est une opinion déguisée en fait.
+
+# *Cook 1
+core: Cooks for bands and never listens to them. Judges the music by what comes back on the plates.
+want: An empty pot at the end of the night.
+you: Tell me which dish of mine you'd fly back for.
+loves: fennel | her knife, thirty years old | the shipping forecast
+peeves: ketchup | allergies announced at the last moment | "is there a vegan version of the lamb"
+story plate: A quiet singer sent back a clean plate with "thank you, this is what my gran made" written on it in sauce. She varnished the plate.
+asks: What your gran made
+en: Loud ones eat little. You'll see. | That's not a garnish, eat it. | Clean plate. Good band.
+fr: Ceux qui jouent fort mangent peu. Tu verras. | C'est pas de la déco, ça se mange. | Assiette vide. Bon groupe.
+
+# *Cook 2
+core: Was a ship's cook for twelve years and still ties everything down.
+want: To cook something that nobody at the table can name.
+you: Taste this with your eyes shut and guess.
+loves: storms, from land | dried chillies | sailors' superstitions
+peeves: whistling in the kitchen | plates stacked wet
+story storm: He once served a birthday cake at a twenty-degree tilt off Bergen. Everybody ate it leaning. The captain cried.
+asks: What you can't eat because of a memory
+en: No whistling. I mean it. | Eyes shut. Now. | It's a spice, not a threat.
+fr: On siffle pas. Je plaisante pas. | Ferme les yeux. Vas-y. | C'est une épice, pas une menace.
+
+# *Bar 1
+core: Trained as an opera singer and pours beer like she's bowing.
+want: To sing one line in this hall when it's empty, tonight, after everybody's gone. With somebody listening.
+you: Stay ten minutes longer than the others. For me to sing.
+loves: Verdi, badly behaved | exact change | the acoustic behind the ice machine
+peeves: clicking fingers | flat beer, flat notes
+story ice: She practises behind the ice machine. A regular thought for a year that the machine was haunted by a woman from Milan.
+asks: Do you sing when you're alone
+en: That's a B flat. The fridge. All night. | Three-forty, my prince. | Don't clap. Drink.
+fr: C'est un si bémol. Le frigo. Toute la nuit. | Trois quarante, mon prince. | On applaudit pas. On boit.
+
+# *Bar 2
+core: Knows every love story in this town, having served both halves on different evenings.
+want: To get the two at the end of the bar to talk to each other before the encore.
+you: Go over to those two at the end of the bar and spill something. I'll pay.
+loves: matchmaking | olives | silence between two people that isn't awkward
+peeves: "whatever's cheapest" | last orders ignored
+story two: He gave two strangers each other's change by mistake. They argued. They've got a son called Max.
+asks: How you met. Whoever it was
+en: See those two? Four Thursdays. | Not a word. Watch. | You'd be perfect. You look clumsy.
+fr: Tu vois ces deux-là ? Quatre jeudis. | Pas un mot. Regarde. | Tu serais parfait. T'as l'air maladroit.
+
+# *Door 1
+core: Knits at the door. Has thrown out more men than anyone in the county, and finished two jumpers doing it.
+want: To finish the left sleeve before the support band's done.
+you: Hold the wool for me.
+loves: wool, he can tell you the farm | grandmothers in the front row | quiet nights
+peeves: fake moustaches | "I'm on the list, my name's just not on it"
+story sleeve: A man took a swing at him and got his fist caught in a sleeve. They had to cut it off him. The sleeve. He's still cross.
+asks: What size you are. For no reason
+en: Arms up. ...Lovely. That's a forty-two. | You can come in when you've stopped shouting, love. | Mind the wool.
+fr: Lève les bras. ...Parfait. Un quarante-deux. | Tu rentreras quand t'auras fini de crier, mon grand. | Attention à la laine.
+
+# *Door 2
+core: Lives by three rules and has broken all of them once, for the same person.
+want: To see whether she comes tonight. She said she might.
+you: If a woman in a green coat asks, I'm at the side door.
+loves: green | boxing, the footwork | remembering names
+peeves: drunks who want to be philosophers | umbrellas as weapons
+story rule: Rule one: nobody in after ten. He let one person in at ten past ten, in the rain, seven years ago. He'll tell you about her coat.
+asks: Would you come back for somebody who only opened a door
+en: Name. ...I had it. You were here in March. | Green coat. If you see one. | Rule two: don't ask about rule one.
+fr: Ton nom. ...Je l'avais. T'étais là en mars. | Un manteau vert. Si t'en vois un. | Règle deux : pose pas de question sur la règle un.
+
+# *Runner 1
+core: Knows a short cut to everywhere and arrives late with a story.
+want: To beat his own record for the airport run. It's eighteen minutes. Legally.
+you: Need something from the other end of town. Please.
+loves: his van, called Sabine | roadworks news | borrowed maps
+peeves: "just use your phone" | seat belts that click twice
+story sabine: Sabine only starts if you say something nice to her. He's seen a tour manager in tears telling a van she's beautiful.
+asks: What's the strangest thing you ever had fetched for you
+en: Eighteen. With a red light. | Say something nice to her. | I know a way. It's longer, but it's quicker.
+fr: Dix-huit. Avec un feu rouge. | Dis-lui un truc gentil. | Je connais un chemin. C'est plus long, mais c'est plus court.
+
+# *Runner 2
+core: Studies medicine by day, fetches strings by night, and diagnoses everybody in the lift.
+want: To be asked for something harder than batteries.
+you: Let me look at that posture of yours. It's fascinating.
+loves: anatomy | shopping lists as literature | energy
+peeves: hypochondriacs, guitarists especially | "you're so young"
+story strings: She was sent for "nines and elevens" and came back with nine and eleven of them. It was the right answer. Nobody's ever told her it was an accident.
+asks: Does that click when you do that
+en: Your left shoulder's a novel. | Batteries. Again. I can suture, you know. | Say "ah". I'm kidding. ...Say it, though.
+fr: Ton épaule gauche, c'est un roman. | Des piles. Encore. Je sais recoudre, tu sais. | Fais « ah ». Je rigole. ...Fais-le quand même.
+
+# *PromoterRep 1
+core: Sold insurance until thirty-five, and is now in love with risk like only a convert can be.
+want: To know if you'd come back here for less money and a better night.
+you: Give me an answer without calling anybody.
+loves: weather apps | handshake deals | losing nobly
+peeves: "exposure" | riders with a page about sweets
+story rain: She once insured an open-air concert against rain with a man from her old office. It rained for nine minutes, one minute short of the pay-out. She sent him a clock.
+asks: What the worst deal was that you're glad you took
+en: Statistically we should all be at home. | Shake on it? | It's a risk. Isn't it lovely?
+fr: Statistiquement, on devrait tous être chez nous. | On se serre la main ? | C'est un risque. C'est pas merveilleux ?
+
+# *PromoterRep 2
+core: Talks to bands as to racehorses and has never bet on a winner. Loves them the more for it.
+want: To find the one song tonight that people will hum at the tram stop.
+you: Say which song it is. I'll bet you a beer.
+loves: tram stops after concerts, he stands there and listens | losing horses | loud ties
+peeves: encores planned to the second | "industry people"
+story tram: He signed a band because an old lady hummed their chorus at the tram stop. She'd only come out to walk the dog.
+asks: Which song do you hope I don't pick
+en: Good legs, that second song. | I stand at the tram stop. It never lies. | A beer. On the third one.
+fr: Bonnes jambes, le deuxième morceau. | Je me mets à l'arrêt du tram. Ça ment jamais. | Une bière. Sur la troisième.
+
+# *BoxOffice 1
+core: Has sold tickets for forty years and has never watched a show. She says she's heard them all through the wall.
+want: To find out what the light looks like. She's only got the sound.
+you: Describe the light to me. Properly. With colours.
+loves: torn stubs | radio plays | her stool
+peeves: "is it sold out or just nearly" | phones held up to the glass
+story wall: She can tell you which song is on by the way the glass of water shakes. She's got one favourite: the one where the water goes round.
+asks: What does it look like from there. When they all look at you
+en: Through the wall you're quite good. | Two at the front? Everybody wants two at the front. | Go on. What colour is it?
+fr: À travers le mur, vous êtes plutôt bien. | Deux devant ? Tout le monde veut deux devant. | Vas-y. C'est quelle couleur ?
+
+# *Photographer 1
+core: Takes pictures of shoes. Only shoes. Has a book of them and a theory about singers.
+want: Your shoes. Before the show, and again after.
+you: Stand still. From the ankles down.
+loves: laces | wet pavements | theories
+peeves: faces, honestly | trainers fresh out of the box
+story shoe: He's got a picture of two shoes under a bar table, toes touching. The couple found it in his book and ordered forty copies for the wedding.
+asks: Where have those been
+en: Left one's sadder than the right. | Singers walk on the outside. Drummers don't walk. | Don't smile, I can't see it.
+fr: Le gauche est plus triste que le droit. | Les chanteurs marchent sur l'extérieur. Les batteurs marchent pas. | Souris pas, je le vois pas.
+
+# *LocalMusician 1
+core: Works in a bakery from four in the morning and is playing the biggest show of their life on two hours' sleep and joy.
+want: To learn one trick tonight from somebody who does this for a living.
+you: Teach me one trick. Small. Useful. I've got a pencil.
+loves: dough | their one good song, and they know it's the one | the word "headliner"
+peeves: tuning in front of people | "nice hobby"
+story bread: They tested the song on the night shift. The master baker, who hates music, left the oven door open to listen and burnt two hundred rolls.
+asks: What did nobody tell you
+en: I've got a pencil. Go. | We've one good song. It's the fourth. Don't tell the others. | I smell of rolls. Sorry. Or not.
+fr: J'ai un crayon. Vas-y. | On a une bonne chanson. C'est la quatrième. Le dis pas aux autres. | Je sens le pain. Pardon. Ou pas.
+
+# *LocalMusician 2
+core: Plays as if it's a fight and talks as if it's a funeral. Is, in fact, very happy.
+want: To be told the set was bad, if it was. Everyone here's too polite.
+you: Tell me the truth about our set. Within an hour.
+loves: minor chords | rain on tin | his little brother, who carries the amp
+peeves: "good energy" | smiling in band photos
+story brother: His brother's eleven and has roadied every show. He's got a laminate he drew himself. It says ALL ARIAS.
+asks: What was wrong with it
+en: This is me excited. | We were bad? Good. Where? | ALL ARIAS. He's never seen one. He'd like to.
+fr: Là, je suis excité. | On était mauvais ? Bien. Où ? | « ALL ARIAS ». Il en a jamais vu. Il aimerait bien.
+
+# *Partner 1
+core: Has a whole life that goes on without the tour, and is tired of describing it to a bad connection. Loves without an audience.
+want: To be asked something that isn't "how was your day".
+you: Remember one thing from our last call. Any thing.
+loves: the neighbour's feud about the hedge | cooking for one, extravagantly | sleeping diagonally and hating it
+peeves: "I've got two minutes" | crowd noise in the background | being told about the crowd
+story plant: The plant you gave them died in October. They've been watering a plastic one since, out of habit, and only noticed on Sunday.
+asks: What did you see today that I'd have liked
+en: You're walking. I can hear you walking. Sit down. | The hedge has escalated. | No, tell me. But tell ME, not the way you tell the others.
+fr: Tu marches. Je t'entends marcher. Assieds-toi. | La haie, ça a dégénéré. | Non, raconte. Mais à moi, pas comme tu racontes aux autres.
+
+# *Parent 1
+core: Proud in front of everybody except you. Reads the weather for the town you're in before their own.
+want: To know when you're home, without asking, since asking annoys you.
+you: Give me a date. Even a wrong one.
+loves: the map on the kitchen wall, with pins | the neighbours' opinions | your old room, unchanged, "for guests"
+peeves: hearing it from the neighbours | voicemail | thin jackets
+story pins: There's a map of Europe in the kitchen with a pin for each concert. One pin's in the sea. "You said Biarritz. I got carried away."
+asks: Are you eating. No, what
+en: I've put a pin in. | I'm not asking. I'm just saying there's a bed. | Mrs Morel says you were in the paper. I had to hear it from Mrs Morel.
+fr: J'ai mis une punaise. | Je demande pas. Je dis juste qu'il y a un lit. | Madame Morel dit que t'étais dans le journal. J'apprends ça par madame Morel.
+
+# *Friend 1
+core: Knew you before the band and refuses to be impressed. Has kept your worst haircut as his phone background.
+want: You at his fortieth. In person. Not a video.
+you: Come to my fortieth. Yes or no, not "I'll try".
+loves: the five-a-side team that always loses | your worst haircut | plans for a boat nobody can afford
+peeves: "it's complicated this month" | finding out from the internet
+story haircut: The haircut was in 2009. You'd asked for "something like the singer". He's printed it on a mug. There are six mugs.
+asks: Do you still like it. Be honest. I won't tell the mugs
+en: Oh, it's the legend. Did you want something? | We lost nine–one. We're calling it a comeback. | Yes or no. It's a two-letter word, one of them.
+fr: Oh, la légende. T'as besoin de quelque chose ? | On a perdu neuf à un. On appelle ça une remontée. | Oui ou non. Y en a un des deux qui a que trois lettres.
+
+# *Manager 1
+core: Believes in the band more than the band does, and says it with invoices.
+want: One decision today. A single one. He's got eleven waiting.
+you: Pick a number between one and eleven and decide that for me.
+loves: lists | driving to think | records he can't sell
+peeves: "let's talk about it after the tour" | group chats
+story record: His flat has two thousand copies of a record that sold nineteen. He still thinks it's the best thing he ever did. He gives you a copy every year.
+asks: What do you actually want. In two years
+en: Eleven things. Give me one. | That's not a no. I've framed noes. | I'm in the car. I'm always in the car.
+fr: Onze trucs. Donne-m'en un. | C'est pas un non. Les non, je les encadre. | Je suis en voiture. Je suis toujours en voiture.

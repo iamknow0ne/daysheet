@@ -198,7 +198,7 @@ On l'a déjà faite, celle-là.
 Ouais. Tu me l'as dit.
 C'est mignon. Toujours {self}.
 # Introduce no crew|band|support
-Je sais qui t'es. On partage des toilettes.
+Je sais qui t'es. On partage une cloison.
 La bannette au-dessus de la tienne. C'est moi. Salut.
 # Introduce no low
 On se connaît.
@@ -1136,7 +1136,7 @@ j'ai 3 pouces. vous êtes 9
 # Sms bandmate
 tu dors
 c'est qui qui ronfle. si c'est le chauffeur on a un problème
-trouvé des chiottes. propres. ça ferme. le dis à personne
+trouvé un toit. on voit tout. le dis à personne
 t'es où. y a à manger
 # Sms bandmate ?sorry
 j'ai été con tout à l'heure. c'était pas toi. kebab ?

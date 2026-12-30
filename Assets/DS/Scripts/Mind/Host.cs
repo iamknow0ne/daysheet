@@ -23,12 +23,12 @@ namespace DS
         // For the options menu.
         public static bool Minds { get => set.minds; set { set.minds = value; if (It != null) It.living.on = value; Save(); } }
         public static bool Speech { get => set.voices; set { set.voices = value; Voices.on = value; if (value && It != null) Voices.Begin(It.living.main); Save(); } }
-        public static string State => It == null ? "" : (set.minds ? It.living.state : "off") + " / voices: " + (set.voices ? Voices.state : "off");
+        public static string State => It == null ? "" : (set.minds ? It.living.state : "off") + " / voices: " + (set.voices ? Voices.state + ", ming " + Ming.state : "off");
 
         public static string File_(string name) => Resources.Load<TextAsset>("Mind/" + name)?.text;
-        void Awake() { if (!Application.isEditor && set.minds && set.ownEngine && set.model == "auto") Engine.Start(Engine.File_(set.file), Application.persistentDataPath); living = new Living(File_, set.url) { on = set.minds, wanted = set.model, always = set.modelSaysEverything }; Mind.It = living; Voices.on = set.voices; Voices.steps = set.voiceSteps; Voices.threads = set.voiceThreads; VoiceBox.volume = set.voiceVolume; Voices.Begin(living.main); }
+        void Awake() { if (!Application.isEditor && set.minds && set.ownEngine && set.model == "auto") Engine.Start(Engine.File_(set.file, Application.persistentDataPath), Application.persistentDataPath); living = new Living(File_, set.url) { on = set.minds, wanted = set.model, always = set.modelSaysEverything }; Mind.It = living; Voices.on = set.voices; Voices.steps = set.voiceSteps; Voices.threads = set.voiceThreads; VoiceBox.volume = set.voiceVolume; if (!Application.isEditor && set.voices) Voices.better = Ming.Start(Application.persistentDataPath); Voices.Begin(living.main); }
         void Update() => living.Tick(Time.realtimeSinceStartupAsDouble);
         void OnApplicationQuit() { if (!Application.isEditor) living.Sleep(); }
-        void OnDestroy() { Voices.End(); living.Dispose(); if (ReferenceEquals(Mind.It, living)) Mind.It = null; if (It == this) It = null; }
+        void OnDestroy() { Voices.better?.Dispose(); Voices.better = null; Voices.End(); living.Dispose(); if (ReferenceEquals(Mind.It, living)) Mind.It = null; if (It == this) It = null; }
     }
 }

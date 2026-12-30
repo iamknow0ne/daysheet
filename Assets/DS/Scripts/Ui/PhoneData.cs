@@ -60,11 +60,14 @@ namespace DS
         public static string NameOf(string id) => Tour.world != null && Tour.world.people.TryGetValue(id, out var p) ? p.Short : Get(id).name;
 
         // Someone at the other end of a call, as a person, so that a mind can answer for them.
+        static readonly HashSet<string> men = new HashSet<string>("adam adrien alain alex alexandre antoine arnaud arthur ben benjamin bruno charles chris clement damien daniel david dylan eric etienne fabien florian francois fred gabriel george guillaume hugo jack jacques james jean jerome joe john jonas jules julien karim kevin laurent leo louis luc lucas marc mark martin mathieu matt max maxime mehdi michael mike nathan nick nicolas olivier oscar paul peter pierre quentin remi richard rob romain samir sam sebastien simon stephane sylvain theo thibault thomas tim tom valentin victor vincent will xavier yann yannick".Split(' '));
+        static bool Man(string n) { n = new string((n ?? "").Trim().ToLowerInvariant().Normalize(System.Text.NormalizationForm.FormD).Where(c => char.IsLetter(c) || c == ' ').ToArray()); return men.Contains(n.Split(' ')[0]); }
         public static Person Voice(string id)
         {
             if (Tour.world != null && Tour.world.people.TryGetValue(id, out var p)) return p; if (home.TryGetValue(id, out p)) return p; var me = Tour.me; var t = Get(id);
             p = new Person { id = id, name = t.name, nick = t.name, from = me?.home.city, party = Party.Home, role = id == "partner" ? Role.Partner : id == "mum" || id == "dad" ? Role.Parent : id == "manager" ? Role.Manager : Role.Friend, speaks = new[] { Say.french ? "fr" : "en" } };
             if (id == "partner" && me != null) { p.mood = .25f + me.home.partnerMood * .5f; var b = p.To(me.id); b.introduced = true; b.known = 1; b.like = .6f; b.trust = .5f; b.strain = (1 - me.home.partnerMood) * .7f; p.manner = "Has a job and a life at home. Loves them. Tired of being told about load-outs."; } else if (me != null) { var b = p.To(me.id); b.introduced = true; b.known = .9f; b.like = .6f; b.trust = .6f; }
+            p.look.woman = id == "mum" || id == "partner" && !Man(p.name); p.age = p.look.age = id == "mum" ? 61 : id == "dad" ? 64 : id == "manager" ? 45 : me != null ? me.age : 32; p.look.seed = Math.Abs(p.name.Aggregate(id.Length * 7, (h, c) => h * 31 + c)) % 1000;      /* one hears it: whose voice is on the line */
             if (me != null) { var b = me.To(id); b.introduced = true; b.known = 1; b.like = .6f; b.trust = .6f; }
             home[id] = p; return p;
         }
@@ -99,7 +102,7 @@ namespace DS
         }
         public static List<string> Notes() => new List<string>
         {
-            T("Label people are in tonight. Be yourselves, but washed.", "Le label vient ce soir. Soyez vous-mêmes, mais lavés."), T("Per diems for the week after lunch. Find me, sign the sheet.", "Défraiements de la semaine après le déjeuner. Venez me voir, signez la feuille."), T("Hot water is a tank. It is not a big tank.", "L'eau chaude, c'est un ballon. Un petit ballon."), T("The toilet rule on the bus has not changed since yesterday.", "La règle des toilettes du bus n'a pas changé depuis hier."),
+            T("Label people are in tonight. Be yourselves, but washed.", "Le label vient ce soir. Soyez vous-mêmes, mais lavés."), T("Per diems for the week after lunch. Find me, sign the sheet.", "Défraiements de la semaine après le déjeuner. Venez me voir, signez la feuille."), T("Hot water is a tank. It is not a big tank.", "L'eau chaude, c'est un ballon. Un petit ballon."), T("Shoes off on the bus. This has not changed since yesterday.", "Dans le bus, on enlève ses chaussures. Ça n'a pas changé depuis hier."),
         };
     }
 }

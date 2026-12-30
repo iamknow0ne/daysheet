@@ -23,7 +23,7 @@ async def main():
             if any(w in s for w in ('memorysetup', 'Physics::Module', 'EXT_', 'GL_')): return
             k = s[:80]; seen[k] = seen.get(k, 0) + 1
             if seen[k] < 3: print(f'{time.time() - t0:6.1f} {s[:700]}', flush=True)
-        pg.on('console', lambda m: note(m.type + ' ' + m.text.replace('\n', ' < '))); pg.on('pageerror', lambda e: note('PAGEERROR ' + str(e))); pg.on('requestfailed', lambda r: note('FAILED ' + r.url)); pg.on('crash', lambda *_: (note('CRASH'), crashed.__setitem__(0, 1))); await pg.add_init_script(COUNT); await pg.goto(os.environ.get('URL', 'http://127.0.0.1:8930/'), wait_until='domcontentloaded', timeout=120000)
+        pg.on('console', lambda m: note(m.type + ' ' + m.text.replace('\n', ' < '))); pg.on('pageerror', lambda e: note('PAGEERROR ' + str(e))); pg.on('requestfailed', lambda r: note('FAILED ' + r.url)); pg.on('crash', lambda *_: (note('CRASH'), crashed.__setitem__(0, 1))); await pg.add_init_script(open(os.environ['INIT']).read()) if os.environ.get('INIT') else None; await pg.add_init_script(COUNT); await pg.goto(os.environ.get('URL', 'http://127.0.0.1:8930/'), wait_until='domcontentloaded', timeout=120000)
         async def say(t): await pg.evaluate("t=>{window.dsSaid='';game.SendMessage('ask','Say',t)}", t)
         async def answer(sec=60):
             for _ in range(int(sec * 5)):

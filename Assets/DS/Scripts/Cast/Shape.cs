@@ -34,7 +34,7 @@ namespace DS.Cast
                 foreach (var (mn, mv) in Three(m)) foreach (var (wn, wv) in Three(w)) Add($"body/{g}-{a}-{mn}-{wn}", av * mv * wv);
             }
             if (l.woman) { float c = N() * .35f + (w - .45f); Add(c > 0 ? "cup/max" : "cup/min", Mathf.Min(Mathf.Abs(c), .8f)); }
-            Add("shape/" + Heads[r.Next(Heads.Length)], .25f + .5f * U()); float amount = l.woman ? .42f : .50f;
+            bool bare = l.hair == null || l.hair == "" || l.hair == "bald" || l.hair == "buzz"; Add("shape/" + Heads[r.Next(Heads.Length)], (.25f + .5f * U()) * (bare ? .4f : 1)); if (bare) Add("head-scale-vert-", .32f);      /* without hair one sees every egg */ float amount = l.woman ? .42f : .50f;
             foreach (var f in Maker.Features) { float v = N() * .5f * amount * (Shy(f) ? .5f : 1); Add(f + (v > 0 ? "+" : "-"), Mathf.Min(Mathf.Abs(v), .85f)); }
             Add("head-age+", old * .5f); Add("eye-bag+", old * .5f); Add("neck-double+", Mathf.Max(0, w - .6f) * .9f); Add("head-fat" + (w > .5f ? "+" : "-"), Mathf.Abs(w - .5f) * .55f); Add("mouth-laugh-lines+", old * .4f); Add("eye-height2-", .22f + old * .25f); if (l.woman) { Add("chin-bones-", .22f); Add("chin-width-", .18f); Add("nose-volume-", .15f); Add("mouth-lowerlip-volume+", .15f); }
             for (int i = 0; i < 6; i++) Add(Maker.Asym[r.Next(Maker.Asym.Length)], .12f + .30f * U()); return t;    // nobody is symmetrical

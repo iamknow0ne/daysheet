@@ -201,7 +201,7 @@ We did this already. Twice, now.
 Yeah. You said.
 That's nice. Still {self}.
 # Introduce no crew|band|support
-I know who you are. We share a toilet.
+I know who you are. We share a wall.
 The bunk above you. That's me. Hi.
 # Introduce no low
 We've met.
@@ -1141,7 +1141,7 @@ i have 3 thumbs. there are 9 of you
 # Sms bandmate
 you awake
 who is snoring. if it's the driver we have a problem
-found a toilet. clean. lock works. tell no one
+found a roof. you can see everything. tell no one
 where are you. there's food
 # Sms bandmate ?sorry
 i was a dick earlier. not about you. kebab?

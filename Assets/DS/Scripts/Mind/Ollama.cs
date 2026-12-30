@@ -47,11 +47,11 @@ namespace DS.Brain
         // Is the server at this address ready to answer?
         public static Task<bool> Ready(string url) => Task.Run(() => Door.Get(url, "/health", 1500, out _) == 200);
 
-        // The same request for our own server. Talk keeps the first seat, so the character stays in memory while the safety check uses the second.
+        // The same request for our own server. A talk keeps its seat, so the character stays in memory: the one that is going on has one of the first two, what somebody would say next has the other, everything else shares the third.
         internal static string Translate(string body)
         {
-            var o = JObject.Parse(body); var m = (JArray)o["messages"]; var opt = o["options"]; bool talk = m.Count > 0 && ((string)m[0]["content"]).StartsWith("You write ONE person", StringComparison.Ordinal);
-            var r = new JObject { ["messages"] = m, ["stream"] = true, ["max_tokens"] = opt?["num_predict"] ?? 100, ["temperature"] = opt?["temperature"] ?? .8, ["top_p"] = opt?["top_p"] ?? .95, ["cache_prompt"] = true, ["id_slot"] = talk ? 0 : 1, ["chat_template_kwargs"] = new JObject { ["enable_thinking"] = false } };
+            var o = JObject.Parse(body); var m = (JArray)o["messages"]; var opt = o["options"];
+            var r = new JObject { ["messages"] = m, ["stream"] = true, ["max_tokens"] = opt?["num_predict"] ?? 100, ["temperature"] = opt?["temperature"] ?? .8, ["top_p"] = opt?["top_p"] ?? .95, ["cache_prompt"] = true, ["id_slot"] = opt?["seat"] ?? 2, ["chat_template_kwargs"] = new JObject { ["enable_thinking"] = false } };
             if (o["format"] is JObject f) { var g = Words(f); if (g != null) r["grammar"] = g; else r["response_format"] = new JObject { ["type"] = "json_schema", ["json_schema"] = new JObject { ["name"] = "a", ["strict"] = true, ["schema"] = f } }; } return r.ToString(Formatting.None);
         }
         // Answers made only of words from a list are written without a single superfluous sign: half the time.
@@ -164,6 +164,7 @@ namespace DS.Brain
     {
         readonly StringBuilder b = new StringBuilder(); readonly Action<string> line; int at, from = -1, state;     // 0 before the list, 1 between lines, 2 in a line, 3 finished
         public SayStream(Action<string> line) { this.line = line; }
+        public string Feel { get { var m = System.Text.RegularExpressions.Regex.Match(b.ToString(0, Math.Min(b.Length, 80)), "\"feel\"\\s*:\\s*\"([a-z]+)\""); return m.Success ? m.Groups[1].Value : null; } }
         public void Add(string t)
         {
             b.Append(t);
@@ -191,7 +192,7 @@ namespace DS.Brain
         public Func<bool> still;                                                // is anybody there to hear it?
         public Action<string> onLine; public Action<Answer> done;                // both on the main thread; done always comes, exactly once
         public int firstMs = 4000, totalMs = 12000; public double before = double.MaxValue;     // game clock, seconds
-        internal int tries;
+        internal int tries; public string feel;                                 // how the line that is coming in sounds; known before the first of them
     }
 
     // Decides who gets the model. One job at a time; a person waiting for an answer always wins. Call only from the main thread.
@@ -209,6 +210,9 @@ namespace DS.Brain
             wait.Add(j); if (now != null && j.lane == Lane.Now && now.lane != Lane.Now) cut.Cancel();       // take the model back from background work
         }
 
+        // It is wanted now: to the front.
+        public void Hurry(string key) { var j = wait.Find(x => x.key == key); if (j == null) return; j.lane = Lane.Now; if (now != null && now.lane != Lane.Now) cut.Cancel(); }
+
         // Nobody wants this any more. done is not called.
         public void Drop(string key)
         {
@@ -221,7 +225,7 @@ namespace DS.Brain
                 if (t > wait[i].before || (wait[i].still != null && !wait[i].still())) { var j = wait[i]; wait.RemoveAt(i); j.done(new Answer { end = End.Cancelled, why = "too late" }); }
             if (now != null || wait.Count == 0 || !Up(t)) return;
             var best = wait[0]; foreach (var j in wait) if (j.lane < best.lane || (j.lane == best.lane && j.before < best.before)) best = j;
-            wait.Remove(best); now = best; cut = new CancellationTokenSource(); var me = best; var say = new SayStream(s => main.Post(() => { if (now == me) me.onLine?.Invoke(s); }));
+            wait.Remove(best); now = best; cut = new CancellationTokenSource(); var me = best; SayStream say = null; say = new SayStream(s => { var f = say.Feel; main.Post(() => { if (now == me) { me.feel = f; me.onLine?.Invoke(s); } }); });
             net.Chat(best.body(), me.onLine == null ? (Action<string>)null : say.Add, me.firstMs, me.totalMs, cut.Token).ContinueWith(x => main.Post(() => Finish(me, x.Result, t)));
         }
 
